@@ -1,19 +1,21 @@
-{ lib, llvmPackages_11 , cmake
+{ lib, llvmPackages_11 , cmake, gtest
+, enableTests ? false
 , nlohmann_json
- }:
+}:
+
 llvmPackages_11.stdenv.mkDerivation rec {
   pname = "ereolenwrapper";
   version = "0.1.0";
   
   src = ./.;
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [ cmake gtest ];
   buildInputs = [ nlohmann_json ];
-
+  
   cmakeFlags = [
-    "-DENABLE_TESTING=OFF"
-    "-DENABLE_INSTALL=ON"
-  ];
+      "-DENABLE_INSTALL=ON"
+      "-DENABLE_TESTING=${if enableTests then "ON" else "OFF"}"
+    ];
 
   meta = with lib; {
     homepage = "https://github.com/xdHampus/ereolenWrapper";
