@@ -1,6 +1,11 @@
 // Data layer of the Kindle app: a thin layer over libbiblo that turns its
 // normalized JSON into the structs the screens draw, plus the cover cache.
 // No GTK in here, so the same code runs on the Kindle and in the preview.
+//
+// Threading: biblo::Client is not thread-safe, so every Core method that
+// reaches the client holds one mutex for the whole network round trip. A
+// call can therefore block for as long as the slowest request in flight;
+// the GTK main thread must not call Core (see async.h).
 #pragma once
 #include <cstdint>
 #include <memory>
@@ -148,15 +153,27 @@ public:
 
     const std::string& dataDir() const { return dataDir_; }
     bool mocked() const { return !mock_.empty(); }
+    // "", "account" or "all".
+    const std::string& mockMode() const { return mock_; }
 
 private:
     std::vector<Shelf> shelves(const std::string& op, const biblo::json& args, std::string& err);
     std::string dataDir_;
     std::string mock_;
     std::unique_ptr<biblo::Client> client_;
-    mutable std::mutex mutex_;  // one request at a time through the client
+    mutable std::mutex mutex_;  // one request at a time through the client, held for its full round trip
     bool fetchFile(const std::string& url, const std::string& path);
 };
 
 std::string formatDate(int64_t unixSeconds);   // "24 Aug 2026" / "24. aug. 2026"
+std::string formatDate(int64_t unixSeconds, int64_t now);
 int daysLeft(int64_t unixSeconds);
+int daysLeft(int64_t unixSeconds, int64_t now);
+
+// libbiblo's normalized documents to structs; exposed for the tests.
+namespace detail {
+Book toBook(const biblo::json& work);
+std::vector<Book> toBooks(const biblo::json& list);
+// A shelves document: e-books only, shelves of fewer than three dropped.
+std::vector<Shelf> toShelves(const biblo::json& data);
+}  // namespace detail

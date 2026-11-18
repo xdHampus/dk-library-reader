@@ -13,6 +13,7 @@
 // Environment: BIBLO_DATA (state dir), BIBLO_MOCK ("account" default, "all",
 // or "" for live), BIBLO_MOCK_DIR (fixtures), BIBLO_AGENCY (library id),
 // BIBLO_LANG (da|en; otherwise Settings, then the Kindle's locale).
+#include "async.h"
 #include "core.h"
 #include "i18n.h"
 
@@ -27,33 +28,117 @@
 #include <cstdlib>
 #include <filesystem>
 #include <functional>
+#include <list>
 #include <map>
 #include <set>
 #include <memory>
 #include <sstream>
-#include <thread>
+#include <tuple>
 
 namespace fs = std::filesystem;
 
-// ---------------------------------------------------------------- async
+// ---------------------------------------------------------------- covers cache
 
-static std::atomic<int> g_pending{0};
+// Covers in greyscale, as the device shows them. Drawing needs each at the
+// size of the place it goes; scaling with GDK_INTERP_HYPER is slow, so every
+// size is scaled once and kept. Both the full-size pictures and the scaled
+// copies are capped (least recently used goes first); an evicted full-size
+// picture is decoded again from the cover file on disk when a new size needs it.
+class CoverCache {
+public:
+    ~CoverCache();
+    // Takes ownership of `grey`, the full-size cover read from `path`.
+    void add(const std::string& id, const std::string& path, GdkPixbuf* grey);
+    // Natural size of a known cover.
+    bool size(const std::string& id, int& w, int& h) const;
+    // The cover scaled to w x h, or nullptr if it isn't known; owned by the cache.
+    GdkPixbuf* scaled(const std::string& id, int w, int h);
+    // Marks the download started; false if it already was.
+    bool request(const std::string& id) { return requested_.insert(id).second; }
 
-// Run work() on a thread, then done() on the GTK main loop.
-template <typename T>
-static void async(std::function<T()> work, std::function<void(T)> done) {
-    ++g_pending;
-    std::thread([work, done]() {
-        auto result = std::make_shared<T>(work());
-        auto* cb = new std::function<void()>([done, result]() { done(*result); });
-        g_idle_add([](gpointer p) -> gboolean {
-            auto* f = static_cast<std::function<void()>*>(p);
-            (*f)();
-            delete f;
-            --g_pending;
-            return FALSE;
-        }, cb);
-    }).detach();
+private:
+    struct Entry { std::string path; int w = 0, h = 0; GdkPixbuf* full = nullptr; };
+    using Key = std::tuple<std::string, int, int>;
+    GdkPixbuf* full(const std::string& id, Entry& e);
+    static constexpr size_t kMaxFull = 24, kMaxScaled = 160;
+    std::map<std::string, Entry> entries_;
+    std::set<std::string> requested_;
+    std::list<std::string> fullLru_;  // ids holding a full-size pixbuf, most recent first
+    std::list<std::pair<Key, GdkPixbuf*>> scaledLru_;
+    std::map<Key, std::list<std::pair<Key, GdkPixbuf*>>::iterator> scaledIndex_;
+};
+
+// Loads a cover file as the device shows it: greyscale.
+static GdkPixbuf* loadGreyCover(const std::string& path) {
+    GError* e = nullptr;
+    GdkPixbuf* pb = gdk_pixbuf_new_from_file(path.c_str(), &e);
+    if (!pb) { if (e) g_error_free(e); return nullptr; }
+    gdk_pixbuf_saturate_and_pixelate(pb, pb, 0.0, FALSE);
+    return pb;
+}
+
+CoverCache::~CoverCache() {
+    for (auto& [id, e] : entries_) if (e.full) g_object_unref(e.full);
+    for (auto& [k, pb] : scaledLru_) g_object_unref(pb);
+}
+
+void CoverCache::add(const std::string& id, const std::string& path, GdkPixbuf* grey) {
+    Entry& e = entries_[id];
+    if (e.full) { g_object_unref(e.full); fullLru_.remove(id); }
+    e.path = path;
+    e.w = gdk_pixbuf_get_width(grey);
+    e.h = gdk_pixbuf_get_height(grey);
+    e.full = grey;
+    fullLru_.push_front(id);
+    while (fullLru_.size() > kMaxFull) {
+        Entry& old = entries_[fullLru_.back()];
+        g_object_unref(old.full);
+        old.full = nullptr;
+        fullLru_.pop_back();
+    }
+}
+
+bool CoverCache::size(const std::string& id, int& w, int& h) const {
+    auto it = entries_.find(id);
+    if (it == entries_.end()) return false;
+    w = it->second.w;
+    h = it->second.h;
+    return true;
+}
+
+GdkPixbuf* CoverCache::full(const std::string& id, Entry& e) {
+    if (e.full) {
+        fullLru_.remove(id);
+        fullLru_.push_front(id);
+        return e.full;
+    }
+    GdkPixbuf* pb = loadGreyCover(e.path);
+    if (!pb) return nullptr;
+    std::string path = e.path;
+    add(id, path, pb);
+    return pb;
+}
+
+GdkPixbuf* CoverCache::scaled(const std::string& id, int w, int h) {
+    auto ent = entries_.find(id);
+    if (ent == entries_.end()) return nullptr;
+    Key k{id, w, h};
+    if (auto it = scaledIndex_.find(k); it != scaledIndex_.end()) {
+        scaledLru_.splice(scaledLru_.begin(), scaledLru_, it->second);
+        return it->second->second;
+    }
+    GdkPixbuf* src = full(id, ent->second);
+    if (!src) return nullptr;
+    GdkPixbuf* sc = gdk_pixbuf_scale_simple(src, w, h, GDK_INTERP_HYPER);
+    if (!sc) return nullptr;
+    scaledLru_.push_front({k, sc});
+    scaledIndex_[k] = scaledLru_.begin();
+    while (scaledLru_.size() > kMaxScaled) {
+        g_object_unref(scaledLru_.back().second);
+        scaledIndex_.erase(scaledLru_.back().first);
+        scaledLru_.pop_back();
+    }
+    return sc;
 }
 
 // ---------------------------------------------------------------- app state
@@ -75,8 +160,18 @@ struct App {
     Screen screen = Screen::Home;
     std::vector<Screen> back;   // where the back arrow returns to
     int page = 0;
-    std::string status;         // one-line message
-    bool loading = false;
+    std::string status;         // one-line notice on the current screen; go() clears it
+
+    // The session as last read by a worker: drawing and tap handlers use
+    // these instead of asking Core, which may be blocked on the network.
+    bool signedIn = false;
+    std::string agency;         // library id, "" until one is chosen
+    std::vector<Person> people; // everyone signed in on this device
+
+    // What each screen loads; see Slot in async.h.
+    Slot homeSlot[3], categorySlot, shelfSlot, searchSlot, facetsSlot, titleSlot,
+         loansSlot, accountSlot, messagesSlot, librariesSlot, helpSlot, chooserSlot, recentSlot;
+    bool signingIn = false;
 
     std::vector<Shelf> shelves;
     // Home tabs: "discover" (the front page), "always", "categories".
@@ -103,8 +198,7 @@ struct App {
     bool accountLoaded = false;
     std::vector<Library> libraries;
     std::string libraryName;
-    bool busy = false;          // a borrow / return / reserve in flight
-    std::vector<Person> people; // everyone signed in on this device
+    bool busy = false;          // a borrow / return / reserve / settings change in flight
     bool addingPerson = false;  // the sign-in screen adds a second person
     // "Borrow on whose card?" over the title page, on a shared device.
     struct Choice { Person person; std::string detail; };
@@ -137,8 +231,7 @@ struct App {
     bool editNotify = true;
     biblo::json help = biblo::json::object();
 
-    std::map<std::string, GdkPixbuf*> covers;  // id -> grayscale pixbuf (original size)
-    std::map<std::string, bool> coverRequested;
+    CoverCache covers;
 
     struct Hit { double x, y, w, h; std::function<void()> fn; };
     std::vector<Hit> hits;
@@ -150,7 +243,26 @@ static const char* FONT = "Amazon Ember,Inter,Noto Sans,DejaVu Sans";
 static void redraw() { gtk_widget_queue_draw(A.area); }
 static void go(Screen s);
 
-static void loadPeople() { A.people = A.core->people(); }
+// Who is signed in, read on a worker after anything that may change it.
+struct Session {
+    bool signedIn = false;
+    std::string agency;
+    std::vector<Person> people;
+};
+
+static Session readSession() {
+    Session s;
+    s.signedIn = A.core->loggedIn();
+    s.agency = A.core->agencyId();
+    s.people = A.core->people();
+    return s;
+}
+
+static void applySession(const Session& s) {
+    A.signedIn = s.signedIn;
+    A.agency = s.agency;
+    A.people = s.people;
+}
 
 static void showPanel(const std::string& title, const std::string& body,
                       std::vector<std::pair<std::string, std::function<void()>>> actions) {
@@ -253,17 +365,6 @@ static void button(cairo_t* cr, double x, double y, double w, double h, const st
     if (enabled && fn) hit(x, y, w, h, fn);
 }
 
-// A small rounded label, e.g. "Always available".
-static double chip(cairo_t* cr, double x, double y, const std::string& label) {
-    double w = textWidth(cr, label, 24, true) + px(28), h = px(44);
-    roundRect(cr, x, y, w, h, px(22));
-    cairo_set_source_rgb(cr, 0, 0, 0);
-    cairo_set_line_width(cr, px(2));
-    cairo_stroke(cr);
-    text(cr, x + px(14), y + px(8), label, 24, true);
-    return w;
-}
-
 // ---------------------------------------------------------------- icons (stroked, 1em box)
 
 enum class Icon { Home, Search, Book, Person, Back, Menu, Check, Prev, Next, Close, Calendar, Globe, Clock, People, Heart, HeartFilled };
@@ -355,42 +456,56 @@ static void icon(cairo_t* cr, Icon ic, double x, double y, double sz, bool heavy
 
 // ---------------------------------------------------------------- covers
 
+struct CoverFile {
+    std::string path;
+    GdkPixbuf* grey = nullptr;  // decoded on the worker; gdk-pixbuf needs no GDK lock
+};
+
 static void requestCover(const Book& b) {
-    if (b.coverUrl.empty() || A.coverRequested[b.id]) return;
-    A.coverRequested[b.id] = true;
+    if (b.coverUrl.empty() || !A.covers.request(b.id)) return;
     Book copy = b;
-    async<std::string>([copy]() { return A.core->coverPath(copy); }, [id = b.id](std::string path) {
-        if (path.empty()) return;
-        GError* e = nullptr;
-        GdkPixbuf* pb = gdk_pixbuf_new_from_file(path.c_str(), &e);
-        if (!pb) { if (e) g_error_free(e); return; }
-        // E-ink: grayscale, like the device will show it.
-        gdk_pixbuf_saturate_and_pixelate(pb, pb, 0.0, FALSE);
-        A.covers[id] = pb;
+    async<CoverFile>([copy](std::string&) {
+        CoverFile f;
+        f.path = A.core->coverPath(copy);
+        if (!f.path.empty()) f.grey = loadGreyCover(f.path);
+        return f;
+    }, [id = b.id](CoverFile f, std::string) {
+        if (!f.grey) return;
+        A.covers.add(id, f.path, f.grey);
         redraw();
-    });
+    }, bg::covers());
+}
+
+// The width of a cover drawn h tall at its own proportions (2:3 until it is
+// in), never wider than 3:2.
+static double coverWidth(const Book& b, double h) {
+    int iw, ih;
+    if (!A.covers.size(b.id, iw, ih) || ih <= 0) return h * 2 / 3;
+    return std::min(h * 1.5, h * iw / ih);
 }
 
 // Draws a cover fitted into (w x h), bottom-aligned like the Kindle library grid.
 static void cover(cairo_t* cr, const Book& b, double x, double y, double w, double h) {
     requestCover(b);
-    auto it = A.covers.find(b.id);
-    if (it == A.covers.end()) {
+    int iwi = 0, ihi = 0;
+    GdkPixbuf* sc = nullptr;
+    double dw = 0, dh = 0, dx = 0, dy = 0;
+    if (A.covers.size(b.id, iwi, ihi) && iwi > 0 && ihi > 0) {
+        double iw = iwi, ih = ihi;
+        double k = std::min(w / iw, h / ih);
+        dw = iw * k, dh = ih * k;
+        dx = x + (w - dw) / 2, dy = y + (h - dh);
+        sc = A.covers.scaled(b.id, std::max(1, (int)dw), std::max(1, (int)dh));
+    }
+    if (!sc) {
         cairo_set_source_rgb(cr, 0.93, 0.93, 0.93);
         cairo_rectangle(cr, x, y, w, h);
         cairo_fill(cr);
         text(cr, x + px(12), y + px(12), b.title, 24, true, 0.3, w - px(24), 4);
         return;
     }
-    GdkPixbuf* pb = it->second;
-    double iw = gdk_pixbuf_get_width(pb), ih = gdk_pixbuf_get_height(pb);
-    double k = std::min(w / iw, h / ih);
-    double dw = iw * k, dh = ih * k;
-    double dx = x + (w - dw) / 2, dy = y + (h - dh);
-    GdkPixbuf* sc = gdk_pixbuf_scale_simple(pb, std::max(1, (int)dw), std::max(1, (int)dh), GDK_INTERP_HYPER);
     gdk_cairo_set_source_pixbuf(cr, sc, dx, dy);
     cairo_paint(cr);
-    g_object_unref(sc);
     cairo_set_source_rgba(cr, 0, 0, 0, 0.25);
     cairo_set_line_width(cr, 1);
     cairo_rectangle(cr, dx + 0.5, dy + 0.5, dw - 1, dh - 1);
@@ -411,10 +526,7 @@ static void coverStrip(cairo_t* cr, const std::vector<Book>& books, double x, do
     for (const Book& b : books) {
         if (cx >= A.W) break;
         requestCover(b);
-        auto it = A.covers.find(b.id);
-        double w = h * 2 / 3;  // placeholder until the cover is in
-        if (it != A.covers.end())
-            w = std::min(h * 1.5, h * gdk_pixbuf_get_width(it->second) / gdk_pixbuf_get_height(it->second));
+        double w = coverWidth(b, h);
         cairo_save(cr);
         cairo_rectangle(cr, cx, y, A.W - cx, h + px(CAPTION + 10));
         cairo_clip(cr);
@@ -534,18 +646,22 @@ static void openTitle(const Book& b) {
 static void openShelf(const Shelf& sh) {
     A.back.push_back(A.screen);
     A.shelf = sh;
+    A.shelfSlot.cancel();
     go(Screen::Shelf);
 }
 
 static void openRelated(const Related& r) {
     A.back.push_back(A.screen);
     A.shelf = Shelf{r.title, {}};
-    A.loading = true;
+    unsigned g = A.shelfSlot.start();
     go(Screen::Shelf);
     std::string url = r.url;
-    async<std::pair<std::vector<Book>, std::string>>(
-        [url]() { std::string e; auto l = A.core->related(url, e); return std::make_pair(l, e); },
-        [](auto r2) { A.loading = false; A.shelf.items = r2.first; A.status = r2.second; redraw(); });
+    async<std::vector<Book>>([url](std::string& e) { return A.core->related(url, e); },
+        [g](std::vector<Book> items, std::string e) {
+            if (!A.shelfSlot.finish(g, e)) return;
+            A.shelf.items = std::move(items);
+            redraw();
+        });
 }
 
 static std::string formatName(const std::string& f) {
@@ -821,27 +937,30 @@ static void drawHome(cairo_t* cr) {
                             loadHomeSection();
                             redraw();
                         });
-    if (!A.homeLoaded[homeIndex()]) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    const Slot& slot = A.homeSlot[homeIndex()];
+    if (!A.homeLoaded[homeIndex()]) { centerMessage(cr, slot.loading ? tr("Loading…") : slot.err); return; }
     if (A.homeSection == "categories") {
-        if (A.categories.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing here.") : A.status); return; }
+        if (A.categories.empty()) { centerMessage(cr, slot.err.empty() ? tr("Nothing here.") : slot.err); return; }
         drawCategoryTiles(cr, y + px(30));
         return;
     }
     const auto& shelves = A.homeSection == "always" ? A.alwaysShelves : A.shelves;
-    if (shelves.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing on this page right now.") : A.status); return; }
+    if (shelves.empty()) { centerMessage(cr, slot.err.empty() ? tr("Nothing on this page right now.") : slot.err); return; }
     drawShelves(cr, shelves, y + px(30));
 }
 
 static void drawCategory(cairo_t* cr) {
     header(cr, A.categoryTitle, true);
-    if (!A.categoryLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
-    if (A.categoryShelves.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing in this category yet") : A.status); return; }
+    const Slot& slot = A.categorySlot;
+    if (!A.categoryLoaded) { centerMessage(cr, slot.loading ? tr("Loading…") : slot.err); return; }
+    if (A.categoryShelves.empty()) { centerMessage(cr, slot.err.empty() ? tr("Nothing in this category yet") : slot.err); return; }
     drawShelves(cr, A.categoryShelves, contentTop() + px(30));
 }
 
 static void drawShelf(cairo_t* cr) {
     header(cr, A.shelf.title, true);
-    if (A.shelf.items.empty()) { centerMessage(cr, A.loading ? tr("Loading…") : (A.status.empty() ? tr("Nothing here.") : A.status)); return; }
+    const Slot& slot = A.shelfSlot;
+    if (A.shelf.items.empty()) { centerMessage(cr, slot.loading ? tr("Loading…") : (slot.err.empty() ? tr("Nothing here.") : slot.err)); return; }
     bookList(cr, A.shelf.items, contentTop() + px(10), searchDetail);
 }
 
@@ -891,7 +1010,7 @@ static double quotaStrip(cairo_t* cr, double y, double width) {
 
 static void drawLoans(cairo_t* cr) {
     header(cr, tr("My Loans"), false);
-    if (!A.loansLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (!A.loansLoaded) { centerMessage(cr, A.loansSlot.loading ? tr("Loading…") : A.loansSlot.err); return; }
     // Library-style filter tabs, and "How loans work" on the right.
     double y = contentTop() + px(24);
     std::string t1 = trf("Loans (%1)", {(long long)A.loans.size()});
@@ -1028,12 +1147,30 @@ static void savePrefs() {
     fclose(f);
 }
 
-static void loadRecent() {
+// On a worker: the recent searches, newest first.
+static std::vector<std::string> readRecent() {
     std::string e;
     biblo::json r = A.core->call("recent_searches", biblo::json::object(), e);
-    A.recent.clear();
-    if (r.is_array()) for (const auto& q : r) if (q.is_string()) A.recent.push_back(q);
+    std::vector<std::string> out;
+    if (r.is_array()) for (const auto& q : r) if (q.is_string()) out.push_back(q);
+    return out;
 }
+
+static void loadRecent() {
+    unsigned g = A.recentSlot.start();
+    async<std::vector<std::string>>([](std::string&) { return readRecent(); },
+        [g](std::vector<std::string> r, std::string e) {
+            if (!A.recentSlot.finish(g, e)) return;
+            A.recent = std::move(r);
+            redraw();
+        });
+}
+
+struct SearchResult {
+    std::vector<Book> items;
+    int total = 0;
+    std::vector<std::string> recent;  // now including this search
+};
 
 static void runSearch(const std::string& q, const std::string& type = "") {
     A.query = q;
@@ -1042,26 +1179,27 @@ static void runSearch(const std::string& q, const std::string& type = "") {
     if (A.suggestTimer) { g_source_remove(A.suggestTimer); A.suggestTimer = 0; }
     A.results.clear();
     A.page = 0;
-    A.loading = true;
+    unsigned g = A.searchSlot.start();
+    A.recentSlot.cancel();
     A.status.clear();
     A.facetsLoaded = false;
+    A.facetsSlot.cancel();
     gtk_entry_set_text(GTK_ENTRY(A.searchEntry), q.c_str());
     redraw();
     biblo::json filters = activeFilters();
-    async<std::pair<std::vector<Book>, std::pair<int, std::string>>>(
-        [q, filters, type]() {
-            std::string err;
-            int total = 0;
-            auto r = A.core->search(q, 0, total, err, filters, type);
-            return std::make_pair(r, std::make_pair(total, err));
+    async<SearchResult>(
+        [q, filters, type](std::string& err) {
+            SearchResult r;
+            r.items = A.core->search(q, 0, r.total, err, filters, type);
+            r.recent = readRecent();
+            return r;
         },
-        [](auto r) {
-            A.loading = false;
-            A.results = r.first;
-            A.resultsTotal = r.second.first;
-            A.status = r.second.second;
-            if (A.status.empty() && A.results.empty()) A.status = trf("Nothing found for “%1”.", {A.query});
-            loadRecent();
+        [g](SearchResult r, std::string err) {
+            if (err.empty() && r.items.empty()) err = trf("Nothing found for “%1”.", {A.query});
+            if (!A.searchSlot.finish(g, err)) return;
+            A.results = std::move(r.items);
+            A.resultsTotal = r.total;
+            A.recent = std::move(r.recent);
             redraw();
         });
 }
@@ -1078,8 +1216,8 @@ static void onSearchTyped(GtkEditable*, gpointer) {
     A.suggestTimer = g_timeout_add(400, +[](gpointer) -> gboolean {
         A.suggestTimer = 0;
         std::string text = gtk_entry_get_text(GTK_ENTRY(A.searchEntry));
-        async<std::vector<Suggestion>>([text]() { return A.core->suggest(text); },
-            [text](std::vector<Suggestion> s) {
+        async<std::vector<Suggestion>>([text](std::string&) { return A.core->suggest(text); },
+            [text](std::vector<Suggestion> s, std::string) {
                 if (text != gtk_entry_get_text(GTK_ENTRY(A.searchEntry)) || text == A.query) return;
                 A.suggestions = s;
                 redraw();
@@ -1134,7 +1272,7 @@ static void drawSearch(cairo_t* cr) {
         A.back.push_back(Screen::Search);
         go(Screen::Filters);
     }) + px(30);
-    if (!A.query.empty() && !A.loading && A.status.empty()) {
+    if (!A.query.empty() && !A.searchSlot.loading && A.searchSlot.err.empty() && A.status.empty()) {
         std::string n = A.resultsTotal == 1 ? trf("%1 result", {(long long)A.resultsTotal})
                                             : trf("%1 results", {(long long)A.resultsTotal});
         double room = A.W - px(MARGIN) - cx;
@@ -1159,7 +1297,7 @@ static void drawSearch(cairo_t* cr) {
         }
         return;
     }
-    if (A.loading) { centerMessage(cr, tr("Searching…")); return; }
+    if (A.searchSlot.loading) { centerMessage(cr, tr("Searching…")); return; }
     if (A.results.empty()) {
         if (A.query.empty() && !A.recent.empty()) {
             // Recent searches, tap to run one again.
@@ -1175,7 +1313,8 @@ static void drawSearch(cairo_t* cr) {
             }
             return;
         }
-        centerMessage(cr, A.status.empty() ? tr("Search the library by title, author or subject.") : A.status);
+        const std::string& msg = !A.status.empty() ? A.status : A.searchSlot.err;
+        centerMessage(cr, msg.empty() ? tr("Search the library by title, author or subject.") : msg);
         return;
     }
     bookList(cr, A.results, y, searchDetail);
@@ -1336,21 +1475,27 @@ static void drawFilters(cairo_t* cr) {
 
 // ---------------------------------------------------------------- title actions
 
+// Reloads the open title so it shows its new state, then shows `msg` on it
+// if it is still the title on screen.
+static void reloadTitle(const std::string& msg) {
+    std::string id = A.title.id;
+    unsigned g = A.titleSlot.start();
+    async<std::optional<Book>>([id](std::string& e) { return A.core->work(id, e); },
+        [g, id, msg](std::optional<Book> b, std::string) {
+            // A failed reload keeps the page as it was; the action itself worked.
+            if (!A.titleSlot.finish(g, "")) return;
+            if (b) { Book keep = A.title; A.title = *b; if (A.title.coverUrl.empty()) A.title.coverUrl = keep.coverUrl; }
+            if (A.screen == Screen::Title && A.title.id == id) A.status = msg;
+            redraw();
+        });
+}
+
 static void afterAccountChange(const std::string& err, const std::string& ok) {
     A.busy = false;
     A.loansLoaded = false;
     A.accountLoaded = false;
     if (!err.empty()) { A.status = err; redraw(); return; }
-    std::string id = A.title.id;
-    std::string msg = ok;
-    // Reload the title so it shows the new state.
-    async<std::pair<std::optional<Book>, std::string>>(
-        [id]() { std::string e; auto b = A.core->work(id, e); return std::make_pair(b, e); },
-        [msg](auto r) {
-            if (r.first) { Book keep = A.title; A.title = *r.first; if (A.title.coverUrl.empty()) A.title.coverUrl = keep.coverUrl; }
-            A.status = msg;
-            redraw();
-        });
+    reloadTitle(ok);
 }
 
 static void borrowAs(const std::string& accountId) {
@@ -1358,26 +1503,26 @@ static void borrowAs(const std::string& accountId) {
     A.status.clear();
     std::string id = A.title.id;
     redraw();
-    async<std::string>([id, accountId]() { std::string e; A.core->borrow(id, accountId, e); return e; },
-                       [](std::string err) { afterAccountChange(err, tr("Borrowed. It's on My Loans.")); });
+    async<bool>([id, accountId](std::string& e) { return A.core->borrow(id, accountId, e); },
+                [](bool, std::string err) { afterAccountChange(err, tr("Borrowed. It's on My Loans.")); });
 }
 
 static void reserveAs(const std::string& accountId) {
     A.busy = true;
     std::string id = A.title.id;
     redraw();
-    async<std::string>([id, accountId]() { std::string e; A.core->reserve(id, accountId, e); return e; },
-                       [](std::string err) { afterAccountChange(err, tr("Reserved. You'll get it when it's your turn.")); });
+    async<bool>([id, accountId](std::string& e) { return A.core->reserve(id, accountId, e); },
+                [](bool, std::string err) { afterAccountChange(err, tr("Reserved. You'll get it when it's your turn.")); });
 }
 
 // On a shared device, ask whose card to use; with one person, just go.
 static void chooseThen(bool reserve) {
-    loadPeople();
     if (!shared()) { reserve ? reserveAs("") : borrowAs(""); return; }
     A.chooser = {};
     A.chooser.reserve = reserve;
     auto people = A.people;
-    async<std::vector<App::Choice>>([people]() {
+    unsigned g = A.chooserSlot.start();
+    async<std::vector<App::Choice>>([people](std::string&) {
         std::vector<App::Choice> out;
         for (const auto& p : people) {
             std::string e;
@@ -1385,16 +1530,24 @@ static void chooseThen(bool reserve) {
             out.push_back({p, trf("%1 of %2 loans used", {(long long)a.ebookLoansUsed, (long long)a.ebookLoansMax})});
         }
         return out;
-    }, [](std::vector<App::Choice> opts) { A.chooser.options = opts; A.chooser.open = true; redraw(); });
+    }, [g](std::vector<App::Choice> opts, std::string e) {
+        if (!A.chooserSlot.finish(g, e) || A.screen != Screen::Title) return;
+        if (!e.empty()) { A.status = e; redraw(); return; }
+        A.chooser.options = opts;
+        A.chooser.open = true;
+        redraw();
+    });
 }
 
+static void needSignIn() { A.back.push_back(A.screen); go(Screen::Login); }
+
 static void doBorrow() {
-    if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
+    if (!A.signedIn) { needSignIn(); return; }
     chooseThen(false);
 }
 
 static void doReserve() {
-    if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
+    if (!A.signedIn) { needSignIn(); return; }
     chooseThen(true);
 }
 
@@ -1402,25 +1555,29 @@ static void doReturn(const Book& b) {
     A.busy = true;
     std::string loanId = b.loanId, owner = b.ownerId;
     redraw();
-    async<std::string>([loanId, owner]() { std::string e; A.core->returnLoan(loanId, owner, e); return e; },
-                       [](std::string err) {
-                           A.busy = false;
-                           A.loansLoaded = false;
-                           A.accountLoaded = false;
-                           if (!err.empty()) { A.status = err; redraw(); return; }
-                           if (A.screen == Screen::Title) afterAccountChange("", tr("Returned."));
-                           else go(A.screen);
-                       });
+    async<bool>([loanId, owner](std::string& e) { return A.core->returnLoan(loanId, owner, e); },
+                [](bool, std::string err) {
+                    A.busy = false;
+                    A.loansLoaded = false;
+                    A.accountLoaded = false;
+                    if (!err.empty()) { A.status = err; redraw(); return; }
+                    if (A.screen == Screen::Title) afterAccountChange("", tr("Returned."));
+                    else go(A.screen);
+                });
 }
 
 static void doFavorite() {
-    if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
+    if (!A.signedIn) { needSignIn(); return; }
     bool on = !A.title.favorite;
     A.title.favorite = on;
     std::string id = A.title.id;
     redraw();
-    async<std::string>([id, on]() { std::string e; A.core->setFavorite(id, on, e); return e; },
-                       [](std::string err) { if (!err.empty()) { A.status = err; redraw(); } });
+    async<bool>([id, on](std::string& e) { return A.core->setFavorite(id, on, e); },
+                [id, on](bool, std::string err) {
+                    if (err.empty()) return;
+                    if (A.title.id == id) A.title.favorite = !on;
+                    if (A.screen == Screen::Title) { A.status = err; redraw(); }
+                });
 }
 
 static void doRenew(std::vector<Book> loans) {
@@ -1428,20 +1585,23 @@ static void doRenew(std::vector<Book> loans) {
     A.busy = true;
     redraw();
     // Renew per owner: on a shared Kindle the loans can be on different cards.
-    async<std::string>([loans]() {
+    // The loan period comes from the account, for the message.
+    async<int>([loans](std::string& err) {
         std::map<std::string, biblo::json> byOwner;
         for (const auto& b : loans) byOwner[b.ownerId].push_back(b.loanId);
-        std::string err;
         for (auto& [owner, ids] : byOwner) {
             biblo::json args{{"loanIds", ids}};
             if (!owner.empty()) args["account"] = owner;
             A.core->call("renew", args, err);
         }
-        return err;
-    }, [n = loans.size()](std::string err) {
+        std::string ae;
+        AccountInfo a = A.core->account(ae, loans.front().ownerId);
+        return ae.empty() && a.loanDays > 0 ? a.loanDays : 30;
+    }, [n = loans.size()](int days, std::string err) {
         A.busy = false;
         A.loansLoaded = false;
-        std::string ok = n == 1 ? tr("Renewed. The loan runs 30 more days.") : trf("Renewed %1 loans.", {(long long)n});
+        std::string ok = n == 1 ? trf("Renewed. The loan runs %1 more days.", {(long long)days})
+                                : trf("Renewed %1 loans.", {(long long)n});
         if (A.screen == Screen::Title) { afterAccountChange(err, ok); return; }
         go(A.screen);
         A.status = err.empty() ? ok : err;
@@ -1453,13 +1613,11 @@ static void doConvert(const Book& b) {
     A.busy = true;
     redraw();
     std::string rid = b.reservationId, owner = b.ownerId;
-    async<std::string>([rid, owner]() {
-        std::string e;
+    async<bool>([rid, owner](std::string& e) {
         biblo::json args{{"reservationId", rid}};
         if (!owner.empty()) args["account"] = owner;
-        A.core->call("convert_reservation", args, e);
-        return e;
-    }, [](std::string err) {
+        return !A.core->call("convert_reservation", args, e).is_null();
+    }, [](bool, std::string err) {
         A.busy = false;
         A.loansLoaded = false;
         A.accountLoaded = false;
@@ -1485,7 +1643,38 @@ static std::string sampleBase(const Book& b) {
 
 static bool sampleOnKindle(const Book& b) {
     std::string base = docsDir() + "/" + sampleBase(b);
-    return fs::exists(base + ".azw3") || fs::exists(base + ".epub");
+    std::error_code ec;
+    return fs::exists(base + ".azw3", ec) || fs::exists(base + ".epub", ec);
+}
+
+// Runs $BIBLO_CONVERT (a command, possibly with arguments) on `epub`, writing
+// into `outDir`; its stderr goes to `log`. No shell: the paths come from
+// titles and must not be interpreted.
+static bool convertSample(const char* conv, const std::string& epub, const std::string& outDir, const std::string& log) {
+    gint argc = 0;
+    gchar** cmd = nullptr;
+    if (!g_shell_parse_argv(conv, &argc, &cmd, nullptr)) return false;
+    std::vector<gchar*> argv(cmd, cmd + argc);
+    std::string noPush = "--no-push", outFlag = "--out-dir";
+    argv.push_back(noPush.data());
+    argv.push_back(outFlag.data());
+    argv.push_back(const_cast<gchar*>(outDir.c_str()));
+    argv.push_back(const_cast<gchar*>(epub.c_str()));
+    argv.push_back(nullptr);
+    gchar* errText = nullptr;
+    gint status = -1;
+    GError* e = nullptr;
+    bool ran = g_spawn_sync(nullptr, argv.data(), nullptr,
+                            GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDOUT_TO_DEV_NULL),
+                            nullptr, nullptr, nullptr, &errText, &status, &e);
+    g_strfreev(cmd);
+    if (FILE* f = fopen(log.c_str(), "w")) {
+        fputs(ran ? (errText ? errText : "") : (e ? e->message : "spawn failed"), f);
+        fclose(f);
+    }
+    g_free(errText);
+    if (e) g_error_free(e);
+    return ran && g_spawn_check_exit_status(status, nullptr);
 }
 
 // Download the free sample (a plain EPUB), make it Kindle-readable with
@@ -1495,38 +1684,44 @@ static void getSample(const Book& b) {
     A.status.clear();
     redraw();
     Book copy = b;
-    async<std::pair<std::string, std::string>>([copy]() -> std::pair<std::string, std::string> {
+    std::string docs = docsDir();
+    const char* convEnv = getenv("BIBLO_CONVERT");
+    std::string conv = convEnv ? convEnv : "";
+    async<std::pair<std::string, std::string>>([copy, docs, conv](std::string&) -> std::pair<std::string, std::string> {
         std::string err;
         biblo::json r = A.core->call("sample", {{"id", copy.id}}, err);
         if (r.is_null()) return {"error", err};
-        std::string epub = r.value("path", "");
+        auto pathIt = r.find("path");
+        std::string epub = pathIt != r.end() && pathIt->is_string() ? pathIt->get<std::string>() : "";
         std::string base = sampleBase(copy);
         std::error_code ec;
-        fs::create_directories(docsDir(), ec);
-        if (const char* conv = getenv("BIBLO_CONVERT")) {
+        fs::create_directories(docs, ec);
+        if (!conv.empty()) {
             std::string tmp = A.core->dataDir() + "/tmp", out = tmp + "/conv";
             fs::remove_all(out, ec);
             fs::create_directories(out, ec);
-            std::string cmd = std::string(conv) + " --no-push --out-dir '" + out + "' '" + epub + "' >/dev/null 2>'" + tmp + "/convert.log'";
-            if (std::system(cmd.c_str()) == 0)
-                for (auto& f : fs::directory_iterator(out))
-                    if (f.path().extension() == ".azw3") {
-                        fs::rename(f.path(), docsDir() + "/" + base + ".azw3", ec);
+            if (convertSample(conv.c_str(), epub, out, tmp + "/convert.log"))
+                for (fs::directory_iterator it(out, ec), end; !ec && it != end; it.increment(ec))
+                    if (it->path().extension() == ".azw3") {
+                        fs::rename(it->path(), docs + "/" + base + ".azw3", ec);
                         if (!ec) return {"kindle", ""};
+                        break;
                     }
             return {"error", tr("Couldn't convert the sample for the Kindle (see convert.log)")};
         }
-        std::string dest = docsDir() + "/" + base + ".epub";
+        std::string dest = docs + "/" + base + ".epub";
         fs::copy_file(epub, dest, fs::copy_options::overwrite_existing, ec);
         if (ec) return {"error", trf("Couldn't save the sample: %1", {ec.message()})};
         return {"epub", dest};
-    }, [id = b.id](std::pair<std::string, std::string> r) {
-        if (r.first == "error") { A.sampleState.erase(id); A.status = r.second; }
-        else {
-            A.sampleState[id] = "done";
-            A.status = r.first == "kindle" ? tr("The sample is in your Kindle library.")
-                                            : tr("Sample saved as EPUB in documents/ (no Kindle converter installed).");
-        }
+    }, [id = b.id](std::pair<std::string, std::string> r, std::string err) {
+        if (!err.empty()) r = {"error", err};
+        if (r.first == "error") A.sampleState.erase(id);
+        else A.sampleState[id] = "done";
+        // The notice belongs to this title's page; elsewhere the state shows on return.
+        if (A.screen != Screen::Title || A.title.id != id) { redraw(); return; }
+        A.status = r.first == "error" ? r.second
+                 : r.first == "kindle" ? tr("The sample is in your Kindle library.")
+                                       : tr("Sample saved as EPUB in documents/ (no Kindle converter installed).");
         redraw();
     });
 }
@@ -1537,7 +1732,7 @@ static void drawTitle(cairo_t* cr) {
     header(cr, "", true, false);
     const Book& b = A.title;
     // Want to read: the heart, top right, like the Biblo app.
-    if (A.core->loggedIn() && A.titleLoaded) {
+    if (A.signedIn && A.titleLoaded) {
         icon(cr, b.favorite ? Icon::HeartFilled : Icon::Heart, A.W - px(104), px(HEADER / 2 - 28), px(56), true);
         hit(A.W - px(150), 0, px(150), px(HEADER), doFavorite);
     }
@@ -1606,9 +1801,7 @@ static void drawTitle(cairo_t* cr) {
         need += px(170);  // a few lines of the blurb
         (void)hasE;
     }
-    double ch = std::clamp(contentBottom() - y - need, px(260), px(440)), cw = ch * 2 / 3;
-    if (auto it = A.covers.find(b.id); it != A.covers.end())
-        cw = std::min(ch * 1.5, ch * gdk_pixbuf_get_width(it->second) / gdk_pixbuf_get_height(it->second));
+    double ch = std::clamp(contentBottom() - y - need, px(260), px(440)), cw = coverWidth(b, ch);
     cover(cr, b, (A.W - cw) / 2, y, cw, ch);
     y += ch + px(24);
     y += text(cr, x, y, b.title, 40, true, 0, bw, 2, true) + px(6);
@@ -1753,19 +1946,20 @@ static void drawTitle(cairo_t* cr) {
         int lines = std::max(1, (int)((limit - y - px(10)) / px(38)));
         text(cr, x, y, b.description, 28, false, 0.1, bw, lines);
     }
-    if (!A.status.empty()) {
+    const std::string& notice = A.status.empty() ? A.titleSlot.err : A.status;
+    if (!notice.empty()) {
         double sy = contentBottom() - px(60);
         cairo_set_source_rgb(cr, 1, 1, 1);
         cairo_rectangle(cr, 0, sy - px(10), A.W, px(70));
         cairo_fill(cr);
-        text(cr, x, sy, A.status, 28, true, 0, bw, 1);
+        text(cr, x, sy, notice, 28, true, 0, bw, 1);
     }
     pager(cr, pages);
 }
 
 static void drawAccount(cairo_t* cr) {
     header(cr, tr("Account"), false);
-    if (!A.accountLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (!A.accountLoaded) { centerMessage(cr, A.accountSlot.loading ? tr("Loading…") : A.accountSlot.err); return; }
     const AccountInfo& a = A.account;
     bool many = shared();
     std::vector<Row> rows;
@@ -1777,12 +1971,18 @@ static void drawAccount(cairo_t* cr) {
         rows.push_back(header_(tr("People on this Kindle")));
         for (const auto& p : A.people) {
             Person copy = p;
-            rows.push_back(setting(p.name, p.active ? tr("Active") : tr("Switch  ›"), p.active ? std::function<void()>() : [copy]() {
-                std::string e;
-                A.core->switchTo(copy.id, e);
-                loadPeople();
-                A.accountLoaded = false;
-                go(Screen::Account);
+            rows.push_back(setting(p.name, p.active ? tr("Active") : tr("Switch  ›"), p.active || A.busy ? std::function<void()>() : [copy]() {
+                A.busy = true;
+                async<Session>([id = copy.id](std::string& e) { A.core->switchTo(id, e); return readSession(); },
+                    [](Session s, std::string e) {
+                        A.busy = false;
+                        applySession(s);
+                        A.accountLoaded = false;
+                        A.loansLoaded = false;
+                        if (A.screen != Screen::Account) return;
+                        go(Screen::Account);
+                        A.status = e;
+                    });
             }));
         }
         rows.push_back(setting(tr("Add another person"), "+", addPerson));
@@ -1807,10 +2007,15 @@ static void drawAccount(cairo_t* cr) {
     if (!many) rows.push_back(setting(tr("Add another person"), "+", addPerson));
     std::string id = a.id;
     rows.push_back(buttonRow(many ? trf("Sign out %1", {firstName(a.name)}) : tr("Sign out"), [id]() {
-        A.core->logout(id);
-        loadPeople();
-        A.loans.clear(); A.loansLoaded = false; A.accountLoaded = false;
-        go(A.core->loggedIn() ? Screen::Account : Screen::Login);
+        if (A.busy) return;
+        A.busy = true;
+        async<Session>([id](std::string&) { A.core->logout(id); return readSession(); },
+            [](Session s, std::string) {
+                A.busy = false;
+                applySession(s);
+                A.loans.clear(); A.loansLoaded = false; A.accountLoaded = false;
+                if (A.screen == Screen::Account) go(A.signedIn ? Screen::Account : Screen::Login);
+            });
     }));
     if (A.core->mocked()) rows.push_back(note(tr("Demo accounts: sign-in and borrowing are simulated in this build.")));
     drawRows(cr, rows, contentTop() + px(10));
@@ -1924,7 +2129,7 @@ static void drawLogin(cairo_t* cr) {
         y += px(140);
     }
     y += px(20);
-    button(cr, x, y, w, px(110), A.loading ? tr("Signing in…") : tr("Sign in"), true, doLogin, !A.loading);
+    button(cr, x, y, w, px(110), A.signingIn ? tr("Signing in…") : tr("Sign in"), true, doLogin, !A.signingIn);
     y += px(150);
     if (!A.status.empty()) text(cr, x, y, A.status, 30, true, 0, w, 3);
     std::string note = A.core->mocked()
@@ -1939,13 +2144,13 @@ static void drawLogin(cairo_t* cr) {
 
 static void drawLibraries(cairo_t* cr) {
     header(cr, tr("Choose your library"), true);
-    if (A.libraries.empty()) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (A.libraries.empty()) { centerMessage(cr, A.librariesSlot.loading ? tr("Loading…") : A.librariesSlot.err); return; }
     double y = contentTop();
     double rowH = px(110);
     int per = std::max(1, (int)((contentBottom() - y) / rowH));
     int pages = ((int)A.libraries.size() + per - 1) / per;
     A.page = std::min(A.page, pages - 1);
-    std::string current = A.core->agencyId();
+    const std::string& current = A.agency;
     for (int i = A.page * per; i < (int)A.libraries.size() && i < (A.page + 1) * per; ++i) {
         const Library& l = A.libraries[i];
         bool sel = l.id == current;
@@ -1953,11 +2158,19 @@ static void drawLibraries(cairo_t* cr) {
         if (sel) icon(cr, Icon::Check, A.W - px(MARGIN) - px(50), y + px(30), px(48), true);
         Library copy = l;
         hit(0, y, A.W, rowH, [copy]() {
-            std::string err;
-            if (A.core->setLibrary(copy.id, err)) { A.libraryName = copy.name; A.shelves.clear();
-                for (bool& l : A.homeLoaded) l = false;
-                goBack(); }
-            else { A.status = err; redraw(); }
+            if (A.busy) return;
+            A.busy = true;
+            async<Session>([id = copy.id](std::string& e) { A.core->setLibrary(id, e); return readSession(); },
+                [copy](Session s, std::string err) {
+                    A.busy = false;
+                    applySession(s);
+                    if (!err.empty()) { if (A.screen == Screen::Libraries) { A.status = err; redraw(); } return; }
+                    A.libraryName = copy.name;
+                    A.shelves.clear();
+                    for (bool& l : A.homeLoaded) l = false;
+                    for (Slot& sl : A.homeSlot) sl.cancel();
+                    if (A.screen == Screen::Libraries) goBack();
+                });
         });
         y += rowH;
         rule(cr, px(MARGIN), y - px(2), A.W - 2 * px(MARGIN), 0.88);
@@ -1975,7 +2188,7 @@ static std::string shortDate(int64_t t) {
 
 static void drawMessages(cairo_t* cr) {
     header(cr, tr("Messages"), true);
-    if (!A.messagesLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (!A.messagesLoaded) { centerMessage(cr, A.messagesSlot.loading ? tr("Loading…") : A.messagesSlot.err); return; }
     if (A.messages.empty()) { centerMessage(cr, tr("No messages from your library.")); return; }
     double y = contentTop() + px(10), rowH = px(160);
     int per = std::max(1, (int)((contentBottom() - y) / rowH));
@@ -2019,12 +2232,17 @@ static void drawMessage(cairo_t* cr) {
     button(cr, x, y, w, px(104), tr("Delete message"), false, [id]() {
         showPanel(tr("Delete this message?"), tr("It's removed from your messages on every device."), {
             {tr("Delete"), [id]() {
-                std::string e;
-                A.core->call("delete_messages", {{"ids", biblo::json::array({id})}}, e);
-                A.messagesLoaded = false;
-                A.accountLoaded = false;
-                goBack();
-                A.status = e;
+                A.busy = true;
+                async<bool>([id](std::string& e) {
+                    return !A.core->call("delete_messages", {{"ids", biblo::json::array({id})}}, e).is_null();
+                }, [id](bool, std::string e) {
+                    A.busy = false;
+                    A.messagesLoaded = false;
+                    A.accountLoaded = false;
+                    if (A.screen != Screen::Message || A.message.id != id) return;
+                    goBack();
+                    A.status = e;
+                });
             }},
             {tr("Cancel"), nullptr}});
     });
@@ -2074,25 +2292,49 @@ static void editContact(const std::string& kind) {
     go(Screen::EditContact);
 }
 
-static void toggleNotify(const std::string& kind, bool on) {
-    std::string e;
-    biblo::json r = A.core->call("update_contact", {{kind == "email" ? "emailNotify" : "phoneNotify", on}}, e);
-    if (r.is_null()) { A.status = e; redraw(); return; }
-    std::string ae;
-    A.account = A.core->account(ae);
-    A.status = tr("Your changes are saved.");
+// Sends a contact change, then reads the account back. done(err) runs on
+// the main loop with A.account already updated on success.
+static void updateContact(biblo::json change, std::function<void(const std::string&)> done) {
+    A.busy = true;
     redraw();
+    async<std::optional<AccountInfo>>([change](std::string& e) -> std::optional<AccountInfo> {
+        if (A.core->call("update_contact", change, e).is_null()) return std::nullopt;
+        std::string ae;
+        AccountInfo a = A.core->account(ae);
+        if (!ae.empty()) return std::nullopt;
+        return a;
+    }, [done](std::optional<AccountInfo> a, std::string e) {
+        A.busy = false;
+        if (a) { A.account = *a; A.accountLoaded = true; }
+        else if (e.empty()) A.accountLoaded = false;  // changed, but not read back: reread on the next visit
+        done(e);
+    });
+}
+
+static void toggleNotify(const std::string& kind, bool on) {
+    if (A.busy) return;
+    updateContact({{kind == "email" ? "emailNotify" : "phoneNotify", on}}, [](const std::string& e) {
+        if (A.screen != Screen::Settings) return;
+        A.status = e.empty() ? tr("Your changes are saved.") : e;
+        redraw();
+    });
 }
 
 static void confirmChangeLibrary() {
     showPanel(tr("Change library?"),
               tr("Your library decides what you can borrow. Changing it signs everyone on this Kindle out; sign in again with a card from the new library."),
               {{tr("Change library"), []() {
-                    for (const auto& p : A.core->people()) A.core->logout(p.id);
-                    loadPeople();
-                    A.loansLoaded = false; A.accountLoaded = false;
-                    A.back = {Screen::Login};
-                    go(Screen::Libraries);
+                    A.busy = true;
+                    async<Session>([](std::string&) {
+                        for (const auto& p : A.core->people()) A.core->logout(p.id);
+                        return readSession();
+                    }, [](Session s, std::string) {
+                        A.busy = false;
+                        applySession(s);
+                        A.loans.clear(); A.loansLoaded = false; A.accountLoaded = false;
+                        A.back = {Screen::Login};
+                        go(Screen::Libraries);
+                    });
                 }},
                {tr("Cancel"), nullptr}});
 }
@@ -2112,7 +2354,7 @@ static std::string languageLabel() {
 
 static void drawSettings(cairo_t* cr) {
     header(cr, tr("Settings"), true);
-    if (!A.accountLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (!A.accountLoaded) { centerMessage(cr, A.accountSlot.loading ? tr("Loading…") : A.accountSlot.err); return; }
     const AccountInfo& a = A.account;
     std::vector<Row> rows;
     rows.push_back(header_(tr("My details")));
@@ -2154,14 +2396,14 @@ static void saveContact() {
         for (char c : v) { if (isdigit((unsigned char)c)) ++digits; else if (c != '+' && c != ' ') digits = -100; }
         if (digits < 8) { A.status = tr("Enter a valid phone number."); redraw(); return; }
     }
-    std::string e;
-    biblo::json r = A.core->call("update_contact", {{A.editKind, v}, {email ? "emailNotify" : "phoneNotify", A.editNotify}}, e);
-    if (r.is_null()) { A.status = e; redraw(); return; }
-    std::string ae;
-    A.account = A.core->account(ae);
-    goBack();
-    A.status = tr("Your changes are saved.");
-    redraw();
+    if (A.busy) return;
+    updateContact({{A.editKind, v}, {email ? "emailNotify" : "phoneNotify", A.editNotify}}, [](const std::string& e) {
+        if (A.screen != Screen::EditContact) return;
+        if (!e.empty()) { A.status = e; redraw(); return; }
+        goBack();
+        A.status = tr("Your changes are saved.");
+        redraw();
+    });
 }
 
 static void drawEditContact(cairo_t* cr) {
@@ -2188,12 +2430,12 @@ static void drawEditContact(cairo_t* cr) {
                       email ? tr("You'll no longer get reminders by email, for example when a reservation is ready.")
                             : tr("You'll no longer get reminders by SMS, for example when a reservation is ready."),
                       {{tr("Remove"), [email]() {
-                            std::string e;
-                            A.core->call("update_contact", {{email ? "email" : "phone", ""}}, e);
-                            std::string ae;
-                            A.account = A.core->account(ae);
-                            goBack();
-                            A.status = e.empty() ? (email ? tr("Your email is removed.") : tr("Your phone number is removed.")) : e;
+                            updateContact({{email ? "email" : "phone", ""}}, [email](const std::string& e) {
+                                if (A.screen != Screen::EditContact) return;
+                                goBack();
+                                A.status = e.empty() ? (email ? tr("Your email is removed.") : tr("Your phone number is removed.")) : e;
+                                redraw();
+                            });
                         }},
                        {tr("Cancel"), nullptr}});
         });
@@ -2212,13 +2454,23 @@ static void savePin() {
         A.status = trf("The new PIN must be %1 to 16 digits.", {(long long)min}); redraw(); return;
     }
     if (a != b) { A.status = tr("The new PINs aren't the same."); redraw(); return; }
-    std::string e, code;
-    biblo::json r = A.core->call("change_pin", {{"old", oldPin}, {"new", a}}, e, &code);
+    if (A.busy) return;
     for (GtkWidget* w : {A.pinOldEntry, A.pinNewEntry, A.pinNew2Entry}) gtk_entry_set_text(GTK_ENTRY(w), "");
-    if (r.is_null()) { A.status = code == "wrong_credentials" ? tr("Wrong current PIN.") : e; redraw(); return; }
-    goBack();
-    A.status = tr("Your PIN is saved. Use it next time you sign in.");
+    A.busy = true;
     redraw();
+    // The error code picks the message; the worker reports it in place of a value.
+    async<std::string>([oldPin, a](std::string& e) {
+        std::string code;
+        A.core->call("change_pin", {{"old", oldPin}, {"new", a}}, e, &code);
+        return code;
+    }, [](std::string code, std::string e) {
+        A.busy = false;
+        if (A.screen != Screen::ChangePin) return;
+        if (!e.empty()) { A.status = code == "wrong_credentials" ? tr("Wrong current PIN.") : e; redraw(); return; }
+        goBack();
+        A.status = tr("Your PIN is saved. Use it next time you sign in.");
+        redraw();
+    });
 }
 
 static void drawChangePin(cairo_t* cr) {
@@ -2268,50 +2520,77 @@ struct LoansData {
     std::vector<Book> loans, reservations;
     AccountInfo account;
     bool haveAccount = false;
-    std::string err;
+    Session session;  // whose loans these are, for the owner labels
 };
 
 static void loadLoans() {
-    A.loading = true;
+    unsigned g = A.loansSlot.start();
     async<LoansData>(
-        []() {
+        [](std::string& err) {
             LoansData d;
-            d.loans = A.core->loans(d.err);
-            d.reservations = A.core->reservations(d.err);
+            d.loans = A.core->loans(err);
+            d.reservations = A.core->reservations(err);
             std::string ae;
             d.account = A.core->account(ae);  // for the quota strip and the fees banner
             d.haveAccount = ae.empty();
+            d.session = readSession();
             return d;
         },
-        [](LoansData d) {
-            A.loading = false;
-            A.loans = d.loans;
-            A.reservations = d.reservations;
+        [g](LoansData d, std::string err) {
+            if (!A.loansSlot.finish(g, err)) return;
+            applySession(d.session);
+            A.loans = std::move(d.loans);
+            A.reservations = std::move(d.reservations);
             if (d.haveAccount) { A.account = d.account; A.accountLoaded = true; }
-            A.status = d.err;
-            A.loansLoaded = d.err.empty();
+            A.loansLoaded = err.empty();
             redraw();
         });
+}
+
+struct AccountData {
+    AccountInfo account;
+    Session session;
+};
+
+static void loadAccount() {
+    unsigned g = A.accountSlot.start();
+    async<AccountData>([](std::string& e) {
+        AccountData d;
+        d.account = A.core->account(e);
+        d.session = readSession();
+        return d;
+    }, [g](AccountData d, std::string e) {
+        if (!A.accountSlot.finish(g, e)) return;
+        applySession(d.session);
+        A.account = d.account;
+        A.accountLoaded = e.empty();
+        redraw();
+    });
 }
 
 // Loads the Home tab that is showing, once.
 static void loadHomeSection() {
     int i = homeIndex();
     if (A.homeLoaded[i] && !(i == 0 && A.shelves.empty())) return;
-    A.loading = true;
-    A.status.clear();
+    Slot& slot = A.homeSlot[i];
+    if (slot.loading) return;  // already on its way
+    unsigned g = slot.start();
     if (i == 2) {
-        async<std::pair<std::vector<std::pair<std::string, std::string>>, std::string>>(
-            []() { std::string e; auto c = A.core->categories(e); return std::make_pair(c, e); },
-            [](auto r) { A.loading = false; A.categories = r.first; A.status = r.second; A.homeLoaded[2] = true; redraw(); });
+        async<std::vector<std::pair<std::string, std::string>>>(
+            [](std::string& e) { return A.core->categories(e); },
+            [g](auto cats, std::string e) {
+                if (!A.homeSlot[2].finish(g, e)) return;
+                A.categories = std::move(cats);
+                A.homeLoaded[2] = true;
+                redraw();
+            });
         return;
     }
-    async<std::pair<std::vector<Shelf>, std::string>>(
-        [i]() { std::string e; auto s2 = i == 1 ? A.core->alwaysAvailable(e) : A.core->frontPage(e); return std::make_pair(s2, e); },
-        [i](auto r) {
-            A.loading = false;
-            (i == 1 ? A.alwaysShelves : A.shelves) = r.first;
-            A.status = r.second;
+    async<std::vector<Shelf>>(
+        [i](std::string& e) { return i == 1 ? A.core->alwaysAvailable(e) : A.core->frontPage(e); },
+        [i, g](std::vector<Shelf> shelves, std::string e) {
+            if (!A.homeSlot[i].finish(g, e)) return;
+            (i == 1 ? A.alwaysShelves : A.shelves) = std::move(shelves);
             A.homeLoaded[i] = true;
             redraw();
         });
@@ -2321,7 +2600,7 @@ static void go(Screen s) {
     // Browsing works signed out (the API allows it); loans and account need a card.
     bool needsCard = s == Screen::Loans || s == Screen::Account || s == Screen::Messages || s == Screen::Settings ||
                      s == Screen::EditContact || s == Screen::ChangePin;
-    if (needsCard && !A.core->loggedIn()) s = Screen::Login;
+    if (needsCard && !A.signedIn) s = Screen::Login;
     A.screen = s;
     A.page = 0;
     A.status.clear();
@@ -2334,49 +2613,58 @@ static void go(Screen s) {
         gtk_widget_show(A.pinEntry);
         break;
     case Screen::Libraries:
-        if (A.libraries.empty()) {
-            A.loading = true;
-            async<std::pair<std::vector<Library>, std::string>>(
-                []() { std::string e; auto l = A.core->libraries(e); return std::make_pair(l, e); },
-                [](auto r) { A.loading = false; A.libraries = r.first; A.status = r.second; redraw(); });
+        if (A.libraries.empty() && !A.librariesSlot.loading) {
+            unsigned g = A.librariesSlot.start();
+            async<std::vector<Library>>([](std::string& e) { return A.core->libraries(e); },
+                [g](std::vector<Library> l, std::string e) {
+                    if (!A.librariesSlot.finish(g, e)) return;
+                    A.libraries = std::move(l);
+                    redraw();
+                });
         }
         break;
     case Screen::Search:
         gtk_widget_show(A.searchEntry);
         gtk_widget_grab_focus(A.searchEntry);
-        loadRecent();
+        if (!A.searchSlot.loading) loadRecent();  // a running search brings them
         break;
     case Screen::Filters:
         if (!A.facetsLoaded) {
             std::string q = A.query;
-            async<biblo::json>([q]() { std::string e; return A.core->call("facets", {{"query", q}}, e); },
-                               [](biblo::json f) { A.facets = f.is_array() ? f : biblo::json::array(); A.facetsLoaded = true; redraw(); });
+            unsigned g = A.facetsSlot.start();
+            async<biblo::json>([q](std::string& e) { return A.core->call("facets", {{"query", q}}, e); },
+                [g](biblo::json f, std::string e) {
+                    if (!A.facetsSlot.finish(g, e)) return;
+                    A.facets = f.is_array() ? f : biblo::json::array();
+                    A.facetsLoaded = true;
+                    redraw();
+                });
         }
         break;
-    case Screen::Messages:
-        A.loading = true;
-        async<std::pair<std::vector<Message>, std::string>>(
-            []() { std::string e; auto m = A.core->messages(e); return std::make_pair(m, e); },
-            [](auto r) { A.loading = false; A.messages = r.first; A.status = r.second; A.messagesLoaded = r.second.empty(); redraw(); });
+    case Screen::Messages: {
+        unsigned g = A.messagesSlot.start();
+        async<std::vector<Message>>([](std::string& e) { return A.core->messages(e); },
+            [g](std::vector<Message> m, std::string e) {
+                if (!A.messagesSlot.finish(g, e)) return;
+                A.messages = std::move(m);
+                A.messagesLoaded = e.empty();
+                redraw();
+            });
         break;
+    }
     case Screen::Message:
         if (!A.message.seen) {
             std::string id = A.message.id;
             A.message.seen = true;
             A.accountLoaded = false;
-            async<std::string>([id]() { std::string e; A.core->call("message_seen", {{"id", id}}, e); return e; },
-                               [](std::string) {});
+            async<bool>([id](std::string& e) { return !A.core->call("message_seen", {{"id", id}}, e).is_null(); },
+                        [](bool, std::string) {});
         }
         break;
     case Screen::Editions:
         break;
     case Screen::Settings:
-        if (!A.accountLoaded) {
-            A.loading = true;
-            async<std::pair<AccountInfo, std::string>>(
-                []() { std::string e; auto a = A.core->account(e); return std::make_pair(a, e); },
-                [](auto r) { A.loading = false; A.account = r.first; A.accountLoaded = r.second.empty(); A.status = r.second; redraw(); });
-        }
+        if (!A.accountLoaded) loadAccount();
         break;
     case Screen::EditContact:
         gtk_widget_show(A.editEntry);
@@ -2386,50 +2674,55 @@ static void go(Screen s) {
         for (GtkWidget* w : {A.pinOldEntry, A.pinNewEntry, A.pinNew2Entry}) gtk_widget_show(w);
         gtk_widget_grab_focus(A.pinOldEntry);
         break;
-    case Screen::Help:
-        async<biblo::json>([]() { std::string e; return A.core->call("help", biblo::json::object(), e); },
-                           [](biblo::json h) { if (h.is_object()) A.help = h; redraw(); });
+    case Screen::Help: {
+        unsigned g = A.helpSlot.start();
+        async<biblo::json>([](std::string& e) { return A.core->call("help", biblo::json::object(), e); },
+            [g](biblo::json h, std::string e) {
+                if (!A.helpSlot.finish(g, e)) return;
+                if (h.is_object()) A.help = h;
+                redraw();
+            });
         break;
+    }
     case Screen::Home:
         loadHomeSection();
         break;
     case Screen::Category:
         if (!A.categoryLoaded) {
-            A.loading = true;
             std::string id = A.categoryId;
-            async<std::pair<std::vector<Shelf>, std::string>>(
-                [id]() { std::string e; auto s2 = A.core->category(id, e); return std::make_pair(s2, e); },
-                [](auto r) { A.loading = false; A.categoryShelves = r.first; A.status = r.second; A.categoryLoaded = true; redraw(); });
+            unsigned g = A.categorySlot.start();
+            async<std::vector<Shelf>>([id](std::string& e) { return A.core->category(id, e); },
+                [g](std::vector<Shelf> shelves, std::string e) {
+                    if (!A.categorySlot.finish(g, e)) return;
+                    A.categoryShelves = std::move(shelves);
+                    A.categoryLoaded = true;
+                    redraw();
+                });
         }
         break;
     case Screen::Shelf:
         break;
     case Screen::Loans:
-        loadPeople();
         loadLoans();
         break;
     case Screen::Title: {
         std::string id = A.title.id;
-        async<std::pair<std::optional<Book>, std::string>>(
-            [id]() { std::string e; auto b = A.core->work(id, e); return std::make_pair(b, e); },
-            [](auto r) {
-                if (r.first) {
+        unsigned g = A.titleSlot.start();
+        async<std::optional<Book>>([id](std::string& e) { return A.core->work(id, e); },
+            [g](std::optional<Book> b, std::string e) {
+                if (!A.titleSlot.finish(g, e)) return;
+                if (b) {
                     Book keep = A.title;
-                    A.title = *r.first;
+                    A.title = *b;
                     if (A.title.coverUrl.empty()) A.title.coverUrl = keep.coverUrl;
                 }
                 A.titleLoaded = true;
-                A.status = r.second;
                 redraw();
             });
         break;
     }
     case Screen::Account:
-        loadPeople();
-        A.loading = true;
-        async<std::pair<AccountInfo, std::string>>(
-            []() { std::string e; auto a = A.core->account(e); return std::make_pair(a, e); },
-            [](auto r) { A.loading = false; A.account = r.first; A.accountLoaded = r.second.empty(); A.status = r.second; redraw(); });
+        loadAccount();
         break;
     }
     redraw();
@@ -2438,17 +2731,19 @@ static void go(Screen s) {
 static void doLogin() {
     std::string card = gtk_entry_get_text(GTK_ENTRY(A.cardEntry));
     std::string pin = gtk_entry_get_text(GTK_ENTRY(A.pinEntry));
-    if (A.core->agencyId().empty()) { A.status = tr("Choose your library first."); redraw(); return; }
+    if (A.signingIn) return;
+    if (A.agency.empty()) { A.status = tr("Choose your library first."); redraw(); return; }
     if (card.empty() || pin.empty()) { A.status = tr("Enter your card number and PIN."); redraw(); return; }
-    A.loading = true;
+    A.signingIn = true;
     A.status.clear();
     redraw();
-    async<std::string>([card, pin]() { std::string e; A.core->login(card, pin, e); return e; },
-                       [](std::string err) {
-                           A.loading = false;
+    async<Session>([card, pin](std::string& e) { A.core->login(card, pin, e); return readSession(); },
+                       [](Session s, std::string err) {
+                           A.signingIn = false;
+                           applySession(s);
                            gtk_entry_set_text(GTK_ENTRY(A.pinEntry), "");
+                           if (A.screen != Screen::Login) return;
                            if (!err.empty()) { A.status = err; redraw(); return; }
-                           loadPeople();
                            if (A.addingPerson) { A.addingPerson = false; A.back.clear(); A.accountLoaded = false; go(Screen::Account); return; }
                            if (!A.back.empty() && A.back.back() == Screen::Title) { A.back.pop_back(); go(Screen::Title); }
                            else { A.back.clear(); go(Screen::Loans); }
@@ -2540,20 +2835,23 @@ static void runStep(const std::string& st) {
     else if (k == "account") { A.back.clear(); go(Screen::Account); }
     else if (k == "login") { A.back.clear(); go(Screen::Login); }
     else if (k == "libraries") { A.back = {Screen::Login}; go(Screen::Libraries); }
-    else if (k == "signin") {
-        std::string e;
-        A.core->login("0101231234", "1234", e);
-        if (!e.empty()) g_printerr("signin: %s\n", e.c_str());
-        loadPeople();
-        redraw();
-    }
-    else if (k == "shared") {  // a household of two, the first active
-        std::string e;
-        A.core->login("0101231234", "1234", e);
-        A.core->login("1503085678", "1234", e);
-        A.core->login("0101231234", "1234", e);  // the same card again switches back
-        loadPeople();
-        redraw();
+    else if (k == "signin" || k == "shared") {  // shared: a household of two, the first active
+        // The demo cards exist only in the offline fixtures; main() already
+        // refuses steps otherwise, this keeps them from ever reaching a library.
+        if (A.core->mockMode() != "all") { g_printerr("%s: needs BIBLO_MOCK=all\n", k.c_str()); return; }
+        bool two = k == "shared";
+        async<Session>([two](std::string& e) {
+            A.core->login("0101231234", "1234", e);
+            if (two) {
+                A.core->login("1503085678", "1234", e);
+                A.core->login("0101231234", "1234", e);  // the same card again switches back
+            }
+            return readSession();
+        }, [](Session s, std::string e) {
+            if (!e.empty()) g_printerr("signin: %s\n", e.c_str());
+            applySession(s);
+            redraw();
+        });
     }
     else if (k == "search") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); runSearch(v); }
     else if (k == "always" || k == "categories") { A.back.clear(); A.homeSection = k; A.page = 0; go(Screen::Home); }
@@ -2570,7 +2868,7 @@ static void runStep(const std::string& st) {
     else if (k == "shelf") {
         size_t n = std::stoul(v);
         A.back = {Screen::Home};
-        if (n >= 1 && n <= A.shelves.size()) { A.shelf = A.shelves[n - 1]; go(Screen::Shelf); }
+        if (n >= 1 && n <= A.shelves.size()) { A.shelf = A.shelves[n - 1]; A.shelfSlot.cancel(); go(Screen::Shelf); }
     }
     else if (k == "title") {
         Book b;
@@ -2592,7 +2890,7 @@ static void runStep(const std::string& st) {
     else if (k == "return") doReturn(A.title);
     else if (k == "favorite") doFavorite();
     else if (k == "lang") { i18n::setChoice(v.empty() ? "auto" : v); redraw(); }
-    else if (k == "searchhome") { A.back.clear(); A.query.clear(); A.results.clear(); A.status.clear(); go(Screen::Search); }
+    else if (k == "searchhome") { A.back.clear(); A.query.clear(); A.results.clear(); A.searchSlot.cancel(); go(Screen::Search); }
     else if (k == "howloans") showHowLoansWork();
     else if (k == "messages") { A.back = {Screen::Account}; go(Screen::Messages); }
     else if (k == "message") {
@@ -2630,13 +2928,22 @@ static std::string stepFile(std::string st) {
     return st.substr(0, 40);
 }
 
+// A step that throws (a bad number, say) is reported, not fatal.
+static void runStepSafely(const std::string& st) {
+    try {
+        runStep(st);
+    } catch (const std::exception& e) {
+        g_printerr("step %s failed: %s\n", st.c_str(), e.what());
+    }
+}
+
 static gboolean shotTick(gpointer) {
     if (!SHOT.started) {
         SHOT.started = true;
-        runStep(SHOT.steps[0]);
+        runStepSafely(SHOT.steps[0]);
         return TRUE;
     }
-    if (g_pending > 0) { SHOT.quiet = 0; return TRUE; }
+    if (bg::pending > 0) { SHOT.quiet = 0; return TRUE; }
     if (++SHOT.quiet < 4) return TRUE;  // let covers and the redraw settle
     while (gtk_events_pending()) gtk_main_iteration();
     GdkWindow* win = A.window->window;
@@ -2648,7 +2955,7 @@ static gboolean shotTick(gpointer) {
     g_print("shot %s\n", path.c_str());
     if (++SHOT.i >= SHOT.steps.size()) { gtk_main_quit(); return FALSE; }
     SHOT.quiet = 0;
-    runStep(SHOT.steps[SHOT.i]);
+    runStepSafely(SHOT.steps[SHOT.i]);
     return TRUE;
 }
 
@@ -2690,6 +2997,11 @@ int main(int argc, char** argv) {
     // catalogue, =all is fully offline; "live" or empty means live.
     std::string mock = getenv("BIBLO_MOCK") ? getenv("BIBLO_MOCK") : "";
     if (mock == "live") mock.clear();
+    // The steps sign in with demo cards and borrow; never against a library.
+    if (!SHOT.steps.empty() && mock != "all") {
+        g_printerr("--steps runs only with BIBLO_MOCK=all\n");
+        return 2;
+    }
     const char* agency = getenv("BIBLO_AGENCY");
     static Core core(dataDir, mock, defaultMockDir(), agency ? agency : "");
     A.core = &core;
@@ -2728,22 +3040,26 @@ int main(int argc, char** argv) {
     g_signal_connect(A.pinNew2Entry, "activate", G_CALLBACK(+[](GtkEntry*, gpointer) { savePin(); }), nullptr);
 
     gtk_widget_show_all(A.window);
-    loadPeople();
+    // Read once before the main loop runs (nothing waits on it yet); from
+    // here on the session is refreshed by workers.
+    applySession(readSession());
     loadPrefs();
     // The library's name for the sign-in screen.
-    if (!core.agencyId().empty()) {
-        std::string id = core.agencyId();
-        async<std::string>([id]() {
-            std::string e;
+    if (!A.agency.empty()) {
+        std::string id = A.agency;
+        async<std::string>([id](std::string& e) {
             for (auto& l : A.core->libraries(e)) if (l.id == id) return l.name;
             return std::string();
-        }, [](std::string name) { A.libraryName = name; redraw(); });
+        }, [](std::string name, std::string) { if (!name.empty()) A.libraryName = name; redraw(); });
     }
-    go(core.agencyId().empty() ? Screen::Login : Screen::Home);
+    go(A.agency.empty() ? Screen::Login : Screen::Home);
     if (!SHOT.dir.empty() && !SHOT.steps.empty()) {
-        fs::create_directories(SHOT.dir);
+        std::error_code ec;
+        fs::create_directories(SHOT.dir, ec);
         g_timeout_add(250, shotTick, nullptr);
     }
     gtk_main();
+    // Workers may be inside Core; let them finish before it is destroyed.
+    bg::shutdown();
     return 0;
 }
