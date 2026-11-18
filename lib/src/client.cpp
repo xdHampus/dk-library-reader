@@ -502,16 +502,20 @@ struct Client::Impl {
         return out;
     }
 
-    // Raw WorkDto plus its ebook (or first) manifestation.
-    Result rawWork(const std::string& id, json& work, json& record) {
+    // Raw WorkDto plus the manifestation to act on: the e-book, or with
+    // `want` = "audiobook" the audiobook. Without either, the first one.
+    Result rawWork(const std::string& id, json& work, json& record, const std::string& want = "") {
         json raw;
         Result r = get(agencyPath("works/" + id), {}, raw);
         if (!r.ok) return r;
         work = raw.value("data", json::object());
         const json vars = work.value("variations", json::array());
         record = json();
+        std::string fmt = want.empty() ? "ebook" : want;
         for (const auto& v : vars)
-            if (formatOf(v.value("materialType", json::object())) == "ebook") { record = v; break; }
+            if (formatOf(v.value("materialType", json::object())) == fmt) { record = v; break; }
+        if (record.is_null() && !want.empty())
+            return Result::fail("not_found", want == "audiobook" ? "This title has no audiobook" : "This title has no e-book");
         if (record.is_null() && !vars.empty()) record = vars[0];
         if (record.is_null()) return Result::fail("not_found", "This title has no edition to borrow");
         return Result::success(nullptr);
@@ -536,14 +540,37 @@ struct Client::Impl {
         return out;
     }
 
+    // "ebook" (the default) or "audiobook": which edition borrow, reserve and
+    // sample act on.
+    static std::string formatArg(const json& a) {
+        std::string f = a.is_object() && a.contains("format") && a["format"].is_string() ? a["format"].get<std::string>() : "";
+        if (f == "audio" || f == "mp3") f = "audiobook";
+        if (f == "epub" || f.empty()) f = "ebook";
+        return f;
+    }
+
+    // The loan of this work in this format, if there is one (a title can be
+    // on loan as e-book and as audiobook at the same time).
+    static bool hasLoan(const json& loans, const std::string& workId, const json& rec) {
+        std::string recordId = rec.value("recordId", "");
+        std::string fmt = formatOf(rec.value("materialType", json::object()));
+        for (const auto& l : loans) {
+            const json& lr = l.value("record", json::object());
+            if (!recordId.empty() && lr.value("recordId", "") == recordId) return true;
+            if (lr.value("workId", "") != workId) continue;
+            if (!lr.contains("materialType") || formatOf(lr["materialType"]) == fmt) return true;
+        }
+        return false;
+    }
+
     Result mockBorrow(const json& args) {
         std::string id = strArg(args, "id");
         if (id.empty()) return Result::fail("rejected", "No title given");
-        for (const auto& l : acct().value("loans", json::array()))
-            if (str(l["record"], "workId") == id) return Result::fail("already_loaned", "You already have this on loan");
         json work, rec;
-        Result r = rawWork(id, work, rec);
+        Result r = rawWork(id, work, rec, formatArg(args));
         if (!r.ok) return r;
+        if (hasLoan(acct().value("loans", json::array()), id, rec))
+            return Result::fail("already_loaned", "You already have this on loan");
         std::string fmt = formatOf(rec.value("materialType", json::object()));
         bool blue = flag(rec, "blueTitle");
         if (blue) {
@@ -592,7 +619,7 @@ struct Client::Impl {
         for (const auto& r : acct().value("reservations", json::array()))
             if (str(r["details"], "workId") == id) return Result::fail("already_reserved", "You have already reserved this");
         json work, rec;
-        Result r = rawWork(id, work, rec);
+        Result r = rawWork(id, work, rec, formatArg(args));
         if (!r.ok) return r;
         json stub = recordStub(work, rec);
         stub.erase("series");
@@ -1044,14 +1071,12 @@ struct Client::Impl {
             // when a reader opens the book. So this is the real thing.
             // Borrowing what you already have answers 200 with the existing
             // loan; say so instead of pretending it was borrowed again.
-            json current;
-            if (patronGet("account/loans", current).ok)
-                for (const auto& l : current)
-                    if (str(l["record"], "workId") == strArg(a, "id"))
-                        return Result::fail("already_loaned", "You already have this on loan");
             json work, rec;
-            Result r = rawWork(strArg(a, "id"), work, rec);
+            Result r = rawWork(strArg(a, "id"), work, rec, formatArg(a));
             if (!r.ok) return r;
+            json current;
+            if (patronGet("account/loans", current).ok && hasLoan(current, strArg(a, "id"), rec))
+                return Result::fail("already_loaned", "You already have this on loan");
             HttpRequest req;
             req.method = "POST";
             req.path = agencyPath("account/loans");
@@ -1080,7 +1105,7 @@ struct Client::Impl {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in to reserve");
             if (mockAccount()) return mockReserve(a);
             json work, rec;
-            Result r = rawWork(strArg(a, "id"), work, rec);
+            Result r = rawWork(strArg(a, "id"), work, rec, formatArg(a));
             if (!r.ok) return r;
             // Reserving an e-book that is available borrows it on the spot
             // (seen 2026-11-18), so only reserve what is actually out.
@@ -1131,17 +1156,19 @@ struct Client::Impl {
 
         // ---- what Biblo's own app also has
 
-        // A title's free sample, an ordinary EPUB (no DRM), saved locally.
+        // A title's free sample, saved locally: the e-book's (an ordinary
+        // EPUB) or, with format "audiobook", the audiobook's (MP3).
         ops["sample"] = [this](const json& a) {
             if (agencyId().empty()) return needAgency();
+            std::string fmt = formatArg(a);
             json work, rec;
-            Result r = rawWork(strArg(a, "id"), work, rec);
+            Result r = rawWork(strArg(a, "id"), work, rec, fmt);
             if (!r.ok) return r;
-            if (formatOf(rec.value("materialType", json::object())) != "ebook")
-                return Result::fail("not_found", "This title has no e-book sample");
+            bool audio = fmt == "audiobook";
+            std::string ext = audio ? "mp3" : "epub";
             std::string recordId = str(rec, "recordId");
             json raw;
-            r = get(agencyPath("records/" + recordId + "/sample"), {{"format", "epub"}}, raw);
+            r = get(agencyPath("records/" + recordId + "/sample"), {{"format", ext}}, raw);
             if (!r.ok) return r;
             std::string url = str(raw.value("data", json::object()), "sampleUrl");
             if (url.empty()) return Result::fail("not_found", "This title has no sample");
@@ -1149,12 +1176,12 @@ struct Client::Impl {
             writeFileAtomic(dir + "/.keep", "");
             std::string name = str(rec, "isbn");
             if (name.empty()) { name = recordId; for (auto& c : name) if (c == ':') c = '_'; }
-            std::string path = dir + "/" + name + ".epub";
+            std::string path = dir + "/" + name + "." + ext;
             if (readFile(path).empty()) {
                 std::string err = download(http, url, path);
                 if (!err.empty()) return Result::fail("network", "Could not download the sample: " + err);
             }
-            return Result::success({{"path", path}, {"url", url}, {"title", str(work, "title")},
+            return Result::success({{"path", path}, {"url", url}, {"format", fmt}, {"title", str(work, "title")},
                                     {"creator", work.value("creators", json::array()).empty() ? "" :
                                                 work["creators"][0].get<std::string>()}});
         };

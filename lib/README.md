@@ -36,21 +36,34 @@ auto r = c.search("orwell");
 for (auto& w : r.data["items"]) std::cout << w["title"] << "\n";
 ```
 
-Operations: `session`, `set_agency`, `login`, `login_url`, `login_code`,
-`logout`, `agencies`, `agency`, `front_page`, `always_loanable`, `page`,
-`categories`, `category`, `search`, `suggest`, `work`, `related`, `account`,
-`loans`, `reservations`, `favorites`, `borrow`, `return`, `reserve`,
-`cancel_reservation`, `favorite`, `mock_reset`. `biblo-cli --list` prints them;
-`src/client.cpp` (`registerOps`) is the reference for their arguments.
+Operations: `session`, `accounts`, `switch_account`, `set_agency`, `login`,
+`login_url`, `login_code`, `logout`, `agencies`, `agency`, `front_page`,
+`always_loanable`, `page`, `categories`, `category`, `search`, `suggest`,
+`facets`, `recent_searches`, `work`, `related`, `sample`, `account`, `loans`,
+`reservations`, `favorites`, `borrow`, `return`, `reserve`,
+`cancel_reservation`, `convert_reservation`, `renew`, `favorite`,
+`update_contact`, `change_pin`, `messages`, `message_seen`, `delete_messages`,
+`fees`, `help`, `mock_reset`. `biblo-cli --list` prints them; `src/client.cpp`
+(`registerOps`) is the reference for their arguments.
+
+Several people can be signed in at once (one device, one household): patron
+operations take an optional `account`, and `loans` / `reservations` without
+one return everyone's, each tagged with `account: {id, name}`.
+
+`borrow`, `reserve` and `sample` act on the e-book edition; pass
+`format: "audiobook"` for the audiobook. A title can be on loan as both.
 
 ## What is real and what is mocked
 
 | | Status |
 |---|---|
-| Catalogue: libraries, front page, categories, search, titles, related lists | **Live.** Works signed out with the app's headers and key. |
+| Catalogue: libraries, front page, categories, search, suggestions, filters, titles, related lists | **Live.** Works signed out with the app's headers and key. |
 | Sign-in | **Live.** `login` (card + PIN) walks login.bib.dk's library form the way a browser would (src/weblogin.cpp): authorize URL, the form, the post, the redirects, until `biblo://?code=`; the code goes to Biblo's `v1/auth/login` for tokens. `login_url` / `login_code` remain for a front end with a browser. The PIN is never stored. |
-| Account, loans, reservations, favourites | **Live, read-tested** against a real Odense account (Bearer token, refresh on expiry and on 401). Writes (reserve, cancel, want-to-read) follow the API reference but have not been run against the server. |
-| Borrow, return | **Mock only.** A real checkout returns the book's content key wrapped to a key pair the client generates; this library does not implement that. |
+| Account, loans, reservations, want to read, messages, fees, contact details, PIN | **Live**, tested against a real Odense account (Bearer token, refresh on expiry and on 401). Not yet run live: renew, cancel a reservation, reserve a title that is out, delete messages. |
+| Borrow | **Live** (tested). Creating a loan needs no keys. |
+| Return | **Not possible** in Biblo: loans end by themselves (the return endpoint is Mit Biblo's). Demo patrons can return. |
+| Samples | **Live.** E-book samples are plain EPUBs, audiobook samples plain MP3s, both fetched anonymously. |
+| Reading a loan, listening to an audiobook loan | **Not implemented.** The files are encrypted and the key is bound to the reading app (WeDoBooks/Colibrio); out of scope. |
 
 Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
 
@@ -58,7 +71,7 @@ Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
   responses recorded from the live API; anything not recorded fails with
   code `offline`.
 - `account`: live catalogue, demo patron.
-- empty (or `live`): everything live. `session` reports `canBorrow: false`.
+- empty (or `live`): everything live. `session` reports `canReturn: false`.
 
 Demo patrons start from `mock/account.json` (4 loans, 1 reservation,
 2 favourites) and `mock/account-2.json` (a second household member), each
