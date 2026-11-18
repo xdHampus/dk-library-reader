@@ -58,12 +58,21 @@ Book toBook(const json& w) {
         if (s(a, "format") != "ebook") continue;
         out.availability = b(a, "available") ? "available" : b(a, "reservable") ? "reservable" : "unavailable";
     }
+    auto owner = [&](const json& item) {
+        if (item.contains("account") && item["account"].is_object()) {
+            out.ownerId = s(item["account"], "id");
+            out.ownerName = s(item["account"], "name");
+        }
+    };
+    owner(w);
     if (w.contains("loan")) {
+        owner(w["loan"]);
         out.loanId = s(w["loan"], "loanId");
         out.loanDate = n(w["loan"], "loanDate");
         out.expires = n(w["loan"], "dueDate");
     }
     if (w.contains("reservation")) {
+        if (!w.contains("loan")) owner(w["reservation"]);
         out.reservationId = s(w["reservation"], "reservationId");
         out.expectedDate = n(w["reservation"], "expectedDate");
     }
@@ -119,9 +128,27 @@ bool Core::login(const std::string& card, const std::string& pin, std::string& e
     return r.ok;
 }
 
-void Core::logout() {
+void Core::logout(const std::string& accountId) {
     std::lock_guard<std::mutex> l(mutex_);
-    client_->call("logout", json::object());
+    json args = json::object();
+    if (!accountId.empty()) args["account"] = accountId;
+    client_->call("logout", args);
+}
+
+std::vector<Person> Core::people() {
+    std::lock_guard<std::mutex> l(mutex_);
+    std::vector<Person> out;
+    auto r = client_->call("accounts", json::object());
+    if (!r.ok) return out;
+    for (const auto& a : r.data) out.push_back({s(a, "id"), s(a, "name"), s(a, "card"), b(a, "active")});
+    return out;
+}
+
+bool Core::switchTo(const std::string& accountId, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("switch_account", {{"id", accountId}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
 bool Core::setLibrary(const std::string& id, std::string& err) {
@@ -192,12 +219,15 @@ std::vector<Book> Core::reservations(std::string& err) {
     return toBooks(r.data);
 }
 
-AccountInfo Core::account(std::string& err) {
+AccountInfo Core::account(std::string& err, const std::string& accountId) {
     std::lock_guard<std::mutex> l(mutex_);
     AccountInfo a;
-    auto r = client_->account();
+    json args = json::object();
+    if (!accountId.empty()) args["account"] = accountId;
+    auto r = client_->call("account", args);
     if (!r.ok) { err = r.error; return a; }
     const json& d = r.data;
+    a.id = s(d, "id");
     a.name = s(d, "name");
     a.libraryName = s(d, "agencyName");
     a.cardMasked = s(d, "card");
@@ -213,23 +243,28 @@ AccountInfo Core::account(std::string& err) {
     return a;
 }
 
-bool Core::borrow(const std::string& id, std::string& err) {
+static json withAccount(json args, const std::string& accountId) {
+    if (!accountId.empty()) args["account"] = accountId;
+    return args;
+}
+
+bool Core::borrow(const std::string& id, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->borrow(id);
+    auto r = client_->call("borrow", withAccount({{"id", id}}, accountId));
     if (!r.ok) err = r.error;
     return r.ok;
 }
 
-bool Core::reserve(const std::string& id, std::string& err) {
+bool Core::reserve(const std::string& id, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->call("reserve", {{"id", id}});
+    auto r = client_->call("reserve", withAccount({{"id", id}}, accountId));
     if (!r.ok) err = r.error;
     return r.ok;
 }
 
-bool Core::returnLoan(const std::string& loanId, std::string& err) {
+bool Core::returnLoan(const std::string& loanId, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->call("return", {{"loanId", loanId}});
+    auto r = client_->call("return", withAccount({{"loanId", loanId}}, accountId));
     if (!r.ok) err = r.error;
     return r.ok;
 }

@@ -89,6 +89,11 @@ struct App {
     std::vector<Library> libraries;
     std::string libraryName;
     bool busy = false;          // a borrow / return / reserve in flight
+    std::vector<Person> people; // everyone signed in on this device
+    bool addingPerson = false;  // the sign-in screen adds a second person
+    // "Borrow on whose card?" over the title page, on a shared device.
+    struct Choice { Person person; std::string detail; };
+    struct Chooser { bool open = false; bool reserve = false; std::vector<Choice> options; } chooser;
 
     std::map<std::string, GdkPixbuf*> covers;  // id -> grayscale pixbuf (original size)
     std::map<std::string, bool> coverRequested;
@@ -102,6 +107,13 @@ static const char* FONT = "Amazon Ember,Inter,Noto Sans,DejaVu Sans";
 
 static void redraw() { gtk_widget_queue_draw(A.area); }
 static void go(Screen s);
+
+static void loadPeople() { A.people = A.core->people(); }
+static bool shared() { return A.people.size() > 1; }
+static std::string firstName(const std::string& name) {
+    auto sp = name.find(' ');
+    return sp == std::string::npos ? name : name.substr(0, sp);
+}
 
 // ---------------------------------------------------------------- drawing helpers
 
@@ -536,13 +548,14 @@ static void drawLoans(cairo_t* cr) {
         const Book& b = list[i];
         std::string detail;
         if (A.showReservations) {
-            detail = "Reserved";
+            detail = shared() && !b.ownerName.empty() ? "Reserved by " + firstName(b.ownerName) : "Reserved";
             if (b.expectedDate > 0) detail += " · expected around " + formatDate(b.expectedDate);
             y += bookRow(cr, b, y, detail, "", nullptr);
         } else {
             int d = daysLeft(b.expires);
             detail = "Due " + formatDate(b.expires) +
                      (d >= 0 ? " · " + std::to_string(d) + (d == 1 ? " day left" : " days left") : "");
+            if (shared() && !b.ownerName.empty()) detail = firstName(b.ownerName) + " · " + detail;
             if (b.blue) detail += "\nAlways available";
             y += bookRow(cr, b, y, detail, "Return", [b]() { doReturn(b); });
         }
@@ -620,30 +633,56 @@ static void afterAccountChange(const std::string& err, const std::string& ok) {
         });
 }
 
-static void doBorrow() {
-    if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
+static void borrowAs(const std::string& accountId) {
     A.busy = true;
     A.status.clear();
     std::string id = A.title.id;
     redraw();
-    async<std::string>([id]() { std::string e; A.core->borrow(id, e); return e; },
+    async<std::string>([id, accountId]() { std::string e; A.core->borrow(id, accountId, e); return e; },
                        [](std::string err) { afterAccountChange(err, "Borrowed. It's on My Loans."); });
+}
+
+static void reserveAs(const std::string& accountId) {
+    A.busy = true;
+    std::string id = A.title.id;
+    redraw();
+    async<std::string>([id, accountId]() { std::string e; A.core->reserve(id, accountId, e); return e; },
+                       [](std::string err) { afterAccountChange(err, "Reserved. You'll get it when it's your turn."); });
+}
+
+// On a shared device, ask whose card to use; with one person, just go.
+static void chooseThen(bool reserve) {
+    loadPeople();
+    if (!shared()) { reserve ? reserveAs("") : borrowAs(""); return; }
+    A.chooser = {};
+    A.chooser.reserve = reserve;
+    auto people = A.people;
+    async<std::vector<App::Choice>>([people]() {
+        std::vector<App::Choice> out;
+        for (const auto& p : people) {
+            std::string e;
+            AccountInfo a = A.core->account(e, p.id);
+            out.push_back({p, std::to_string(a.ebookLoansUsed) + " of " + std::to_string(a.ebookLoansMax) + " loans used"});
+        }
+        return out;
+    }, [](std::vector<App::Choice> opts) { A.chooser.options = opts; A.chooser.open = true; redraw(); });
+}
+
+static void doBorrow() {
+    if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
+    chooseThen(false);
 }
 
 static void doReserve() {
     if (!A.core->loggedIn()) { A.back.push_back(A.screen); go(Screen::Login); return; }
-    A.busy = true;
-    std::string id = A.title.id;
-    redraw();
-    async<std::string>([id]() { std::string e; A.core->reserve(id, e); return e; },
-                       [](std::string err) { afterAccountChange(err, "Reserved. You'll get it when it's your turn."); });
+    chooseThen(true);
 }
 
 static void doReturn(const Book& b) {
     A.busy = true;
-    std::string loanId = b.loanId;
+    std::string loanId = b.loanId, owner = b.ownerId;
     redraw();
-    async<std::string>([loanId]() { std::string e; A.core->returnLoan(loanId, e); return e; },
+    async<std::string>([loanId, owner]() { std::string e; A.core->returnLoan(loanId, owner, e); return e; },
                        [](std::string err) {
                            A.busy = false;
                            A.loansLoaded = false;
@@ -693,11 +732,12 @@ static void drawTitle(cairo_t* cr) {
         std::string state, sub;
         if (onLoan) {
             int d = daysLeft(b.expires);
-            state = "On loan until " + formatDate(b.expires);
+            state = (shared() && !b.ownerName.empty() ? "On loan to " + firstName(b.ownerName) : std::string("On loan")) +
+                    " until " + formatDate(b.expires);
             sub = d >= 0 ? std::to_string(d) + (d == 1 ? " day left." : " days left.") + " Reading on the Kindle isn't available yet."
                          : "Reading on the Kindle isn't available yet.";
         } else if (reserved) {
-            state = "Reserved";
+            state = shared() && !b.ownerName.empty() ? "Reserved by " + firstName(b.ownerName) : "Reserved";
             sub = b.expectedDate > 0 ? "Expected around " + formatDate(b.expectedDate) + "." : "You'll get it when it's your turn.";
         } else if (!hasEbook) {
             state = "Not available as an ebook";
@@ -777,12 +817,14 @@ static void drawTitle(cairo_t* cr) {
 
 // Kindle Settings-style rows: label left, value right, hairline between.
 static double settingRow(cairo_t* cr, double y, const std::string& label, const std::string& value,
-                         const std::string& sub = "") {
-    double h = sub.empty() ? px(120) : px(150);
-    text(cr, px(MARGIN), y + px(34), label, 34, true);
+                         const std::string& sub = "", std::function<void()> onTap = nullptr, bool compact = false) {
+    double h = !sub.empty() ? px(150) : compact ? px(100) : px(120);
+    double ty = compact ? px(26) : px(34);
+    text(cr, px(MARGIN), y + ty, label, 34, true);
     if (!sub.empty()) text(cr, px(MARGIN), y + px(84), sub, 28, false, 0.35, A.W - 2 * px(MARGIN) - px(300), 1);
     double vw = textWidth(cr, value, 32, false);
-    text(cr, A.W - px(MARGIN) - vw, y + px(36), value, 32, false, 0.2);
+    text(cr, A.W - px(MARGIN) - vw, y + ty + px(2), value, 32, false, 0.2);
+    if (onTap) hit(0, y, A.W, h, onTap);
     rule(cr, px(MARGIN), y + h, A.W - 2 * px(MARGIN), 0.85);
     return h;
 }
@@ -791,29 +833,89 @@ static void drawAccount(cairo_t* cr) {
     header(cr, "Account", false);
     if (!A.accountLoaded) { centerMessage(cr, A.loading ? "Loading…" : A.status); return; }
     const AccountInfo& a = A.account;
+    bool many = shared();
     double y = contentTop() + px(20);
-    text(cr, px(MARGIN), y + px(20), "LIBRARY CARD", 26, true, 0.4);
-    y += px(70);
-    if (!a.name.empty()) y += settingRow(cr, y, "Name", a.name);
-    y += settingRow(cr, y, "Card", a.cardMasked);
-    y += settingRow(cr, y, "Library", a.libraryName);
-    y += px(40);
-    text(cr, px(MARGIN), y + px(20), "BORROWING", 26, true, 0.4);
-    y += px(70);
+    auto section = [&](const std::string& t) {
+        gchar* up = g_utf8_strup(t.c_str(), -1);
+        text(cr, px(MARGIN), y + px(many ? 14 : 20), up, 26, true, 0.4);
+        g_free(up);
+        y += px(many ? 56 : 70);
+    };
+    auto addPerson = []() { A.addingPerson = true; A.back = {Screen::Account}; go(Screen::Login); };
+    if (many) {
+        // Everyone on this device; tap a name to switch, no PIN.
+        section("PEOPLE ON THIS KINDLE");
+        for (const auto& p : A.people) {
+            Person copy = p;
+            y += settingRow(cr, y, p.name, p.active ? "Active" : "Switch  ›", "", p.active ? std::function<void()>() : [copy]() {
+                std::string e;
+                A.core->switchTo(copy.id, e);
+                loadPeople();
+                A.accountLoaded = false;
+                go(Screen::Account);
+            }, true);
+        }
+        y += settingRow(cr, y, "Add another person", "+", "", addPerson, true);
+        y += px(16);
+        section(a.name + "'s card");
+    } else {
+        section("LIBRARY CARD");
+        if (!a.name.empty()) y += settingRow(cr, y, "Name", a.name);
+    }
+    y += settingRow(cr, y, "Card", a.cardMasked, "", nullptr, many);
+    y += settingRow(cr, y, "Library", a.libraryName, "", nullptr, many);
+    y += px(many ? 16 : 30);
+    section("BORROWING");
     y += settingRow(cr, y, "Ebook loans", std::to_string(a.ebookLoansUsed) + " of " + std::to_string(a.ebookLoansMax),
-                    "Loans run for " + std::to_string(a.loanDays) + " days. Always-available titles are extra.");
-    y += settingRow(cr, y, "Audiobook loans", std::to_string(a.audioLoansUsed) + " of " + std::to_string(a.audioLoansMax));
-    y += settingRow(cr, y, "Reservations", std::to_string(a.reservations) + " of " + std::to_string(a.maxReservations));
-    y += settingRow(cr, y, "Want to read", std::to_string(a.wantToRead));
-    y += px(50);
-    button(cr, px(MARGIN), y, A.W - 2 * px(MARGIN), px(104), "Sign out", false, []() {
-        A.core->logout();
+                    many ? "" : "Loans run " + std::to_string(a.loanDays) + " days. Always-available titles are extra.",
+                    nullptr, many);
+    y += settingRow(cr, y, "Audiobook loans", std::to_string(a.audioLoansUsed) + " of " + std::to_string(a.audioLoansMax), "", nullptr, many);
+    y += settingRow(cr, y, "Reservations", std::to_string(a.reservations) + " of " + std::to_string(a.maxReservations), "", nullptr, many);
+    y += settingRow(cr, y, "Want to read", std::to_string(a.wantToRead), "", nullptr, many);
+    if (!many) y += settingRow(cr, y, "Add another person", "+", "", addPerson);
+    y += px(many ? 24 : 36);
+    std::string id = a.id;
+    button(cr, px(MARGIN), y, A.W - 2 * px(MARGIN), px(104), many ? "Sign out " + firstName(a.name) : "Sign out", false, [id]() {
+        A.core->logout(id);
+        loadPeople();
         A.loans.clear(); A.loansLoaded = false; A.accountLoaded = false;
-        go(Screen::Login);
+        go(A.core->loggedIn() ? Screen::Account : Screen::Login);
     });
-    if (A.core->mocked())
-        text(cr, px(MARGIN), contentBottom() + px(20), "Demo account: sign-in and borrowing are simulated in this build.",
+    // The demo note goes below the button, and only where it fits.
+    if (A.core->mocked() && y + px(104) + px(60) <= A.H - px(NAV))
+        text(cr, px(MARGIN), y + px(104) + px(16), "Demo accounts: sign-in and borrowing are simulated in this build.",
              26, false, 0.4, A.W - 2 * px(MARGIN), 2);
+}
+
+// "Borrow on whose card?": a panel over the title page.
+static void drawChooser(cairo_t* cr) {
+    A.hits.clear();  // only the panel is tappable while it is open
+    double w = A.W - 2 * px(MARGIN), x = px(MARGIN);
+    double rowH = px(120);
+    double h = px(130) + (A.chooser.options.size() + 1) * rowH + px(20);
+    double y = (A.H - h) / 2;
+    cairo_set_source_rgb(cr, 1, 1, 1);
+    roundRect(cr, x, y, w, h, px(18));
+    cairo_fill_preserve(cr);
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_set_line_width(cr, px(4));
+    cairo_stroke(cr);
+    std::string q = std::string(A.chooser.reserve ? "Reserve" : "Borrow") + " “" + A.title.title + "” on whose card?";
+    text(cr, x + px(40), y + px(36), q, 36, true, 0, w - px(80), 2);
+    y += px(130);
+    for (const auto& c : A.chooser.options) {
+        rule(cr, x, y, w, 0.8);
+        text(cr, x + px(40), y + px(22), c.person.name, 36, true, 0, w - px(80), 1);
+        text(cr, x + px(40), y + px(70), c.detail, 28, false, 0.35, w - px(80), 1);
+        std::string id = c.person.id;
+        bool reserve = A.chooser.reserve;
+        hit(x, y, w, rowH, [id, reserve]() { A.chooser.open = false; reserve ? reserveAs(id) : borrowAs(id); });
+        y += rowH;
+    }
+    rule(cr, x, y, w, 0.8);
+    double cw = textWidth(cr, "Cancel", 34, true);
+    text(cr, x + (w - cw) / 2, y + px(38), "Cancel", 34, true);
+    hit(x, y, w, rowH, []() { A.chooser.open = false; redraw(); });
 }
 
 static void doLogin();
@@ -821,8 +923,10 @@ static void doLogin();
 static void drawLogin(cairo_t* cr) {
     double x = px(MARGIN), w = A.W - 2 * px(MARGIN);
     double y = px(200);
-    y += text(cr, x, y, "Biblo", 72, true) + px(16);
-    y += text(cr, x, y, "Sign in with your library card to borrow ebooks from Danish public libraries.",
+    y += text(cr, x, y, A.addingPerson ? "Add a person" : "Biblo", 72, true) + px(16);
+    y += text(cr, x, y, A.addingPerson
+                  ? "Sign in with another library card. Everyone stays signed in, and you switch between people on the Account page."
+                  : "Sign in with your library card to borrow ebooks from Danish public libraries.",
               32, false, 0.25, w, 3) + px(70);
     const char* labels[] = {"Library", "Card number or CPR", "PIN"};
     for (int i = 0; i < 3; ++i) {
@@ -917,6 +1021,7 @@ static void go(Screen s) {
     A.screen = s;
     A.page = 0;
     A.status.clear();
+    A.chooser.open = false;
     hideEntries();
     switch (s) {
     case Screen::Login:
@@ -946,6 +1051,7 @@ static void go(Screen s) {
     case Screen::Shelf:
         break;
     case Screen::Loans:
+        loadPeople();
         loadLoans();
         break;
     case Screen::Title: {
@@ -965,6 +1071,7 @@ static void go(Screen s) {
         break;
     }
     case Screen::Account:
+        loadPeople();
         A.loading = true;
         async<std::pair<AccountInfo, std::string>>(
             []() { std::string e; auto a = A.core->account(e); return std::make_pair(a, e); },
@@ -987,6 +1094,8 @@ static void doLogin() {
                            A.loading = false;
                            gtk_entry_set_text(GTK_ENTRY(A.pinEntry), "");
                            if (!err.empty()) { A.status = err; redraw(); return; }
+                           loadPeople();
+                           if (A.addingPerson) { A.addingPerson = false; A.back.clear(); A.accountLoaded = false; go(Screen::Account); return; }
                            if (!A.back.empty() && A.back.back() == Screen::Title) { A.back.pop_back(); go(Screen::Title); }
                            else { A.back.clear(); go(Screen::Loans); }
                        });
@@ -1013,6 +1122,7 @@ static gboolean onExpose(GtkWidget* w, GdkEventExpose*, gpointer) {
     case Screen::Account: drawAccount(cr); break;
     }
     if (A.screen != Screen::Login && A.screen != Screen::Libraries) bottomNav(cr);
+    if (A.chooser.open && A.screen == Screen::Title) drawChooser(cr);
     cairo_destroy(cr);
     return TRUE;
 }
@@ -1070,6 +1180,15 @@ static void runStep(const std::string& st) {
         std::string e;
         A.core->login("0101231234", "1234", e);
         if (!e.empty()) g_printerr("signin: %s\n", e.c_str());
+        loadPeople();
+        redraw();
+    }
+    else if (k == "shared") {  // a household of two, the first active
+        std::string e;
+        A.core->login("0101231234", "1234", e);
+        A.core->login("1503085678", "1234", e);
+        A.core->login("0101231234", "1234", e);  // the same card again switches back
+        loadPeople();
         redraw();
     }
     else if (k == "search") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); runSearch(v); }
@@ -1200,6 +1319,7 @@ int main(int argc, char** argv) {
     g_signal_connect(A.pinEntry, "activate", G_CALLBACK(+[](GtkEntry*, gpointer) { doLogin(); }), nullptr);
 
     gtk_widget_show_all(A.window);
+    loadPeople();
     // The library's name for the sign-in screen.
     if (!core.agencyId().empty()) {
         std::string id = core.agencyId();

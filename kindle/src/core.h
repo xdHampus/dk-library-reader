@@ -40,6 +40,13 @@ struct Book {
     int64_t expires = 0;     // loan due date, unix seconds
     std::string reservationId;
     int64_t expectedDate = 0;
+    // Whose loan or reservation it is, on a device several people use.
+    std::string ownerId, ownerName;
+};
+
+struct Person {
+    std::string id, name, card;
+    bool active = false;
 };
 
 struct Shelf {
@@ -48,6 +55,7 @@ struct Shelf {
 };
 
 struct AccountInfo {
+    std::string id;
     std::string name;
     std::string libraryName;
     std::string cardMasked;
@@ -70,8 +78,11 @@ public:
     ~Core();
 
     bool loggedIn() const;
+    // Adds a person (or switches to them if already signed in).
     bool login(const std::string& card, const std::string& pin, std::string& err);
-    void logout();
+    void logout(const std::string& accountId = "");  // "" = the active person
+    std::vector<Person> people();
+    bool switchTo(const std::string& accountId, std::string& err);
     std::string agencyId() const;
     bool setLibrary(const std::string& id, std::string& err);
     std::vector<Library> libraries(std::string& err);
@@ -81,12 +92,14 @@ public:
     std::optional<Book> work(const std::string& id, std::string& err);
     std::vector<Book> related(const std::string& url, std::string& err);
 
+    // Everyone's, each tagged with its owner.
     std::vector<Book> loans(std::string& err);
     std::vector<Book> reservations(std::string& err);
-    AccountInfo account(std::string& err);
-    bool borrow(const std::string& id, std::string& err);
-    bool reserve(const std::string& id, std::string& err);
-    bool returnLoan(const std::string& loanId, std::string& err);
+    AccountInfo account(std::string& err, const std::string& accountId = "");
+    // accountId "" = the active person.
+    bool borrow(const std::string& id, const std::string& accountId, std::string& err);
+    bool reserve(const std::string& id, const std::string& accountId, std::string& err);
+    bool returnLoan(const std::string& loanId, const std::string& accountId, std::string& err);
     bool setFavorite(const std::string& id, bool on, std::string& err);
 
     // Local file path of a cover, downloading it on first use. "" on failure.

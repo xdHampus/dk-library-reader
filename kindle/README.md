@@ -10,13 +10,15 @@ white pages, black type, paged lists and a bottom tab bar.
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Title](docs/screenshots/title.png) |
 | The library's own front page, as shelves of covers. | Search the catalogue. | A title: availability, borrow, want to read, more by the author. |
 | ![Loans](docs/screenshots/loans.png) | ![On loan](docs/screenshots/title-on-loan.png) | ![Account](docs/screenshots/account.png) |
-| Loans with due dates; reservations on the next tab. | A title you have on loan can be returned early. | Card, library and how much of your quota is used. |
+| Everyone's loans on a shared Kindle, with whose each is. | A loan can be returned early. | The people on the Kindle, the active card and its quota. |
+| ![Whose card](docs/screenshots/whose-card.png) | | |
+| Borrowing on a shared Kindle: whose card? | | |
 | ![Sign in](docs/screenshots/sign-in.png) | ![Shelf](docs/screenshots/shelf.png) | ![Reservations](docs/screenshots/reservations.png) |
 | Sign in with any of the 101 Biblo libraries. | "See all" on a front-page shelf. | Reservations, with the expected date. |
 
 <sub>Desktop preview at Kindle Paperwhite 5 resolution (1236×1648), in
 greyscale like the device. The catalogue is live Biblo data recorded for
-offline use; the patron is a demo account.</sub>
+offline use; the patrons are demo accounts, two of them sharing the Kindle.</sub>
 
 ## Status
 
@@ -28,6 +30,11 @@ offline use; the patron is a demo account.</sub>
   official app only. Until that is worked out, the app runs a demo patron:
   borrow, return, reserve and want-to-read all work and persist, but nothing
   reaches the library. The screens say so.
+- **Several people can share the Kindle.** Each signs in with their own card.
+  Loans and reservations show everyone's, marked with whose; Borrow and
+  Reserve ask whose card to use, with each card's free loans; the Account
+  page switches people without a PIN. With one person signed in it looks
+  exactly as before.
 - **Reading is not there yet.** A loan shows "Reading on the Kindle isn't
   available yet" instead of a download.
 - **Runs on the desktop only so far.** The device build (KUAL launcher and an
@@ -54,5 +61,6 @@ Environment:
 | `BIBLO_MOCK_DIR` | found next to the binary | The recorded data in `lib/mock`. |
 
 Screenshot steps: `home`, `search=<q>`, `shelf=<n>`, `title=<workId|resultN|loanN|shelfN:M>`,
-`loans`, `reservations`, `account`, `login`, `libraries`, `signin`, `borrow`,
+`loans`, `reservations`, `account`, `login`, `libraries`, `signin`, `shared`
+(two demo people, the first active), `borrow`,
 `reserve`, `return`, `favorite`, `related=<n>`, `page=<n>`.

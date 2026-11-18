@@ -19,6 +19,7 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 ![Title on loan](docs/compare/title.png)
 ![Loans](docs/compare/loans.png)
 ![Account](docs/compare/account.png)
+![Borrowing on a shared device](docs/compare/household.png)
 
 ## Status
 
@@ -29,6 +30,9 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
   to the official app. Borrow, return, reserve and want-to-read all work
   against the demo patron and persist, but nothing reaches the library. Both
   front ends say so on screen.
+- **Shared devices**: several people can sign in on one e-reader. Lists show
+  everyone's loans with whose they are, borrowing asks whose card, and
+  switching person needs no PIN. One person signed in looks as before.
 - **Reading a loan is not implemented.**
 - **Devices**: the Kobo plugin builds (`nix build .#kobo`). The Kindle app runs
   as a desktop preview; its device build is still to do.
