@@ -1038,7 +1038,9 @@ struct Client::Impl {
         ops["return"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
             if (!mockAccount())
-                return Result::fail("unsupported", "Returning from this app isn't available yet. Return it in the Biblo app.");
+                // Biblo has no early return for e-books and audiobooks: the
+                // return endpoint is for Mit Biblo (403 for app type biblo).
+                return Result::fail("unsupported", "Biblo loans can't be returned early. They end by themselves when the loan period is over.");
             return mockReturn(a);
         };
 
@@ -1048,6 +1050,14 @@ struct Client::Impl {
             json work, rec;
             Result r = rawWork(strArg(a, "id"), work, rec);
             if (!r.ok) return r;
+            // Reserving an e-book that is available borrows it on the spot
+            // (seen 2026-11-18), so only reserve what is actually out.
+            json status;
+            if (get(agencyPath("works/" + strArg(a, "id") + "/material-type-status"), {}, status).ok)
+                for (const auto& s2 : status.value("data", json::array()))
+                    if (formatOf(s2.value("materialType", json::object())) == formatOf(rec.value("materialType", json::object())) &&
+                        flag(s2, "available"))
+                        return Result::fail("available", "It's available now, so there's nothing to reserve");
             HttpRequest req;
             req.method = "POST";
             req.path = agencyPath("account/reservations");
@@ -1280,12 +1290,21 @@ struct Client::Impl {
                 mock.save();
                 return ops["account"](json::object());
             }
+            // The server wants the address (or number) with every change,
+            // even a reminder toggle, so fill in the current one.
+            json current;
+            if (get(agencyPath("account"), {}, current, true).ok) current = current.value("data", json::object());
+            const json curEmail = current.value("email", json());
+            const json curPhone = current.value("phoneNumber", json());
             json body = json::object();
             if (a.contains("email") || a.contains("emailNotify")) {
                 if (a.contains("email") && strArg(a, "email").empty()) body["email"] = nullptr;
                 else {
                     json e = json::object();
-                    if (a.contains("email")) e["address"] = strArg(a, "email");
+                    e["address"] = a.contains("email") ? strArg(a, "email") : str(curEmail, "emailAddress");
+                    if (str(e, "address").empty()) return Result::fail("rejected", "There is no email address to change");
+                    if (!a.contains("emailNotify") && curEmail.is_object())
+                        e["receiveNotification"] = flag(curEmail, "receiveNotification");
                     if (a.contains("emailNotify")) e["receiveNotification"] = a.value("emailNotify", true);
                     body["email"] = e;
                 }
@@ -1294,7 +1313,10 @@ struct Client::Impl {
                 if (a.contains("phone") && strArg(a, "phone").empty()) body["phone"] = nullptr;
                 else {
                     json p = json::object();
-                    if (a.contains("phone")) p["number"] = strArg(a, "phone");
+                    p["number"] = a.contains("phone") ? strArg(a, "phone") : str(curPhone, "phoneNumber");
+                    if (str(p, "number").empty()) return Result::fail("rejected", "There is no phone number to change");
+                    if (!a.contains("phoneNotify") && curPhone.is_object())
+                        p["receiveNotification"] = flag(curPhone, "receiveNotification");
                     if (a.contains("phoneNotify")) p["receiveNotification"] = a.value("phoneNotify", true);
                     body["phone"] = p;
                 }
