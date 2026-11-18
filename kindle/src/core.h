@@ -16,10 +16,12 @@ struct Book {
     std::string publisher;
     std::string description;
     std::string recordType;  // "ebook", "audiobook", ...
+    std::string format;      // e.g. "epub", "epub-fixed"
     std::string coverUrl;
     std::vector<std::string> subjects;
     int64_t expires = 0;     // loans only: unix seconds
     std::string loanStatus;  // getLoanStatuses value, title page only
+    bool blue = false;       // "Bøger, du altid kan låne": does not count toward the quota
 };
 
 struct Shelf {
@@ -53,6 +55,13 @@ public:
     std::optional<Book> product(const std::string& id, std::string& err);
     std::vector<Shelf> frontPage(std::string& err);
     AccountInfo account(std::string& err);
+
+    // Borrow (createLoan). Costs a quota slot unless the title is blue, and
+    // cannot be undone: eReolen has no early return.
+    bool borrow(const std::string& id, std::string& err);
+    bool isBlue(const std::string& id);
+    std::map<std::string, std::string> loanStatuses(const std::vector<std::string>& ids);
+    std::vector<Book> blueEbooks(const std::string& query, std::string& err);
 
     // Fulfilment ticket (.acsm) for an active loan. Returns the file path.
     std::string downloadTicket(const std::string& id, std::string& err);

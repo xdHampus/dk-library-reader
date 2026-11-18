@@ -80,6 +80,8 @@ struct App {
     AccountInfo account;
     bool accountLoaded = false;
     std::map<std::string, std::string> work;   // id -> "Downloading…" etc.
+    bool borrowArmed = false;
+    bool borrowing = false;
 
     std::map<std::string, GdkPixbuf*> covers;  // id -> grayscale pixbuf (original size)
     std::map<std::string, bool> coverRequested;
@@ -521,6 +523,22 @@ static void drawSearch(cairo_t* cr) {
     pager(cr, pages);
 }
 
+static void onBorrowTap() {
+    if (!A.core->loggedIn()) { go(Screen::Login); return; }
+    if (!A.borrowArmed) { A.borrowArmed = true; redraw(); return; }
+    A.borrowArmed = false;
+    A.borrowing = true;
+    std::string id = A.title.id;
+    redraw();
+    async<std::string>([id]() { std::string e; A.core->borrow(id, e); return e; }, [](std::string err) {
+        A.borrowing = false;
+        if (!err.empty()) { A.status = err; redraw(); return; }
+        A.loansLoaded = false;
+        go(Screen::Title);  // reload: now on loan, with Download
+        A.status = "Borrowed.";
+    });
+}
+
 static void drawTitle(cairo_t* cr) {
     header(cr, "", true);
     const Book& b = A.title;
@@ -542,17 +560,28 @@ static void drawTitle(cairo_t* cr) {
     if (!A.titleLoaded) {
         text(cr, x, by, "Loading…", 30, false, 0.35);
     } else {
+        bool loanable = b.loanStatus == "loanable";
         std::string state = onLoan ? "On loan · expires " + formatDate(b.expires)
-                          : (b.loanStatus.empty() ? "Available to borrow" : b.loanStatus);
+                          : loanable ? "Available to borrow"
+                          : b.loanStatus == "reservable" ? "All copies are out · you can reserve it"
+                          : b.loanStatus.empty() ? "Sign in to borrow"
+                          : "Can't be borrowed with your card right now";
         text(cr, x, by, state, 32, true);
+        if (!onLoan && loanable) {
+            std::string cost = b.blue ? "Always available: doesn't count toward your loans"
+                                      : "Uses 1 of your loans for 30 days. Loans can't be returned early.";
+            text(cr, x, by + px(46), cost, 28, false, 0.35, bw, 1);
+            by += px(46);
+        }
         by += px(70);
         if (onLoan) {
             if (A.work.count(b.id)) button(cr, x, by, bw, bh, A.work[b.id], true, nullptr, false);
             else if (!onKindlePath(b).empty()) button(cr, x, by, bw, bh, "On this Kindle · Read now", true, []() {});
             else button(cr, x, by, bw, bh, "Download to Kindle", true, [b]() { startDownload(b); });
         } else {
-            // Borrowing is K2. The button is real; it only explains for now.
-            button(cr, x, by, bw, bh, "Borrow", true, []() { A.status = "Borrowing comes in the next build."; redraw(); });
+            // A loan can't be returned, so borrowing takes two taps and says what it costs.
+            button(cr, x, by, bw, bh, A.borrowing ? "Borrowing…" : A.borrowArmed ? "Tap again to borrow" : "Borrow",
+                   true, onBorrowTap, loanable && !A.borrowing);
         }
         by += bh + px(24);
         button(cr, x, by, bw, bh, "Want to read", false, []() {});
@@ -720,6 +749,7 @@ static void go(Screen s, bool) {
     A.screen = s;
     A.page = 0;
     A.status.clear();
+    A.borrowArmed = false;
     hideEntries();
     switch (s) {
     case Screen::Login:
@@ -857,6 +887,20 @@ static void runStep(const std::string& st) {
         A.title = b; A.titleLoaded = false;
         A.screen = Screen::Title;
         go(Screen::Title);
+    } else if (k == "borrow") {
+        onBorrowTap();
+    } else if (k == "blue") {
+        // Pick the first blue ebook for a query: blue=<query>
+        A.back = {Screen::Search};
+        auto r = std::make_shared<std::vector<Book>>();
+        async<std::vector<Book>>([v]() { std::string e; return A.core->blueEbooks(v, e); },
+            [](std::vector<Book> list) {
+                A.results = list; A.resultsTotal = (int)list.size(); A.query = "blue";
+                std::vector<std::string> ids;
+                for (auto& b : list) ids.push_back(b.id);
+                auto st = A.core->loanStatuses(ids);
+                for (auto& b : list) g_print("blue\t%s\t%s\t%s\t%s\t%s\n", st[b.id].c_str(), b.format.c_str(), b.id.c_str(), b.title.c_str(), b.author.c_str());
+            });
     } else if (k == "download") {
         size_t n = std::stoul(v);
         if (n >= 1 && n <= A.loans.size()) startDownload(A.loans[n - 1]);

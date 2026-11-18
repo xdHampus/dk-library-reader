@@ -107,6 +107,24 @@ void Core::logout() {
 
 // ---------------------------------------------------------------- records
 
+// eReolen identifiers are base64 JSON: {"i":"<isbn>","s":"870970-basis:52237777","c":"ereolen"}.
+// CQL's rec.id wants the "s" part.
+static std::string recId(const std::string& id) {
+    static const std::string tbl = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string out;
+    int val = 0, bits = -8;
+    for (unsigned char c : id) {
+        auto p = tbl.find(c);
+        if (p == std::string::npos) break;
+        val = (val << 6) + (int)p;
+        bits += 6;
+        if (bits >= 0) { out.push_back(char((val >> bits) & 0xFF)); bits -= 8; }
+    }
+    json j = json::parse(out, nullptr, false);
+    if (j.is_object() && j.contains("s") && j["s"].is_string()) return j["s"];
+    return id;  // already a record id
+}
+
 static std::string firstCreator(const ereol::Record& r) {
     if (r.creators && !r.creators->empty()) return (*r.creators)[0];
     if (r.contributors && !r.contributors->empty()) return (*r.contributors)[0].composedName;
@@ -124,6 +142,7 @@ static Book fromRecord(const ereol::Record& r) {
     b.description = r.abstract.value_or("");
     if (b.description.empty() && r.description.find("EPUB") == std::string::npos) b.description = r.description;
     b.recordType = r.recordType.value_or("");
+    b.format = r.format.value_or("");
     b.coverUrl = r.cover ? *r.cover : r.thumbnail.value_or("");
     if (r.subjects) b.subjects = *r.subjects;
     return b;
@@ -133,6 +152,8 @@ std::vector<Book> Core::loans(std::string& err) {
     ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
     std::lock_guard<std::mutex> l(apiMutex);
     auto r = ereol::Profile::getLoans(tk);
+    // With no loans the server sometimes answers "No result" instead of [].
+    if (!r.success() && r.message().find("No result") != std::string::npos) return {};
     if (!r.success() || !r.data()) { err = "Could not load loans: " + r.message(); return {}; }
     const std::vector<ereol::LoanActive> loanList = *r.data();  // data() returns a copy
     std::vector<std::string> ids;
@@ -200,6 +221,12 @@ std::optional<Book> Core::product(const std::string& id, std::string& err) {
         auto c = ereol::Item::getCoverUrls({id}, tk);
         if (c.success() && c.data()) { const auto m = *c.data(); if (m.count(id)) b.coverUrl = m.at(id); }
     }
+    {
+        // Blue books are the facet.extratitles shelf of shared.json's "Bøger, du altid kan låne".
+        ereol::QuerySettings qs; qs.startIndex = 0; qs.endIndex = 1;
+        auto q = ereol::Item::search("rec.id=" + recId(id) + " AND facet.extratitles=\"ekstra titler\"", tk, qs);
+        b.blue = q.success() && q.data() && q.data()->count > 0;
+    }
     if (loggedIn_) {
         auto st = ereol::Item::getLoanStatuses({id}, tk);
         if (st.success() && st.data()) { const auto m = *st.data(); if (m.count(id)) b.loanStatus = m.at(id); }
@@ -233,6 +260,31 @@ AccountInfo Core::account(std::string& err) {
     auto cl = ereol::Profile::getCheckList(tk);
     if (cl.success() && cl.data()) a.wantToRead = static_cast<int>(cl.data()->size());
     return a;
+}
+
+bool Core::isBlue(const std::string& id) {
+    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
+    ereol::QuerySettings qs; qs.startIndex = 0; qs.endIndex = 1;
+    std::lock_guard<std::mutex> l(apiMutex);
+    auto q = ereol::Item::search("rec.id=" + recId(id) + " AND facet.extratitles=\"ekstra titler\"", tk, qs);
+    return q.success() && q.data() && q.data()->count > 0;
+}
+
+std::vector<Book> Core::blueEbooks(const std::string& query, std::string& err) {
+    int total = 0;
+    std::string q = "facet.extratitles=\"ekstra titler\"";
+    if (!query.empty()) q = "(" + query + ") AND " + q;
+    auto out = search(q, 0, total, err);
+    for (auto& b : out) b.blue = true;
+    return out;
+}
+
+bool Core::borrow(const std::string& id, std::string& err) {
+    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
+    std::lock_guard<std::mutex> l(apiMutex);
+    auto r = ereol::Item::createLoan(id, tk);
+    if (!r.success()) { err = "Could not borrow: " + r.message(); return false; }
+    return true;
 }
 
 std::string Core::downloadTicket(const std::string& id, std::string& err) {
@@ -350,4 +402,12 @@ int daysLeft(int64_t t) {
 std::string libraryDisplayName(const std::string& code) {
     auto lib = ereol::ApiEnv::getLibraryFromCode(code);
     return lib ? ereol::ApiEnv::getLibraryName(*lib) : code;
+}
+
+std::map<std::string, std::string> Core::loanStatuses(const std::vector<std::string>& ids) {
+    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
+    std::lock_guard<std::mutex> l(apiMutex);
+    auto st = ereol::Item::getLoanStatuses(ids, tk);
+    if (!st.success() || !st.data()) return {};
+    return *st.data();
 }
