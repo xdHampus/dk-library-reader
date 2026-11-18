@@ -67,8 +67,11 @@ Also in `docs/screenshots/da/`: the title page and the account.
   library, help.
 - **Reading a loan is not there yet.** A loan shows "Read it in the Biblo app
   for now" instead of a download; samples can be read.
-- **Runs on the desktop only so far.** The device build (KUAL launcher and an
-  ARM cross build) is still to do.
+- **Runs on the desktop only so far.** The device build is still to do: an
+  ARM cross build with KOReader's `kindlehf` toolchain (firmware 5.16.3 and
+  later) against the firmware's own GTK 2, and a KPM package that registers the
+  app with the Kindle's app manager. Like anything native on a Kindle, it will
+  need a jailbroken device; it does not need KOReader.
 
 ## Preview on a desktop
 

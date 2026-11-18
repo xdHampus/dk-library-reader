@@ -28,6 +28,12 @@
         libbibloArm = kindlepw2Lib;
         target = "kindlepw2";
       };
+      # KOReader's kindlehf family: Kindles on firmware 5.16.3 and later.
+      kindlehfLib = pkgs.callPackage ./lib/cross/ereader { target = "kindlehf"; };
+      kindlehfPlugin = pkgs.callPackage ./koreader/ereader.nix {
+        libbibloArm = kindlehfLib;
+        target = "kindlehf";
+      };
       mcp = pkgs.callPackage ./mcp/package.nix { };
     in {
       packages.${system} = {
@@ -37,6 +43,8 @@
         kobo-lib = koboLib;
         kindlepw2 = kindlepw2Plugin;
         kindlepw2-lib = kindlepw2Lib;
+        kindlehf = kindlehfPlugin;
+        kindlehf-lib = kindlehfLib;
       };
 
       apps.${system}.mcp = { type = "app"; program = "${mcp}/bin/biblo-mcp"; };

@@ -120,16 +120,19 @@ nix build .#kobo
 scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
 ```
 
-**Kindle** (jailbroken, with KOReader; the PW2 family on firmware 5.16.2 and
-below, KOReader's `kindlepw2` build)
+**Kindle** (jailbroken, with KOReader). Take the build matching the KOReader
+you installed: `kindlehf` for firmware 5.16.3 and later, `kindlepw2` for older
+firmware on the Paperwhite 2 and later.
 
 ```sh
-nix build .#kindlepw2
+nix build .#kindlehf       # or .#kindlepw2
 cp -rL result/biblo.koplugin /mnt/kindle/koreader/plugins/   # Kindle mounted over USB
 ```
 
-The Kindle build recipe is tblum's, from ereolenWrapper#28. It has not been
-tried on a device with Biblo yet.
+The Kindle build recipe is tblum's, from ereolenWrapper#28. Both builds pass
+`lib/cross/ereader/qemu-smoke.sh` (the library loads in that KOReader's own
+LuaJIT under QEMU, reaches Biblo over HTTPS and signs in a demo patron), but
+neither has been tried on a device yet.
 
 **Desktop**
 

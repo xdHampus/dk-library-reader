@@ -96,11 +96,10 @@ Re-record the offline snapshot by running the CLI live with `--record
 request.
 
 `cross/ereader` cross-builds `libbiblo_lua.so` for Kobo e-readers and for
-KOReader on jailbroken Kindles (`kindlepw2`); `cross/kobo` has the standalone
+KOReader on jailbroken Kindles (`kindlehf` and `kindlepw2`); `cross/kobo` has the standalone
 Kobo build script and QEMU smoke test.
 
 ## Notes on the API
 
 The reverse-engineered reference (endpoints, DTOs, auth flow, what works
-signed out) is [`docs/api.md`](../docs/api.md). The app identifiers in `src/appid.h`
-(API key, OAuth client) are constants shipped in every copy of the Biblo APK.
+signed out) is [`docs/api.md`](../docs/api.md).

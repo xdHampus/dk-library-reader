@@ -72,6 +72,28 @@ let
         CXXABI = "1.3.15";
       };
     };
+    # KOReader's kindlehf family: Kindles on firmware 5.16.3 and later, whose
+    # userland moved to hard float.
+    kindlehf = {
+      triple = "arm-kindlehf-linux-gnueabihf";
+      archFlags = "-march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb";
+      floatAbi = "hard";
+      caBundle = "/mnt/us/koreader/data/ca-bundle.crt";
+      toolchain = {
+        toolchainHash = "sha256-dY4vz+ElTAem9Mz/lnXKPy02t+wUYc1IqfYKpzT6cls=";
+      };
+      tls = {
+        koreaderVersion = "v2026.07.1";
+        koreaderHash = "sha256-M0OpFtEvNsAbWd8fZb2D/1YW5sKk376Rnn+hQAuLG7s=";
+        libresslVersion = "4.3.2";
+        libresslHash = "sha256-7fAa7iTGXWnmqe/LnUS82mgv+dTzu72V55Th36kIR7U=";
+      };
+      abiCeiling = {
+        GLIBC = "2.20";
+        GLIBCXX = "3.4.33";
+        CXXABI = "1.3.15";
+      };
+    };
   }.${target};
   inherit (config) triple archFlags abiCeiling;
 

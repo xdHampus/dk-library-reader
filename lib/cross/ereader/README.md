@@ -1,13 +1,16 @@
 # E-reader cross-builds
 
-Shared Nix recipes for Kobo and KOReader's `kindlepw2` Kindle compatibility family.
+Shared Nix recipes for Kobo and KOReader's two Kindle families, `kindlehf`
+(firmware 5.16.3 and later) and `kindlepw2` (older firmware).
 Contributed by tblum (ereolenWrapper#28) and carried over to libbiblo.
 Both targets are available on `x86_64-linux` hosts:
 
 ```sh
 nix build .#kobo-lib        # -> result/lib/libbiblo_lua.so
+nix build .#kindlehf-lib
 nix build .#kindlepw2-lib
 nix build .#kobo            # -> result/biblo.koplugin, with the module in lib/
+nix build .#kindlehf
 nix build .#kindlepw2
 ```
 
@@ -17,9 +20,12 @@ Each derivation exposes its compiler as `passthru.toolchain`.
 | Target | Compiler triple | Float ABI | Default KOReader baseline | LibreSSL headers |
 |---|---|---|---|---|
 | Kobo | `arm-kobo-linux-gnueabihf` | hard | `v2026.03` | `4.2.1` |
+| Kindle (`kindlehf`) | `arm-kindlehf-linux-gnueabihf` | hard | `v2026.07.1` | `4.3.2` |
 | Kindle (`kindlepw2`) | `arm-kindlepw2-linux-gnueabi` | softfp | `v2026.07.1` | `4.3.2` |
 
-The `kindlepw2` build is for the PW2 family running firmware **5.16.2 and below**.
+The `kindlehf` build is for Kindles on firmware **5.16.3 and later**, whose
+userland is hard float; the `kindlepw2` build is for the PW2 family and later
+on firmware **5.16.2 and below**. Use the one matching the KOReader installed.
 See KOReader's
 [installation guide](https://github.com/koreader/koreader/wiki/Installation-on-Kindle-devices).
 
@@ -49,7 +55,7 @@ all four values together for another release:
 ```sh
 nix build --impure --out-link result-kindlepw2 --expr '
 	let flake = builtins.getFlake (toString ./.);
-	in flake.packages.x86_64-linux.kindlepw2.override {
+	in flake.packages.x86_64-linux.kindlepw2-lib.override {
 		runtimeBaseline = {
 			koreaderVersion = "v2026.07.1";
 			koreaderHash = "sha256-6h9XXFRJKixnnRKLfzIQ/X1qh+X1of8fen/iCA/2j4Y=";
@@ -75,3 +81,15 @@ Nix intentionally fetches fixed versions and hashes, not a moving "latest" URL.
 The standalone build and QEMU smoke-test scripts remain Kobo-only under
 [../kobo/](../kobo/README.md), including their ignored `work/` directory.
 See [koreader/README.md](../../../koreader/README.md) for installing the plugin.
+
+## Smoke test
+
+```sh
+lib/cross/ereader/qemu-smoke.sh kindlehf    # or kindlepw2, kobo
+```
+
+Runs `lib/cross/kobo/smoke.lua` under qemu-arm inside the LuaJIT of the
+KOReader release the module was linked against: the module loads, reaches
+Biblo over HTTPS (anonymously) and signs in the offline demo patron. It does
+not test KOReader's UI or the device's own glibc; the build's symbol-version
+check covers the latter.
