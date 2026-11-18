@@ -283,7 +283,13 @@ bool Core::borrow(const std::string& id, std::string& err) {
     ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
     std::lock_guard<std::mutex> l(apiMutex);
     auto r = ereol::Item::createLoan(id, tk);
-    if (!r.success()) { err = "Could not borrow: " + r.message(); return false; }
+    if (!r.success()) {
+        // 11251: eReolen refuses loans for this card right now ("Kan ikke oprette
+        // lånet - prøv igen senere"). The wrapper's own message is generic.
+        err = r.code() == 11251 ? "eReolen won't lend to this card right now. Try again later, or check the card on ereolen.dk."
+                                : "Could not borrow: " + r.message();
+        return false;
+    }
     return true;
 }
 
