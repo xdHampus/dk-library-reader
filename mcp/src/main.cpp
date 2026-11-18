@@ -21,6 +21,8 @@
 #include <termios.h>
 #include <unistd.h>
 
+#include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <filesystem>
 #include <functional>
@@ -104,6 +106,45 @@ json format() {
 }
 json person() { return str("Whose card: a person id from biblo_people. Default: the active person."); }
 json same(const json& a) { return a.is_object() ? a : json::object(); }
+
+std::string lower(std::string s) {
+    for (auto& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+// Case-insensitive substring match (ASCII; Danish letters match themselves).
+bool nameMatches(const std::string& name, const std::string& query) {
+    return query.empty() || lower(name).find(lower(query)) != std::string::npos;
+}
+
+// Checks tool arguments against the subset of JSON Schema the tools use:
+// required, additionalProperties: false, and type/enum/minimum/maximum per
+// property. "" when valid, else what is wrong.
+std::string validate(const json& schema, const json& args) {
+    if (!args.is_object()) return "arguments must be an object";
+    const json& props = schema.at("properties");
+    for (const auto& r : schema.value("required", json::array()))
+        if (!args.contains(r.get<std::string>())) return "missing required argument " + r.get<std::string>();
+    for (const auto& [k, v] : args.items()) {
+        if (!props.contains(k)) return "unknown argument " + k;
+        const json& p = props.at(k);
+        std::string type = p.value("type", "");
+        bool ok = type == "string" ? v.is_string()
+                : type == "boolean" ? v.is_boolean()
+                : type == "integer" ? v.is_number_integer() || v.is_number_unsigned()
+                : type == "object" ? v.is_object()
+                : true;
+        if (!ok) return k + " must be " + (type == "integer" ? "an " : "a ") + type;
+        if (p.contains("enum") && std::find(p["enum"].begin(), p["enum"].end(), v) == p["enum"].end())
+            return k + " must be one of " + p["enum"].dump();
+        if (type == "integer") {
+            long long n = v.get<long long>();
+            if (p.contains("minimum") && n < p["minimum"].get<long long>()) return k + " is too small";
+            if (p.contains("maximum") && n > p["maximum"].get<long long>()) return k + " is too large";
+        }
+    }
+    return "";
+}
 
 std::vector<Tool> tools() {
     std::vector<Tool> t;
@@ -238,13 +279,30 @@ private:
         std::cout << j.dump(-1, ' ', false, json::error_handler_t::replace) << "\n" << std::flush;
     }
 
+    // One JSON-RPC message -> its response (null for a notification). Never
+    // throws: malformed input gets a JSON-RPC error, not a crash.
     json handle(const json& m) {
         if (!m.is_object()) return error(nullptr, -32600, "Invalid request");
         bool notification = !m.contains("id");
         json id = notification ? json(nullptr) : m["id"];
-        std::string method = m.value("method", "");
-        json params = m.value("params", json::object());
-        if (method.empty()) return notification ? json() : error(id, -32600, "Invalid request");
+        try {
+            return dispatch(m, id, notification);
+        } catch (const json::exception& e) {
+            return notification ? json() : error(id, -32602, std::string("Invalid params: ") + e.what());
+        } catch (const std::exception& e) {
+            return notification ? json() : error(id, -32603, std::string("Internal error: ") + e.what());
+        }
+    }
+
+    json dispatch(const json& m, const json& id, bool notification) {
+        if (!id.is_null() && !id.is_string() && !id.is_number()) return error(nullptr, -32600, "Invalid request: bad id");
+        const json& methodJ = m.contains("method") ? m["method"] : json();
+        if (!methodJ.is_string() || methodJ.get<std::string>().empty())
+            return notification ? json() : error(id, -32600, "Invalid request: method must be a string");
+        std::string method = methodJ.get<std::string>();
+        json params = m.contains("params") ? m["params"] : json::object();
+        if (params.is_null()) params = json::object();
+        if (!params.is_object()) return notification ? json() : error(id, -32602, "Invalid params: params must be an object");
         if (notification) return json();  // notifications/initialized, cancelled, ...
         if (method == "initialize") return reply(id, initialize(params));
         if (method == "ping") return reply(id, json::object());
@@ -261,7 +319,8 @@ private:
     }
 
     json initialize(const json& params) {
-        std::string asked = params.value("protocolVersion", "");
+        std::string asked = params.contains("protocolVersion") && params["protocolVersion"].is_string()
+                                ? params["protocolVersion"].get<std::string>() : "";
         std::string version = kProtocols[0];
         for (const char* p : kProtocols) if (asked == p) version = p;
         auto session = client_.call("session", json::object());
@@ -295,10 +354,15 @@ private:
     }
 
     json callTool(const json& id, const json& params) {
-        std::string name = params.value("name", "");
-        json args = params.value("arguments", json::object());
+        if (!params.contains("name") || !params["name"].is_string())
+            return error(id, -32602, "Invalid params: name must be a string");
+        std::string name = params["name"].get<std::string>();
+        json args = params.contains("arguments") && !params["arguments"].is_null() ? params["arguments"] : json::object();
         for (const auto& t : tools_) {
             if (t.name != name) continue;
+            // Bad arguments are a tool error, so the model sees what to fix.
+            if (std::string bad = validate(t.schema, args); !bad.empty())
+                return reply(id, {{"content", {{{"type", "text"}, {"text", "Invalid arguments: " + bad}}}}, {"isError", true}});
             std::string op = t.op;
             if (name == "biblo_browse" && args.value("section", "") == "always") op = "always_loanable";
             json opArgs = t.args ? t.args(args) : args;
@@ -306,15 +370,16 @@ private:
             if (name == "biblo_libraries" && r.ok && args.contains("query")) {
                 // A simple name filter, so the model needn't read 100 libraries.
                 std::string q = args.value("query", "");
-                auto lower = [](std::string s) { for (auto& c : s) c = (char)std::tolower((unsigned char)c); return s; };
                 json keep = json::array();
                 for (const auto& a : r.data)
-                    if (lower(a.value("name", "")).find(lower(q)) != std::string::npos) keep.push_back(a);
+                    if (nameMatches(a.value("name", ""), q)) keep.push_back(a);
                 r.data = keep;
             }
             json content = json::array();
             if (r.ok) {
                 content.push_back({{"type", "text"}, {"text", r.data.dump(-1, ' ', false, json::error_handler_t::replace)}});
+                // Some people's loans or reservations could not be loaded.
+                if (r.code == "partial") content.push_back({{"type", "text"}, {"text", "Note: " + r.error}});
                 json result{{"content", content}, {"isError", false}};
                 if (r.data.is_object()) result["structuredContent"] = r.data;
                 else result["structuredContent"] = {{"items", r.data}};
@@ -353,10 +418,7 @@ int libraries(biblo::Client& c, const std::string& q) {
     if (!r.ok) { std::cerr << r.error << "\n"; return 1; }
     for (const auto& a : r.data) {
         std::string name = a.value("name", "");
-        std::string ln = name, lq = q;
-        for (auto& ch : ln) ch = (char)std::tolower((unsigned char)ch);
-        for (auto& ch : lq) ch = (char)std::tolower((unsigned char)ch);
-        if (q.empty() || ln.find(lq) != std::string::npos) std::cout << a.value("id", "") << "  " << name << "\n";
+        if (nameMatches(name, q)) std::cout << a.value("id", "") << "  " << name << "\n";
     }
     return 0;
 }
@@ -381,13 +443,8 @@ int login(biblo::Client& c, std::string library) {
         std::string q = ask("Your library (part of the name, e.g. Odense): ", false);
         auto r = c.call("agencies", json::object());
         std::vector<json> hits;
-        std::string lq = q;
-        for (auto& ch : lq) ch = (char)std::tolower((unsigned char)ch);
-        if (r.ok) for (const auto& a : r.data) {
-            std::string n = a.value("name", "");
-            for (auto& ch : n) ch = (char)std::tolower((unsigned char)ch);
-            if (n.find(lq) != std::string::npos) hits.push_back(a);
-        }
+        if (r.ok) for (const auto& a : r.data)
+            if (nameMatches(a.value("name", ""), q)) hits.push_back(a);
         if (hits.empty()) { std::cerr << "No library matches \"" << q << "\". `biblo-mcp libraries` lists them.\n"; return 1; }
         if (hits.size() > 1) {
             for (size_t i = 0; i < hits.size() && i < 20; ++i) std::cerr << "  " << i + 1 << ". " << hits[i].value("name", "") << "\n";
