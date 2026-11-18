@@ -635,7 +635,9 @@ struct Client::Impl {
     void registerOps() {
         ops["session"] = [this](const json&) {
             json out{{"signedIn", signedIn()}, {"agencyId", agencyId()}, {"mock", cfg.mock},
-                     {"canBorrow", mockAccount()},
+                     {"canBorrow", true},
+                     // Biblo has no early return; only the demo patrons can.
+                     {"canReturn", mockAccount()},
                      {"accounts", visibleAccounts().size()}};
             if (signedIn()) {
                 out["id"] = str(session, "id");
@@ -1028,11 +1030,32 @@ struct Client::Impl {
         // to a key pair the client generates, which this library does not do.
         ops["borrow"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in to borrow");
-            if (!mockAccount())
-                return Result::fail("unsupported",
-                                    "Borrowing from this app isn't available yet. Borrow in the Biblo app; "
-                                    "the loan then shows up here.");
-            return mockBorrow(a);
+            if (mockAccount()) return mockBorrow(a);
+            // Creating the loan needs no keys: the key exchange only happens
+            // when a reader opens the book. So this is the real thing.
+            // Borrowing what you already have answers 200 with the existing
+            // loan; say so instead of pretending it was borrowed again.
+            json current;
+            if (patronGet("account/loans", current).ok)
+                for (const auto& l : current)
+                    if (str(l["record"], "workId") == strArg(a, "id"))
+                        return Result::fail("already_loaned", "You already have this on loan");
+            json work, rec;
+            Result r = rawWork(strArg(a, "id"), work, rec);
+            if (!r.ok) return r;
+            HttpRequest req;
+            req.method = "POST";
+            req.path = agencyPath("account/loans");
+            req.contentType = "application/json";
+            req.body = json{{"recordId", str(rec, "recordId")}}.dump();
+            json raw;
+            r = api(req, &raw, true);
+            if (!r.ok) {
+                if (r.status == 409) return Result::fail("already_loaned", "You already have this on loan", r.status);
+                if (r.status == 422 || r.status == 403) r.code = "quota";
+                return r;
+            }
+            return Result::success(loan(raw.value("data", json::object())));
         };
 
         ops["return"] = [this](const json& a) {
@@ -1258,10 +1281,29 @@ struct Client::Impl {
         // checkout is not implemented, so only the demo patrons can.
         ops["convert_reservation"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
-            if (!mockAccount())
-                return Result::fail("unsupported",
-                                    "Borrowing from this app isn't available yet. Borrow it in the Biblo app.");
             std::string rid = strArg(a, "reservationId");
+            if (!mockAccount()) {
+                // A ready digital reservation becomes a loan through its claim.
+                std::string claim = strArg(a, "claimId");
+                if (claim.empty()) {
+                    json list;
+                    if (patronGet("account/reservations", list).ok)
+                        for (const auto& r : list)
+                            if (str(r, "id") == rid && r.contains("claim") && r["claim"].is_object()) claim = str(r["claim"], "id");
+                }
+                if (claim.empty()) return Result::fail("rejected", "It isn't your turn yet");
+                HttpRequest req;
+                req.method = "POST";
+                req.path = agencyPath("account/reservations/convert");
+                req.contentType = "application/json";
+                req.body = json{{"claimIds", {claim}}}.dump();
+                json raw;
+                Result r = api(req, &raw, true);
+                if (!r.ok) return r;
+                for (const auto& x : raw.value("data", json::array()))
+                    if (!x.value("success", false)) return Result::fail("rejected", "The library couldn't lend it right now");
+                return Result::success({{"reservationId", rid}});
+            }
             for (const auto& r : acct().value("reservations", json::array()))
                 if (str(r, "id") == rid) {
                     if (str(r, "state") != "READY_FOR_PICKUP") return Result::fail("rejected", "It isn't your turn yet");
