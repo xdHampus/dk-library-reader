@@ -149,7 +149,7 @@ koreader/tools/screenshots.sh shots/ result front-page=frontpage search-results=
 Each `name=demo` pair is one emulator run with `BIBLO_DEMO=demo`, which opens a
 screen at startup: `frontpage`, `always`, `categories`, `category:<n>`,
 `search:<query>`, `type:<text>` (the search box with suggestions),
-`pick:<text>` (and a tap on the first one), `title:<workId>`, `mytitle:<workId>` (signed in),
+`pick:<text>` (and a tap on the first one), `title:<workId>`, `title2:<workId>` (its second page), `mytitle:<workId>` (signed in),
 `loans`, `reservations`, `favorites`, `account` or `signin`.
 
 ## Known gaps

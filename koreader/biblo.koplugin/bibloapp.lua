@@ -1774,6 +1774,9 @@ function App:runDemo(spec)
         self:search(arg)
         self:show("filters", { query = arg })
     elseif what == "title" or what == "mytitle" then self:show("title", { id = arg })
+    elseif what == "title2" then  -- a title's second page
+        self:show("title", { id = arg })
+        UIManager:scheduleIn(1.5, function() self:turnPage(1) end)
     elseif what == "borrow" then
         self:show("title", { id = arg })
         UIManager:scheduleIn(1, function() local w = work(arg) if w then self:borrow(w) end end)
