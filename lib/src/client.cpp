@@ -855,8 +855,17 @@ struct Client::Impl {
             Result r = get(agencyPath("search/suggest"), {{"q", strArg(a, "query")}}, raw);
             if (!r.ok) return r;
             json out = json::array();
-            for (const auto& l : raw.value("data", json::array()))
-                out.push_back({{"title", str(l, "title")}, {"url", str(l, "url")}});
+            // "George Orwell (forfatter)" -> label "George Orwell", kind "author",
+            // and the search the app would run: query + type from the url.
+            for (const auto& l : raw.value("data", json::array())) {
+                std::string title = str(l, "title"), url = str(l, "url"), label = title;
+                auto paren = label.rfind(" (");
+                if (paren != std::string::npos && !label.empty() && label.back() == ')') label.erase(paren);
+                std::string query = detail::queryValue(url, "q"), type = detail::queryValue(url, "type");
+                std::string kind = type == "creator" ? "author" : type;
+                out.push_back({{"title", title}, {"label", label}, {"kind", kind},
+                               {"query", query.empty() ? label : query}, {"type", type}, {"url", url}});
+            }
             return Result::success(out);
         };
 

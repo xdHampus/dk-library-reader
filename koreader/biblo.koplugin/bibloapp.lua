@@ -315,8 +315,8 @@ local function drawShelves(app, c, v, shelves, top)
     -- The Kindle app's 196 x 290 covers, made smaller when that is what it
     -- takes to fit three shelves on a page.
     local room = Kit.contentBottom() - top
-    local coverH = math.min(px(290), math.floor(room / 3) - px(100))
-    local shelfH = px(60) + coverH + px(40)
+    local coverH = math.min(px(290), math.floor(room / 3) - px(100 + Kit.CAPTION))
+    local shelfH = px(60) + coverH + px(40 + Kit.CAPTION)
     local per = math.max(1, math.floor(room / shelfH))
     app:clampPage(v, math.ceil(#shelves / per))
     local y = top
@@ -330,9 +330,8 @@ local function drawShelves(app, c, v, shelves, top)
             app:show("shelf", { title = sh.title, items = sh.items })
         end)
         y = y + px(60)
-        c:coverStrip(sh.items, px(Kit.MARGIN), y, Kit.W - 2 * px(Kit.MARGIN), coverH, px(24),
-            function(b) app:openTitle(b) end)
-        y = y + coverH + px(40)
+        c:coverStrip(sh.items, px(Kit.MARGIN), y, coverH, px(24), function(b) app:openTitle(b) end)
+        y = y + coverH + px(40 + Kit.CAPTION)
     end
     app:pager(c, v)
 end
@@ -433,27 +432,69 @@ function App:filterCount()
 end
 
 --- Runs a search into the Search tab's root view.
-function App:search(query)
+--- `kind` is the search type a suggestion chose (creator, subject, title);
+--- nil searches everything.
+function App:search(query, kind)
     if not query or query == "" then return end
     if self.filters_for ~= query then self.filters = {} self.filters_for = query end
     self.stack = {}
-    self.view = { name = "search", tab = "search", page = 1, query = query }
+    self.view = { name = "search", tab = "search", page = 1, query = query, type = kind }
     self:load(self.view)
 end
 
+local SUGGEST_ROWS, SUGGEST_ROW = 6, 84
+local KINDS = { author = "Author", subject = "Subject", title = "Title" }
+
+--- The search box, with suggestions under the text as you type (the Biblo
+--- app's autocomplete): they are asked for once typing pauses, and tapping
+--- one runs that search (an author search for an author, and so on).
 function App:askSearch(prefill)
-    local dialog
+    local dialog, box
+    local items, asked_for = {}, nil
+    local width = math.floor(Kit.W * 0.9)
+    box = Kit.Painted:new{
+        width = width - 2 * px(20), height = px(SUGGEST_ROWS * SUGGEST_ROW),
+        draw = function(c, w, h)
+            local y = 0
+            for i = 1, math.min(#items, SUGGEST_ROWS) do
+                local s = items[i]
+                local kind = KINDS[s.kind] and _(KINDS[s.kind]) or ""
+                local kw = c:textWidth(kind, 24, false)
+                c:icon("search", px(10), y + px(24), px(36))
+                c:text(px(64), y + px(22), s.label or s.title or "", 30, false, 0, w - px(90) - kw, 1)
+                c:text(w - px(10) - kw, y + px(28), kind, 24, false, 0.45)
+                c:hit(0, y, w, px(SUGGEST_ROW), function()
+                    UIManager:close(dialog)
+                    self:search(s.query, s.type)
+                end)
+                y = y + px(SUGGEST_ROW)
+                c:rule(px(10), y - 1, w - px(20), 0.88)
+            end
+        end,
+    }
+    local function ask()
+        if not UIManager:isWidgetShown(dialog) then return end
+        local text = dialog:getInputText()
+        if text == asked_for then return end
+        asked_for = text
+        if #text < 2 then items = {} box:repaint() return end
+        local list, err = BibloApi:call("suggest", { query = text })
+        logger.dbg("Biblo: suggest", text, type(list) == "table" and #list or err)
+        if dialog:getInputText() ~= text then return end  -- typed on meanwhile
+        items = type(list) == "table" and list or {}
+        box:repaint()
+    end
     dialog = InputDialog:new{
         title = _("Search Biblo"),
         input = prefill or "",
         input_hint = _("Title, author or subject"),
+        width = width,
+        edited_callback = function()
+            UIManager:unschedule(ask)
+            UIManager:scheduleIn(0.5, ask)
+        end,
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = _("Suggest"), callback = function()
-                local q = dialog:getInputText()
-                UIManager:close(dialog)
-                if q ~= "" then self:show("suggest", { query = q, tab = "search" }) end
-            end },
             { text = _("Search"), is_enter_default = true, callback = function()
                 local q = dialog:getInputText()
                 UIManager:close(dialog)
@@ -461,8 +502,13 @@ function App:askSearch(prefill)
             end },
         } },
     }
+    box.show_parent = dialog
+    dialog:addWidget(box)
     UIManager:show(dialog)
     dialog:onShowKeyboard()
+    self.search_ask = ask  -- for the screenshot demo
+    self.search_dialog = dialog
+    self.search_box = box
 end
 
 V.search = {
@@ -472,7 +518,7 @@ V.search = {
             return
         end
         local page, err = BibloApi:call("search",
-            { query = v.query, offset = 0, limit = PAGE_SIZE, filters = app:activeFilters() })
+            { query = v.query, type = v.type, offset = 0, limit = PAGE_SIZE, filters = app:activeFilters() })
         if not page then v.error = err return end
         v.results, v.total = page.items or {}, page.total or 0
     end,
@@ -480,7 +526,7 @@ V.search = {
     turn = function(app, v, d)
         if d > 0 and v.results and v.page == v.pages and #v.results < (v.total or 0) then
             local page = BibloApi:call("search",
-                { query = v.query, offset = #v.results, limit = PAGE_SIZE, filters = app:activeFilters() })
+                { query = v.query, type = v.type, offset = #v.results, limit = PAGE_SIZE, filters = app:activeFilters() })
             for _i, w in ipairs(page and page.items or {}) do table.insert(v.results, w) end
             if page and #(page.items or {}) > 0 then v.page = v.page + 1 end
             app:refresh("partial")
@@ -506,7 +552,7 @@ V.search = {
         local nf = app:filterCount()
         cx = cx + c:toggleChip(cx, y, nf > 0 and T(_("Filters (%1)"), nf) or _("Filters"), nf > 0, function()
             if not v.query then return notice(_("Search first, then narrow the results."), 2) end
-            app:show("filters", { query = v.query })
+            app:show("filters", { query = v.query, type = v.type })
         end) + px(30)
         if v.results and not v.loading then
             local n = v.total == 1 and T(_("%1 result"), v.total) or T(_("%1 results"), v.total)
@@ -585,7 +631,7 @@ V.filters = {
         if app:pending(c, v) then return end
         local rows = {}
         table.insert(rows, { kind = "button", primary = true, label = _("Show results"), fn = function()
-            app:search(v.query)
+            app:search(v.query, v.type)
         end })
         for _i, f in ipairs(v.facets or {}) do
             if not FACET_SKIP[f.id] and #(f.values or {}) > 0 then
@@ -1704,6 +1750,22 @@ function App:runDemo(spec)
         self:goTab("home")
         if cat then self:show("category", { id = cat.id, title = cat.title }) end
     elseif what == "search" then self:search(arg)
+    elseif what == "type" then  -- the search box with arg typed, and its suggestions
+        self:goTab("search")
+        self:askSearch()
+        self.search_dialog:setInputText(arg)
+        UIManager:scheduleIn(0.5, self.search_ask)
+    elseif what == "pick" then  -- ...and a real tap on the first suggestion
+        self:goTab("search")
+        self:askSearch()
+        self.search_dialog:setInputText(arg)
+        UIManager:scheduleIn(0.5, self.search_ask)
+        UIManager:scheduleIn(2, function()
+            local d = self.search_box.dimen
+            local Event, Geom = require("ui/event"), require("ui/geometry")
+            UIManager:sendEvent(Event:new("Gesture",
+                { ges = "tap", pos = Geom:new{ x = d.x + px(100), y = d.y + px(40), w = 0, h = 0 } }))
+        end)
     elseif what == "searchstart" then
         BibloApi:call("search", { query = "tove ditlevsen" })
         BibloApi:call("search", { query = "orwell", filters = self:activeFilters() })

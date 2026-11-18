@@ -1,0 +1,54 @@
+{
+ "data": [
+  {
+   "title": "Harry Potter (emne)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter&type=subject"
+  },
+  {
+   "title": "Harry Potter og De Vises Sten (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20De%20Vises%20Sten&type=title"
+  },
+  {
+   "title": "Harry Potter og Hemmelighedernes Kammer (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20Hemmelighedernes%20Kammer&type=title"
+  },
+  {
+   "title": "Harry Potter og flammernes pokal (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20flammernes%20pokal&type=title"
+  },
+  {
+   "title": "Harry Potter og fangen fra Azkaban (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20fangen%20fra%20Azkaban&type=title"
+  },
+  {
+   "title": "Harry Potter og Fønixordenen (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20F%C3%B8nixordenen&type=title"
+  },
+  {
+   "title": "Harry Potter og Dødsregalierne (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20D%C3%B8dsregalierne&type=title"
+  },
+  {
+   "title": "Harry Potter og Halvblodsprinsen (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20Halvblodsprinsen&type=title"
+  },
+  {
+   "title": "Harry Potter og det forbandede barn (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Potter%20og%20det%20forbandede%20barn&type=title"
+  },
+  {
+   "title": "Harry Bosch (emne)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Harry%20Bosch&type=subject"
+  }
+ ]
+}

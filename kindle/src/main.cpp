@@ -85,6 +85,9 @@ struct App {
     std::vector<Book> results;
     int resultsTotal = 0;
     std::string query;
+    std::string queryType;                 // "" or the type a suggestion chose (creator, subject, title)
+    std::vector<Suggestion> suggestions;   // while typing; shown instead of results
+    guint suggestTimer = 0;
     Book title;
     bool titleLoaded = false;
     AccountInfo account;
@@ -351,20 +354,31 @@ static void cover(cairo_t* cr, const Book& b, double x, double y, double w, doub
 
 static void openTitle(const Book& b);
 
+// Caption lines under a shelf cover: title and author, one line each.
+static const double CAPTION = 74;
+
 // A shelf row like the Biblo app's: every cover h tall at its own width (never
-// stretched), left to right with `gap` between, as many as fit whole in maxW.
-static void coverStrip(cairo_t* cr, const std::vector<Book>& books, double x, double y, double maxW, double h,
-                       double gap) {
+// stretched), left to right with `gap` between, with the title and author
+// underneath. The row runs off the right edge of the screen, cutting the last
+// cover, so it reads as "there is more" (See all has the rest).
+static void coverStrip(cairo_t* cr, const std::vector<Book>& books, double x, double y, double h, double gap) {
     double cx = x;
     for (const Book& b : books) {
+        if (cx >= A.W) break;
         requestCover(b);
         auto it = A.covers.find(b.id);
         double w = h * 2 / 3;  // placeholder until the cover is in
         if (it != A.covers.end())
             w = std::min(h * 1.5, h * gdk_pixbuf_get_width(it->second) / gdk_pixbuf_get_height(it->second));
-        if (cx + w > x + maxW) break;
+        cairo_save(cr);
+        cairo_rectangle(cr, cx, y, A.W - cx, h + px(CAPTION + 10));
+        cairo_clip(cr);
         cover(cr, b, cx, y, w, h);
-        hit(cx, y, w, h, [b]() { openTitle(b); });
+        double tw = std::min(w, A.W - cx);
+        text(cr, cx, y + h + px(10), b.title, 24, true, 0, tw, 1);
+        text(cr, cx, y + h + px(42), b.author, 22, false, 0.4, tw, 1);
+        cairo_restore(cr);
+        hit(cx, y, tw, h + px(CAPTION), [b]() { openTitle(b); });
         cx += w + gap;
     }
 }
@@ -657,9 +671,10 @@ static void drawHome(cairo_t* cr) {
     header(cr, "Biblo", false);
     if (A.shelves.empty()) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
     double top = contentTop() + px(30);
-    double coverH = px(290);
-    double shelfH = px(60) + coverH + px(40);
-    int perPage = std::max(1, (int)((contentBottom() - top) / shelfH));
+    // Three shelves a page: the covers take what the titles and captions leave.
+    double coverH = std::min(px(290), (contentBottom() - top) / 3 - px(60 + CAPTION + 40));
+    double shelfH = px(60) + coverH + px(CAPTION + 40);
+    int perPage = std::max(1, (int)((contentBottom() - top + 1) / shelfH));
     int pages = ((int)A.shelves.size() + perPage - 1) / perPage;
     A.page = std::min(A.page, pages - 1);
     double y = top;
@@ -672,8 +687,8 @@ static void drawHome(cairo_t* cr) {
         Shelf copy = sh;
         hit(A.W - px(MARGIN) - mw - px(20), y - px(10), mw + px(40), px(60), [copy]() { openShelf(copy); });
         y += px(60);
-        coverStrip(cr, sh.items, px(MARGIN), y, A.W - 2 * px(MARGIN), coverH, px(24));
-        y += coverH + px(40);
+        coverStrip(cr, sh.items, px(MARGIN), y, coverH, px(24));
+        y += coverH + px(CAPTION + 40);
     }
     pager(cr, pages);
 }
@@ -872,8 +887,11 @@ static void loadRecent() {
     if (r.is_array()) for (const auto& q : r) if (q.is_string()) A.recent.push_back(q);
 }
 
-static void runSearch(const std::string& q) {
+static void runSearch(const std::string& q, const std::string& type = "") {
     A.query = q;
+    A.queryType = type;
+    A.suggestions.clear();
+    if (A.suggestTimer) { g_source_remove(A.suggestTimer); A.suggestTimer = 0; }
     A.results.clear();
     A.page = 0;
     A.loading = true;
@@ -883,10 +901,10 @@ static void runSearch(const std::string& q) {
     redraw();
     biblo::json filters = activeFilters();
     async<std::pair<std::vector<Book>, std::pair<int, std::string>>>(
-        [q, filters]() {
+        [q, filters, type]() {
             std::string err;
             int total = 0;
-            auto r = A.core->search(q, 0, total, err, filters);
+            auto r = A.core->search(q, 0, total, err, filters, type);
             return std::make_pair(r, std::make_pair(total, err));
         },
         [](auto r) {
@@ -898,6 +916,35 @@ static void runSearch(const std::string& q) {
             loadRecent();
             redraw();
         });
+}
+
+// Typing in the search field asks for suggestions once the typing pauses, like
+// the Biblo app's autocomplete. A late answer for older text is dropped.
+static void onSearchTyped(GtkEditable*, gpointer) {
+    if (A.suggestTimer) { g_source_remove(A.suggestTimer); A.suggestTimer = 0; }
+    std::string text = gtk_entry_get_text(GTK_ENTRY(A.searchEntry));
+    if (text == A.query || text.size() < 2) {
+        if (!A.suggestions.empty()) { A.suggestions.clear(); redraw(); }
+        return;
+    }
+    A.suggestTimer = g_timeout_add(400, +[](gpointer) -> gboolean {
+        A.suggestTimer = 0;
+        std::string text = gtk_entry_get_text(GTK_ENTRY(A.searchEntry));
+        async<std::vector<Suggestion>>([text]() { return A.core->suggest(text); },
+            [text](std::vector<Suggestion> s) {
+                if (text != gtk_entry_get_text(GTK_ENTRY(A.searchEntry)) || text == A.query) return;
+                A.suggestions = s;
+                redraw();
+            });
+        return FALSE;
+    }, nullptr);
+}
+
+static std::string kindLabel(const std::string& kind) {
+    if (kind == "author") return tr("Author");
+    if (kind == "subject") return tr("Subject");
+    if (kind == "title") return tr("Title");
+    return "";
 }
 
 // A rounded chip: filled black when on.
@@ -931,7 +978,7 @@ static void drawSearch(cairo_t* cr) {
     cx += toggleChip(cr, cx, y, A.ebooksOnly ? tr("✓ E-books only") : tr("E-books only"), A.ebooksOnly, []() {
         A.ebooksOnly = !A.ebooksOnly;
         savePrefs();
-        if (!A.query.empty()) runSearch(A.query); else redraw();
+        if (!A.query.empty()) runSearch(A.query, A.queryType); else redraw();
     }) + px(20);
     int nf = filterCount();
     cx += toggleChip(cr, cx, y, nf ? trf("Filters (%1)", {(long long)nf}) : tr("Filters"), nf > 0, []() {
@@ -948,6 +995,22 @@ static void drawSearch(cairo_t* cr) {
     }
     y += px(84);
     rule(cr, 0, y, A.W, 0.85);
+    if (!A.suggestions.empty()) {
+        // Suggestions while typing: what it is on the right, tap to search it.
+        for (size_t i = 0; i < A.suggestions.size() && y + px(96) <= contentBottom(); ++i) {
+            Suggestion s = A.suggestions[i];
+            std::string kind = kindLabel(s.kind);
+            double kw = textWidth(cr, kind, 26, false);
+            icon(cr, Icon::Search, px(MARGIN), y + px(26), px(40));
+            text(cr, px(MARGIN) + px(70), y + px(26), s.label, 34, false, 0,
+                 A.W - 2 * px(MARGIN) - px(100) - kw, 1);
+            text(cr, A.W - px(MARGIN) - kw, y + px(32), kind, 26, false, 0.45);
+            hit(0, y, A.W, px(96), [s]() { runSearch(s.query, s.type); });
+            y += px(96);
+            rule(cr, px(MARGIN), y - px(2), A.W - 2 * px(MARGIN), 0.88);
+        }
+        return;
+    }
     if (A.loading) { centerMessage(cr, tr("Searching…")); return; }
     if (A.results.empty()) {
         if (A.query.empty() && !A.recent.empty()) {
@@ -978,7 +1041,7 @@ static void drawFilters(cairo_t* cr) {
     static const std::vector<std::string> skip{"materialTypesGeneral", "materialTypesSpecific", "accessTypes", "lixRange",
                                                "fictionalCharacters", "dk5", "age", "generalAudience"};
     std::vector<Row> rows;
-    rows.push_back(buttonRow(tr("Show results"), []() { goBack(); runSearch(A.query); }, true));
+    rows.push_back(buttonRow(tr("Show results"), []() { goBack(); runSearch(A.query, A.queryType); }, true));
     for (const auto& f : A.facets) {
         std::string id = f.value("id", "");
         if (std::find(skip.begin(), skip.end(), id) != skip.end()) continue;
@@ -2122,6 +2185,11 @@ static void runStep(const std::string& st) {
         redraw();
     }
     else if (k == "search") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); runSearch(v); }
+    else if (k == "type") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); }
+    else if (k == "suggestion") {  // tap the n-th suggestion
+        size_t n = std::stoul(v);
+        if (n >= 1 && n <= A.suggestions.size()) runSearch(A.suggestions[n - 1].query, A.suggestions[n - 1].type);
+    }
     else if (k == "page") { A.page = std::stoi(v) - 1; redraw(); }
     else if (k == "shelf") {
         size_t n = std::stoul(v);
@@ -2272,6 +2340,7 @@ int main(int argc, char** argv) {
         std::string q = gtk_entry_get_text(e);
         if (!q.empty()) runSearch(q);
     }), nullptr);
+    g_signal_connect(A.searchEntry, "changed", G_CALLBACK(onSearchTyped), nullptr);
     A.cardEntry = makeEntry(false);
     A.pinEntry = makeEntry(true);
     g_signal_connect(A.pinEntry, "activate", G_CALLBACK(+[](GtkEntry*, gpointer) { doLogin(); }), nullptr);

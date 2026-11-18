@@ -56,6 +56,14 @@ struct Person {
     bool active = false;
 };
 
+// A search suggestion while typing: "George Orwell", an author.
+struct Suggestion {
+    std::string label;  // what to show
+    std::string kind;   // author, subject, title
+    std::string query;  // the search it stands for
+    std::string type;   // search type: creator, subject, title
+};
+
 struct Shelf {
     std::string title;
     std::vector<Book> items;
@@ -109,7 +117,8 @@ public:
     std::vector<Shelf> frontPage(std::string& err);
     // filters: { <facet id>: [<value key>, ...] }, e.g. { materialTypesGeneral: ["e-bøger"] }.
     std::vector<Book> search(const std::string& query, int offset, int& total, std::string& err,
-                             const biblo::json& filters = biblo::json::object());
+                             const biblo::json& filters = biblo::json::object(), const std::string& type = "");
+    std::vector<Suggestion> suggest(const std::string& prefix);
     std::optional<Book> work(const std::string& id, std::string& err);
     std::vector<Book> related(const std::string& url, std::string& err);
 

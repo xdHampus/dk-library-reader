@@ -6,7 +6,7 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 |  |  |
 |---|---|
 | ![Front page](docs/screenshots/front-page.png) | ![Categories](docs/screenshots/categories.png) |
-| The front page, with the same editorial shelves the Biblo app shows. | A curated category, shelf by shelf. |
+| The front page: the Biblo app's shelves, covers at one height and their own width. | A curated category, shelf by shelf. |
 | ![Search results](docs/screenshots/search-results.png) | ![Filters](docs/screenshots/filters.png) |
 | Search results, cover-first, e-books only by default. | Narrow a search with Biblo's own filters. |
 | ![Title](docs/screenshots/title.png) | ![Sample](docs/screenshots/sample.png) |
@@ -19,8 +19,8 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 | Your details and reminders, PIN, library, help. | Borrowing on a shared device: whose card? |
 | ![Editions](docs/screenshots/editions.png) | ![How loans work](docs/screenshots/how-loans-work.png) |
 | Every edition of a title, each with its details. | "How loans work", with your card's numbers. |
-| ![Sign in](docs/screenshots/sign-in.png) | |
-| Signed out: pick your library and sign in. | |
+| ![Sign in](docs/screenshots/sign-in.png) | ![Suggestions](docs/screenshots/search-suggestions.png) |
+| Signed out: pick your library and sign in. | Suggestions as you type: authors, subjects, titles. |
 
 The screens are the plugin's own, not KOReader's file-browser menus: a small
 UI kit (`biblokit.lua`) paints them with the Kindle app's layout, type scale,
@@ -76,7 +76,8 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
 - **Browse** the library's front page, the page of titles that are always
   available (they never count toward your loans) and the curated categories,
   the three sections of the Home tab.
-- **Search** the catalogue, with suggestions, recent searches and Biblo's
+- **Search** the catalogue, with suggestions as you type (pick an author and
+  you get that author's books, not every mention), recent searches and Biblo's
   filters (language, genre, audience, …). Results are e-books only by default;
   switch that off on the Search tab or in Filters.
 - **Read a sample**: every title with an e-book has a free sample, an ordinary
@@ -147,7 +148,8 @@ koreader/tools/screenshots.sh shots/ result front-page=frontpage search-results=
 
 Each `name=demo` pair is one emulator run with `BIBLO_DEMO=demo`, which opens a
 screen at startup: `frontpage`, `always`, `categories`, `category:<n>`,
-`search:<query>`, `title:<workId>`, `mytitle:<workId>` (signed in),
+`search:<query>`, `type:<text>` (the search box with suggestions),
+`pick:<text>` (and a tap on the first one), `title:<workId>`, `mytitle:<workId>` (signed in),
 `loans`, `reservations`, `favorites`, `account` or `signin`.
 
 ## Known gaps

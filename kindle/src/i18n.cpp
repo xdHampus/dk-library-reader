@@ -74,7 +74,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Searching…", "Søger…"}, {"RECENT SEARCHES", "SENESTE SØGNINGER"},
         {"Search the library by title, author or subject.", "Søg i biblioteket efter titel, forfatter eller emne."},
         {"Loading filters…", "Indlæser filtre…"}, {"Show results", "Vis resultater"}, {"Clear filters", "Nulstil"},
-        {"Children or adults", "For børn / voksne"}, {"Author", "Forfatter"}, {"Fiction or non-fiction", "Fiktion / nonfiktion"},
+        {"Children or adults", "For børn / voksne"}, {"Author", "Forfatter"}, {"Subject", "Emne"}, {"Title", "Titel"}, {"Fiction or non-fiction", "Fiktion / nonfiktion"},
         {"Genre", "Genre / form"}, {"Language", "Sprog"}, {"Subjects", "Emner"}, {"Year published", "Udgivelsesår"},
         {"Only titles that are always available", "Kun titler, der altid kan lånes"},
         {"Fiction", "Fiktion"}, {"Non-fiction", "Nonfiktion"}, {"For adults", "Til voksne"}, {"For children", "Til børn"},

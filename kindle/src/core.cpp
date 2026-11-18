@@ -199,14 +199,25 @@ std::vector<Shelf> Core::frontPage(std::string& err) {
 }
 
 std::vector<Book> Core::search(const std::string& query, int offset, int& total, std::string& err,
-                               const json& filters) {
+                               const json& filters, const std::string& type) {
     std::lock_guard<std::mutex> l(mutex_);
     json args{{"query", query}, {"offset", offset}, {"limit", 20}};
+    if (!type.empty()) args["type"] = type;
     if (filters.is_object() && !filters.empty()) args["filters"] = filters;
     auto r = client_->call("search", args);
     if (!r.ok) { err = errOf(r); return {}; }
     total = static_cast<int>(n(r.data, "total"));
     return toBooks(r.data.value("items", json::array()));
+}
+
+std::vector<Suggestion> Core::suggest(const std::string& prefix) {
+    std::lock_guard<std::mutex> l(mutex_);
+    std::vector<Suggestion> out;
+    auto r = client_->call("suggest", {{"query", prefix}});
+    if (!r.ok || !r.data.is_array()) return out;
+    for (const auto& s : r.data)
+        out.push_back({s.value("label", ""), s.value("kind", ""), s.value("query", ""), s.value("type", "")});
+    return out;
 }
 
 std::optional<Book> Core::work(const std::string& id, std::string& err) {

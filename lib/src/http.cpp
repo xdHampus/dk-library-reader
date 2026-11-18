@@ -85,4 +85,29 @@ std::string download(const HttpOptions& opt, const std::string& url, const std::
     return "";
 }
 
+// One decoded value from a URL's query string ("" when absent).
+std::string queryValue(const std::string& url, const std::string& key) {
+    auto q = url.find('?');
+    if (q == std::string::npos) return "";
+    std::string rest = url.substr(q + 1);
+    size_t start = 0;
+    while (start < rest.size()) {
+        auto amp = rest.find('&', start);
+        std::string kv = rest.substr(start, amp == std::string::npos ? std::string::npos : amp - start);
+        auto eq = kv.find('=');
+        if (kv.substr(0, eq) == key && eq != std::string::npos) {
+            std::string v = kv.substr(eq + 1), out;
+            for (size_t i = 0; i < v.size(); ++i) {
+                if (v[i] == '%' && i + 2 < v.size()) { out.push_back(static_cast<char>(std::stoi(v.substr(i + 1, 2), nullptr, 16))); i += 2; }
+                else out.push_back(v[i] == '+' ? ' ' : v[i]);
+            }
+            return out;
+        }
+        if (amp == std::string::npos) break;
+        start = amp + 1;
+    }
+    return "";
+}
+
+
 }  // namespace biblo::detail

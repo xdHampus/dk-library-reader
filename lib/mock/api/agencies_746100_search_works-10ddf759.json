@@ -1,0 +1,448 @@
+{
+ "data": {
+  "hitcount": 23,
+  "works": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:07813414",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "title": "Gyldendals klassikerkasse"
+     }
+    ],
+    "title": "1984",
+    "workYear": "1949"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cefD1ZAlQP68oobr5IQ-kw/960px!AULxJhfK8prkB5Mt2Orpgmu5lRlW0Nb8foqEMMLiOub5Cw",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:01572571",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Kammerat Napoleon",
+    "workYear": "1945"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/c7_9jhxTShiA6ooR2b84Dg/960px!AUKkTnrLqeqvy-Shi_uUxh6_29Fliv3hTFXhACeYNHrYoQ",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:06031765",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [],
+    "title": "1984",
+    "workYear": "1949"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CT4pWBdxQ_aqWYNYcY9dRw/960px!AUL2VoS7MuOHsuc-blXm7_Gyi_uXkUTJ9Pi9hMinPI5Fmw",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:04643313",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Bech",
+    "series": [],
+    "shelfmark": "97.4",
+    "title": "Hyldest til Catalonien"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JYultkdKT5-PAlnPVlQ-0A/960px!AULeCLOpF_0TLGe3wCsN9u3LsjQ-Knfp3q-bQxhIAKPyvQ",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62679662",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Viatone",
+    "series": [],
+    "shelfmark": "30.1626",
+    "title": "Vejen til Wigan Pier"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7VynhogpR-GiSM506zs_Bg/960px!AULZ7XtKsYgmwvuSO0LZ-TeK1SrFsY5a09N6lliyduxSGA",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:38494457",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Bech",
+    "series": [],
+    "title": "Dyregården",
+    "workYear": "1945"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/OUtqZ5JfQt2FoyF7XDvpWA/960px!AUKzvQxpAeoPUAEzmZT627d73WmJwFnnh5jOyZm2O4szmQ",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:62916079",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Animal farm",
+    "workYear": "1945"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yzIrgMUJSgi509R31O_8wg/960px!AUKhYCd5Uu-EbLrEat7XmL80PsOvM-aEmI6wRzr-qn13GA",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:05144159",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "En mundfuld frisk luft",
+    "workYear": "1939"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KG2fcfinRXaIrmDjMqCpbw/960px!AUIgT9tyOG7sFioKIhQAhdHPCwWsMZVTYPT3aItMVNQLQg",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:05009529",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Viatone",
+    "series": [],
+    "shelfmark": "99.4 Orwell, George",
+    "title": "Paris og London på vrangen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4uxFGTPsS5GmpL5CBSqb5Q/960px!AUKCDwJACdUQFj2rZ3rRdPEnBQUSW9wNl5L0Zvbh9AxXfA",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:04559517",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Viatone",
+    "series": [],
+    "shelfmark": "04.3",
+    "title": "Elefanten og andre essays"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Sf6J8s7iRVuastFqwf1DnA/960px!AUIBILxS8I8nGSivys-fuV0j7fihsqw7E7Vmheu8UYBkGg",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:01367536",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Burma dage",
+    "workYear": "1935"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RxE5o7-0S9mwgZ5jLClDmQ/960px!AULmUEUS5EUOpbLlHFK_1FrzMk86bMF3XnbUnr-WVWO4Xg",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:136678272",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "title": "Letlæste klassikere"
+     }
+    ],
+    "title": "1984"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_I0IVOvIRk2kAkjPyyGGFw/960px!AULBluPcQpyvX6XanAdhPFslWOkMwVr3Fm-wp7-R7qK6jg",
+    "creators": [
+     "George Orwel",
+     "Jonathan Keeble"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:150061-netlydbog:ODN0008857459",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SNR Audio",
+    "series": [],
+    "title": "The George Orwell Complete Collection"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/difUA3ABQJObCLxSDChXgg/960px!AUKGIJVsDNLf2xbX2p5aM-PWUxrlWvns0H6I0OPXdzhf8w",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139180445",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "BF",
+    "series": [],
+    "shelfmark": "80.1",
+    "title": "Litteraturkritiske essays",
+    "workYear": "1968"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/EeTJdBErQ0KV-cUz-JrjKg/960px!AUKT47x3HFoqbTAwsYamCHULVXXUkdFth5tvqhuD28w6IA",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139180429",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "BF",
+    "series": [],
+    "shelfmark": "04.3",
+    "title": "Politiske essays",
+    "workYear": "1968"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lUXcrVLMQyK6s1uEuKx_QA/960px!AUKXE7qw3T7ZxfvJaTJmS8_Nza4xwGf7iYWcVivNCZ4hOw",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:04930703",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Bech - Viatone",
+    "series": [],
+    "shelfmark": "04.3",
+    "title": "Det engelske Folk",
+    "workYear": "1947"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2eaGRP9fTz6XsfCymXAU1w/960px!AUJb1B3TubVQBac961AKbJSQPUbLi_EiC-MZdxNdsz3oNg",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139265165",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "title": "Letlæste klassikere"
+     }
+    ],
+    "title": "Dyregården",
+    "workYear": "1947"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/pb9ozNlFSQGuwsA_JUje3A/960px!AUISaoKp3jObGbfpXKUmlhVrmpikSZygn-9NzqoX_Zw-7A",
+    "creators": [
+     "Sandra Newman"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:138020231",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Turbine",
+    "series": [],
+    "title": "Julia"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/71djWqUYS0C0J-7Ue-fJaQ/960px!AUKsoJ7ptrYEkF9ii-zenp5Z2LqYOwrRdO1I7PN2QQxO1g",
+    "creators": [
+     "George Orwel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:150061-ebog:ODN0005825574",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Biblioteka",
+    "series": [],
+    "title": "The Complete Novels of George Orwell"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CNbTUtW1RZuFHWYiGPNWoA/960px!AUKla10djaScpn4hCcCy5r_1WVdQeydBE-j4f0VQyvzzWQ",
+    "creators": [
+     "George Orwell"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:800010-katalog:99122706379905763",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Sprotin",
+    "series": [],
+    "title": "Javnlíkar"
+   }
+  ]
+ }
+}

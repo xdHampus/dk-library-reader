@@ -1,0 +1,54 @@
+{
+ "data": [
+  {
+   "title": "George Orwell (forfatter)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=George%20Orwell&type=creator"
+  },
+  {
+   "title": "Julia (George Orwell) (emne)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Julia%20(George%20Orwell)&type=subject"
+  },
+  {
+   "title": "Orwells roser (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Orwells%20roser&type=title"
+  },
+  {
+   "title": "Orwells håb og frygt (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Orwells%20h%C3%A5b%20og%20frygt&type=title"
+  },
+  {
+   "title": "George Orwell (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=George%20Orwell&type=title"
+  },
+  {
+   "title": "The George Orwell Complete Collection (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=The%20George%20Orwell%20Complete%20Collection&type=title"
+  },
+  {
+   "title": "Churchill and Orwell (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Churchill%20and%20Orwell&type=title"
+  },
+  {
+   "title": "The Complete Novels of George Orwell (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=The%20Complete%20Novels%20of%20George%20Orwell&type=title"
+  },
+  {
+   "title": "Del 1: Imperiets stemmer - Kipling, Conrad og Orwell (titel)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=Del%201%3A%20Imperiets%20stemmer%20-%20Kipling%2C%20Conrad%20og%20Orwell&type=title"
+  },
+  {
+   "title": "ørken (emne)",
+   "type": "SEARCH_SUGGESTION",
+   "url": "/v1/agencies/746100/search/works?q=%C3%B8rken&type=subject"
+  }
+ ]
+}

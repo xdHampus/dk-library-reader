@@ -244,30 +244,47 @@ function Canvas:cover(book, x, y, w, h)
     self.bb:paintBorder(self.ox + dx, self.oy + dy, tw, th, 1, color(0.75))
 end
 
+--- Height of the title and author lines under a shelf cover.
+Kit.CAPTION = 74
+
 --- A shelf row like the Biblo app's: every cover h tall at its own width
---- (never stretched), left to right with `gap` between them, as many as fit
---- whole in maxW. onTap(book) for each. Returns the number drawn.
-function Canvas:coverStrip(books, x, y, maxW, h, gap, onTap)
-    local cx, n = x, 0
+--- (never stretched), left to right with `gap` between, title and author
+--- underneath. The row runs off the right edge of the screen, cutting the
+--- last cover, so it reads as "there is more". onTap(book) for each.
+function Canvas:coverStrip(books, x, y, h, gap, onTap)
+    local cx = x
     for _i, book in ipairs(books) do
+        if cx >= Kit.W then break end
         local url = book.cover
         -- Wide enough for a square audiobook cover, a little more for odd ones.
         local thumb = url and coverReady(url, math.floor(h * 1.5), h)
         local w = thumb and thumb:getWidth() or math.floor(h * 2 / 3)
-        if cx + w > x + maxW then break end
+        local vw = math.min(w, Kit.W - cx)  -- what is on screen of it
         if thumb then
             local th = thumb:getHeight()
-            self.bb:blitFrom(thumb, self.ox + cx, self.oy + y + (h - th), 0, 0, w, th)
-            self.bb:paintBorder(self.ox + cx, self.oy + y + (h - th), w, th, 1, color(0.75))
+            local ty = y + (h - th)
+            self.bb:blitFrom(thumb, self.ox + cx, self.oy + ty, 0, 0, vw, th)
+            if vw == w then
+                self.bb:paintBorder(self.ox + cx, self.oy + ty, w, th, 1, color(0.75))
+            else  -- cut by the screen edge: no border on that side
+                self:rect(cx, ty, vw, 1, 0.75)
+                self:rect(cx, ty + th - 1, vw, 1, 0.75)
+                self:rect(cx, ty, 1, th, 0.75)
+            end
         else
-            self:rect(cx, y, w, h, 0.93)
-            self:text(cx + px(12), y + px(12), book.title or "", 24, true, 0.3, w - px(24), 4)
+            self:rect(cx, y, vw, h, 0.93)
+            if vw > px(60) then
+                self:text(cx + px(12), y + px(12), book.title or "", 24, true, 0.3, vw - px(24), 4)
+            end
             if url then want(url, self.screen) end
         end
-        if onTap then self:hit(cx, y, w, h, function() onTap(book) end) end
-        cx, n = cx + w + gap, n + 1
+        if vw > px(40) then
+            self:text(cx, y + h + px(10), book.title or "", 24, true, 0, vw, 1)
+            self:text(cx, y + h + px(42), book.creator or "", 22, false, 0.4, vw, 1)
+        end
+        if onTap then self:hit(cx, y, vw, h + px(Kit.CAPTION), function() onTap(book) end) end
+        cx = cx + w + gap
     end
-    return n
 end
 
 function Kit.forgetWantedCovers() wanted = {} end
@@ -559,5 +576,52 @@ function BibloScreen:onPrevPage() self.app:turnPage(-1) return true end
 function BibloScreen:onBack() self.app:back() return true end
 
 Kit.Screen = BibloScreen
+
+------------------------------------------------------------------- painted
+
+--- A fixed-size painted area for use inside KOReader widgets (the search
+--- dialog's suggestions). `draw(c, w, h)` paints it with the kit; hits are
+--- relative to its corner.
+local Painted = InputContainer:extend{
+    width = 0, height = 0,
+    draw = nil,
+}
+
+function Painted:init()
+    self.dimen = Geom:new{ x = 0, y = 0, w = self.width, h = self.height }
+    self.hits = {}
+    if Device:isTouchDevice() then
+        self.ges_events = { Tap = { GestureRange:new{ ges = "tap", range = function() return self.dimen end } } }
+    end
+end
+
+function Painted:getSize() return Geom:new{ w = self.width, h = self.height } end
+
+function Painted:paintTo(bb, x, y)
+    self.dimen.x, self.dimen.y = x, y
+    bb:paintRect(x, y, self.width, self.height, Blitbuffer.COLOR_WHITE)
+    self.hits = {}
+    local c = Kit.canvas(bb, x, y, self)
+    local ok, err = pcall(self.draw, c, self.width, self.height)
+    if not ok then logger.err("Biblo: drawing failed:", err) end
+end
+
+function Painted:onTap(_, ges)
+    local px_, py_ = ges.pos.x - self.dimen.x, ges.pos.y - self.dimen.y
+    for i = #self.hits, 1, -1 do
+        local h = self.hits[i]
+        if px_ >= h.x and px_ < h.x + h.w and py_ >= h.y and py_ < h.y + h.h then
+            h.fn()
+            return true
+        end
+    end
+end
+
+--- Repaints just this area.
+function Painted:repaint()
+    UIManager:setDirty(self.show_parent or "all", function() return "ui", self.dimen end)
+end
+
+Kit.Painted = Painted
 
 return Kit

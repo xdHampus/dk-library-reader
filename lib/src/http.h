@@ -34,6 +34,7 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
 std::string download(const HttpOptions& opt, const std::string& url, const std::string& path);
 
 std::string urlEncode(const std::string& s);
+std::string queryValue(const std::string& url, const std::string& key);
 std::string formEncode(const std::vector<std::pair<std::string, std::string>>& fields);
 
 }  // namespace biblo::detail
