@@ -128,6 +128,7 @@ function App:close()
     if App.instance == self then App.instance = nil end
     UIManager:close(self.screen)
     BibloCovers:releaseThumbnails()
+    BibloCovers:pruneCache()
     if self.on_close then self.on_close() end
 end
 
@@ -177,6 +178,7 @@ end
 function App:goTab(id)
     self.panel = nil
     self.stack = {}
+    self.account_info = nil  -- the active person may have changed
     self.view = { name = ROOT[id], tab = id, page = 1, section = id == "home" and (self.home_section or "discover") or nil,
                   reservations = id == "loans" and self.loans_reservations or nil }
     self:load(self.view)
@@ -185,6 +187,18 @@ end
 --- After a borrow, return, renew...: everything below may show old data.
 function App:markStale()
     for _i, v in ipairs(self.stack) do v.stale = true end
+    self.account_info = nil
+end
+
+--- A person's account (quotas and so on); nil `id` is the active person.
+-- Kept until something changes, so asking whose card costs one call each.
+function App:accountInfo(id)
+    self.account_info = self.account_info or {}
+    local key = id or ""
+    if not self.account_info[key] then
+        self.account_info[key] = BibloApi:call("account", { account = id })
+    end
+    return self.account_info[key]
 end
 
 function App:reload() self:load(self.view) end
@@ -556,10 +570,14 @@ V.search = {
     -- Turning past the last loaded page fetches the next 20.
     turn = function(app, v, d)
         if d > 0 and v.results and v.page == v.pages and #v.results < (v.total or 0) then
-            local page = BibloApi:call("search",
+            local page, err = BibloApi:call("search",
                 { query = v.query, type = v.type, offset = #v.results, limit = PAGE_SIZE, filters = app:activeFilters() })
-            for _i, w in ipairs(page and page.items or {}) do table.insert(v.results, w) end
-            if page and #(page.items or {}) > 0 then v.page = v.page + 1 end
+            if not page then
+                notice(err)
+                return true
+            end
+            for _i, w in ipairs(page.items or {}) do table.insert(v.results, w) end
+            if #(page.items or {}) > 0 then v.page = v.page + 1 end
             app:refresh("partial")
             return true
         end
@@ -698,7 +716,7 @@ local function filterSections(app, facets)
                     if key ~= "NOT_SPECIFIED" and not seen[dup] and #chips < MAX_CHIPS then
                         seen[dup] = true
                         if FACET_TERMS[key] then term = _(FACET_TERMS[key])
-                        elseif id == "age" and _("Age") ~= "Alder" then
+                        elseif id == "age" and I18n.language() ~= "da" then
                             term = term:gsub("^for (%d+) år$", "Age %1")
                         elseif id == "creators" then term = titleCase(term)
                         else term = sentenceCase(term) end
@@ -835,7 +853,7 @@ function App:chooseAccount(title, callback)
     if #accounts <= 1 then return callback(nil) end
     local options = {}
     for _i, acc in ipairs(accounts) do
-        local info = BibloApi:call("account", { account = acc.id })
+        local info = self:accountInfo(acc.id)
         local sub
         for _j, q in ipairs(info and info.quotas or {}) do
             if q.kind == "ebook" then sub = T(_("%1 of %2 loans used"), q.used, q.max) end
@@ -847,7 +865,7 @@ function App:chooseAccount(title, callback)
 end
 
 function App:showLoanRules(account_id)
-    local info = BibloApi:signedIn() and BibloApi:call("account", { account = account_id }) or nil
+    local info = BibloApi:signedIn() and self:accountInfo(account_id) or nil
     local ebooks, audio, days, blue_max = 4, 4, 30, 30
     for _i, q in ipairs(info and info.quotas or {}) do
         if q.kind == "ebook" and q.max then ebooks = q.max end
@@ -880,7 +898,7 @@ function App:borrowAs(work, account)
     if work.blue then
         quota_line = _("This title is always available and does not count toward your loans.")
     else
-        local info = BibloApi:call("account", { account = account })
+        local info = self:accountInfo(account)
         for _i, q in ipairs(info and info.quotas or {}) do
             if q.kind == "ebook" and q.max and q.max > 0 then
                 if q.used >= q.max then
@@ -927,10 +945,12 @@ function App:cancelReservation(title, r)
         title = _("Cancel reservation"),
         body = T(_("Cancel your reservation of “%1”? It goes to the next in the queue."), title),
         buttons = { { label = _("Cancel reservation"), fn = function()
-            local ok, e = BibloApi:call("cancel_reservation",
-                { reservationId = r.reservationId, account = r.account and r.account.id or nil })
-            if not ok then return notice(e) end
-            self:changed()
+            NetworkMgr:runWhenOnline(function()
+                local ok, e = BibloApi:call("cancel_reservation",
+                    { reservationId = r.reservationId, account = r.account and r.account.id or nil })
+                if not ok then return notice(e) end
+                self:changed()
+            end)
         end }, { label = _("Keep it") } },
     }
 end
@@ -956,9 +976,12 @@ function App:returnLoan(title, loan)
         title = T(_("Return “%1” now?"), title),
         body = _("It frees up the loan straight away."),
         buttons = { { label = _("Return"), fn = function()
-            local ok, err = BibloApi:call("return", { loanId = loan.loanId, account = loan.account and loan.account.id or nil })
-            if not ok then return notice(err) end
-            self:changed(T(_("Returned “%1”."), title))
+            NetworkMgr:runWhenOnline(function()
+                local ok, err = BibloApi:call("return",
+                    { loanId = loan.loanId, account = loan.account and loan.account.id or nil })
+                if not ok then return notice(err) end
+                self:changed(T(_("Returned “%1”."), title))
+            end)
         end }, { label = _("Cancel") } },
     }
 end
@@ -982,17 +1005,19 @@ end
 
 function App:toggleFavorite(work)
     if not BibloApi:signedIn() then return self:needSignIn() end
-    local ok, e = BibloApi:call("favorite", { id = work.id, on = not work.favorite })
-    if not ok then return notice(e) end
-    self:changed(not work.favorite and _("Added to your want-to-read list.") or nil)
+    NetworkMgr:runWhenOnline(function()
+        local ok, e = BibloApi:call("favorite", { id = work.id, on = not work.favorite })
+        if not ok then return notice(e) end
+        self:changed(not work.favorite and _("Added to your want-to-read list.") or nil)
+    end)
 end
 
 --- The free sample is a plain EPUB: download it and open it in the reader.
 function App:readSample(work)
-    local wait = InfoMessage:new{ text = _("Downloading the sample…") }
-    UIManager:show(wait)
-    UIManager:forceRePaint()
     NetworkMgr:runWhenOnline(function()
+        local wait = InfoMessage:new{ text = _("Downloading the sample…") }
+        UIManager:show(wait)
+        UIManager:forceRePaint()
         local sample, err = BibloApi:call("sample", { id = work.id })
         UIManager:close(wait)
         if not sample then return notice(T(_("Could not get a sample of “%1”:\n%2"), work.title, err)) end
@@ -1484,15 +1509,13 @@ V.loans = {
 
 ---------------------------------------------------------------------- account
 
-function App:libraryName()
-    local agency = BibloApi:call("agency")
-    return agency and agency.name or BibloApi:agency()
-end
-
 function App:signInDialog(adding)
+    -- Only a name already known: looking it up here would hold up the dialog,
+    -- or fail offline.
+    local library = BibloApi:agencyName(true)
     local dialog
     dialog = MultiInputDialog:new{
-        title = T(_("Sign in to %1"), self:libraryName()),
+        title = library and T(_("Sign in to %1"), library) or _("Sign in"),
         fields = {
             { text = "", hint = _("Card number or CPR") },
             { text = "", hint = _("PIN"), text_type = "password" },
@@ -1547,11 +1570,12 @@ V.account = {
         v.signedIn = BibloApi:signedIn()
         v.mock = BibloApi:mockMode() ~= ""
         if not v.signedIn then
-            v.library = app:libraryName()
+            v.library = BibloApi:agencyName() or BibloApi:agency()
             return
         end
         local a, err = BibloApi:call("account")
         if not a then v.error = err return end
+        BibloApi:rememberAgencyName(a.agencyId, a.agencyName)
         v.account = a
         v.people = BibloApi:accounts()
     end,
@@ -1680,9 +1704,8 @@ V.favorites = {
     end,
 }
 
-local function shortDate(t)
-    local d = BibloApi.daysLeft(t)
-    if d == 0 and t <= os.time() then return _("Today") end
+local function shortDate(t, now)
+    if BibloApi.daysLeft(t, now) == 0 then return _("Today") end
     return date(t)
 end
 
@@ -1738,10 +1761,12 @@ V.message = {
                 title = _("Delete this message?"),
                 body = _("It's removed from your messages on every device."),
                 buttons = { { label = _("Delete"), fn = function()
-                    local ok, e = BibloApi:call("delete_messages", { ids = { m.id } })
-                    if not ok then return notice(e) end
-                    app:markStale()
-                    app:back()
+                    NetworkMgr:runWhenOnline(function()
+                        local ok, e = BibloApi:call("delete_messages", { ids = { m.id } })
+                        if not ok then return notice(e) end
+                        app:markStale()
+                        app:back()
+                    end)
                 end }, { label = _("Cancel") } },
             }
         end)
@@ -1793,11 +1818,13 @@ function App:chooseLanguage()
 end
 
 function App:saveContact(args)
-    local updated, e = BibloApi:call("update_contact", args)
-    if not updated then return notice(e) end
-    notice(_("Your changes are saved."), 1)
-    self:markStale()
-    self:reload()
+    NetworkMgr:runWhenOnline(function()
+        local updated, e = BibloApi:call("update_contact", args)
+        if not updated then return notice(e) end
+        notice(_("Your changes are saved."), 1)
+        self:markStale()
+        self:reload()
+    end)
 end
 
 function App:askContact(kind, current)
@@ -1860,9 +1887,11 @@ function App:changePin(account)
                 end
                 if new ~= again then return notice(_("The new PINs don't match.")) end
                 UIManager:close(dialog)
-                local ok, e = BibloApi:call("change_pin", { old = old, new = new })
-                if not ok then return notice(e) end
-                notice(_("Your PIN is saved."), 2)
+                NetworkMgr:runWhenOnline(function()
+                    local ok, e = BibloApi:call("change_pin", { old = old, new = new })
+                    if not ok then return notice(e) end
+                    notice(_("Your PIN is saved."), 2)
+                end)
             end },
         } },
     }
@@ -1938,92 +1967,5 @@ V.help = {
         block(_("Service status"), h.status)
     end,
 }
-
----------------------------------------------------------------------- demo
-
---- Open one screen straight away. Used by BIBLO_DEMO for screenshots:
---   frontpage | always | categories | category:<n> | search:<query> |
---   title:<workId> | mytitle:<workId> | borrow:<workId> | loans |
---   reservations | favorites | account | signin | messages | message |
---   settings | fees | rules | sample:<workId> | editions:<workId> |
---   searchstart | filters:<query> | libraries | people | signedout |
---   shared:<any>
-function App:runDemo(spec)
-    local what, arg = spec:match("^([^:]+):?(.*)$")
-    if what == "shared" then
-        local first = BibloApi:call("login", { card = "0101231234", pin = "1234" })
-        BibloApi:call("login", { card = "1503085678", pin = "1234" })
-        if first then BibloApi:call("switch_account", { id = first.id }) end
-        return self:runDemo(arg)
-    end
-    local account_screens = { borrow = true, loans = true, reservations = true, favorites = true, account = true,
-        mytitle = true, messages = true, message = true, settings = true, fees = true, rules = true, people = true }
-    if account_screens[what] and not BibloApi:signedIn() then
-        BibloApi:call("login", { card = "0101231234", pin = "1234" })
-    end
-    local function work(id) return BibloApi:call("work", { id = id }) end
-    if what == "frontpage" then self:goTab("home")
-    elseif what == "always" then self.home_section = "always" self:goTab("home")
-    elseif what == "categories" then self.home_section = "categories" self:goTab("home")
-    elseif what == "category" then
-        local cats = BibloApi:call("categories") or {}
-        local cat = cats[tonumber(arg) or 1]
-        self.home_section = "categories"
-        self:goTab("home")
-        if cat then self:show("category", { id = cat.id, title = cat.title }) end
-    elseif what == "search" then self:search(arg)
-    elseif what == "type" then  -- the search box with arg typed, and its suggestions
-        self:goTab("search")
-        self:askSearch()
-        self.search_dialog:setInputText(arg)
-        UIManager:scheduleIn(0.5, self.search_ask)
-    elseif what == "pick" then  -- ...and a real tap on the first suggestion
-        self:goTab("search")
-        self:askSearch()
-        self.search_dialog:setInputText(arg)
-        UIManager:scheduleIn(0.5, self.search_ask)
-        UIManager:scheduleIn(2, function()
-            local d = self.search_box.dimen
-            local Event, Geom = require("ui/event"), require("ui/geometry")
-            UIManager:sendEvent(Event:new("Gesture",
-                { ges = "tap", pos = Geom:new{ x = d.x + px(100), y = d.y + px(40), w = 0, h = 0 } }))
-        end)
-    elseif what == "searchstart" then
-        BibloApi:call("search", { query = "tove ditlevsen" })
-        BibloApi:call("search", { query = "orwell", filters = self:activeFilters() })
-        self:goTab("search")
-    elseif what == "filters" then
-        self:search(arg)
-        self:show("filters", { query = arg })
-    elseif what == "title" or what == "mytitle" then self:show("title", { id = arg })
-    elseif what == "title2" then  -- a title's second page
-        self:show("title", { id = arg })
-        UIManager:scheduleIn(1.5, function() self:turnPage(1) end)
-    elseif what == "borrow" then
-        self:show("title", { id = arg })
-        UIManager:scheduleIn(1, function() local w = work(arg) if w then self:borrow(w) end end)
-    elseif what == "editions" then
-        local w = work(arg)
-        if w then self:show("editions", { work = w }) end
-    elseif what == "sample" then
-        local w = work(arg)
-        if w then self:readSample(w) end
-    elseif what == "loans" then self.loans_reservations = false self:goTab("loans")
-    elseif what == "reservations" then self.loans_reservations = true self:goTab("loans")
-    elseif what == "favorites" then self:goTab("account") self:show("favorites")
-    elseif what == "messages" then self:goTab("account") self:show("messages")
-    elseif what == "message" then
-        self:goTab("account")
-        local list = BibloApi:call("messages") or {}
-        if list[1] then self:show("message", { message = list[1] }) end
-    elseif what == "fees" then self:goTab("account") self:show("fees")
-    elseif what == "settings" then self:goTab("account") self:show("settings")
-    elseif what == "rules" then self.loans_reservations = false self:goTab("loans") self:showLoanRules()
-    elseif what == "libraries" then self:goTab("account") self:show("libraries")
-    elseif what == "people" then self:goTab("account") self:choosePerson()
-    elseif what == "account" or what == "signedout" then self:goTab("account")
-    elseif what == "signin" then self:goTab("account") self:signInDialog()
-    end
-end
 
 return App

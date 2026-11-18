@@ -21,6 +21,7 @@ local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local ImageWidget = require("ui/widget/imagewidget")
 local InputContainer = require("ui/widget/container/inputcontainer")
+local NetworkMgr = require("ui/network/manager")
 local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
@@ -200,6 +201,10 @@ end
 ---------------------------------------------------------------------- covers
 
 local wanted, loading = {}, false
+-- After a failed connection, no fetches until then (os.time()): offline, every
+-- repaint would otherwise queue the same covers and wait out their timeouts.
+local retry_after = 0
+local RETRY_DELAY = 60
 
 --- The decoded cover if it is on disk already; nil means "draw a
 --- placeholder and fetch it".
@@ -211,17 +216,25 @@ local function coverReady(url, w, h)
 end
 
 -- Covers arrive one at a time, each followed by a repaint, so a page shows
--- up at once and fills in. Sequential on purpose: a single Lua thread.
+-- up at once and fills in. Sequential on purpose: a single Lua thread, and a
+-- fetch blocks it, so each one has a short timeout.
 local function loadNext(screen)
     local url = table.remove(wanted, 1)
     if not url then loading = false return end
-    local ok, err = pcall(function() BibloCovers:bytes(url) end)
-    if not ok then logger.dbg("Biblo: cover", url, err) end
+    local ok, data, err, failed = pcall(BibloCovers.bytes, BibloCovers, url, true)
+    if not ok then logger.dbg("Biblo: cover", url, data) end
+    if ok and not data and failed then
+        logger.dbg("Biblo: covers paused:", err)
+        retry_after = os.time() + RETRY_DELAY
+        wanted, loading = {}, false
+        return
+    end
     if screen.shown then UIManager:setDirty(screen, "ui") end
     UIManager:scheduleIn(0.05, function() loadNext(screen) end)
 end
 
 local function want(url, screen)
+    if os.time() < retry_after or not NetworkMgr:isConnected() then return end
     for _i, u in ipairs(wanted) do if u == url then return end end
     table.insert(wanted, url)
     if not loading then

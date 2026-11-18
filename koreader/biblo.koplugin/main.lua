@@ -1,6 +1,7 @@
 local Dispatcher = require("dispatcher")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local logger = require("logger")
 local _ = require("bibloi18n")
 
 local Biblo = WidgetContainer:extend{
@@ -17,14 +18,19 @@ end
 function Biblo:init()
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
-    -- BIBLO_DEMO opens a screen at startup, for screenshots; see App:runDemo.
+    -- BIBLO_DEMO opens a screen at startup, for screenshots; see biblodemo.lua.
+    -- Only offline: the demo signs in with made-up card numbers.
     local demo = os.getenv("BIBLO_DEMO")
     if demo and demo ~= "" and not Biblo.demo_started and not self.ui.view then
         Biblo.demo_started = true
+        if require("bibloapi"):mockMode() ~= "all" then
+            logger.warn("Biblo: BIBLO_DEMO needs BIBLO_MOCK=all; ignored")
+            return
+        end
         UIManager:scheduleIn(1, function()
             local app = self:showCatalog()
             if demo ~= "frontpage" then
-                UIManager:scheduleIn(1, function() app:runDemo(demo) end)
+                UIManager:scheduleIn(1, function() require("biblodemo").run(app, demo) end)
             end
         end)
     end
@@ -33,6 +39,7 @@ end
 --- Opens Biblo over the file manager; closing it refreshes the file list.
 function Biblo:showCatalog()
     local App = require("bibloapp")
+    if App.instance then return App.instance end  -- already open
     local ui = self.ui
     local app = App.new(function()
         local FileManager = require("apps/filemanager/filemanager")

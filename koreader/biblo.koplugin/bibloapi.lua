@@ -147,6 +147,21 @@ function BibloApi:agency()
     return G_reader_settings:readSetting(SETTING_AGENCY) or DEFAULT_AGENCY
 end
 
+local agency_names = {}  -- agency id -> name, for this session
+
+--- The chosen library's name, or nil. `cached_only` never asks the network.
+function BibloApi:agencyName(cached_only)
+    local id = self:agency()
+    if agency_names[id] or cached_only then return agency_names[id] end
+    local agency = self:call("agency")
+    if agency and agency.name then agency_names[id] = agency.name end
+    return agency_names[id]
+end
+
+function BibloApi:rememberAgencyName(id, name)
+    if id and name and name ~= "" then agency_names[id] = name end
+end
+
 function BibloApi:setAgency(id)
     local ok, err = self:call("set_agency", { agency = id })
     if not ok then return nil, err end
@@ -166,8 +181,8 @@ function BibloApi.formatKroner(amount)
 end
 
 --- Biblo's loan urgency: "Expires today", "Expires in 3 days", "Expires 7 Dec".
-function BibloApi.urgency(due)
-    local days = BibloApi.daysLeft(due)
+function BibloApi.urgency(due, now)
+    local days = BibloApi.daysLeft(due, now)
     if not days then return "" end
     if days < 0 then return _("Expired") end
     if days == 0 then return _("Expires today") end
@@ -182,10 +197,16 @@ function BibloApi.formatDate(timestamp, with_year)
     return require("bibloi18n").date(timestamp, with_year)
 end
 
---- Whole days from now until `timestamp`.
-function BibloApi.daysLeft(timestamp)
+--- Calendar days from `now` (default: the current time) to `timestamp`, in
+-- local time: 0 is today, 1 tomorrow, -1 yesterday.
+function BibloApi.daysLeft(timestamp, now)
     if not timestamp or timestamp <= 0 then return nil end
-    return math.floor((timestamp - os.time()) / 86400 + 0.5)
+    -- Noon of each day, so a 23- or 25-hour DST day still rounds to one.
+    local function noon(t)
+        local d = os.date("*t", t)
+        return os.time{ year = d.year, month = d.month, day = d.day, hour = 12 }
+    end
+    return math.floor((noon(timestamp) - noon(now or os.time())) / 86400 + 0.5)
 end
 
 return BibloApi
