@@ -769,7 +769,7 @@ V.filters = {
                     c:fillRound(sx + sw - sh + px(8), sy + px(8), sh - px(16), sh - px(16), math.floor((sh - px(16)) / 2), 1)
                 else
                     c:strokeRound(sx, sy, sw, sh, math.floor(sh / 2), px(2), 0)
-                    c:fillRound(sx + px(8), sy + px(8), sh - px(16), sh - px(16), math.floor((sh - px(16)) / 2), 0)
+                    c:fillRound(sx + px(8), sy + px(8), sh - px(16), sh - px(16), math.floor((sh - px(16)) / 2), 0.6)
                 end
                 local key = sec.key
                 c:hit(0, y, Kit.W, px(120), function()
@@ -803,7 +803,7 @@ V.filters = {
         c:button(x, barY, half, px(100), _("Clear"), false, function()
             app.filters = {}
             app:refresh()
-        end, true)
+        end, app:filterCount() > 0)
         c:button(x + half + px(20), barY, half, px(100), _("Show results"), true, function()
             app:search(v.query, v.type)
         end)
@@ -1026,7 +1026,7 @@ local function statusLine(w, shared)
     if w.loan then
         local owner = shared and BibloApi.ownerName(w.loan)
         return owner and T(_("On loan to %1"), owner) or _("On loan"),
-            T(_("Expires %1"), date(w.loan.dueDate)), _("Read it in the Biblo app for now.")
+            BibloApi.urgency(w.loan.dueDate), _("Read it in the Biblo app for now.")
     end
     if w.reservation then
         local r = w.reservation
@@ -1099,7 +1099,7 @@ V.title = {
         end
 
         -- The actions: the main one filled, then one more (usually the sample).
-        local sample = hasEbook(w) and { _("Sample"), function() app:readSample(w) end } or nil
+        local sample = hasEbook(w) and { _("Read a sample"), function() app:readSample(w) end } or nil
         local ebook = ebookAvailability(w)
         local primary, second
         if w.loan then
@@ -1269,9 +1269,8 @@ V.title = {
         if has_more then
             local ly = Kit.contentBottom() - px(70)
             local label = _("More about this book")
-            local tw = c:textWidth(label, 30, true)
-            c:text(x, ly + px(12), label, 30, true, 0, bw - px(60), 1)
-            c:icon("next", x + math.min(tw, bw - px(60)) + px(10), ly + px(12), px(40))
+            c:text(x, ly + px(14), label, 30, true, 0, bw - px(60), 1)
+            c:icon("next", x + bw - px(44), ly + px(12), px(40))
             c:hit(x, ly, bw, px(70), function() app:turnPage(1) end)
         end
         app:pager(c, v)

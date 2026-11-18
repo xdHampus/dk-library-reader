@@ -8,7 +8,7 @@ white pages, black type, paged lists and a bottom tab bar.
 |  |  |  |
 |---|---|---|
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Filters](docs/screenshots/filters.png) |
-| The library's own front page: covers at one height, their own width. | Search, e-books only by default. | Narrow a search: the library's filters as chips, with Clear and Show results. |
+| Home: Discover (the library's front page), Always available and Categories. | Search, e-books only by default. | Narrow a search: the library's filters as chips, with Clear and Show results. |
 | ![Title](docs/screenshots/title.png) | ![Details](docs/screenshots/title-details.png) | ![Editions](docs/screenshots/editions.png) |
 | A title, like the Biblo app's: cover, formats, where you stand, the actions, the facts. The heart is Want to read. | More about it: the whole blurb, details, editions, related lists. | Every edition, with ISBN, pages and contributors. |
 | ![Loans](docs/screenshots/loans.png) | ![How loans work](docs/screenshots/how-loans-work.png) | ![Reservations](docs/screenshots/reservations.png) |
@@ -17,8 +17,8 @@ white pages, black type, paged lists and a bottom tab bar.
 | A loan: when it expires, renew or return it. | Borrowing on a shared Kindle: whose card? A sheet from the bottom. | The people on the Kindle, the card, the quotas. |
 | ![Messages](docs/screenshots/messages.png) | ![Settings](docs/screenshots/settings.png) | ![Sign in](docs/screenshots/sign-in.png) |
 | Messages from the library. | Contact details, reminders, PIN, library, help. | Sign in with any of the 101 Biblo libraries. |
-| ![Suggestions](docs/screenshots/search-suggestions.png) | | |
-| Suggestions as you type: authors, subjects, titles. | | |
+| ![Suggestions](docs/screenshots/search-suggestions.png) | ![Categories](docs/screenshots/categories.png) | |
+| Suggestions as you type: authors, subjects, titles. | The curated categories as tiles; each opens its shelves. | |
 
 <sub>Desktop preview at Kindle Paperwhite 5 resolution (1236×1648), in
 greyscale like the device. The catalogue is live Biblo data recorded for
@@ -93,7 +93,7 @@ Environment:
 | `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |
 | `BIBLO_DOCUMENTS` | `<BIBLO_DATA>/documents` | Where samples go; on a Kindle, `/mnt/us/documents`. |
 
-Screenshot steps: `home`, `search=<q>`, `type=<text>` (typed, with
+Screenshot steps: `home`, `always`, `categories`, `category=<n>`, `search=<q>`, `type=<text>` (typed, with
 suggestions), `suggestion=<n>` (pick one), `searchhome` (empty search with recent
 searches), `ebooks=on|off`, `filters`, `shelf=<n>`,
 `title=<workId|resultN|loanN|shelfN:M>`, `page=<n>`, `editions`, `sample`,

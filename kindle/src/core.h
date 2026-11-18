@@ -115,6 +115,11 @@ public:
     std::vector<Library> libraries(std::string& err);
 
     std::vector<Shelf> frontPage(std::string& err);
+    // The Home tabs: "always" (titles that never count toward loans), the
+    // curated categories, and one category's shelves.
+    std::vector<Shelf> alwaysAvailable(std::string& err);
+    std::vector<std::pair<std::string, std::string>> categories(std::string& err);  // id, title
+    std::vector<Shelf> category(const std::string& id, std::string& err);
     // filters: { <facet id>: [<value key>, ...] }, e.g. { materialTypesGeneral: ["e-bøger"] }.
     std::vector<Book> search(const std::string& query, int offset, int& total, std::string& err,
                              const biblo::json& filters = biblo::json::object(), const std::string& type = "");
@@ -145,6 +150,7 @@ public:
     bool mocked() const { return !mock_.empty(); }
 
 private:
+    std::vector<Shelf> shelves(const std::string& op, const biblo::json& args, std::string& err);
     std::string dataDir_;
     std::string mock_;
     std::unique_ptr<biblo::Client> client_;

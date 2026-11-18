@@ -38,18 +38,14 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Page %1 of %2", "Side %1 af %2"},
         {"Loading…", "Indlæser…"}, {"See all (%1)", "Se alle (%1)"}, {"Nothing here.", "Her er ikke noget."},
         // Formats
-        {"Ebook", "E-bog"}, {"Audiobook", "Lydbog"}, {"Podcast", "Podcast"}, {"Other", "Andet"},
+        {"Ebook", "E-bog"}, {"Age %1", "Alder %1"}, {"Discover", "Opdag"}, {"Categories", "Kategorier"}, {"Nothing on this page right now.", "Intet her lige nu."}, {"Nothing in this category yet", "Intet i denne kategori endnu"}, {"This device", "Denne enhed"}, {"Help and support", "Hjælp og support"}, {"Audiobook", "Lydbog"}, {"Podcast", "Podcast"}, {"Other", "Andet"},
         {"Always available", "Kan altid lånes"},
         // Urgency and dates
         {"Expired", "Udløbet"}, {"Expires today", "Udløber i dag"}, {"Expires tomorrow", "Udløber i morgen"},
-        {"Expires in %1 days", "Udløber om %1 dage"}, {"Due %1", "Udløber %1"}, {"Today", "I dag"},
+        {"Expires in %1 days", "Udløber om %1 dage"},  {"Today", "I dag"},
         // How loans work
         {"How loans work", "Sådan fungerer lån"},
-        {"You can borrow %1 e-books and %2 audiobooks at a time. A loan runs %3 days and ends by itself; there is nothing to return.\n\n"
-         "Titles marked Always available don't count toward those loans. You can have up to %4 of them at once.",
-         "Du kan låne %1 e-bøger og %2 lydbøger ad gangen. Et lån varer %3 dage og udløber af sig selv; der er intet at aflevere.\n\n"
-         "Titler markeret Kan altid lånes tæller ikke med i de lån. Du kan have op til %4 af dem ad gangen."},
-        {"OK", "OK"},
+                {"OK", "OK"},
         {"E-BOOKS", "E-BØGER"}, {"AUDIOBOOKS", "LYDBØGER"}, {"ALWAYS AVAILABLE", "ALTID TIL LÅN"},
         {"%1 borrowed", "%1 lånt"}, {"%1 left of %2", "%1 tilbage af %2"},
         // My Loans
@@ -94,6 +90,14 @@ const std::unordered_map<std::string, std::string>& table() {
          "Prøven er gemt som EPUB i documents/ (ingen Kindle-konverter installeret)."},
         {"Sample", "Prøv"}, {"Sample ✓", "Prøve ✓"},
         // Title page
+        {"You can borrow up to %1 e-books and %2 audiobooks at a time.\n\n"
+         "A loan runs for %3 days and ends by itself: there is nothing to hand back. When it ends, the slot is free again.\n\n"
+         "Some titles are always available (\"Bøger, du altid kan låne\"). They don't count toward your loans, but you can have at most %4 of them at once.\n\n"
+         "If every copy of a title is out, reserve it. When it's your turn it is ready to borrow for a few days.",
+         "Du kan låne op til %1 e-bøger og %2 lydbøger ad gangen.\n\n"
+         "Et lån varer %3 dage og udløber automatisk: du skal ikke aflevere noget. Når lånet udløber, er pladsen fri igen.\n\n"
+         "Nogle bøger er markeret som \"Bøger, du altid kan låne\". De tæller ikke med i din lånekvote, men du kan højst låne %4 af dem ad gangen.\n\n"
+         "Er alle eksemplarer udlånt, kan du reservere bogen. Når det er din tur, er den klar til lån i nogle dage."},
         {"E-book", "E-bog"}, {"On loan", "Lånt"}, {"Expires %1", "Udløber %1"}, {"Borrow it by %1", "Lån den senest %1"},
         {"It's your turn", "Det er din tur"}, {"%1 ahead of you", "%1 foran dig"},
         {"Doesn't count toward your loans", "Tæller ikke med i dine lån"},

@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cmath>
 #include <ctime>
 #include <filesystem>
 
@@ -182,9 +183,24 @@ std::vector<Library> Core::libraries(std::string& err) {
     return out;
 }
 
-std::vector<Shelf> Core::frontPage(std::string& err) {
+std::vector<Shelf> Core::frontPage(std::string& err) { return shelves("front_page", {{"max", 8}}, err); }
+std::vector<Shelf> Core::alwaysAvailable(std::string& err) { return shelves("always_loanable", {{"max", 10}}, err); }
+std::vector<Shelf> Core::category(const std::string& id, std::string& err) {
+    return shelves("category", {{"id", id}, {"max", 12}}, err);
+}
+
+std::vector<std::pair<std::string, std::string>> Core::categories(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->call("front_page", {{"max", 8}});
+    std::vector<std::pair<std::string, std::string>> out;
+    auto r = client_->call("categories", json::object());
+    if (!r.ok) { err = errOf(r); return out; }
+    for (const auto& c : r.data) out.push_back({s(c, "id"), s(c, "title")});
+    return out;
+}
+
+std::vector<Shelf> Core::shelves(const std::string& op, const json& args, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call(op, args);
     std::vector<Shelf> out;
     if (!r.ok) { err = errOf(r); return out; }
     for (const auto& sh : r.data.value("shelves", json::array())) {
@@ -377,9 +393,15 @@ std::string formatDate(int64_t t) {
     struct tm tmv;
     localtime_r(&tt, &tmv);
     std::string month = tr(months[tmv.tm_mon]);
-    return std::to_string(tmv.tm_mday) + (i18n::danish() ? ". " : " ") + month + " " + std::to_string(1900 + tmv.tm_year);
+    time_t now = time(nullptr);
+    struct tm nowv;
+    localtime_r(&now, &nowv);
+    std::string d = std::to_string(tmv.tm_mday) + (i18n::danish() ? ". " : " ") + month;
+    // The year only when it isn't this one, as in the KOReader plugin.
+    return tmv.tm_year == nowv.tm_year ? d : d + " " + std::to_string(1900 + tmv.tm_year);
 }
 
 int daysLeft(int64_t t) {
-    return static_cast<int>((t - static_cast<int64_t>(time(nullptr))) / 86400);
+    // Rounded, as in the KOReader plugin: 5.6 days left is "in 6 days".
+    return static_cast<int>(std::floor((t - static_cast<int64_t>(time(nullptr))) / 86400.0 + 0.5));
 }

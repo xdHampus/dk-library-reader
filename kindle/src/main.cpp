@@ -59,7 +59,7 @@ static void async(std::function<T()> work, std::function<void(T)> done) {
 // ---------------------------------------------------------------- app state
 
 enum class Screen { Login, Libraries, Home, Shelf, Search, Loans, Title, Account,
-                    Messages, Message, Editions, Filters, Settings, EditContact, ChangePin, Help };
+                    Messages, Message, Editions, Filters, Settings, EditContact, ChangePin, Help, Category };
 
 struct App {
     Core* core = nullptr;
@@ -79,6 +79,14 @@ struct App {
     bool loading = false;
 
     std::vector<Shelf> shelves;
+    // Home tabs: "discover" (the front page), "always", "categories".
+    std::string homeSection = "discover";
+    std::vector<Shelf> alwaysShelves;
+    std::vector<std::pair<std::string, std::string>> categories;
+    bool homeLoaded[3] = {false, false, false};
+    std::string categoryId, categoryTitle;
+    std::vector<Shelf> categoryShelves;
+    bool categoryLoaded = false;
     Shelf shelf;                // "See all" of one shelf, or a related list
     std::vector<Book> loans, reservations;
     bool loansLoaded = false;
@@ -258,7 +266,7 @@ static double chip(cairo_t* cr, double x, double y, const std::string& label) {
 
 // ---------------------------------------------------------------- icons (stroked, 1em box)
 
-enum class Icon { Home, Search, Book, Person, Back, Menu, Check, Prev, Next, Calendar, Globe, Clock, People, Heart, HeartFilled };
+enum class Icon { Home, Search, Book, Person, Back, Menu, Check, Prev, Next, Close, Calendar, Globe, Clock, People, Heart, HeartFilled };
 
 static void icon(cairo_t* cr, Icon ic, double x, double y, double sz, bool heavy = false) {
     cairo_save(cr);
@@ -303,6 +311,10 @@ static void icon(cairo_t* cr, Icon ic, double x, double y, double sz, bool heavy
         break;
     case Icon::Check:
         cairo_move_to(cr, 4, 12.5); cairo_line_to(cr, 9.5, 18); cairo_line_to(cr, 20, 6);
+        break;
+    case Icon::Close:
+        cairo_move_to(cr, 5, 5); cairo_line_to(cr, 19, 19);
+        cairo_move_to(cr, 19, 5); cairo_line_to(cr, 5, 19);
         break;
     case Icon::Calendar:
         cairo_rectangle(cr, 3.5, 5, 17, 15.5);
@@ -440,13 +452,18 @@ static void header(cairo_t* cr, const std::string& title, bool canGoBack, bool m
     cairo_move_to(cr, x, (px(HEADER) - lh) / 2);
     pango_cairo_show_layout(cr, l);
     g_object_unref(l);
-    if (menu) icon(cr, Icon::Menu, A.W - px(100), px(HEADER / 2 - 26), px(52));
+    // The main screens close the app with ✕, as KOReader closes the plugin;
+    // pushed screens go back instead.
+    if (menu && !canGoBack) {
+        icon(cr, Icon::Close, A.W - px(96), px(HEADER / 2 - 24), px(48), true);
+        hit(A.W - px(150), 0, px(150), px(HEADER), []() { gtk_main_quit(); });
+    }
     rule(cr, 0, px(HEADER) - px(2), A.W, 0.8);
 }
 
 // The tab a pushed screen belongs to, for the nav bar highlight.
 static Screen rootTab() {
-    if (A.screen == Screen::Title || A.screen == Screen::Shelf || A.screen == Screen::Editions ||
+    if (A.screen == Screen::Title || A.screen == Screen::Shelf || A.screen == Screen::Category || A.screen == Screen::Editions ||
         A.screen == Screen::Filters || A.screen == Screen::Messages || A.screen == Screen::Message ||
         A.screen == Screen::Settings || A.screen == Screen::EditContact || A.screen == Screen::ChangePin ||
         A.screen == Screen::Help)
@@ -532,7 +549,7 @@ static void openRelated(const Related& r) {
 }
 
 static std::string formatName(const std::string& f) {
-    if (f == "ebook") return tr("Ebook");
+    if (f == "ebook") return tr("E-book");
     if (f == "audiobook") return tr("Audiobook");
     if (f == "podcast") return tr("Podcast");
     return tr("Other");
@@ -700,19 +717,35 @@ static std::string kroner(double amount) {
 static void openMessages() { A.back.push_back(A.screen); go(Screen::Messages); }
 static void openSettings() { A.back.push_back(A.screen); go(Screen::Settings); }
 
-static void drawHome(cairo_t* cr) {
-    header(cr, "Biblo", false);
-    if (A.shelves.empty()) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
-    double top = contentTop() + px(30);
+// Library-style text tabs under the header; returns the y below their rule.
+static double textTabs(cairo_t* cr, double y, const std::vector<std::pair<std::string, std::string>>& items,
+                       const std::string& active, std::function<void(const std::string&)> pick) {
+    double x = px(MARGIN);
+    for (const auto& [id, label] : items) {
+        bool sel = id == active;
+        double w = textWidth(cr, label, 32, sel);
+        text(cr, x, y, label, 32, sel, sel ? 0 : 0.35);
+        if (sel) { cairo_set_source_rgb(cr, 0, 0, 0); cairo_rectangle(cr, x, y + px(52), w, px(5)); cairo_fill(cr); }
+        std::string copy = id;
+        hit(x - px(20), y - px(20), w + px(40), px(90), [pick, copy]() { pick(copy); });
+        x += w + px(56);
+    }
+    y += px(80);
+    rule(cr, 0, y, A.W, 0.85);
+    return y;
+}
+
+// Shelves of covers from `top`: a title, "See all", a row of covers each.
+static void drawShelves(cairo_t* cr, const std::vector<Shelf>& shelves, double top) {
     // Three shelves a page: the covers take what the titles and captions leave.
     double coverH = std::min(px(290), (contentBottom() - top) / 3 - px(60 + CAPTION + 40));
     double shelfH = px(60) + coverH + px(CAPTION + 40);
     int perPage = std::max(1, (int)((contentBottom() - top + 1) / shelfH));
-    int pages = ((int)A.shelves.size() + perPage - 1) / perPage;
+    int pages = ((int)shelves.size() + perPage - 1) / perPage;
     A.page = std::min(A.page, pages - 1);
     double y = top;
-    for (int i = A.page * perPage; i < (int)A.shelves.size() && i < (A.page + 1) * perPage; ++i) {
-        const Shelf& sh = A.shelves[i];
+    for (int i = A.page * perPage; i < (int)shelves.size() && i < (A.page + 1) * perPage; ++i) {
+        const Shelf& sh = shelves[i];
         text(cr, px(MARGIN), y, sh.title, 38, true, 0, A.W - px(MARGIN) - px(260), 1);
         std::string more = trf("See all (%1)", {(long long)sh.items.size()});
         double mw = textWidth(cr, more, 28, false);
@@ -724,6 +757,86 @@ static void drawHome(cairo_t* cr) {
         y += coverH + px(CAPTION + 40);
     }
     pager(cr, pages);
+}
+
+static void loadHomeSection();
+
+static void openCategory(const std::string& id, const std::string& title) {
+    A.back.push_back(A.screen);
+    A.categoryId = id;
+    A.categoryTitle = title;
+    A.categoryShelves.clear();
+    A.categoryLoaded = false;
+    go(Screen::Category);
+}
+
+// The curated categories as grey tiles, two to a row and every third row one
+// wide tile, like the Biblo app's coloured ones.
+static void drawCategoryTiles(cairo_t* cr, double top) {
+    static const double greys[] = {0.88, 0.80, 0.92, 0.84, 0.76};
+    const auto& cats = A.categories;
+    double x = px(MARGIN), bw = A.W - 2 * px(MARGIN), gap = px(30), th = px(240);
+    double half = (bw - gap) / 2;
+    std::vector<std::pair<size_t, int>> rows;  // first index, count
+    for (size_t i = 0, n = 0; i < cats.size(); ++n) {
+        int count = n % 3 == 2 ? 1 : (int)std::min<size_t>(2, cats.size() - i);
+        rows.push_back({i, count});
+        i += count;
+    }
+    int per = std::max(1, (int)((contentBottom() - top + gap) / (th + gap)));
+    int pages = std::max(1, ((int)rows.size() + per - 1) / per);
+    A.page = std::min(A.page, pages - 1);
+    double y = top;
+    for (int r = A.page * per; r < (int)rows.size() && r < (A.page + 1) * per; ++r) {
+        for (int k = 0; k < rows[r].second; ++k) {
+            size_t idx = rows[r].first + k;
+            double tx = x + k * (half + gap), tw = rows[r].second == 1 ? bw : half;
+            double g = greys[idx % 5];
+            roundRect(cr, tx, y, tw, th, px(24));
+            cairo_set_source_rgb(cr, g, g, g);
+            cairo_fill(cr);
+            PangoLayout* l = layout(cr, cats[idx].second, 38, true, tw - px(64), 2);
+            int lw, lh;
+            pango_layout_get_pixel_size(l, &lw, &lh);
+            g_object_unref(l);
+            text(cr, tx + px(32), y + th - px(32) - lh, cats[idx].second, 38, true, 0, tw - px(64), 2);
+            auto cat = cats[idx];
+            hit(tx, y, tw, th, [cat]() { openCategory(cat.first, cat.second); });
+        }
+        y += th + gap;
+    }
+    pager(cr, pages);
+}
+
+static int homeIndex() { return A.homeSection == "always" ? 1 : A.homeSection == "categories" ? 2 : 0; }
+
+static void drawHome(cairo_t* cr) {
+    header(cr, "Biblo", false);
+    double y = textTabs(cr, contentTop() + px(24),
+                        {{"discover", tr("Discover")}, {"always", tr("Always available")}, {"categories", tr("Categories")}},
+                        A.homeSection, [](const std::string& id) {
+                            if (id == A.homeSection) return;
+                            A.homeSection = id;
+                            A.page = 0;
+                            loadHomeSection();
+                            redraw();
+                        });
+    if (!A.homeLoaded[homeIndex()]) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (A.homeSection == "categories") {
+        if (A.categories.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing here.") : A.status); return; }
+        drawCategoryTiles(cr, y + px(30));
+        return;
+    }
+    const auto& shelves = A.homeSection == "always" ? A.alwaysShelves : A.shelves;
+    if (shelves.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing on this page right now.") : A.status); return; }
+    drawShelves(cr, shelves, y + px(30));
+}
+
+static void drawCategory(cairo_t* cr) {
+    header(cr, A.categoryTitle, true);
+    if (!A.categoryLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
+    if (A.categoryShelves.empty()) { centerMessage(cr, A.status.empty() ? tr("Nothing in this category yet") : A.status); return; }
+    drawShelves(cr, A.categoryShelves, contentTop() + px(30));
 }
 
 static void drawShelf(cairo_t* cr) {
@@ -743,15 +856,17 @@ static std::string urgency(int64_t due) {
     if (d == 0) return tr("Expires today");
     if (d == 1) return tr("Expires tomorrow");
     if (d <= 7) return trf("Expires in %1 days", {(long long)d});
-    return trf("Due %1", {formatDate(due)});
+    return trf("Expires %1", {formatDate(due)});
 }
 
 static void showHowLoansWork() {
     const AccountInfo& a = A.account;
     int days = a.loanDays > 0 ? a.loanDays : 30;
     std::string body = trf(
-        "You can borrow %1 e-books and %2 audiobooks at a time. A loan runs %3 days and ends by itself; there is nothing to return.\n\n"
-        "Titles marked Always available don't count toward those loans. You can have up to %4 of them at once.",
+        "You can borrow up to %1 e-books and %2 audiobooks at a time.\n\n"
+        "A loan runs for %3 days and ends by itself: there is nothing to hand back. When it ends, the slot is free again.\n\n"
+        "Some titles are always available (\"Bøger, du altid kan låne\"). They don't count toward your loans, but you can have at most %4 of them at once.\n\n"
+        "If every copy of a title is out, reserve it. When it's your turn it is ready to borrow for a few days.",
         {(long long)a.ebookLoansMax, (long long)a.audioLoansMax, (long long)days, (long long)a.blueMax});
     showPanel(tr("How loans work"), body, {{tr("OK"), nullptr}});
 }
@@ -1126,6 +1241,10 @@ static void drawFilters(cairo_t* cr) {
                 if (key == "NOT_SPECIFIED" || (sec.toggle && key != "true")) continue;
                 if (terms.count(key)) term = tr(terms.at(key).c_str());
                 if (id == "creators") term = titleCase(term);
+                else if (id == "age" && !i18n::danish()) {  // "for 8 år" -> "Age 8"
+                    auto d = term.find_first_of("0123456789");
+                    if (d != std::string::npos) term = trf("Age %1", {term.substr(d, term.find_first_not_of("0123456789-", d) - d)});
+                } else if (!term.empty() && (unsigned char)term[0] < 0x80) term[0] = (char)std::toupper((unsigned char)term[0]);
                 gchar* fold = g_utf8_casefold(term.c_str(), -1);
                 bool dup = !seen.insert(fold).second;
                 g_free(fold);
@@ -1482,10 +1601,10 @@ static void drawTitle(cairo_t* cr) {
         int lw, lh; pango_layout_get_pixel_size(l, &lw, &lh); g_object_unref(l);
         need += lh + px(24 + 6 + 40);
         bool hasE = std::find(b.formats.begin(), b.formats.end(), "ebook") != b.formats.end();
-        int buttons = (hasE ? 1 : 0) + (b.loanId.empty() ? (b.reservationId.empty() || b.status == "ready" ? 1 : 0)
-                                                          : (b.renewable || A.core->mocked() ? 1 : 0));
-        need += std::min(2, buttons) * px(118);
+        need += px(118);  // one row of buttons
         if (!b.loanId.empty()) need += px(36);
+        need += px(170);  // a few lines of the blurb
+        (void)hasE;
     }
     double ch = std::clamp(contentBottom() - y - need, px(260), px(440)), cw = ch * 2 / 3;
     if (auto it = A.covers.find(b.id); it != A.covers.end())
@@ -1584,12 +1703,16 @@ static void drawTitle(cairo_t* cr) {
     if (hasEbook)
         acts.push_back({st == "downloading" ? tr("Downloading…") : st == "done" ? tr("Sample on your Kindle ✓") : tr("Read a sample"),
                         [copy]() { getSample(copy); }, !A.sampleState.count(b.id)});
-    for (size_t i = 0; i < acts.size() && i < 2; ++i) {
+    // One row: the main action filled, the second beside it (side by side
+    // leaves room for the blurb on this page).
+    size_t n = std::min<size_t>(2, acts.size());
+    double bwid = n == 2 ? (bw - px(20)) / 2 : bw;
+    for (size_t i = 0; i < n; ++i) {
         // The sample is never the main action, even when it is the only one.
         bool sample = hasEbook && i + 1 == acts.size();
-        button(cr, x, y, bw, px(100), acts[i].label, i == 0 && !sample, acts[i].fn, acts[i].enabled);
-        y += px(100 + 18);
+        button(cr, x + i * (bwid + px(20)), y, bwid, px(100), acts[i].label, i == 0 && !sample, acts[i].fn, acts[i].enabled);
     }
+    if (n) y += px(100 + 18);
     y += px(12);
 
     // Facts with icons, in equal columns between hairlines.
@@ -1831,7 +1954,9 @@ static void drawLibraries(cairo_t* cr) {
         Library copy = l;
         hit(0, y, A.W, rowH, [copy]() {
             std::string err;
-            if (A.core->setLibrary(copy.id, err)) { A.libraryName = copy.name; A.shelves.clear(); goBack(); }
+            if (A.core->setLibrary(copy.id, err)) { A.libraryName = copy.name; A.shelves.clear();
+                for (bool& l : A.homeLoaded) l = false;
+                goBack(); }
             else { A.status = err; redraw(); }
         });
         y += rowH;
@@ -1998,12 +2123,10 @@ static void drawSettings(cairo_t* cr) {
     if (a.hasPhone) rows.push_back(setting(tr("SMS reminders"), a.phoneNotify ? tr("On") : tr("Off"), [on = a.phoneNotify]() { toggleNotify("phone", !on); }));
     rows.push_back(header_(tr("Security")));
     rows.push_back(setting(tr("Change PIN"), "", []() { A.back.push_back(Screen::Settings); go(Screen::ChangePin); }));
-    rows.push_back(header_(tr("Library")));
+    rows.push_back(header_(tr("This device")));
     rows.push_back(setting(tr("Change library"), a.libraryName, confirmChangeLibrary));
-    rows.push_back(header_(tr("Language")));
     rows.push_back(setting(tr("Language"), languageLabel(), i18n::forcedByEnv() ? std::function<void()>() : cycleLanguage));
-    rows.push_back(header_(tr("Help")));
-    rows.push_back(setting(tr("Help & support"), "", []() { A.back.push_back(Screen::Settings); go(Screen::Help); }));
+    rows.push_back(setting(tr("Help and support"), "", []() { A.back.push_back(Screen::Settings); go(Screen::Help); }));
     rows.push_back(header_(tr("About")));
     rows.push_back(setting("Biblo for Kindle", std::string("0.3 · libbiblo ") + biblo::version()));
     if (!A.status.empty()) rows.push_back(note(A.status));
@@ -2114,7 +2237,7 @@ static void drawChangePin(cairo_t* cr) {
 }
 
 static void drawHelp(cairo_t* cr) {
-    header(cr, tr("Help & support"), true);
+    header(cr, tr("Help and support"), true);
     double x = px(MARGIN), w = A.W - 2 * px(MARGIN), y = contentTop() + px(50);
     // libbiblo's help text is English; the known sentences have Danish versions.
     std::string title = tr(A.help.value("title", "Help with Biblo").c_str());
@@ -2167,6 +2290,29 @@ static void loadLoans() {
             if (d.haveAccount) { A.account = d.account; A.accountLoaded = true; }
             A.status = d.err;
             A.loansLoaded = d.err.empty();
+            redraw();
+        });
+}
+
+// Loads the Home tab that is showing, once.
+static void loadHomeSection() {
+    int i = homeIndex();
+    if (A.homeLoaded[i] && !(i == 0 && A.shelves.empty())) return;
+    A.loading = true;
+    A.status.clear();
+    if (i == 2) {
+        async<std::pair<std::vector<std::pair<std::string, std::string>>, std::string>>(
+            []() { std::string e; auto c = A.core->categories(e); return std::make_pair(c, e); },
+            [](auto r) { A.loading = false; A.categories = r.first; A.status = r.second; A.homeLoaded[2] = true; redraw(); });
+        return;
+    }
+    async<std::pair<std::vector<Shelf>, std::string>>(
+        [i]() { std::string e; auto s2 = i == 1 ? A.core->alwaysAvailable(e) : A.core->frontPage(e); return std::make_pair(s2, e); },
+        [i](auto r) {
+            A.loading = false;
+            (i == 1 ? A.alwaysShelves : A.shelves) = r.first;
+            A.status = r.second;
+            A.homeLoaded[i] = true;
             redraw();
         });
 }
@@ -2245,11 +2391,15 @@ static void go(Screen s) {
                            [](biblo::json h) { if (h.is_object()) A.help = h; redraw(); });
         break;
     case Screen::Home:
-        if (A.shelves.empty()) {
+        loadHomeSection();
+        break;
+    case Screen::Category:
+        if (!A.categoryLoaded) {
             A.loading = true;
+            std::string id = A.categoryId;
             async<std::pair<std::vector<Shelf>, std::string>>(
-                []() { std::string e; auto s2 = A.core->frontPage(e); return std::make_pair(s2, e); },
-                [](auto r) { A.loading = false; A.shelves = r.first; A.status = r.second; redraw(); });
+                [id]() { std::string e; auto s2 = A.core->category(id, e); return std::make_pair(s2, e); },
+                [](auto r) { A.loading = false; A.categoryShelves = r.first; A.status = r.second; A.categoryLoaded = true; redraw(); });
         }
         break;
     case Screen::Shelf:
@@ -2320,6 +2470,7 @@ static gboolean onExpose(GtkWidget* w, GdkEventExpose*, gpointer) {
     case Screen::Libraries: drawLibraries(cr); break;
     case Screen::Home: drawHome(cr); break;
     case Screen::Shelf: drawShelf(cr); break;
+    case Screen::Category: drawCategory(cr); break;
     case Screen::Search: drawSearch(cr); break;
     case Screen::Loans: drawLoans(cr); break;
     case Screen::Title: drawTitle(cr); break;
@@ -2405,6 +2556,11 @@ static void runStep(const std::string& st) {
         redraw();
     }
     else if (k == "search") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); runSearch(v); }
+    else if (k == "always" || k == "categories") { A.back.clear(); A.homeSection = k; A.page = 0; go(Screen::Home); }
+    else if (k == "category") {  // the n-th category
+        size_t n = v.empty() ? 1 : std::stoul(v);
+        if (n >= 1 && n <= A.categories.size()) openCategory(A.categories[n - 1].first, A.categories[n - 1].second);
+    }
     else if (k == "type") { A.back.clear(); go(Screen::Search); gtk_entry_set_text(GTK_ENTRY(A.searchEntry), v.c_str()); }
     else if (k == "suggestion") {  // tap the n-th suggestion
         size_t n = std::stoul(v);
