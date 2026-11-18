@@ -34,25 +34,12 @@ local BibloApi = {
     mock_dir = nil,  -- the bundled mock/ unless set (the tests use lib/mock)
 }
 
---- Directory this file lives in, absolute.
-local function pluginDir()
-    local source = debug.getinfo(1, "S").source
-    local dir = source:match("^@(.*)/[^/]*$") or "."
-    if dir:sub(1, 1) ~= "/" then dir = lfs.currentdir() .. "/" .. dir end
-    return dir
-end
-
 --- "" (live, the default), "account" (demo patrons, live catalogue) or "all"
 -- (offline). "live" in the environment or setting also means live.
 function BibloApi:mockMode()
     local mode = os.getenv("BIBLO_MOCK") or G_reader_settings:readSetting(SETTING_MOCK) or ""
     if mode == "live" then mode = "" end
     return mode
-end
-
-function BibloApi:setMockMode(mode)
-    G_reader_settings:saveSetting(SETTING_MOCK, mode)
-    self.configured = false
 end
 
 function BibloApi:configure()
@@ -62,7 +49,7 @@ function BibloApi:configure()
     -- would resolve it against whatever the cwd is when a request runs.
     local ca = DataStorage:getFullDataDir() .. "/data/ca-bundle.crt"
     if lfs.attributes(ca, "mode") ~= "file" then ca = nil end
-    local mock_dir = self.mock_dir or (pluginDir() .. "/mock")
+    local mock_dir = self.mock_dir or (Util.pluginDir() .. "/mock")
     biblo.configure{
         state_dir = state_dir,
         ca_bundle = ca,
@@ -104,13 +91,6 @@ end
 --- True when more than one person is signed in, so lists say whose is whose.
 function BibloApi:shared()
     return #self:accounts() > 1
-end
-
---- First name of the account a loan or reservation belongs to, for labels.
-function BibloApi.ownerName(item)
-    local acc = item and item.account
-    if not acc or not acc.name or acc.name == "" then return nil end
-    return acc.name:match("^(%S+)") or acc.name
 end
 
 function BibloApi:agency()

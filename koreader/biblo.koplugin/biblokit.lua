@@ -20,6 +20,7 @@ local Font = require("ui/font")
 local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local ImageWidget = require("ui/widget/imagewidget")
+local InfoMessage = require("ui/widget/infomessage")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local NetworkMgr = require("ui/network/manager")
 local TextBoxWidget = require("ui/widget/textboxwidget")
@@ -36,12 +37,7 @@ local Kit = {
     HEADER = 150, NAV = 150, PAGER = 96, MARGIN = 60,
 }
 
---- Directory this file lives in, for the icons.
-local function pluginDir()
-    local source = debug.getinfo(1, "S").source
-    return source:match("^@(.*)/[^/]*$") or "."
-end
-local ICONS = pluginDir() .. "/icons/"
+local ICONS = Util.pluginDir() .. "/icons/"
 
 function Kit.setup()
     Kit.W, Kit.H = Screen:getWidth(), Screen:getHeight()
@@ -260,6 +256,8 @@ end
 
 --- Height of the title and author lines under a shelf cover.
 Kit.CAPTION = 74
+--- A bookRow's height, without the rule under it; compact or not.
+Kit.ROW, Kit.ROW_COMPACT = 270, 236
 
 --- A shelf row like the Biblo app's: every cover h tall at its own width
 --- (never stretched), left to right with `gap` between, title and author
@@ -361,6 +359,32 @@ function Canvas:pager(page, pages, label, onTurn)
     end
 end
 
+--- Text tabs with an underline, like the Kindle library's filters, and an
+--- optional link on the right ({label, fn}). Returns the y of the rule below.
+function Canvas:textTabs(y, items, active, onPick, right)
+    local x = px(Kit.MARGIN)
+    for _i, t in ipairs(items) do
+        local sel = t.id == active
+        local w = self:textWidth(t.label, 32, sel)
+        self:text(x, y, t.label, 32, sel, sel and 0 or 0.35)
+        if sel then self:rect(x, y + px(52), w, px(5), 0) end
+        local id = t.id
+        self:hit(x - px(20), y - px(20), w + px(40), px(90), function() onPick(id) end)
+        x = x + w + px(56)
+    end
+    if right then
+        local room = Kit.W - px(Kit.MARGIN) - x
+        local rw = math.min(self:textWidth(right.label, 28, false), room)
+        if rw > px(80) then
+            self:text(Kit.W - px(Kit.MARGIN) - rw, y + px(4), right.label, 28, false, 0.35, rw, 1)
+            self:hit(Kit.W - px(Kit.MARGIN) - rw - px(20), y - px(20), rw + px(40), px(90), right.fn)
+        end
+    end
+    y = y + px(80)
+    self:rule(0, y, Kit.W, 0.85)
+    return y
+end
+
 function Canvas:centerMessage(msg)
     local y = math.floor((Kit.contentTop() + Kit.contentBottom()) / 2) - px(40)
     self:text(px(Kit.MARGIN), y, msg, 34, false, 0.35, Kit.W - 2 * px(Kit.MARGIN), 4, "center")
@@ -369,7 +393,7 @@ end
 --- A book in a list: cover, title, author, detail lines, optional action.
 -- `compact`: the shorter row long lists use, so four fit a page.
 function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
-    local rowH = compact and px(236) or px(270)
+    local rowH = px(compact and Kit.ROW_COMPACT or Kit.ROW)
     local cw, ch = compact and px(132) or px(150), compact and px(198) or px(225)
     local x = px(Kit.MARGIN)
     self:cover(book, x, y + math.floor((rowH - ch) / 2), cw, ch)
@@ -391,8 +415,6 @@ function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
     self:rule(px(Kit.MARGIN), y + rowH, Kit.W - 2 * px(Kit.MARGIN), 0.85)
     return rowH
 end
-Kit.ROW = 272
-Kit.ROW_COMPACT = 236
 
 ---------------------------------------------------------------- settings rows
 
@@ -656,5 +678,10 @@ function Painted:repaint()
 end
 
 Kit.Painted = Painted
+
+--- A KOReader message box; it closes itself after `timeout` seconds if given.
+function Kit.notice(text, timeout)
+    UIManager:show(InfoMessage:new{ text = text, timeout = timeout })
+end
 
 return Kit

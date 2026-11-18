@@ -42,6 +42,68 @@ function Util.formatKroner(amount)
     return (string.format("%.2f kr", amount):gsub("%.", ","))
 end
 
+--- First name: "Anne" for "Anne Jensen".
+function Util.firstName(name)
+    return name and (name:match("^(%S+)") or name) or ""
+end
+
+--- First name of the person a loan or reservation belongs to, or nil.
+function Util.ownerName(item)
+    local acc = item and item.account
+    if not acc or not acc.name or acc.name == "" then return nil end
+    return Util.firstName(acc.name)
+end
+
+--- "Anne · " on a shared device, so lists say whose is whose; else "".
+function Util.ownerPrefix(item, shared)
+    local o = shared and Util.ownerName(item)
+    return o and (o .. " · ") or ""
+end
+
+---------------------------------------------------------------------- works
+
+--- "E-book", "Audiobook", "Podcast"; nil for other formats.
+function Util.formatLabel(f)
+    if f == "ebook" then return _("E-book") end
+    if f == "audiobook" then return _("Audiobook") end
+    if f == "podcast" then return _("Podcast") end
+    return nil
+end
+
+--- A work's formats: "E-book · Audiobook".
+function Util.formatList(w)
+    local out = {}
+    for _i, f in ipairs(w.formats or { w.format }) do
+        local l = Util.formatLabel(f)
+        if l then table.insert(out, l) end
+    end
+    return table.concat(out, " · ")
+end
+
+function Util.hasEbook(w)
+    for _i, f in ipairs(w.formats or {}) do if f == "ebook" then return true end end
+    for _i, r in ipairs(w.records or {}) do if r.format == "ebook" then return true end end
+    return w.format == "ebook"
+end
+
+--- The e-book's entry in a work's availability, or nil.
+function Util.ebookAvailability(w)
+    for _i, a in ipairs(w.availability or {}) do
+        if a.format == "ebook" then return a end
+    end
+    return nil
+end
+
+--- A search result's detail line: "1949 · E-book · Audiobook".
+function Util.searchDetail(w)
+    local bits = {}
+    if w.year and w.year ~= "" then table.insert(bits, tostring(w.year)) end
+    local f = Util.formatList(w)
+    if f ~= "" then table.insert(bits, f) end
+    if w.blue then table.insert(bits, _("Always available")) end
+    return table.concat(bits, " · ")
+end
+
 ---------------------------------------------------------------------- dates
 
 --- "24 Aug" for unix seconds; "unknown" without a date.
@@ -77,6 +139,16 @@ end
 function Util.shortDate(timestamp, now)
     if Util.daysLeft(timestamp, now) == 0 then return _("Today") end
     return Util.formatDate(timestamp)
+end
+
+--- Where a waiting reservation stands: "3 ahead of you in the queue" or
+-- "Expected around 7 Dec"; nil when Biblo says neither.
+function Util.queueText(r)
+    if r.queuePosition then return T(_("%1 ahead of you in the queue"), r.queuePosition) end
+    if r.expectedDate and r.expectedDate > 0 then
+        return T(_("Expected around %1"), Util.formatDate(r.expectedDate))
+    end
+    return nil
 end
 
 ---------------------------------------------------------------------- errors
@@ -244,7 +316,16 @@ function Util.pageRange(starts, page, n)
     return starts[page], starts[page + 1] and (starts[page + 1] - 1) or n
 end
 
----------------------------------------------------------------------- covers
+---------------------------------------------------------------------- files
+
+--- The plugin's directory, absolute: the mock data and icons are found
+-- relative to it.
+function Util.pluginDir()
+    local source = debug.getinfo(1, "S").source
+    local dir = source:match("^@(.*)/[^/]*$") or "."
+    if dir:sub(1, 1) ~= "/" then dir = require("libs/libkoreader-lfs").currentdir() .. "/" .. dir end
+    return dir
+end
 
 --- Where the cover at `url` is cached inside `dir`.
 function Util.cachePath(dir, url)
