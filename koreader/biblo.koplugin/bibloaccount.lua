@@ -222,7 +222,8 @@ function BibloAccount:showLoans(as_tab, account)
         local shared = BibloApi:shared()
         local loans, err = BibloApi:call("loans", { account = account })
         if not loans then return self:showPage(title, { row(err) }) end
-        local can_borrow = BibloApi:session().canBorrow
+        -- Biblo has no early return; only the demo patrons can return here.
+        local can_return = BibloApi:session().canReturn
         local reload = function() self:showLoans(as_tab, account) end
         local rows = {}
         local fees = BibloApi:call("fees") or {}
@@ -250,8 +251,7 @@ function BibloAccount:showLoans(as_tab, account)
             local entry = BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status)
             if loan.renewable then
                 entry.action = { text = _("Renew"), callback = function() BibloItem.renew({ loan }, reload) end }
-            elseif can_borrow then
-                -- Real returns aren't built yet; only the demo accounts return here.
+            elseif can_return then
                 entry.action = { text = _("Return"), callback = function()
                     BibloItem.returnLoan(loan, loan, reload)
                 end }

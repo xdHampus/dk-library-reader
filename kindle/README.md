@@ -46,12 +46,11 @@ Also in `docs/screenshots/da/`: the title page and the account.
 - **Signing in is real.** The card number and PIN go to login.bib.dk's
   library form, as in the Biblo app; the PIN is not stored, only the
   session. Loans, reservations, want-to-read and quotas are your real ones.
-- **Borrowing is not built yet.** Biblo gives a book's key only to its own
-  app, so Borrow is greyed out with a note to use the Biblo app; loans made
-  there show up here. There is no Return: Biblo has no early return for
-  e-books or audiobooks (not even in its own app), so a loan simply ends on
-  its due date. `BIBLO_MOCK=account` swaps in demo patrons that can borrow
-  (and, in the demo only, return).
+- **Borrowing is real.** Borrow (and borrowing a ready reservation) creates a
+  real loan on your card; read it in the Biblo app for now. There is no
+  Return: Biblo has no early return for e-books or audiobooks (not even in its
+  own app), so a loan simply ends on its due date. `BIBLO_MOCK=account` swaps
+  in demo patrons that can also return.
 - **Several people can share the Kindle.** Each signs in with their own card.
   Loans and reservations show everyone's, marked with whose; Borrow and
   Reserve ask whose card to use, with each card's free loans; the Account

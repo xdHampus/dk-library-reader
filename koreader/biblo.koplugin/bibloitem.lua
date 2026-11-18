@@ -441,8 +441,11 @@ function BibloItem.render(host, work, on_back)
         end }
     end
 
-    -- Real borrowing and returning aren't built yet; the demo accounts can.
-    local can_borrow = BibloApi:session().canBorrow
+    -- Borrowing is real; returning early isn't something Biblo allows, so
+    -- only the demo patrons get Return.
+    local session = BibloApi:session()
+    local can_borrow = session.canBorrow
+    local can_return = session.canReturn
     if work.loan then
         -- Read stays visible but disabled: it is the thing a loan is for, and
         -- the status line above says why it can't be done yet.
@@ -450,7 +453,7 @@ function BibloItem.render(host, work, on_back)
         local renew = work.loan.renewable and { text = _("Renew loan"), callback = function()
             BibloItem.renew({ work.loan }, reopen)
         end } or nil
-        if can_borrow then
+        if can_return then
             -- Demo patrons can return early; Biblo itself has no early
             -- return for e-books and audiobooks, so live loans show none.
             actions.secondary = { text = _("Return"), callback = function()

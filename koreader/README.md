@@ -42,12 +42,13 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
 - **Real:** signing in. Card number and PIN go through login.bib.dk's library
   form, as in the Biblo app (the PIN is not stored, only the session), and
   your loans, reservations, want-to-read list and quotas are the real ones.
+- **Real:** borrowing. Borrow, and borrowing a ready reservation, create a
+  real loan (creating a loan needs no keys; only opening the book does).
+  There is no Return in live mode: Biblo has no early return for e-books and
+  audiobooks, not even in its own app. A loan ends by itself.
 - **Not built yet:**
-  - **Borrowing.** Biblo hands a book's key only to its own app, so Borrow is
-    greyed out with a note to use the Biblo app; loans made there show up
-    here. There is no Return in live mode at all: Biblo has no early return
-    for e-books and audiobooks, not even in its own app. A loan ends by itself.
-  - **Reading a loan.** There is no download, for the same reason; a loan's
+  - **Reading a loan.** Biblo hands a book's key only to its own app, so there
+    is no download; a loan's
     **Read** button is greyed out. Samples are the exception: they are plain
     EPUBs and open for real.
   - **Live writes untested.** Renew, reserve, want-to-read, messages,
@@ -75,7 +76,7 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
   whether you can borrow or reserve it, and links to more by the author, the
   rest of the series and what other readers borrowed, plus every edition with
   its details (ISBN, pages, publisher, language, contributors).
-- **Borrow** (demo patrons for now), **renew**, **reserve** and keep a
+- **Borrow**, **renew**, **reserve** and keep a
   **want-to-read** list. Reservations show when they're ready to borrow and
   until when, or the expected date while in the queue.
 - **Danish and English.** Settings › Language: Automatic follows KOReader's

@@ -39,13 +39,12 @@ Settings can choose one. Danish wording follows the Biblo app's own
 - **Sign-in is real.** Card number and PIN go through login.bib.dk's library
   form, as in the Biblo app, and the account is your real one: loans,
   reservations, want-to-read and loan quotas, live.
-- **Borrowing is not built yet; returning doesn't exist.** Creating a loan
-  turns out to need no keys (only opening the book does), so real borrowing
-  is possible but not switched on yet: Borrow is greyed out with a note to use
-  the Biblo app, and loans made there show up here. Biblo has no early return
-  at all: e-book loans end by themselves (the API refuses returns from the
-  Biblo app type), so live mode shows no Return. Demo patrons
-  (`BIBLO_MOCK=account`) can borrow and return, for trying it out.
+- **Borrowing is real; returning doesn't exist.** Creating a loan needs no
+  keys (only opening the book does), so Borrow and borrowing a ready
+  reservation are the real thing, tested on a real account. Reading still
+  happens in the Biblo app. Biblo has no early return at all: e-book loans end
+  by themselves (the API refuses returns from the Biblo app type), so live
+  mode shows no Return. Demo patrons (`BIBLO_MOCK=account`) can also return.
 - **Shared devices**: several people can sign in on one e-reader. Lists show
   everyone's loans with whose they are, borrowing asks whose card, and
   switching person needs no PIN. One person signed in looks as before.

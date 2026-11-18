@@ -808,8 +808,7 @@ static void drawLoans(cairo_t* cr) {
         std::string who = shared() && !b.ownerName.empty() ? firstName(b.ownerName) + " · " : "";
         if (it.isReady) {
             std::string detail = who + (b.readyUntil > 0 ? trf("Borrow by %1", {formatDate(b.readyUntil)}) : tr("Ready to borrow"));
-            if (A.core->mocked()) y += bookRow(cr, b, y, detail, tr("Borrow"), [b]() { doConvert(b); });
-            else y += bookRow(cr, b, y, detail + "\n" + tr("Borrow it in the Biblo app for now"), "", nullptr);
+            y += bookRow(cr, b, y, detail, tr("Borrow"), [b]() { doConvert(b); });
         } else {
             std::string detail = who;
             if (b.queuePosition > 0) detail += trf("%1 ahead of you in the queue", {(long long)b.queuePosition});
@@ -1300,7 +1299,6 @@ static void drawTitle(cairo_t* cr) {
         } else if (b.availability == "available") {
             state = tr("Available to borrow");
             sub = b.blue ? tr("Always available: doesn't count toward your loans.") : tr("Uses one of your ebook loans.");
-            if (!A.core->mocked()) sub = tr("Borrowing from the Kindle isn't available yet. Borrow it in the Biblo app.");
         } else if (b.availability == "reservable") {
             state = tr("All copies are out");
             sub = tr("Reserve it and borrow it when it's your turn.");
@@ -1327,14 +1325,13 @@ static void drawTitle(cairo_t* cr) {
         } else if (reserved && b.status == "ready") {
             Book copy = b;
             button(cr, x, by, third, bh, A.busy ? tr("Borrowing…") : tr("Borrow"), true, [copy]() { doConvert(copy); },
-                   A.core->mocked() && !A.busy);
+                   !A.busy);
             button(cr, x2, by, third, bh, b.favorite ? tr("On your list") : tr("Want to read"), false, doFavorite);
         } else if (reserved) {
             button(cr, x, by, third, bh, tr("Reserved"), true, nullptr, false);
             button(cr, x2, by, third, bh, b.favorite ? tr("On your list") : tr("Want to read"), false, doFavorite);
         } else {
-            // Real borrowing isn't built yet; the demo accounts can borrow.
-            bool canBorrow = hasEbook && !b.external && b.availability == "available" && A.core->mocked();
+            bool canBorrow = hasEbook && !b.external && b.availability == "available";
             bool canReserve = hasEbook && !b.external && b.availability == "reservable";
             if (canReserve) button(cr, x, by, third, bh, A.busy ? tr("Reserving…") : tr("Reserve"), true, doReserve, !A.busy);
             else button(cr, x, by, third, bh, A.busy ? tr("Borrowing…") : tr("Borrow"), true, doBorrow, canBorrow && !A.busy);
