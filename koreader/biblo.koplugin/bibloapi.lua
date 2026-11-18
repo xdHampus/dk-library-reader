@@ -19,8 +19,7 @@ The setting is `biblo_mock`; the BIBLO_MOCK environment variable overrides it.
 local DataStorage = require("datastorage")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
-local _ = require("bibloi18n")
-local T = require("ffi/util").template
+local Util = require("bibloutil")
 
 local biblo = require("libbiblo_lua")
 
@@ -32,6 +31,7 @@ local DEFAULT_AGENCY = "746100"
 
 local BibloApi = {
     configured = false,
+    mock_dir = nil,  -- the bundled mock/ unless set (the tests use lib/mock)
 }
 
 --- Directory this file lives in, absolute.
@@ -62,7 +62,7 @@ function BibloApi:configure()
     -- would resolve it against whatever the cwd is when a request runs.
     local ca = DataStorage:getFullDataDir() .. "/data/ca-bundle.crt"
     if lfs.attributes(ca, "mode") ~= "file" then ca = nil end
-    local mock_dir = pluginDir() .. "/mock"
+    local mock_dir = self.mock_dir or (pluginDir() .. "/mock")
     biblo.configure{
         state_dir = state_dir,
         ca_bundle = ca,
@@ -85,37 +85,7 @@ function BibloApi:call(name, args)
         return r.data
     end
     logger.dbg("Biblo:", name, "failed:", r.code, r.error)
-    return nil, BibloApi.errorText(r.code, r.error), r.code
-end
-
--- libbiblo's error codes, in words. In English the library's own message is
--- usually the most specific; in Danish it has to be translated, so the code
--- decides. Unknown codes fall back to the library's text.
-local ERRORS = {
-    wrong_credentials = "Wrong card number or PIN.",
-    network = "No connection to the library. Check the Wi-Fi and try again.",
-    unauthorized = "Your session has ended. Sign in again on the Account tab.",
-    unsupported = "This isn't available from KOReader yet. Use the Biblo app for it.",
-    quota = "Your loan quota is used up. One frees up when a loan ends.",
-    already_loaned = "You already have this on loan.",
-    already_reserved = "You have already reserved this.",
-    not_found = "The library couldn't find it.",
-    offline = "That isn't in the offline sample data.",
-    rejected = "The library didn't accept that. Check what you entered.",
-    not_renewable = "This loan can't be renewed.",
-    available = "It's available now. Borrow it instead.",
-    no_library = "Choose your library first.",
-    login_failed = "Signing in failed. Try again in a moment.",
-    forbidden = "Your library doesn't allow this.",
-    server = "The library's service has a problem. Try again later.",
-}
-
-function BibloApi.errorText(code, message)
-    local I18n = require("bibloi18n")
-    local known = code and ERRORS[code]
-    if I18n.language() == "da" and known then return _(known) end
-    if message and message ~= "" then return message end
-    return known and _(known) or _("Something went wrong.")
+    return nil, Util.errorText(r.code, r.error), r.code
 end
 
 function BibloApi:session()
@@ -171,42 +141,6 @@ end
 
 function BibloApi.version()
     return biblo.version()
-end
-
---- "30 kr", "12,50 kr".
-function BibloApi.formatKroner(amount)
-    amount = amount or 0
-    if amount == math.floor(amount) then return string.format("%d kr", amount) end
-    return (string.format("%.2f kr", amount):gsub("%.", ","))
-end
-
---- Biblo's loan urgency: "Expires today", "Expires in 3 days", "Expires 7 Dec".
-function BibloApi.urgency(due, now)
-    local days = BibloApi.daysLeft(due, now)
-    if not days then return "" end
-    if days < 0 then return _("Expired") end
-    if days == 0 then return _("Expires today") end
-    if days == 1 then return _("Expires tomorrow") end
-    if days <= 7 then return T(_("Expires in %1 days"), days) end
-    return T(_("Expires %1"), BibloApi.formatDate(due))
-end
-
---- Human-readable date for unix seconds: "24 Aug".
-function BibloApi.formatDate(timestamp, with_year)
-    if not timestamp or timestamp <= 0 then return _("unknown") end
-    return require("bibloi18n").date(timestamp, with_year)
-end
-
---- Calendar days from `now` (default: the current time) to `timestamp`, in
--- local time: 0 is today, 1 tomorrow, -1 yesterday.
-function BibloApi.daysLeft(timestamp, now)
-    if not timestamp or timestamp <= 0 then return nil end
-    -- Noon of each day, so a 23- or 25-hour DST day still rounds to one.
-    local function noon(t)
-        local d = os.date("*t", t)
-        return os.time{ year = d.year, month = d.month, day = d.day, hour = 12 }
-    end
-    return math.floor((noon(timestamp) - noon(now or os.time())) / 86400 + 0.5)
 end
 
 return BibloApi

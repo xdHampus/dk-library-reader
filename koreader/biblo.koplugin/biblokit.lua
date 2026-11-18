@@ -25,11 +25,11 @@ local NetworkMgr = require("ui/network/manager")
 local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
-local Utf8Proc = require("ffi/utf8proc")
 local logger = require("logger")
 local Screen = Device.screen
 
 local BibloCovers = require("biblocovers")
+local Util = require("bibloutil")
 
 local Kit = {
     -- The Kindle app's chrome, in its 1236 px design units.
@@ -53,8 +53,7 @@ end
 
 function Kit.px(v) return math.floor(v * Kit.s + 0.5) end
 
---- Capitals that know æ, ø and å.
-function Kit.upper(s) return Utf8Proc.uppercase_dumb(s or "") end
+Kit.upper = Util.upper
 local px = Kit.px
 
 function Kit.contentTop() return px(Kit.HEADER) end
@@ -415,18 +414,11 @@ end
 --- Splits rows into pages for the space below `top`; a header never ends a
 --- page. Returns the list of first-row indexes.
 function Kit.pageRows(rows, top)
-    local starts = { 1 }
-    local y = top
-    for i, r in ipairs(rows) do
-        local h = rowHeight(r)
-        local need = h + ((r.kind == "header" and rows[i + 1]) and rowHeight(rows[i + 1]) or 0)
-        if y + need > Kit.contentBottom() and i > starts[#starts] then
-            table.insert(starts, i)
-            y = top
-        end
-        y = y + h
-    end
-    return starts
+    local function height(i) return rowHeight(rows[i]) end
+    return Util.pageStarts(#rows, top, Kit.contentBottom(), height, function(i)
+        local r, nxt = rows[i], rows[i + 1]
+        return rowHeight(r) + ((r.kind == "header" and nxt) and rowHeight(nxt) or 0)
+    end)
 end
 
 function Canvas:banner(y, label, sub)

@@ -24,13 +24,13 @@ local BibloApi = require("bibloapi")
 local BibloCovers = require("biblocovers")
 local I18n = require("bibloi18n")
 local Kit = require("biblokit")
+local Util = require("bibloutil")
 local px = Kit.px
 
 local App = {}
 App.__index = App
 
 local SETTING_EBOOKS_ONLY = "biblo_ebooks_only"
-local EBOOK_FACET, EBOOK_VALUE = "materialTypesGeneral", "e-bøger"
 local PAGE_SIZE = 20  -- libbiblo's page; the offline snapshot is recorded at it
 
 local V = {}  -- view name -> { load = fn(app, v), draw = fn(app, c, v), turn = fn? }
@@ -85,7 +85,7 @@ local function searchDetail(w)
     return table.concat(bits, " · ")
 end
 
-local function date(t, with_year) return BibloApi.formatDate(t, with_year) end
+local date = Util.formatDate
 
 local function firstName(name)
     return name and (name:match("^(%S+)") or name) or ""
@@ -105,7 +105,9 @@ local TABS = {
     { id = "loans", icon = "book" },
     { id = "account", icon = "person" },
 }
-local TAB_LABEL = { home = "Home", search = "Search", loans = "My Loans", account = "Account" }
+local TAB_LABEL = { -- i18n
+    home = "Home", search = "Search", loans = "My Loans", account = "Account",
+}
 local ROOT = { home = "home", search = "search", loans = "loans", account = "account" }
 
 function App.new(on_close)
@@ -295,7 +297,7 @@ end
 
 ---------------------------------------------------------------------- home
 
-local SECTIONS = {
+local SECTIONS = { -- i18n: label
     { id = "discover", label = "Discover" },
     { id = "always", label = "Always available" },
     { id = "categories", label = "Categories" },
@@ -453,29 +455,8 @@ V.related = {
 
 ---------------------------------------------------------------------- search
 
-function App:activeFilters()
-    local filters = {}
-    for id, keys in pairs(self.filters or {}) do
-        local list = {}
-        for key, on in pairs(keys) do if on then table.insert(list, key) end end
-        if #list > 0 then filters[id] = list end
-    end
-    if ebooksOnly() then
-        filters[EBOOK_FACET] = filters[EBOOK_FACET] or {}
-        local present = false
-        for _i, k in ipairs(filters[EBOOK_FACET]) do if k == EBOOK_VALUE then present = true end end
-        if not present then table.insert(filters[EBOOK_FACET], EBOOK_VALUE) end
-    end
-    return filters
-end
-
-function App:filterCount()
-    local n = 0
-    for _id, keys in pairs(self.filters or {}) do
-        for _k, on in pairs(keys) do if on then n = n + 1 end end
-    end
-    return n
-end
+function App:activeFilters() return Util.activeFilters(self.filters, ebooksOnly()) end
+function App:filterCount() return Util.filterCount(self.filters) end
 
 --- Runs a search into the Search tab's root view.
 --- `kind` is the search type a suggestion chose (creator, subject, title);
@@ -489,7 +470,9 @@ function App:search(query, kind)
 end
 
 local SUGGEST_ROWS, SUGGEST_ROW = 6, 84
-local KINDS = { author = "Author", subject = "Subject", title = "Title" }
+local KINDS = { -- i18n
+    author = "Author", subject = "Subject", title = "Title",
+}
 
 --- The search box, with suggestions under the text as you type (the Biblo
 --- app's autocomplete): they are asked for once typing pauses, and tapping
@@ -660,77 +643,6 @@ V.suggest = {
     end,
 }
 
--- The catalogue names facets in Danish; in English the common ones get
--- English labels, in Danish the catalogue's own names stand.
-local FACET_NAMES = {
-    canAlwaysBeLoaned = "Always available", childrenOrAdults = "Children or adults",
-    creators = "Author", fictionNonfiction = "Fiction or non-fiction", genreAndForm = "Genre",
-    mainLanguages = "Language", subjects = "Subjects", year = "Year published", age = "Age",
-}
-local FACET_TERMS = { FICTION = "Fiction", NONFICTION = "Non-fiction", ["til voksne"] = "For adults", ["til børn"] = "For children" }
--- The app's order; facets not listed here are left out.
-local FACET_ORDER = { "canAlwaysBeLoaned", "childrenOrAdults", "fictionNonfiction", "age", "genreAndForm",
-                      "mainLanguages", "creators", "subjects", "year" }
-local MAX_CHIPS = 8
-
---- "george orwell" -> "George Orwell" (UTF-8 aware for the first letters).
-local function titleCase(str)
-    return (str:gsub("(%S+)", function(word)
-        local first, rest = word:match("^([%z\1-\127\194-\244][\128-\191]*)(.*)$")
-        return first and (Kit.upper(first) .. rest) or word
-    end))
-end
-local function sentenceCase(str)
-    local first, rest = str:match("^([%z\1-\127\194-\244][\128-\191]*)(.*)$")
-    return first and (Kit.upper(first) .. rest) or str
-end
-
---- The filters as sections: a toggle for "always available", chips for the rest.
-local function filterSections(app, facets)
-    local by_id = {}
-    for _i, f in ipairs(facets or {}) do by_id[f.id] = f end
-    local sections = {}
-    for _i, id in ipairs(FACET_ORDER) do
-        local f = by_id[id]
-        if f and #(f.values or {}) > 0 then
-            local name = FACET_NAMES[id] and _(FACET_NAMES[id]) or f.name
-            if id == "canAlwaysBeLoaned" then
-                for _j, val in ipairs(f.values) do
-                    if val.key == "true" then
-                        table.insert(sections, { toggle = true, label = _("Only titles that are always available"),
-                                                 id = id, key = val.key })
-                    end
-                end
-            else
-                local chips, seen = {}, {}
-                local values = f.values
-                if id == "age" then  -- "for 9 år" before "for 10 år"
-                    values = {}
-                    for _j, val in ipairs(f.values) do table.insert(values, val) end
-                    table.sort(values, function(p, q)
-                        return (tonumber((p.key or ""):match("%d+")) or 0) < (tonumber((q.key or ""):match("%d+")) or 0)
-                    end)
-                end
-                for _j, val in ipairs(values) do
-                    local key, term = val.key, (val.term ~= "" and val.term or val.key)
-                    local dup = (term or ""):lower()
-                    if key ~= "NOT_SPECIFIED" and not seen[dup] and #chips < MAX_CHIPS then
-                        seen[dup] = true
-                        if FACET_TERMS[key] then term = _(FACET_TERMS[key])
-                        elseif id == "age" and I18n.language() ~= "da" then
-                            term = term:gsub("^for (%d+) år$", "Age %1")
-                        elseif id == "creators" then term = titleCase(term)
-                        else term = sentenceCase(term) end
-                        table.insert(chips, { label = term, key = key })
-                    end
-                end
-                if #chips > 0 then table.insert(sections, { label = name, id = id, chips = chips }) end
-            end
-        end
-    end
-    return sections
-end
-
 local CHIP_H, CHIP_GAP, CHIP_PAD, CHIP_FONT = 72, 16, 28, 30
 
 --- Lays out a section's chips from y; returns the chip boxes and the height.
@@ -760,7 +672,7 @@ V.filters = {
     draw = function(app, c, v)
         app:header(c, _("Filters"))
         if app:pending(c, v) then return end
-        local sections = filterSections(app, v.facets)
+        local sections = Util.filterSections(v.facets)
         local top = Kit.contentTop() + px(10)
         local barY = Kit.contentBottom() - px(110)
         -- Whole sections to a page.
@@ -1052,7 +964,7 @@ local function statusLine(w, shared)
     if w.loan then
         local owner = shared and BibloApi.ownerName(w.loan)
         return owner and T(_("On loan to %1"), owner) or _("On loan"),
-            BibloApi.urgency(w.loan.dueDate), _("Read it in the Biblo app for now.")
+            Util.urgency(w.loan.dueDate), _("Read it in the Biblo app for now.")
     end
     if w.reservation then
         local r = w.reservation
@@ -1429,7 +1341,7 @@ V.loans = {
 
         if not v.reservations then
             if (a.feesOutstanding or 0) > 0 then
-                c:banner(y - px(6), T(_("Unpaid fees: %1"), BibloApi.formatKroner(a.feesOutstanding)),
+                c:banner(y - px(6), T(_("Unpaid fees: %1"), Util.formatKroner(a.feesOutstanding)),
                     _("Pay at your library or in the Biblo app."))
                 c:hit(px(Kit.MARGIN), y, Kit.W - 2 * px(Kit.MARGIN), px(130), function() app:show("fees") end)
                 y = y + px(140)
@@ -1452,7 +1364,7 @@ V.loans = {
                 return nil
             end
             local detail = function(l)
-                local d = who(l, v.shared) .. BibloApi.urgency(l.dueDate)
+                local d = who(l, v.shared) .. Util.urgency(l.dueDate)
                 if l.blue then d = d .. "\n" .. _("Always available") end
                 return d
             end
@@ -1610,7 +1522,7 @@ V.account = {
         local shared = #(v.people or {}) > 1
         local rows = {}
         if (a.feesOutstanding or 0) > 0 then
-            table.insert(rows, { kind = "banner", label = T(_("Unpaid fees: %1"), BibloApi.formatKroner(a.feesOutstanding)),
+            table.insert(rows, { kind = "banner", label = T(_("Unpaid fees: %1"), Util.formatKroner(a.feesOutstanding)),
                 sub = _("Pay at your library or in the Biblo app."), fn = function() app:show("fees") end })
         end
         if shared then
@@ -1705,11 +1617,6 @@ V.favorites = {
     end,
 }
 
-local function shortDate(t, now)
-    if BibloApi.daysLeft(t, now) == 0 then return _("Today") end
-    return date(t)
-end
-
 V.messages = {
     load = function(app, v)
         local list, err = BibloApi:call("messages")
@@ -1728,7 +1635,7 @@ V.messages = {
             local m = v.items[i]
             local tx = x + px(36)
             if not m.seen then c:icon("dot", x, y + px(38), px(20)) end
-            local d = shortDate(m.created)
+            local d = Util.shortDate(m.created)
             local dw = c:textWidth(d, 26, false)
             c:text(tx, y + px(28), m.title, 34, not m.seen, 0, w - px(36) - dw - px(30), 1)
             c:text(x + w - dw, y + px(34), d, 26, false, 0.4)
@@ -1785,7 +1692,7 @@ V.fees = {
         local rows = {}
         if #v.items == 0 then table.insert(rows, { label = _("No unpaid fees") }) end
         for _i, f in ipairs(v.items) do
-            table.insert(rows, { label = f.reason or _("Fee"), value = BibloApi.formatKroner(f.amount),
+            table.insert(rows, { label = f.reason or _("Fee"), value = Util.formatKroner(f.amount),
                 sub = f.created and T(_("Since %1"), date(f.created, true)) or nil })
         end
         table.insert(rows, { kind = "note", label = _("Fees are paid on your library's website, not in Biblo.") })

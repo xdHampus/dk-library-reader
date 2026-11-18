@@ -25,6 +25,8 @@ local socketutil = require("socketutil")
 local logger = require("logger")
 local util = require("util")
 
+local Util = require("bibloutil")
+
 local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
 local CACHE_MAX_FILES = 400
 local THUMB_LRU_MAX = 24
@@ -43,13 +45,7 @@ function BibloCovers:isCached(url)
 end
 
 function BibloCovers:cachePath(url)
-    -- djb2 over the URL. Collisions would only mean a wrong cover, and the
-    -- length guard makes them vanishingly unlikely in a 400-file directory.
-    local hash = 5381
-    for i = 1, #url do
-        hash = (hash * 33 + url:byte(i)) % 0x7FFFFFFF
-    end
-    return string.format("%s/%08x-%d", CACHE_DIR, hash, #url)
+    return Util.cachePath(CACHE_DIR, url)
 end
 
 local function ensureCacheDir()
