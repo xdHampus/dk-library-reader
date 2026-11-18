@@ -1,0 +1,62 @@
+{
+ "favorites": [],
+ "loanDays": 30,
+ "loans": [
+  {
+   "dueDate": "2026-12-01T09:00:00Z",
+   "id": "mock-loan-b1",
+   "isRenewable": false,
+   "loanDate": "2026-11-01T09:00:00Z",
+   "record": {
+    "author": "Linea Maja Ernst",
+    "blueTitle": true,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lmFbZLuHTKOTMwCipU3sEA/960px!AUJHq_l2aKHykjRNiATKgXPP-GfEbWYlTPFIeX_xCd7KPw",
+    "isbn": "9788727010250",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2024",
+    "recordId": "870970-basis:138276538",
+    "series": false,
+    "title": "Kun til navlen",
+    "workId": "work-of:870970-basis:138197328"
+   }
+  },
+  {
+   "dueDate": "2026-12-16T09:00:00Z",
+   "id": "mock-loan-b2",
+   "isRenewable": false,
+   "loanDate": "2026-11-16T09:00:00Z",
+   "record": {
+    "author": "Elle Kennedy",
+    "blueTitle": false,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/m6vOLIk_T-qtGeq6q1K4DA/960px!AULrno0h_VJKs9snhzOx2yhxa6i6Q0txEWV6n8sYVjWW3w",
+    "isbn": "9788702441093",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2025",
+    "recordId": "870970-basis:140576905",
+    "series": false,
+    "title": "Aftalt spil",
+    "workId": "work-of:870970-basis:52281121"
+   }
+  }
+ ],
+ "name": "Mikkel Jensen",
+ "quotas": {
+  "totalLoanQuotas": {
+   "audiobook": 4,
+   "ebook": 4
+  },
+  "totalReservationQuotas": {
+   "audiobook": 3,
+   "ebook": 3
+  }
+ },
+ "reservations": []
+}

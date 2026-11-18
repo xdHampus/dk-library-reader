@@ -78,12 +78,24 @@ void Mock::record(const HttpRequest& req, const HttpResponse& resp) const {
     writeFileAtomic(mockDir_ + "/api/" + fileName(req), j.dump(1) + "\n");
 }
 
+void Mock::use(const std::string& accountId, const std::string& seed) {
+    if (loaded_ && accountId == accountId_) return;
+    accountId_ = accountId;
+    seed_ = seed;
+    loaded_ = false;
+}
+
+std::string Mock::statePath() const {
+    if (stateDir_.empty()) return "";
+    return stateDir_ + (accountId_.empty() ? "/mock-account.json" : "/mock-account-" + accountId_ + ".json");
+}
+
 json& Mock::account() {
     if (!loaded_) {
         loaded_ = true;
         std::string s;
-        if (!stateDir_.empty()) s = readFile(stateDir_ + "/mock-account.json");
-        if (s.empty() && !mockDir_.empty()) s = readFile(mockDir_ + "/account.json");
+        if (!stateDir_.empty()) s = readFile(statePath());
+        if (s.empty() && !mockDir_.empty() && !seed_.empty()) s = readFile(mockDir_ + "/" + seed_);
         account_ = json::parse(s.empty() ? "{}" : s, nullptr, false);
         if (account_.is_discarded() || !account_.is_object()) account_ = json::object();
     }
@@ -92,11 +104,11 @@ json& Mock::account() {
 
 void Mock::save() {
     if (stateDir_.empty()) return;
-    writeFileAtomic(stateDir_ + "/mock-account.json", account_.dump(1) + "\n", true);
+    writeFileAtomic(statePath(), account_.dump(1) + "\n", true);
 }
 
 void Mock::reset() {
-    if (!stateDir_.empty()) std::remove((stateDir_ + "/mock-account.json").c_str());
+    if (!stateDir_.empty()) std::remove(statePath().c_str());
     loaded_ = false;
 }
 

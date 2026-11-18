@@ -117,7 +117,11 @@ struct Client::Impl {
     Config cfg;
     HttpOptions http;
     Mock mock;
-    json session = json::object();  // accessToken, refreshToken, expiresAt, agencyId, card, name, mock
+    // Everyone signed in on this device: { browseAgency, active, accounts: [ {id, agencyId,
+    // card, name, mock, seed, signedIn | accessToken, refreshToken, expiresAt} ] }.
+    json store = {{"accounts", json::array()}};
+    json session = json::object();  // working copy of the active account; empty when nobody is
+    std::string browseAgency;       // the library browsed while signed out
     std::string installationId;
     struct Cached { int64_t at; std::string body; };
     std::map<std::string, Cached> cache;
@@ -145,21 +149,79 @@ struct Client::Impl {
 
     // ------------------------------------------------------------ session
 
+    // Accounts of the other kind (demo vs live) are kept but never shown, so a
+    // demo sign-in can't leak into a live run or the other way round.
+    std::vector<json> visibleAccounts() const {
+        std::vector<json> out;
+        for (const auto& a : store.value("accounts", json::array()))
+            if (a.value("mock", false) == mockAccount()) out.push_back(a);
+        return out;
+    }
+
+    json findAccount(const std::string& id) const {
+        for (const auto& a : visibleAccounts())
+            if (str(a, "id") == id) return a;
+        return json();
+    }
+
+    void activate(const json& account) {
+        session = account.is_object() ? account : json::object();
+        mock.use(str(session, "id"), session.contains("seed") ? str(session, "seed") : "");
+    }
+
     void loadSession() {
         if (cfg.stateDir.empty()) return;
-        json j = json::parse(readFile(cfg.stateDir + "/session.json"), nullptr, false);
-        if (j.is_object()) session = j;
-        // A mock session must not leak into a live run, nor the other way round.
-        if (session.value("mock", false) != mockAccount()) session = json::object();
+        json j = json::parse(readFile(cfg.stateDir + "/accounts.json"), nullptr, false);
+        if (j.is_object()) {
+            store = j;
+        } else {
+            // One-account state from before accounts.json.
+            json old = json::parse(readFile(cfg.stateDir + "/session.json"), nullptr, false);
+            if (old.is_object()) {
+                browseAgency = str(old, "agencyId");
+                if (old.value("signedIn", false) || !str(old, "accessToken").empty()) {
+                    old["id"] = randomHex(8);
+                    old["seed"] = "account.json";
+                    store["accounts"].push_back(old);
+                    store["active"] = old["id"];
+                }
+            }
+        }
+        if (!store.contains("accounts") || !store["accounts"].is_array()) store["accounts"] = json::array();
+        if (browseAgency.empty()) browseAgency = str(store, "browseAgency");
+        json active = findAccount(str(store, "active"));
+        if (active.is_null()) {
+            auto list = visibleAccounts();
+            if (!list.empty()) active = list.front();
+        }
+        activate(active);
     }
 
     void saveSession() {
+        std::string id = str(session, "id");
+        if (!id.empty()) {
+            bool found = false;
+            for (auto& a : store["accounts"])
+                if (str(a, "id") == id) { a = session; found = true; }
+            if (!found) store["accounts"].push_back(session);
+            store["active"] = id;
+        }
+        store["browseAgency"] = browseAgency;
         if (cfg.stateDir.empty()) return;
-        if (session.empty()) std::remove((cfg.stateDir + "/session.json").c_str());
-        else writeFileAtomic(cfg.stateDir + "/session.json", session.dump() + "\n", true);
+        writeFileAtomic(cfg.stateDir + "/accounts.json", store.dump(1) + "\n", true);
+        std::remove((cfg.stateDir + "/session.json").c_str());
+    }
+
+    void removeAccount(const std::string& id) {
+        json keep = json::array();
+        for (const auto& a : store["accounts"])
+            if (str(a, "id") != id) keep.push_back(a);
+        store["accounts"] = keep;
+        if (str(store, "active") == id) store.erase("active");
     }
 
     bool signedIn() const {
+        if (session.empty()) return false;
         if (mockAccount()) return session.value("signedIn", false);
         return !str(session, "accessToken").empty();
     }
@@ -167,7 +229,51 @@ struct Client::Impl {
     std::string agencyId() const {
         std::string a = str(session, "agencyId");
         if (!a.empty()) return a;
+        if (!browseAgency.empty()) return browseAgency;
         return cfg.agencyId;
+    }
+
+    // Run fn as another account, then switch back. The active account does
+    // not change; tokens the other account refreshes along the way are kept.
+    Result asAccount(const std::string& id, const std::function<Result()>& fn) {
+        if (id.empty() || id == str(session, "id")) return fn();
+        json other = findAccount(id);
+        if (other.is_null()) return Result::fail("not_found", "No such account on this device");
+        json saved = session;
+        activate(other);
+        Result r = fn();
+        // Keep any token refresh, but leave the device's active account alone.
+        std::string keepActive = str(saved, "id");
+        saveSession();
+        store["active"] = keepActive;
+        activate(saved);
+        saveSession();
+        return r;
+    }
+
+    json accountTag() const { return {{"id", str(session, "id")}, {"name", str(session, "name")}}; }
+
+    // Run a list operation for every account (or one), tagging each item.
+    Result forAccounts(const json& args, const std::function<Result()>& fn) {
+        std::string which = strArg(args, "account");
+        if (which.empty()) which = "all";
+        if (which != "all") return asAccount(which, [&]() {
+            Result r = fn();
+            if (r.ok) for (auto& item : r.data) item["account"] = accountTag();
+            return r;
+        });
+        if (!signedIn()) return Result::fail("unauthorized", "Sign in to see this");
+        json all = json::array();
+        for (const auto& acc : visibleAccounts()) {
+            Result r = asAccount(str(acc, "id"), [&]() {
+                Result one = fn();
+                if (one.ok) for (auto& item : one.data) item["account"] = accountTag();
+                return one;
+            });
+            if (!r.ok) return r;
+            for (auto& item : r.data) all.push_back(item);
+        }
+        return Result::success(all);
     }
 
     // ------------------------------------------------------------ transport
@@ -513,22 +619,40 @@ struct Client::Impl {
 
     void registerOps() {
         ops["session"] = [this](const json&) {
-            json out{{"signedIn", signedIn()}, {"agencyId", agencyId()}, {"mock", cfg.mock}};
+            json out{{"signedIn", signedIn()}, {"agencyId", agencyId()}, {"mock", cfg.mock},
+                     {"accounts", visibleAccounts().size()}};
             if (signedIn()) {
+                out["id"] = str(session, "id");
                 out["name"] = str(session, "name");
                 out["card"] = str(session, "card");
             }
             return Result::success(out);
         };
 
+        // Everyone signed in on this device; switching needs no PIN.
+        ops["accounts"] = [this](const json&) {
+            json out = json::array();
+            for (const auto& a : visibleAccounts())
+                out.push_back({{"id", str(a, "id")}, {"name", str(a, "name")}, {"card", str(a, "card")},
+                               {"agencyId", str(a, "agencyId")}, {"active", str(a, "id") == str(session, "id")}});
+            return Result::success(out);
+        };
+
+        ops["switch_account"] = [this](const json& a) {
+            json acc = findAccount(strArg(a, "id"));
+            if (acc.is_null()) return Result::fail("not_found", "No such account on this device");
+            activate(acc);
+            saveSession();
+            return ops["session"](json::object());
+        };
+
         ops["set_agency"] = [this](const json& a) {
             std::string id = strArg(a, "agency");
             if (id.empty()) return Result::fail("rejected", "No library given");
-            if (signedIn() && id != agencyId())
-                return Result::fail("rejected", "Sign out before changing library");
+            // Signed in, browsing follows the active card's library; the
+            // choice here is for the next sign-in.
+            browseAgency = id;
             cfg.agencyId = id;
-            session["agencyId"] = id;
-            if (!signedIn()) session["mock"] = mockAccount();
             saveSession();
             return Result::success({{"agencyId", id}});
         };
@@ -545,8 +669,18 @@ struct Client::Impl {
                 return Result::fail("unsupported",
                                     "Signing in with card and PIN is not supported yet. Biblo signs in through "
                                     "login.bib.dk; use login_url and login_code.");
-            session = {{"signedIn", true}, {"mock", true}, {"agencyId", agency},
-                       {"card", maskCard(card)}, {"name", acct().value("name", "Reader")}};
+            // The same card again just switches to it.
+            for (const auto& acc : visibleAccounts())
+                if (str(acc, "agencyId") == agency && str(acc, "card") == maskCard(card))
+                    return ops["switch_account"]({{"id", str(acc, "id")}});
+            // Demo patrons: the first starts from account.json, the second
+            // from account-2.json, later ones empty.
+            size_t n = visibleAccounts().size();
+            std::string seed = n == 0 ? "account.json" : n == 1 ? "account-2.json" : "";
+            json acc = {{"id", randomHex(8)}, {"signedIn", true}, {"mock", true}, {"agencyId", agency},
+                        {"card", maskCard(card)}, {"seed", seed}};
+            activate(acc);
+            session["name"] = acct().value("name", "Reader " + std::to_string(n + 1));
             saveSession();
             return ops["session"](json::object());
         };
@@ -574,7 +708,8 @@ struct Client::Impl {
             Result r = toResult(sendAuth(req), &tok);
             if (!r.ok) return r;
             std::string agency = strArg(a, "agency");
-            if (!agency.empty()) session["agencyId"] = agency;
+            if (agency.empty()) agency = agencyId();
+            activate(json{{"id", randomHex(8)}, {"mock", false}, {"agencyId", agency}});
             storeTokens(tok);
             json acc;
             if (get(agencyPath("account"), {}, acc, true).ok) {
@@ -584,23 +719,33 @@ struct Client::Impl {
             return ops["session"](json::object());
         };
 
-        ops["logout"] = [this](const json&) {
-            if (!mockAccount() && !str(session, "accessToken").empty()) {
-                HttpRequest req;
-                req.method = "POST";
-                req.path = "v1/auth/logout";
-                req.contentType = "application/json";
-                req.body = json{{"accessToken", str(session, "accessToken")}}.dump();
-                sendAuth(req);  // best effort: the local session goes regardless
-            }
-            std::string agency = agencyId();
-            session = json::object();
-            if (!agency.empty()) {
-                session["agencyId"] = agency;
-                session["mock"] = mockAccount();
+        // Signs out one account (default: the active one); the next one left
+        // becomes active.
+        ops["logout"] = [this](const json& a) {
+            std::string id = strArg(a, "account");
+            if (id.empty()) id = str(session, "id");
+            if (id.empty()) return Result::success(json::object());
+            asAccount(id, [&]() {
+                if (!mockAccount() && !str(session, "accessToken").empty()) {
+                    HttpRequest req;
+                    req.method = "POST";
+                    req.path = "v1/auth/logout";
+                    req.contentType = "application/json";
+                    req.body = json{{"accessToken", str(session, "accessToken")}}.dump();
+                    sendAuth(req);  // best effort: the local session goes regardless
+                }
+                if (mockAccount()) mock.reset();
+                return Result::success(nullptr);
+            });
+            if (browseAgency.empty()) browseAgency = agencyId();
+            bool wasActive = id == str(session, "id");
+            removeAccount(id);
+            if (wasActive) {
+                auto rest = visibleAccounts();
+                activate(rest.empty() ? json() : rest.front());
             }
             saveSession();
-            return Result::success(json::object());
+            return ops["session"](json::object());
         };
 
         // ---- catalogue (anonymous)
@@ -713,13 +858,26 @@ struct Client::Impl {
             get(agencyPath("works/" + id + "/material-type-status"), {}, status);  // optional
             json w = workFull(raw.value("data", json::object()), status.value("data", json::array()));
             // The patron's own relationship to the title.
+            // Loans and reservations from anyone on the device (each tagged
+            // with whose it is); want-to-read is the active account's.
             if (signedIn() && mockAccount()) {
-                for (const auto& l : acct().value("loans", json::array()))
-                    if (str(l["record"], "workId") == id) w["loan"] = loan(l);
-                for (const auto& res : acct().value("reservations", json::array()))
-                    if (str(res["details"], "workId") == id) w["reservation"] = reservation(res);
                 for (const auto& f : acct().value("favorites", json::array()))
                     if (f == id) w["favorite"] = true;
+                for (const auto& accEntry : visibleAccounts()) {
+                    asAccount(str(accEntry, "id"), [&]() {
+                        for (const auto& l : acct().value("loans", json::array()))
+                            if (str(l["record"], "workId") == id && !w.contains("loan")) {
+                                w["loan"] = loan(l);
+                                w["loan"]["account"] = accountTag();
+                            }
+                        for (const auto& res : acct().value("reservations", json::array()))
+                            if (str(res["details"], "workId") == id && !w.contains("reservation")) {
+                                w["reservation"] = reservation(res);
+                                w["reservation"]["account"] = accountTag();
+                            }
+                        return Result::success(nullptr);
+                    });
+                }
             }
             return Result::success(w);
         };
@@ -742,7 +900,9 @@ struct Client::Impl {
             json acc, quotas, loans, resv;
             Result r = accountRaw(acc, quotas, loans, resv);
             if (!r.ok) return r;
-            json out{{"name", str(acc, "name")}, {"card", str(session, "card")}, {"agencyId", agencyId()},
+            std::string name = str(acc, "name");
+            if (name.empty()) name = str(session, "name");
+            json out{{"id", str(session, "id")}, {"name", name}, {"card", str(session, "card")}, {"agencyId", agencyId()},
                      {"loans", loans.size()}, {"reservations", resv.size()}};
             if (mockAccount()) out["favorites"] = acct().value("favorites", json::array()).size();
             json ag;
@@ -862,6 +1022,29 @@ struct Client::Impl {
             mock.reset();
             return Result::success(json::object());
         };
+
+        // Patron operations take an optional `account` (an id from
+        // "accounts"); without one they act as the active account. Loans and
+        // reservations default to everyone's, each item tagged with its
+        // account, which is what a shared device shows.
+        for (const char* name : {"account", "favorites", "borrow", "return", "reserve",
+                                 "cancel_reservation", "favorite", "mock_reset"}) {
+            auto inner = ops[name];
+            ops[name] = [this, inner](const json& a) {
+                return asAccount(strArg(a, "account"), [&]() { return inner(a); });
+            };
+        }
+        for (const char* name : {"loans", "reservations"}) {
+            auto inner = ops[name];
+            ops[name] = [this, inner, name](const json& a) {
+                Result r = forAccounts(a, [&]() { return inner(a); });
+                if (r.ok && std::string(name) == "loans")
+                    std::sort(r.data.begin(), r.data.end(), [](const json& x, const json& y) {
+                        return x["dueDate"].get<int64_t>() < y["dueDate"].get<int64_t>();
+                    });
+                return r;
+            };
+        }
     }
 
     Result patronGet(const std::string& rest, json& out) {

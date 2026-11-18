@@ -25,7 +25,9 @@ public:
     void record(const HttpRequest& req, const HttpResponse& resp) const;
     static std::string fileName(const HttpRequest& req);
 
-    // Account state, persisted after each change.
+    // Account state, persisted after each change. use() picks which demo
+    // patron the calls below act on; `seed` is the fixture it starts from.
+    void use(const std::string& accountId, const std::string& seed);
     json& account();
     void save();
     void reset();
@@ -35,8 +37,11 @@ public:
 private:
     std::string mockDir_;
     std::string stateDir_;
+    std::string accountId_;
+    std::string seed_ = "account.json";
     json account_;
     bool loaded_ = false;
+    std::string statePath() const;
 };
 
 std::string readFile(const std::string& path);

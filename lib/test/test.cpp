@@ -58,6 +58,30 @@ int main() {
     CHECK(ret.ok);
     CHECK(c.loans().data.size() == n);
 
+    // A second person on the same device.
+    auto first = c.call("session", biblo::json::object()).data;
+    auto second = c.call("login", {{"card", "0202024321"}, {"pin", "0000"}});
+    CHECK(second.ok);
+    CHECK(c.call("accounts", biblo::json::object()).data.size() == 2);
+    CHECK(second.data["id"] != first["id"]);
+    auto everyone = c.loans();  // default: everyone's loans, tagged
+    CHECK(everyone.ok);
+    CHECK(everyone.data.size() > n);
+    bool tagged = !everyone.data.empty() && everyone.data[0].contains("account");
+    CHECK(tagged);
+    // Borrow on the first person's card while the second is active.
+    auto napoleon = c.call("borrow", {{"id", workId}, {"account", first["id"]}});
+    CHECK(napoleon.ok);
+    auto mine = c.call("loans", {{"account", second.data["id"]}});
+    bool inSecond = false;
+    for (auto& l : mine.data) if (l["workId"] == workId) inSecond = true;
+    CHECK(!inSecond);
+    CHECK(c.call("session", biblo::json::object()).data["id"] == second.data["id"]);  // still active
+    CHECK(c.call("return", {{"loanId", napoleon.data["loanId"]}, {"account", first["id"]}}).ok);
+    CHECK(c.call("switch_account", {{"id", first["id"]}}).ok);
+    CHECK(c.call("logout", {{"account", second.data["id"]}}).ok);
+    CHECK(c.call("accounts", biblo::json::object()).data.size() == 1);
+
     auto acct = c.account();
     CHECK(acct.ok);
     CHECK(acct.data["quotas"].size() == 2);
