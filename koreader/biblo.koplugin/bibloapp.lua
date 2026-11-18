@@ -310,14 +310,12 @@ local function textTabs(c, y, items, active, onPick, right)
     return y
 end
 
---- Shelves of covers: a title, "See all", and five covers each.
+--- Shelves of covers: a title, "See all", and a row of same-height covers.
 local function drawShelves(app, c, v, shelves, top)
     -- The Kindle app's 196 x 290 covers, made smaller when that is what it
     -- takes to fit three shelves on a page.
     local room = Kit.contentBottom() - top
     local coverH = math.min(px(290), math.floor(room / 3) - px(100))
-    local coverW = math.floor(coverH * 196 / 290)
-    local gap = math.floor((Kit.W - 2 * px(Kit.MARGIN) - 5 * coverW) / 4)
     local shelfH = px(60) + coverH + px(40)
     local per = math.max(1, math.floor(room / shelfH))
     app:clampPage(v, math.ceil(#shelves / per))
@@ -332,12 +330,8 @@ local function drawShelves(app, c, v, shelves, top)
             app:show("shelf", { title = sh.title, items = sh.items })
         end)
         y = y + px(60)
-        for k = 1, math.min(5, #sh.items) do
-            local x = px(Kit.MARGIN) + (k - 1) * (coverW + gap)
-            local b = sh.items[k]
-            c:cover(b, x, y, coverW, coverH)
-            c:hit(x, y, coverW, coverH, function() app:openTitle(b) end)
-        end
+        c:coverStrip(sh.items, px(Kit.MARGIN), y, Kit.W - 2 * px(Kit.MARGIN), coverH, px(24),
+            function(b) app:openTitle(b) end)
         y = y + coverH + px(40)
     end
     app:pager(c, v)

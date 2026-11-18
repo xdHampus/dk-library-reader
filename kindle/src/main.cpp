@@ -349,6 +349,26 @@ static void cover(cairo_t* cr, const Book& b, double x, double y, double w, doub
     cairo_stroke(cr);
 }
 
+static void openTitle(const Book& b);
+
+// A shelf row like the Biblo app's: every cover h tall at its own width (never
+// stretched), left to right with `gap` between, as many as fit whole in maxW.
+static void coverStrip(cairo_t* cr, const std::vector<Book>& books, double x, double y, double maxW, double h,
+                       double gap) {
+    double cx = x;
+    for (const Book& b : books) {
+        requestCover(b);
+        auto it = A.covers.find(b.id);
+        double w = h * 2 / 3;  // placeholder until the cover is in
+        if (it != A.covers.end())
+            w = std::min(h * 1.5, h * gdk_pixbuf_get_width(it->second) / gdk_pixbuf_get_height(it->second));
+        if (cx + w > x + maxW) break;
+        cover(cr, b, cx, y, w, h);
+        hit(cx, y, w, h, [b]() { openTitle(b); });
+        cx += w + gap;
+    }
+}
+
 // ---------------------------------------------------------------- chrome
 
 static const double HEADER = 150, NAV = 150, PAGER = 96, MARGIN = 60;
@@ -637,7 +657,7 @@ static void drawHome(cairo_t* cr) {
     header(cr, "Biblo", false);
     if (A.shelves.empty()) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
     double top = contentTop() + px(30);
-    double coverW = px(196), coverH = px(290), gap = (A.W - 2 * px(MARGIN) - 5 * coverW) / 4;
+    double coverH = px(290);
     double shelfH = px(60) + coverH + px(40);
     int perPage = std::max(1, (int)((contentBottom() - top) / shelfH));
     int pages = ((int)A.shelves.size() + perPage - 1) / perPage;
@@ -652,12 +672,7 @@ static void drawHome(cairo_t* cr) {
         Shelf copy = sh;
         hit(A.W - px(MARGIN) - mw - px(20), y - px(10), mw + px(40), px(60), [copy]() { openShelf(copy); });
         y += px(60);
-        for (int k = 0; k < 5 && k < (int)sh.items.size(); ++k) {
-            double x = px(MARGIN) + k * (coverW + gap);
-            cover(cr, sh.items[k], x, y, coverW, coverH);
-            Book b = sh.items[k];
-            hit(x, y, coverW, coverH, [b]() { openTitle(b); });
-        }
+        coverStrip(cr, sh.items, px(MARGIN), y, A.W - 2 * px(MARGIN), coverH, px(24));
         y += coverH + px(40);
     }
     pager(cr, pages);

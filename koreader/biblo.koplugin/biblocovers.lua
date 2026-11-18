@@ -133,7 +133,8 @@ local function fitTo(bb, w, h, fit)
     else
         scale = math.min(w / bb:getWidth(), h / bb:getHeight())
     end
-    if scale >= 1 then return bb end
+    -- A shelf wants every cover the same height, so small ones grow there.
+    if scale == 1 or (scale > 1 and fit ~= "height") then return bb end
     return RenderImage:scaleBlitBuffer(bb,
         math.max(1, math.floor(bb:getWidth() * scale)),
         math.max(1, math.floor(bb:getHeight() * scale)))

@@ -244,6 +244,32 @@ function Canvas:cover(book, x, y, w, h)
     self.bb:paintBorder(self.ox + dx, self.oy + dy, tw, th, 1, color(0.75))
 end
 
+--- A shelf row like the Biblo app's: every cover h tall at its own width
+--- (never stretched), left to right with `gap` between them, as many as fit
+--- whole in maxW. onTap(book) for each. Returns the number drawn.
+function Canvas:coverStrip(books, x, y, maxW, h, gap, onTap)
+    local cx, n = x, 0
+    for _i, book in ipairs(books) do
+        local url = book.cover
+        -- Wide enough for a square audiobook cover, a little more for odd ones.
+        local thumb = url and coverReady(url, math.floor(h * 1.5), h)
+        local w = thumb and thumb:getWidth() or math.floor(h * 2 / 3)
+        if cx + w > x + maxW then break end
+        if thumb then
+            local th = thumb:getHeight()
+            self.bb:blitFrom(thumb, self.ox + cx, self.oy + y + (h - th), 0, 0, w, th)
+            self.bb:paintBorder(self.ox + cx, self.oy + y + (h - th), w, th, 1, color(0.75))
+        else
+            self:rect(cx, y, w, h, 0.93)
+            self:text(cx + px(12), y + px(12), book.title or "", 24, true, 0.3, w - px(24), 4)
+            if url then want(url, self.screen) end
+        end
+        if onTap then self:hit(cx, y, w, h, function() onTap(book) end) end
+        cx, n = cx + w + gap, n + 1
+    end
+    return n
+end
+
 function Kit.forgetWantedCovers() wanted = {} end
 
 ---------------------------------------------------------------------- chrome
