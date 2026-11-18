@@ -8,11 +8,15 @@
 // Same binary on the desktop: run it at Kindle resolution under Xvfb to preview.
 //   --size WxH         window size (default 1236x1648, Paperwhite 5)
 //   --shot DIR         run --steps, save DIR/<n>-<step>.png after each, then exit
-//   --steps a,b,c      see runStep() for the vocabulary
+//   --steps a,b,c      see runStep() for the vocabulary; needs BIBLO_MOCK=all
 //
-// Environment: BIBLO_DATA (state dir), BIBLO_MOCK ("account" default, "all",
-// or "" for live), BIBLO_MOCK_DIR (fixtures), BIBLO_AGENCY (library id),
-// BIBLO_LANG (da|en; otherwise Settings, then the Kindle's locale).
+// Environment: BIBLO_DATA (state dir), BIBLO_MOCK (live by default; "account"
+// for demo patrons over the live catalogue, "all" fully offline),
+// BIBLO_MOCK_DIR (fixtures), BIBLO_AGENCY (library id), BIBLO_LANG (da|en;
+// otherwise Settings, then the Kindle's locale).
+//
+// Network work runs through async() (see async.h for its rules); the main
+// thread draws from what App holds and never calls Core.
 #include "async.h"
 #include "core.h"
 #include "i18n.h"
@@ -1061,7 +1065,7 @@ static void drawLoans(cairo_t* cr) {
             if (shared() && !b.ownerName.empty()) detail = firstName(b.ownerName) + " · " + detail;
             if (b.blue) detail += "\n" + tr("Always available");
             if (b.renewable) y += bookRow(cr, b, y, detail, tr("Renew"), [b]() { doRenew({b}); });
-            // Real returns aren't built yet; only the demo accounts return here.
+            // Biblo has no early return for digital loans; only the demo patrons can.
             else if (A.core->mocked()) y += bookRow(cr, b, y, detail, tr("Return"), [b]() { doReturn(b); });
             else y += bookRow(cr, b, y, detail, "", nullptr);
         }
@@ -1795,11 +1799,9 @@ static void drawTitle(cairo_t* cr) {
         PangoLayout* l = layout(cr, b.title, 40, true, bw, 2, true);
         int lw, lh; pango_layout_get_pixel_size(l, &lw, &lh); g_object_unref(l);
         need += lh + px(24 + 6 + 40);
-        bool hasE = std::find(b.formats.begin(), b.formats.end(), "ebook") != b.formats.end();
         need += px(118);  // one row of buttons
         if (!b.loanId.empty()) need += px(36);
         need += px(170);  // a few lines of the blurb
-        (void)hasE;
     }
     double ch = std::clamp(contentBottom() - y - need, px(260), px(440)), cw = coverWidth(b, ch);
     cover(cr, b, (A.W - cw) / 2, y, cw, ch);
@@ -2370,7 +2372,7 @@ static void drawSettings(cairo_t* cr) {
     rows.push_back(setting(tr("Language"), languageLabel(), i18n::forcedByEnv() ? std::function<void()>() : cycleLanguage));
     rows.push_back(setting(tr("Help and support"), "", []() { A.back.push_back(Screen::Settings); go(Screen::Help); }));
     rows.push_back(header_(tr("About")));
-    rows.push_back(setting("Biblo for Kindle", std::string("0.3 · libbiblo ") + biblo::version()));
+    rows.push_back(setting("Biblo for Kindle", std::string(APP_VERSION) + " · libbiblo " + biblo::version()));
     if (!A.status.empty()) rows.push_back(note(A.status));
     drawRows(cr, rows, contentTop() + px(10));
 }
@@ -2817,12 +2819,12 @@ static GtkWidget* makeEntry(bool secret) {
 struct Shot { std::string dir; std::vector<std::string> steps; size_t i = 0; int quiet = 0; bool started = false; };
 static Shot SHOT;
 
-// Steps:
+// One screenshot step; kindle/README.md lists them all. For example:
 //   home | search=<q> | loans | reservations | account | login | libraries
 //   page=<n>            go to page n of the current list
 //   shelf=<n>           "See all" of the n-th front-page shelf
 //   title=<id|loanN|resultN|shelfN:M>
-//   signin              sign in (mock) with a demo card
+//   signin | shared     sign in with one or two demo cards (offline only)
 //   borrow | reserve | return | favorite   on the open title
 //   related=<n>         open the n-th related list of the open title
 //   wait                take another shot without doing anything
@@ -2921,6 +2923,8 @@ static void runStep(const std::string& st) {
             if (r.type == "AUTHOR" || r.type == "SERIES" || r.type == "RECOMMENDATION") rel.push_back(r);
         if (n >= 1 && n <= rel.size()) openRelated(rel[n - 1]);
     }
+    else if (k == "wait") {}
+    else g_printerr("unknown step: %s\n", st.c_str());
 }
 
 static std::string stepFile(std::string st) {
