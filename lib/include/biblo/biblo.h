@@ -37,6 +37,8 @@ namespace biblo {
 
 using json = nlohmann::json;
 
+namespace detail { struct ClientAccess; }
+
 const char* version();
 
 struct Config {
@@ -100,6 +102,7 @@ public:
     bool signedIn() const;
 
 private:
+    friend struct detail::ClientAccess;  // test hooks (src/client_access.h)
     struct Impl;
     Impl* impl_;
 };

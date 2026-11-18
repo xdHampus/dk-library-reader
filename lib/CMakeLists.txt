@@ -36,6 +36,7 @@ add_library(biblo_core OBJECT
     src/http.cpp
     src/mock.cpp
     src/normalize.cpp
+    src/sha256.cpp
     src/weblogin.cpp
 )
 target_include_directories(biblo_core PUBLIC
@@ -73,8 +74,10 @@ endif()
 
 if(BIBLO_TESTS)
     enable_testing()
-    add_executable(biblo-test test/test.cpp)
-    target_link_libraries(biblo-test PRIVATE biblo)
+    # Linked from the objects, not libbiblo.so, so the tests reach internals.
+    add_executable(biblo-test test/test.cpp $<TARGET_OBJECTS:biblo_core>)
+    target_include_directories(biblo-test PRIVATE ${PROJECT_SOURCE_DIR}/include)
+    target_link_libraries(biblo-test PRIVATE nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
     target_compile_definitions(biblo-test PRIVATE BIBLO_MOCK_DIR="${PROJECT_SOURCE_DIR}/mock")
     add_test(NAME biblo-test COMMAND biblo-test)
 

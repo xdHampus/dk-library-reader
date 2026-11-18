@@ -9,14 +9,17 @@
 //   -- r.ok, r.status, r.error, r.data
 //   biblo.operations() -> { "account", "agencies", ... }
 //
-// The lua_* symbols come from the host interpreter (KOReader's LuaJIT), so
-// this is compiled against Lua 5.1 headers and never links liblua itself.
+// On an e-reader the lua_* symbols come from the host interpreter
+// (KOReader's LuaJIT): build with -DBIBLO_LUA_LINK=OFF so the module uses
+// Lua 5.1 headers only. The default (ON) also links liblua, for hosts that
+// expect it.
 extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
 }
 
 #include <memory>
+#include <string>
 #include <mutex>
 
 #include "biblo/biblo.h"
@@ -151,31 +154,74 @@ void pushResult(lua_State* L, const biblo::Result& r) {
     lua_setfield(L, -2, "data");
 }
 
+// lua_error/luaL_error longjmp (or unwind, depending on the LuaJIT build)
+// through the C frames, so they must never be called while a C++ object
+// with a destructor is alive in the same frame. The *Impl functions do the
+// C++ work and leave an error message on the Lua stack; the l_* wrappers,
+// which own no C++ objects, raise it.
+
+// Optional string field of the configure table; false on a wrong type.
+bool stringField(const json& cfg, const char* key, std::string& out, std::string& err) {
+    auto it = cfg.find(key);
+    if (it == cfg.end() || it->is_null()) return true;
+    if (!it->is_string()) {
+        err = std::string("biblo.configure: ") + key + " must be a string";
+        return false;
+    }
+    out = it->get<std::string>();
+    return true;
+}
+
+bool configureImpl(lua_State* L) {
+    std::string err;
+    try {
+        json cfg = toJson(L, 1);
+        biblo::Config c;
+        if (!cfg.is_object()) cfg = json::object();
+        bool ok = stringField(cfg, "base_url", c.baseUrl, err) && stringField(cfg, "ca_bundle", c.caBundle, err) &&
+                  stringField(cfg, "mock", c.mock, err) && stringField(cfg, "mock_dir", c.mockDir, err) &&
+                  stringField(cfg, "state_dir", c.stateDir, err) && stringField(cfg, "user_agent", c.userAgent, err) &&
+                  stringField(cfg, "agency", c.agencyId, err);
+        if (ok) {
+            auto fresh = std::make_unique<biblo::Client>(c);
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_client = std::move(fresh);
+            return true;
+        }
+    } catch (const std::exception& e) {
+        err = std::string("biblo.configure: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
+}
+
 int l_configure(lua_State* L) {
     luaL_checktype(L, 1, LUA_TTABLE);
-    json cfg = toJson(L, 1);
-    biblo::Config c;
-    c.baseUrl = cfg.value("base_url", c.baseUrl);
-    c.caBundle = cfg.value("ca_bundle", c.caBundle);
-    c.mock = cfg.value("mock", c.mock);
-    c.mockDir = cfg.value("mock_dir", c.mockDir);
-    c.stateDir = cfg.value("state_dir", c.stateDir);
-    c.userAgent = cfg.value("user_agent", c.userAgent);
-    c.agencyId = cfg.value("agency", c.agencyId);
-    std::lock_guard<std::mutex> lock(g_mutex);
-    g_client = std::make_unique<biblo::Client>(c);
+    if (!configureImpl(L)) return lua_error(L);
     return 0;
+}
+
+bool callImpl(lua_State* L, const char* name) {
+    std::string err;
+    try {
+        json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
+        biblo::Result r;
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            r = client().call(name, args);
+        }
+        pushResult(L, r);
+        return true;
+    } catch (const std::exception& e) {
+        err = std::string("biblo.call: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
 }
 
 int l_call(lua_State* L) {
     const char* name = luaL_checkstring(L, 1);
-    json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
-    biblo::Result r;
-    {
-        std::lock_guard<std::mutex> lock(g_mutex);
-        r = client().call(name, args);
-    }
-    pushResult(L, r);
+    if (!callImpl(L, name)) return lua_error(L);
     return 1;
 }
 

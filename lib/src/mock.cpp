@@ -1,6 +1,12 @@
 #include "mock.h"
 
+#include <fcntl.h>
+#include <sys/file.h>
 #include <sys/stat.h>
+#include <unistd.h>
+
+#include <cerrno>
+#include <vector>
 
 #include <algorithm>
 #include <cstdio>
@@ -17,6 +23,11 @@ std::string readFile(const std::string& path) {
     return ss.str();
 }
 
+bool fileExists(const std::string& path) {
+    struct stat st{};
+    return ::stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 0;
+}
+
 static void makeDirs(const std::string& path) {
     for (size_t i = 1; i <= path.size(); ++i) {
         if (i == path.size() || path[i] == '/') {
@@ -26,18 +37,72 @@ static void makeDirs(const std::string& path) {
     }
 }
 
-bool writeFileAtomic(const std::string& path, const std::string& data, bool privateMode) {
+bool ensurePrivateDir(const std::string& path) {
+    makeDirs(path);
+    struct stat st{};
+    if (::lstat(path.c_str(), &st) != 0) return false;
+    return S_ISDIR(st.st_mode) && st.st_uid == ::getuid();
+}
+
+FileStamp fileStamp(const std::string& path) {
+    struct stat st{};
+    FileStamp f;
+    if (::stat(path.c_str(), &st) != 0) return f;
+    f.mtimeNs = static_cast<long long>(st.st_mtim.tv_sec) * 1000000000LL + st.st_mtim.tv_nsec;
+    f.size = static_cast<long long>(st.st_size);
+    f.inode = static_cast<long long>(st.st_ino);
+    return f;
+}
+
+FileLock::FileLock(const std::string& path) {
+    if (path.empty()) return;
     auto slash = path.rfind('/');
     if (slash != std::string::npos) makeDirs(path.substr(0, slash));
-    std::string tmp = path + ".tmp";
-    {
-        std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
-        if (!f) return false;
-        f << data;
-        if (!f) return false;
+    fd_ = ::open(path.c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0600);
+    if (fd_ < 0) return;
+    while (::flock(fd_, LOCK_EX) != 0 && errno == EINTR) {}
+}
+
+FileLock::~FileLock() {
+    if (fd_ >= 0) ::close(fd_);  // releases the lock
+}
+
+bool writeFileAtomic(const std::string& path, const std::string& data, bool privateMode) {
+    auto slash = path.rfind('/');
+    std::string dir = slash == std::string::npos ? "." : path.substr(0, slash);
+    if (slash != std::string::npos) makeDirs(dir);
+    // A unique temporary beside the target: created 0600 by mkstemp, so a
+    // private file is never readable by others, even for a moment; a
+    // public one is widened to what the umask allows before the rename.
+    std::string tmpl = path + ".XXXXXX";
+    std::vector<char> buf(tmpl.begin(), tmpl.end());
+    buf.push_back('\0');
+    int fd = ::mkstemp(buf.data());
+    if (fd < 0) return false;
+    std::string tmp(buf.data());
+    if (!privateMode) {
+        mode_t mask = ::umask(0);
+        ::umask(mask);
+        ::fchmod(fd, 0666 & ~mask);
     }
-    if (privateMode) ::chmod(tmp.c_str(), 0600);
-    return std::rename(tmp.c_str(), path.c_str()) == 0;
+    const char* p = data.data();
+    size_t left = data.size();
+    bool ok = true;
+    while (left > 0) {
+        ssize_t n = ::write(fd, p, left);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            ok = false;
+            break;
+        }
+        p += n;
+        left -= static_cast<size_t>(n);
+    }
+    if (ok && ::fsync(fd) != 0) ok = false;
+    if (::close(fd) != 0) ok = false;
+    if (ok && std::rename(tmp.c_str(), path.c_str()) == 0) return true;
+    ::unlink(tmp.c_str());
+    return false;
 }
 
 Mock::Mock(std::string mockDir, std::string stateDir)
@@ -80,6 +145,9 @@ void Mock::record(const HttpRequest& req, const HttpResponse& resp) const {
 
 void Mock::use(const std::string& accountId, const std::string& seed) {
     if (loaded_ && accountId == accountId_) return;
+    // Without a state directory, keep the outgoing patron's state in memory
+    // so switching back finds it unchanged.
+    if (loaded_ && stateDir_.empty()) memory_[accountId_] = account_;
     accountId_ = accountId;
     seed_ = seed;
     loaded_ = false;
@@ -93,6 +161,13 @@ std::string Mock::statePath() const {
 json& Mock::account() {
     if (!loaded_) {
         loaded_ = true;
+        if (stateDir_.empty()) {
+            auto it = memory_.find(accountId_);
+            if (it != memory_.end()) {
+                account_ = it->second;
+                return account_;
+            }
+        }
         std::string s;
         if (!stateDir_.empty()) s = readFile(statePath());
         if (s.empty() && !mockDir_.empty() && !seed_.empty()) s = readFile(mockDir_ + "/" + seed_);
@@ -109,6 +184,7 @@ void Mock::save() {
 
 void Mock::reset() {
     if (!stateDir_.empty()) std::remove(statePath().c_str());
+    memory_.erase(accountId_);
     loaded_ = false;
 }
 

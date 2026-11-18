@@ -1,6 +1,7 @@
 #include "normalize.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 
 namespace biblo::detail {
@@ -16,6 +17,54 @@ bool flag(const json& j, const char* key) {
     if (!j.is_object()) return false;
     auto it = j.find(key);
     return it != j.end() && it->is_boolean() && it->get<bool>();
+}
+
+bool flagOr(const json& j, const char* key, bool dflt) {
+    const json& v = field(j, key);
+    return v.is_boolean() ? v.get<bool>() : dflt;
+}
+
+const json& field(const json& j, const char* key) {
+    static const json null;
+    if (!j.is_object()) return null;
+    auto it = j.find(key);
+    return it == j.end() ? null : *it;
+}
+
+json obj(const json& j, const char* key) {
+    const json& v = field(j, key);
+    return v.is_object() ? v : json::object();
+}
+
+json arr(const json& j, const char* key) {
+    const json& v = field(j, key);
+    return v.is_array() ? v : json::array();
+}
+
+int64_t num(const json& j, const char* key, int64_t dflt) {
+    const json& v = field(j, key);
+    if (v.is_number_integer()) return v.get<int64_t>();
+    if (v.is_number_unsigned()) return static_cast<int64_t>(v.get<uint64_t>());
+    if (v.is_number_float()) return static_cast<int64_t>(v.get<double>());
+    if (v.is_string()) {
+        const std::string& s = v.get_ref<const std::string&>();
+        char* end = nullptr;
+        long long n = std::strtoll(s.c_str(), &end, 10);
+        if (!s.empty() && end && *end == '\0') return n;
+    }
+    return dflt;
+}
+
+double real(const json& j, const char* key, double dflt) {
+    const json& v = field(j, key);
+    if (v.is_number()) return v.get<double>();
+    if (v.is_string()) {
+        const std::string& s = v.get_ref<const std::string&>();
+        char* end = nullptr;
+        double d = std::strtod(s.c_str(), &end);
+        if (!s.empty() && end && *end == '\0') return d;
+    }
+    return dflt;
 }
 
 static json strings(const json& j, const char* key) {
@@ -40,7 +89,7 @@ static std::string join(const json& arr, const char* sep) {
 
 // "Anne Sofie Hammer (f. 1972-02-05)" -> "Anne Sofie Hammer". The catalogue
 // disambiguates people with birth dates; a reader's list has no use for them.
-static std::string cleanName(std::string n) {
+std::string cleanName(std::string n) {
     auto p = n.find(" (");
     if (p != std::string::npos && n.back() == ')') n.erase(p);
     return n;
@@ -124,7 +173,7 @@ json workLight(const json& w) {
     setIf(out, "cover", str(w, "coverUrl"));
     setIf(out, "year", str(w, "workYear"));
     setIf(out, "publisher", str(w, "publisher"));
-    out["formats"] = formatsOf(w.value("materialTypes", json::array()));
+    out["formats"] = formatsOf(arr(w, "materialTypes"));
     out["format"] = out["formats"].empty() ? "other" : out["formats"][0];
     out["blue"] = flag(w, "hasRecordWithBlueTitle");
     if (w.contains("series") && w["series"].is_array() && !w["series"].empty()) {
@@ -145,7 +194,7 @@ json works(const json& arr) {
 
 json workFull(const json& w, const json& statusList) {
     json out = workLight(w);
-    const json details = w.value("details", json::object());
+    const json details = obj(w, "details");
     setIf(out, "year", str(details, "year"));
     setIf(out, "publisher", str(details, "publisher"));
     setIf(out, "description", str(w, "abstract"));
@@ -174,9 +223,9 @@ json workFull(const json& w, const json& statusList) {
 
     // Manifestations. The ebook edition is the one an e-reader borrows.
     json records = json::array();
-    for (const auto& r : w.value("variations", json::array())) {
+    for (const auto& r : arr(w, "variations")) {
         json rec{{"recordId", str(r, "recordId")},
-                 {"format", formatOf(r.value("materialType", json::object()))},
+                 {"format", formatOf(obj(r, "materialType"))},
                  {"title", str(r, "title")},
                  {"blue", flag(r, "blueTitle")}};
         setIf(rec, "isbn", str(r, "isbn"));
@@ -191,8 +240,8 @@ json workFull(const json& w, const json& statusList) {
         json langs = strings(r, "languages");
         if (!langs.empty()) rec["language"] = join(langs, ", ");
         json people = json::array();
-        for (const auto& c : r.value("contributors", json::array())) {
-            std::string roles = join(c.value("roles", json::array()), ", ");
+        for (const auto& c : arr(r, "contributors")) {
+            std::string roles = join(arr(c, "roles"), ", ");
             people.push_back(cleanName(str(c, "name")) + (roles.empty() ? "" : " (" + roles + ")"));
         }
         if (!people.empty()) rec["contributors"] = people;
@@ -225,7 +274,7 @@ json workFull(const json& w, const json& statusList) {
     // Related lists (author, series, recommendations, ...): API paths the
     // client can open with the "related" operation.
     json related = json::array();
-    for (const auto& l : w.value("related", json::array())) {
+    for (const auto& l : arr(w, "related")) {
         std::string type = str(l, "type");
         if (type == "NARRATOR") continue;  // audiobook readers; not useful on an e-reader
         related.push_back({{"type", type}, {"title", str(l, "title")}, {"url", str(l, "url")}});
@@ -237,7 +286,7 @@ json workFull(const json& w, const json& statusList) {
     if (statusList.is_array())
         for (const auto& s : statusList) {
             if (str(s, "source") == "physical") continue;
-            avail.push_back({{"format", formatOf(s.value("materialType", json::object()))},
+            avail.push_back({{"format", formatOf(obj(s, "materialType"))},
                              {"available", flag(s, "available")},
                              {"reservable", flag(s, "reservable")},
                              {"blue", flag(s, "blueTitle")}});
@@ -249,7 +298,7 @@ json workFull(const json& w, const json& statusList) {
 }
 
 json loan(const json& l) {
-    const json rec = l.value("record", json::object());
+    const json rec = obj(l, "record");
     json out;
     out["loanId"] = str(l, "id");
     out["materialId"] = str(rec, "recordId");
@@ -259,7 +308,7 @@ json loan(const json& l) {
     setIf(out, "cover", str(rec, "coverUrl"));
     setIf(out, "year", str(rec, "publishYear"));
     setIf(out, "isbn", str(rec, "isbn"));
-    out["format"] = formatOf(rec.value("materialType", json::object()));
+    out["format"] = formatOf(obj(rec, "materialType"));
     out["blue"] = flag(rec, "blueTitle");
     out["loanDate"] = parseTime(str(l, "loanDate"));
     out["dueDate"] = parseTime(str(l, "dueDate"));
@@ -268,7 +317,7 @@ json loan(const json& l) {
 }
 
 json reservation(const json& r) {
-    const json d = r.value("details", json::object());
+    const json d = obj(r, "details");
     json out;
     out["reservationId"] = str(r, "id");
     out["materialId"] = str(d, "recordId");
@@ -276,7 +325,7 @@ json reservation(const json& r) {
     out["title"] = str(d, "title");
     out["creator"] = cleanName(str(d, "author"));
     setIf(out, "cover", str(d, "coverUrl"));
-    out["format"] = formatOf(d.value("materialType", json::object()));
+    out["format"] = formatOf(obj(d, "materialType"));
     // "ready": it can be borrowed now (until readyUntil); "waiting": in the queue.
     out["status"] = str(r, "state") == "READY_FOR_PICKUP" ? "ready" : "waiting";
     out["blue"] = flag(d, "blueTitle");

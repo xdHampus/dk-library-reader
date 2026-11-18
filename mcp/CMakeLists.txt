@@ -26,6 +26,7 @@ add_executable(biblo-mcp
     ${LIBBIBLO}/src/http.cpp
     ${LIBBIBLO}/src/mock.cpp
     ${LIBBIBLO}/src/normalize.cpp
+    ${LIBBIBLO}/src/sha256.cpp
     ${LIBBIBLO}/src/weblogin.cpp)
 target_include_directories(biblo-mcp PRIVATE ${LIBBIBLO}/include)
 target_compile_definitions(biblo-mcp PRIVATE BIBLO_VERSION="0.2.0")

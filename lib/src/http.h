@@ -1,6 +1,7 @@
 // Internal: one HTTP exchange, and the hook that lets the mock backend answer
 // instead of the network.
 #pragma once
+#include <functional>
 #include <map>
 #include <string>
 #include <vector>
@@ -14,6 +15,7 @@ struct HttpRequest {
     std::map<std::string, std::string> headers;
     std::string body;            // already encoded
     std::string contentType;     // "" when there is no body
+    std::pair<std::string, std::string> basicAuth;  // user, password; empty user: none
 };
 
 struct HttpResponse {
@@ -30,10 +32,17 @@ struct HttpOptions {
 };
 
 HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
-// GET an absolute URL into a file (atomically). Empty string on success, else the error.
-std::string download(const HttpOptions& opt, const std::string& url, const std::string& path);
+// What a Client sends requests through: send() in production, a fake in tests.
+using Transport = std::function<HttpResponse(const HttpRequest&)>;
+// GET an absolute URL (no API headers) into `body`. "" on success, else the error.
+std::string download(const HttpOptions& opt, const std::string& url, std::string& body);
 
 std::string urlEncode(const std::string& s);
+// %XX and '+' decoding; a malformed escape is kept literally.
+std::string percentDecode(const std::string& s);
+// "a=1&b=x%20y" -> {{"a","1"},{"b","x y"}}, decoded.
+std::vector<std::pair<std::string, std::string>> parseQuery(const std::string& queryString);
+// One decoded value from a URL's query string ("" when absent).
 std::string queryValue(const std::string& url, const std::string& key);
 std::string formEncode(const std::vector<std::pair<std::string, std::string>>& fields);
 

@@ -52,6 +52,8 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
         session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
     }
     if (!req.body.empty()) session.SetBody(cpr::Body{req.body});
+    if (!req.basicAuth.first.empty())
+        session.SetAuth(cpr::Authentication{req.basicAuth.first, req.basicAuth.second, cpr::AuthMode::BASIC});
 
     cpr::Response r;
     if (req.method == "GET") r = session.Get();
@@ -68,46 +70,69 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
     return out;
 }
 
-std::string download(const HttpOptions& opt, const std::string& url, const std::string& path) {
+std::string download(const HttpOptions& opt, const std::string& url, std::string& body) {
     cpr::Session session;
     session.SetUrl(cpr::Url{url});
     session.SetTimeout(cpr::Timeout{60000});
+    if (!opt.userAgent.empty()) session.SetHeader(cpr::Header{{"User-Agent", opt.userAgent}});
     if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
     cpr::Response r = session.Get();
     if (r.error) return r.error.message;
     if (r.status_code != 200) return "HTTP " + std::to_string(r.status_code);
-    std::string tmp = path + ".part";
-    FILE* f = std::fopen(tmp.c_str(), "wb");
-    if (!f) return "cannot write " + tmp;
-    std::fwrite(r.text.data(), 1, r.text.size(), f);
-    std::fclose(f);
-    if (std::rename(tmp.c_str(), path.c_str()) != 0) return "cannot write " + path;
+    body = std::move(r.text);
     return "";
 }
 
-// One decoded value from a URL's query string ("" when absent).
-std::string queryValue(const std::string& url, const std::string& key) {
-    auto q = url.find('?');
-    if (q == std::string::npos) return "";
-    std::string rest = url.substr(q + 1);
+static int hexValue(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+std::string percentDecode(const std::string& s) {
+    std::string out;
+    out.reserve(s.size());
+    for (size_t i = 0; i < s.size(); ++i) {
+        int hi = -1, lo = -1;
+        if (s[i] == '%' && i + 2 < s.size()) {
+            hi = hexValue(s[i + 1]);
+            lo = hexValue(s[i + 2]);
+        }
+        if (hi >= 0 && lo >= 0) {
+            out.push_back(static_cast<char>(hi * 16 + lo));
+            i += 2;
+        } else {
+            out.push_back(s[i] == '+' ? ' ' : s[i]);
+        }
+    }
+    return out;
+}
+
+std::vector<std::pair<std::string, std::string>> parseQuery(const std::string& qs) {
+    std::vector<std::pair<std::string, std::string>> out;
     size_t start = 0;
-    while (start < rest.size()) {
-        auto amp = rest.find('&', start);
-        std::string kv = rest.substr(start, amp == std::string::npos ? std::string::npos : amp - start);
-        auto eq = kv.find('=');
-        if (kv.substr(0, eq) == key && eq != std::string::npos) {
-            std::string v = kv.substr(eq + 1), out;
-            for (size_t i = 0; i < v.size(); ++i) {
-                if (v[i] == '%' && i + 2 < v.size()) { out.push_back(static_cast<char>(std::stoi(v.substr(i + 1, 2), nullptr, 16))); i += 2; }
-                else out.push_back(v[i] == '+' ? ' ' : v[i]);
-            }
-            return out;
+    while (start <= qs.size()) {
+        auto amp = qs.find('&', start);
+        std::string kv = qs.substr(start, amp == std::string::npos ? std::string::npos : amp - start);
+        if (!kv.empty()) {
+            auto eq = kv.find('=');
+            out.emplace_back(percentDecode(kv.substr(0, eq)),
+                             eq == std::string::npos ? "" : percentDecode(kv.substr(eq + 1)));
         }
         if (amp == std::string::npos) break;
         start = amp + 1;
     }
-    return "";
+    return out;
 }
 
+std::string queryValue(const std::string& url, const std::string& key) {
+    auto q = url.find('?');
+    if (q == std::string::npos) return "";
+    auto hash = url.find('#', q);
+    for (const auto& [k, v] : parseQuery(url.substr(q + 1, hash == std::string::npos ? std::string::npos : hash - q - 1)))
+        if (k == key) return v;
+    return "";
+}
 
 }  // namespace biblo::detail
