@@ -17,6 +17,15 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 | Card, quota as borrowed / left, your shelf, and who is reading. | Messages from the library. |
 | ![Settings](docs/screenshots/settings.png) | ![Whose card](docs/screenshots/household.png) |
 | Your details and reminders, PIN, library, help. | Borrowing on a shared device: whose card? |
+| ![Editions](docs/screenshots/editions.png) | ![How loans work](docs/screenshots/how-loans-work.png) |
+| Every edition of a title, each with its details. | "How loans work", with your card's numbers. |
+| ![Sign in](docs/screenshots/sign-in.png) | |
+| Signed out: pick your library and sign in. | |
+
+The screens are the plugin's own, not KOReader's file-browser menus: a small
+UI kit (`biblokit.lua`) paints them with the Kindle app's layout, type scale,
+hairlines, rounded buttons and stroked icons, so both apps look alike. Text
+entry (search, sign-in, PIN) uses KOReader's keyboard dialogs.
 
 <sub>Screenshots from the KOReader 2026.07.1 desktop emulator at Kobo Libra 2
 geometry, offline against the recorded sample data (`BIBLO_MOCK=all`), signed
@@ -51,9 +60,10 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
     is no download; a loan's
     **Read** button is greyed out. Samples are the exception: they are plain
     EPUBs and open for real.
-  - **Live writes untested.** Renew, reserve, want-to-read, messages,
-    contact details and PIN change call Biblo's real API in live mode, but
-    have only been exercised against the demo patrons.
+  - **Some live writes untested.** Borrowing, want-to-read, the reminder
+    settings and changing the PIN have been tried on a real account; renew,
+    reserving a title that is out and deleting messages have only been
+    exercised against the demo patrons.
 
 The mode is the `biblo_mock` setting: `""` (the default: everything real),
 `"account"` (demo patrons over the live catalogue; they can borrow, and return
@@ -63,9 +73,9 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
 
 ## What it does
 
-- **Browse** the library's front page and the page of titles that are always
-  available (they never count toward your loans), switched with the star in
-  the title bar.
+- **Browse** the library's front page, the page of titles that are always
+  available (they never count toward your loans) and the curated categories,
+  the three sections of the Home tab.
 - **Search** the catalogue, with suggestions, recent searches and Biblo's
   filters (language, genre, audience, …). Results are e-books only by default;
   switch that off on the Search tab or in Filters.
@@ -92,7 +102,8 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
   library; and a notice when you have unpaid fees.
 - **Settings**: your email and phone with their reminders, change PIN, add a
   person, change library (any of the 101 Danish public libraries), help.
-- Every list switches between a cover grid and a denser list from the title bar.
+- Pages turn with the arrows above the tabs, a swipe, or the page-turn keys;
+  Back (or the arrow top left) returns to where you were, ✕ leaves Biblo.
 
 ## Install
 
