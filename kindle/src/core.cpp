@@ -85,7 +85,18 @@ Book toBook(const json& w) {
     if (!s(w, "reservationId").empty()) {
         out.reservationId = s(w, "reservationId");
         out.expectedDate = n(w, "expectedDate");
+        out.status = s(w, "status");
+        out.readyUntil = n(w, "readyUntil");
+        out.queuePosition = static_cast<int>(n(w, "queuePosition"));
     }
+    out.renewable = b(w, "renewable");
+    out.external = b(w, "external");
+    out.shelfmark = s(w, "shelfmark");
+    out.audience = s(w, "audience");
+    out.language = s(w, "language");
+    out.extent = s(w, "extent");
+    if (w.contains("records") && w["records"].is_array()) out.records = w["records"];
+    if (w.contains("loan") && w["loan"].is_object()) out.renewable = b(w["loan"], "renewable");
     return out;
 }
 
@@ -183,9 +194,12 @@ std::vector<Shelf> Core::frontPage(std::string& err) {
     return out;
 }
 
-std::vector<Book> Core::search(const std::string& query, int offset, int& total, std::string& err) {
+std::vector<Book> Core::search(const std::string& query, int offset, int& total, std::string& err,
+                               const json& filters) {
     std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->call("search", {{"query", query}, {"offset", offset}, {"limit", 20}});
+    json args{{"query", query}, {"offset", offset}, {"limit", 20}};
+    if (filters.is_object() && !filters.empty()) args["filters"] = filters;
+    auto r = client_->call("search", args);
     if (!r.ok) { err = r.error; return {}; }
     total = static_cast<int>(n(r.data, "total"));
     return toBooks(r.data.value("items", json::array()));
@@ -236,6 +250,21 @@ AccountInfo Core::account(std::string& err, const std::string& accountId) {
     a.maxReservations = static_cast<int>(n(d, "reservationMax"));
     a.wantToRead = static_cast<int>(n(d, "favorites"));
     a.loanDays = static_cast<int>(n(d, "loanDays"));
+    a.blueUsed = static_cast<int>(n(d, "blueUsed"));
+    if (n(d, "blueMax") > 0) a.blueMax = static_cast<int>(n(d, "blueMax"));
+    if (d.contains("email") && d["email"].is_object()) {
+        a.hasEmail = true;
+        a.email = s(d["email"], "address");
+        a.emailNotify = b(d["email"], "notify");
+    }
+    if (d.contains("phone") && d["phone"].is_object()) {
+        a.hasPhone = true;
+        a.phone = s(d["phone"], "number");
+        a.phoneNotify = b(d["phone"], "notify");
+    }
+    if (d.contains("feesOutstanding") && d["feesOutstanding"].is_number()) a.feesOutstanding = d["feesOutstanding"].get<double>();
+    a.unreadMessages = static_cast<int>(n(d, "unreadMessages"));
+    if (n(d, "pinLength") > 0) a.pinLength = static_cast<int>(n(d, "pinLength"));
     for (const auto& q : d.value("quotas", json::array())) {
         if (s(q, "kind") == "ebook") { a.ebookLoansUsed = (int)n(q, "used"); a.ebookLoansMax = (int)n(q, "max"); }
         if (s(q, "kind") == "audiobook") { a.audioLoansUsed = (int)n(q, "used"); a.audioLoansMax = (int)n(q, "max"); }
@@ -274,6 +303,22 @@ bool Core::setFavorite(const std::string& id, bool on, std::string& err) {
     auto r = client_->call("favorite", {{"id", id}, {"on", on}});
     if (!r.ok) err = r.error;
     return r.ok;
+}
+
+std::vector<Message> Core::messages(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    std::vector<Message> out;
+    auto r = client_->call("messages", json::object());
+    if (!r.ok) { err = r.error; return out; }
+    for (const auto& m : r.data) out.push_back({s(m, "id"), s(m, "title"), s(m, "body"), n(m, "created"), b(m, "seen")});
+    return out;
+}
+
+json Core::call(const std::string& op, const json& args, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call(op, args);
+    if (!r.ok) { err = r.error; return nullptr; }
+    return r.data.is_null() ? json::object() : r.data;
 }
 
 // ---------------------------------------------------------------- covers

@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace biblo { class Client; }
+#include "biblo/biblo.h"
 
 struct Related {
     std::string type;   // AUTHOR, SERIES, RECOMMENDATION, ...
@@ -42,6 +42,13 @@ struct Book {
     int64_t expectedDate = 0;
     // Whose loan or reservation it is, on a device several people use.
     std::string ownerId, ownerName;
+    bool renewable = false;    // a loan that can be renewed
+    std::string status;        // reservation: "ready" (can be borrowed) or "waiting"
+    int64_t readyUntil = 0;    // ready reservation: borrow by
+    int queuePosition = 0;     // waiting reservation: place in the queue, 0 = unknown
+    bool external = false;     // not offered in this municipality
+    std::string shelfmark, audience, language, extent;
+    biblo::json records = biblo::json::array();  // editions (normalized records)
 };
 
 struct Person {
@@ -65,6 +72,18 @@ struct AccountInfo {
     int reservations = 0, maxReservations = 0;
     int wantToRead = 0;
     int loanDays = 30;
+    int blueUsed = 0, blueMax = 30;
+    bool hasEmail = false, emailNotify = false, hasPhone = false, phoneNotify = false;
+    std::string email, phone;
+    double feesOutstanding = 0;
+    int unreadMessages = 0;
+    int pinLength = 4;
+};
+
+struct Message {
+    std::string id, title, body;
+    int64_t created = 0;
+    bool seen = false;
 };
 
 struct Library {
@@ -88,7 +107,9 @@ public:
     std::vector<Library> libraries(std::string& err);
 
     std::vector<Shelf> frontPage(std::string& err);
-    std::vector<Book> search(const std::string& query, int offset, int& total, std::string& err);
+    // filters: { <facet id>: [<value key>, ...] }, e.g. { materialTypesGeneral: ["e-bøger"] }.
+    std::vector<Book> search(const std::string& query, int offset, int& total, std::string& err,
+                             const biblo::json& filters = biblo::json::object());
     std::optional<Book> work(const std::string& id, std::string& err);
     std::vector<Book> related(const std::string& url, std::string& err);
 
@@ -101,6 +122,11 @@ public:
     bool reserve(const std::string& id, const std::string& accountId, std::string& err);
     bool returnLoan(const std::string& loanId, const std::string& accountId, std::string& err);
     bool setFavorite(const std::string& id, bool on, std::string& err);
+
+    std::vector<Message> messages(std::string& err);
+
+    // Any other libbiblo operation; returns its data, or null with err set.
+    biblo::json call(const std::string& op, const biblo::json& args, std::string& err);
 
     // Local file path of a cover, downloading it on first use. "" on failure.
     std::string coverPath(const Book& b);
