@@ -16,6 +16,16 @@ local BibloItem = require("bibloitem")
 local BibloView = require("bibloview")
 
 local PAGE_SIZE = 20  -- libbiblo's default page; the offline snapshot is recorded at it
+local SETTING_EBOOKS_ONLY = "biblo_ebooks_only"
+-- Biblo's material-type facet: the value that means e-books.
+local EBOOK_FACET, EBOOK_VALUE = "materialTypesGeneral", "e-bøger"
+
+--- On by default: this is an e-reader, audiobooks are noise in the results.
+local function ebooksOnly()
+    local v = G_reader_settings:readSetting(SETTING_EBOOKS_ONLY)
+    if v == nil then return true end
+    return v
+end
 
 local BibloSearch = BibloView:extend{
     width = Screen:getWidth(),
@@ -42,24 +52,115 @@ end
 
 function BibloSearch:genStartStateItemTable()
     local item_table = {}
-    table.insert(item_table, {
-        text = _("New search"),
-        deletable = false, editable = false,
-        callback = function() self:displayNewSearch() end,
-    })
-    if self.last_query then
-        table.insert(item_table, {
-            text = T(_("Again: %1"), self.last_label or self.last_query),
+    local function plain(text, callback, value)
+        table.insert(item_table, { text = text, value = value, callback = callback, deletable = false, editable = false })
+    end
+    plain(_("New search"), function() self:displayNewSearch() end)
+    plain(_("E-books only"), function()
+        G_reader_settings:saveSetting(SETTING_EBOOKS_ONLY, not ebooksOnly())
+        self:showStart()
+    end, ebooksOnly() and _("On") or _("Off"))
+    plain(_("Browse categories"), function() self:showCategories() end)
+    -- Recent searches, newest first, from libbiblo.
+    local recent = BibloApi:call("recent_searches") or {}
+    if #recent > 0 then
+        table.insert(item_table, { kind = "header", text = _("Recent searches"), deletable = false, editable = false })
+        for _i, q in ipairs(recent) do
+            plain(q, function() self:runSearch(q, 0) end)
+        end
+    end
+    return item_table
+end
+
+--- The filters for the next search: e-books only, plus whatever was picked
+--- from the facets. `{ <facet id> = { <value key>, ... } }`.
+function BibloSearch:activeFilters()
+    local filters = {}
+    for id, keys in pairs(self.filters or {}) do
+        local list = {}
+        for key, on in pairs(keys) do if on then table.insert(list, key) end end
+        if #list > 0 then filters[id] = list end
+    end
+    if ebooksOnly() then
+        filters[EBOOK_FACET] = filters[EBOOK_FACET] or {}
+        local present = false
+        for _i, k in ipairs(filters[EBOOK_FACET]) do if k == EBOOK_VALUE then present = true end end
+        if not present then table.insert(filters[EBOOK_FACET], EBOOK_VALUE) end
+    end
+    return filters
+end
+
+function BibloSearch:filterCount()
+    local n = 0
+    for _id, keys in pairs(self.filters or {}) do
+        for _k, on in pairs(keys) do if on then n = n + 1 end end
+    end
+    return n
+end
+
+--- Biblo's "Tilpas": facet groups, then their values, toggled on and off.
+function BibloSearch:showFilters(query)
+    NetworkMgr:runWhenOnline(function()
+        local facets, err = BibloApi:call("facets", { query = query })
+        if not facets then return UIManager:show(InfoMessage:new{ text = err }) end
+        local back = function() self:runSearch(query, 0, self.last_label) end
+        local rows = {}
+        table.insert(rows, {
+            text = _("E-books only"), value = ebooksOnly() and _("On") or _("Off"),
             deletable = false, editable = false,
-            callback = function() self:runSearch(self.last_query, 0, self.last_label) end,
+            callback = function()
+                G_reader_settings:saveSetting(SETTING_EBOOKS_ONLY, not ebooksOnly())
+                self:showFilters(query)
+            end,
+        })
+        if self:filterCount() > 0 then
+            table.insert(rows, {
+                text = _("Clear filters"), deletable = false, editable = false,
+                callback = function() self.filters = {} self:showFilters(query) end,
+            })
+        end
+        table.insert(rows, {
+            kind = "button", text = _("Show results"), deletable = false, editable = false,
+            callback = back,
+        })
+        for _i, facet in ipairs(facets) do
+            -- The material type is the e-books toggle above; the rest are filters.
+            if facet.id ~= "accessTypes" and #facet.values > 0 then
+                local picked = 0
+                for _k, on in pairs((self.filters or {})[facet.id] or {}) do if on then picked = picked + 1 end end
+                table.insert(rows, {
+                    text = facet.name,
+                    value = picked > 0 and T(_("%1 chosen ›"), picked) or nil,
+                    deletable = false, editable = false,
+                    callback = function() self:showFacet(query, facet) end,
+                })
+            end
+        end
+        self:showRecords(_("Filters"), rows, back)
+    end)
+end
+
+function BibloSearch:showFacet(query, facet)
+    self.filters = self.filters or {}
+    self.filters[facet.id] = self.filters[facet.id] or {}
+    local chosen = self.filters[facet.id]
+    local rows = {}
+    for _i, v in ipairs(facet.values) do
+        table.insert(rows, {
+            text = v.term ~= "" and v.term or v.key,
+            value = chosen[v.key] and "✓" or nil,
+            deletable = false, editable = false,
+            callback = function()
+                chosen[v.key] = not chosen[v.key] or nil
+                self:showFacet(query, facet)
+            end,
         })
     end
-    table.insert(item_table, {
-        text = _("Browse categories"),
-        deletable = false, editable = false,
-        callback = function() self:showCategories() end,
+    table.insert(rows, {
+        kind = "button", text = _("Show results"), deletable = false, editable = false,
+        callback = function() self:runSearch(query, 0, self.last_label) end,
     })
-    return item_table
+    self:showRecords(facet.name, rows, function() self:showFilters(query) end)
 end
 
 function BibloSearch:showSuggestions(prefix)
@@ -201,7 +302,13 @@ function BibloSearch:runSearch(query, offset, label, append)
     self.last_label = label
 
     NetworkMgr:runWhenOnline(function()
-        local page, err = BibloApi:call("search", { query = query, offset = offset, limit = PAGE_SIZE })
+        if self.filters_for ~= query then
+            -- New words, fresh filters (the e-books setting stays).
+            if not append and offset == 0 and self.filters_for then self.filters = {} end
+            self.filters_for = query
+        end
+        local page, err = BibloApi:call("search",
+            { query = query, offset = offset, limit = PAGE_SIZE, filters = self:activeFilters() })
         if not page then
             UIManager:show(InfoMessage:new{ text = err })
             return
@@ -214,6 +321,16 @@ function BibloSearch:runSearch(query, offset, label, append)
         self.result_rows = rows
 
         local item_table = {}
+        -- First row: what the results are narrowed to, and the way to change it.
+        local n = self:filterCount()
+        local label_bits = {}
+        if ebooksOnly() then table.insert(label_bits, _("e-books only")) end
+        if n > 0 then table.insert(label_bits, T(_("%1 more"), n)) end
+        table.insert(item_table, {
+            text = #label_bits > 0 and T(_("Filters: %1 ›"), table.concat(label_bits, ", ")) or _("Filters ›"),
+            deletable = false, editable = false,
+            callback = function() self:showFilters(query) end,
+        })
         if #rows == 0 then
             table.insert(item_table, { text = _("No results"), deletable = false, editable = false })
             table.insert(item_table, {

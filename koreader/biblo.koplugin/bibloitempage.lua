@@ -48,7 +48,7 @@ local BibloItemPage = InputContainer:extend{
     series = nil,
     status = nil,        -- { title = "On loan until 24 Nov", detail = "6 days left. ..." }
     summary = nil,
-    actions = nil,       -- { primary = {text=, callback=}, secondary = {...} }; no callback = disabled
+    actions = nil,       -- { primary = {text=, callback=}, secondary = {...}, extra = { {...}, ... } }; no callback = disabled
     sections = nil,      -- { {text=, callback=}, ... }             shown as rows
     on_close = nil,
 }
@@ -168,12 +168,12 @@ function BibloItemPage:init()
         table.insert(body, VerticalSpan:new{ width = pad })
         local gap = pad
         local half = math.floor((inner_w - gap) / 2)
-        local function makeButton(spec, primary)
+        local function makeButton(spec, primary, width)
             local enabled = spec.callback ~= nil
             local filled = primary and enabled
             local b = Button:new{
                 text = spec.text,
-                width = half,
+                width = width or half,
                 text_font_size = 20,
                 text_font_bold = true,
                 padding_v = Size.padding.large,
@@ -194,6 +194,11 @@ function BibloItemPage:init()
         end
         if self.actions.secondary then table.insert(row, makeButton(self.actions.secondary, false)) end
         table.insert(body, row)
+        -- Further actions (Read a sample, Renew loan): full width, outlined.
+        for _i, spec in ipairs(self.actions.extra or {}) do
+            table.insert(body, VerticalSpan:new{ width = Size.padding.default })
+            table.insert(body, makeButton(spec, false, inner_w))
+        end
     end
 
     ----------------------------------------------------------------- summary

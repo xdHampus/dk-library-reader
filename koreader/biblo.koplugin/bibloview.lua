@@ -563,10 +563,19 @@ function BibloView:_recalculateDimen(no_recalculate_dimen)
         self.nb_cols = 1
         self.nb_rows = landscape and 4 or 6
     else
-        -- Plain navigation rows: fit more of them on screen. 15 keeps the
-        -- account page (with everyone on a shared device) to one page.
+        -- Plain navigation rows: fit more of them on screen. 17 keeps the
+        -- account page (fees banner, shared device and all) to one page.
+        -- Rows with a second (hint) line need more height.
+        local hints = false
+        for _i, entry in ipairs(self.item_table or {}) do
+            if entry.hint and entry.hint ~= "" then hints = true break end
+        end
         self.nb_cols = 1
-        self.nb_rows = landscape and 9 or 15
+        if hints then
+            self.nb_rows = landscape and 6 or 10
+        else
+            self.nb_rows = landscape and 10 or 17
+        end
     end
     self.perpage = self.nb_cols * self.nb_rows
 

@@ -20,6 +20,7 @@ local DataStorage = require("datastorage")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local _ = require("gettext")
+local T = require("ffi/util").template
 
 local biblo = require("libbiblo_lua")
 
@@ -121,6 +122,28 @@ function BibloApi:setAgency(id)
     if not ok then return nil, err end
     G_reader_settings:saveSetting(SETTING_AGENCY, id)
     return true
+end
+
+function BibloApi.version()
+    return biblo.version()
+end
+
+--- "30 kr", "12,50 kr".
+function BibloApi.formatKroner(amount)
+    amount = amount or 0
+    if amount == math.floor(amount) then return string.format("%d kr", amount) end
+    return (string.format("%.2f kr", amount):gsub("%.", ","))
+end
+
+--- Biblo's loan urgency: "Expires today", "Expires in 3 days", "Expires 7 Dec".
+function BibloApi.urgency(due)
+    local days = BibloApi.daysLeft(due)
+    if not days then return "" end
+    if days < 0 then return _("Expired") end
+    if days == 0 then return _("Expires today") end
+    if days == 1 then return _("Expires tomorrow") end
+    if days <= 7 then return T(_("Expires in %1 days"), days) end
+    return T(_("Expires %1"), BibloApi.formatDate(due))
 end
 
 --- Human-readable date for unix seconds: "24 Aug".

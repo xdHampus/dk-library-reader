@@ -18,6 +18,7 @@ local ConfirmBox = require("ui/widget/confirmbox")
 local ImageViewer = require("ui/widget/imageviewer")
 local InfoMessage = require("ui/widget/infomessage")
 local NetworkMgr = require("ui/network/manager")
+local TextViewer = require("ui/widget/textviewer")
 local Screen = require("device").screen
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
@@ -78,6 +79,98 @@ function BibloItem.chooseAccount(title, callback)
     UIManager:show(dialog)
 end
 
+--- Biblo's "How loans work", with the numbers from the patron's account.
+function BibloItem.showLoanRules(account_id)
+    local info = BibloApi:signedIn() and BibloApi:call("account", { account = account_id }) or nil
+    local ebooks, audio, days, blue_max = 4, 4, 30, 30
+    for _i, q in ipairs(info and info.quotas or {}) do
+        if q.kind == "ebook" and q.max then ebooks = q.max end
+        if q.kind == "audiobook" and q.max then audio = q.max end
+    end
+    if info then
+        days = info.loanDays or days
+        blue_max = info.blueMax or blue_max
+    end
+    UIManager:show(TextViewer:new{
+        title = _("How loans work"),
+        text = T(_([[You can borrow up to %1 e-books and %2 audiobooks at a time.
+
+A loan runs for %3 days and ends by itself: there is nothing to hand back. When it ends, the slot is free again.
+
+Some titles are always available ("Bøger, du altid kan låne"). They don't count toward your loans, but you can have at most %4 of them at once.
+
+If every copy of a title is out, reserve it. When it's your turn it is ready to borrow for a few days.]]),
+            ebooks, audio, days, blue_max),
+        add_default_buttons = true,
+    })
+end
+
+--- Download the title's free sample (a plain EPUB) and open it in the reader.
+function BibloItem.readSample(work, page)
+    local wait = InfoMessage:new{ text = _("Downloading the sample…") }
+    UIManager:show(wait)
+    UIManager:forceRePaint()
+    NetworkMgr:runWhenOnline(function()
+        local sample, err = BibloApi:call("sample", { id = work.id })
+        UIManager:close(wait)
+        if not sample then
+            return notice(T(_("Could not get a sample of “%1”:\n%2"), work.title, err))
+        end
+        -- Leave Biblo for the reader; the sample is an ordinary book now.
+        if page then UIManager:close(page) end
+        local catalog = package.loaded["biblocatalog"]
+        if catalog and catalog.instance then catalog.instance:onClose() end
+        local ReaderUI = require("apps/reader/readerui")
+        ReaderUI:showReader(sample.path)
+    end)
+end
+
+local function formatName(f)
+    return BibloView.formatLabel(f) or f or ""
+end
+
+--- Every edition of a title, each opening its full record details.
+function BibloItem.showEditions(host, work, on_back)
+    local rows = {}
+    for _i, rec in ipairs(work.records or {}) do
+        local bits = {}
+        if rec.year then table.insert(bits, rec.year) end
+        if rec.publisher then table.insert(bits, rec.publisher) end
+        if rec.extent then table.insert(bits, rec.extent) end
+        if rec.pages and not rec.extent then table.insert(bits, T(_("%1 pages"), rec.pages)) end
+        table.insert(rows, {
+            text = formatName(rec.format) .. (rec.edition and (" · " .. rec.edition) or ""),
+            value = rec.blue and _("Always available") or nil,
+            hint = table.concat(bits, " · "),
+            deletable = false, editable = false,
+            callback = function()
+                local lines = {}
+                local function add(label, v) if v and v ~= "" then table.insert(lines, label .. ": " .. tostring(v)) end end
+                add(_("Title"), rec.title)
+                add(_("Format"), formatName(rec.format))
+                add(_("Original title"), rec.originalTitle)
+                add(_("Edition"), rec.edition)
+                add(_("Year"), rec.year)
+                add(_("Publisher"), rec.publisher)
+                add(_("Pages"), rec.pages)
+                add(_("Length"), rec.extent)
+                add(_("Language"), rec.language)
+                add(_("ISBN"), rec.isbn)
+                add(_("Audience"), rec.audience)
+                add(_("Classification"), rec.shelfmark)
+                if rec.contributors then add(_("Contributors"), table.concat(rec.contributors, ", ")) end
+                if rec.notes then add(_("Notes"), table.concat(rec.notes, "; ")) end
+                UIManager:show(TextViewer:new{
+                    title = rec.title or work.title,
+                    text = table.concat(lines, "\n"),
+                    add_default_buttons = true,
+                })
+            end,
+        })
+    end
+    host:showPage(T(_("Editions of %1"), work.title), rows, on_back)
+end
+
 function BibloItem.borrow(work, reopen)
     if not BibloApi:signedIn() then return needSignIn() end
     BibloItem.chooseAccount(T(_("Borrow “%1” on whose card?"), work.title), function(account)
@@ -92,7 +185,12 @@ function BibloItem.borrowAs(work, account, reopen)
         for _i, q in ipairs(info and info.quotas or {}) do
             if q.kind == "ebook" and q.max and q.max > 0 then
                 if q.used >= q.max then
-                    notice(T(_("All %1 e-book loans on this card are in use. One frees up when a loan ends or is returned."), q.max))
+                    UIManager:show(ConfirmBox:new{
+                        text = T(_("All %1 e-book loans on this card are in use. One frees up when a loan ends or is returned."), q.max),
+                        ok_text = _("How loans work"),
+                        cancel_text = _("Close"),
+                        ok_callback = function() BibloItem.showLoanRules(account) end,
+                    })
                     return
                 end
                 quota_line = T(_("\n\nThis uses e-book loan %1 of %2."), q.used + 1, q.max)
@@ -133,6 +231,44 @@ function BibloItem.returnLoan(work, loan, reopen)
             if not ok then return notice(err) end
             notice(T(_("Returned “%1”."), work.title), 2)
             if reopen then reopen() end
+        end,
+    })
+end
+
+--- Renew one or more loans (each must be renewable).
+function BibloItem.renew(loans, reopen)
+    local ids, by_account = {}, nil
+    for _i, l in ipairs(loans) do
+        table.insert(ids, l.loanId)
+        by_account = by_account or (l.account and l.account.id)
+    end
+    NetworkMgr:runWhenOnline(function()
+        local renewed, err = BibloApi:call("renew", { loanIds = ids, account = by_account })
+        if not renewed then return notice(T(_("Could not renew:\n%1"), err)) end
+        if #renewed == 1 then
+            notice(T(_("Renewed “%1” until %2."), renewed[1].title, BibloApi.formatDate(renewed[1].dueDate)), 2)
+        else
+            notice(T(_("Renewed %1 loans."), #renewed), 2)
+        end
+        if reopen then reopen() end
+    end)
+end
+
+--- A reservation that is ready becomes a loan.
+function BibloItem.convertReservation(reservation, title, reopen)
+    UIManager:show(ConfirmBox:new{
+        text = T(_("Borrow “%1” now? Your reservation becomes a loan."), title or reservation.title),
+        ok_text = _("Borrow"),
+        ok_callback = function()
+            NetworkMgr:runWhenOnline(function()
+                local loan, err = BibloApi:call("convert_reservation", {
+                    reservationId = reservation.reservationId,
+                    account = reservation.account and reservation.account.id or nil,
+                })
+                if not loan then return notice(T(_("Could not borrow it:\n%1"), err)) end
+                notice(T(_("Borrowed “%1” until %2."), loan.title, BibloApi.formatDate(loan.dueDate)), 2)
+                if reopen then reopen() end
+            end)
         end,
     })
 end
@@ -194,6 +330,10 @@ local RELATED_LABELS = {
 
 --- Where the title stands for this patron: a bold line and a quiet one.
 local function statusOf(work)
+    if work.external and not work.loan then
+        return { title = _("Not offered in your municipality"),
+                 detail = _("Your library doesn't lend this title through Biblo.") }
+    end
     if work.loan then
         local days = BibloApi.daysLeft(work.loan.dueDate)
         local left = days and days >= 0
@@ -205,7 +345,10 @@ local function statusOf(work)
     end
     if work.reservation then
         if work.reservation.status == "ready" then
-            return { title = _("Reserved · ready for you"), detail = _("Borrow it before the reservation runs out.") }
+            local by = work.reservation.readyUntil and work.reservation.readyUntil > 0
+                and T(_("Borrow it by %1, or it goes to the next in the queue."), BibloApi.formatDate(work.reservation.readyUntil))
+                or _("Borrow it before the reservation runs out.")
+            return { title = _("Reserved · ready to borrow"), detail = by }
         end
         local when = work.reservation.expectedDate and work.reservation.expectedDate > 0
             and T(_("Expected around %1."), BibloApi.formatDate(work.reservation.expectedDate))
@@ -269,6 +412,8 @@ function BibloItem.render(host, work, on_back)
     if work.year and work.year ~= "" then table.insert(facts, work.year) end
     if work.language and work.language ~= "" then table.insert(facts, work.language) end
     if work.publisher and work.publisher ~= "" then table.insert(facts, work.publisher) end
+    if work.audience and work.audience ~= "" then table.insert(facts, work.audience) end
+    if work.shelfmark and work.shelfmark ~= "" then table.insert(facts, T(_("Classification %1"), work.shelfmark)) end
 
     local series
     if work.series and work.series.title then
@@ -304,6 +449,28 @@ function BibloItem.render(host, work, on_back)
         actions.primary = { text = _("Read") }
         actions.secondary = { text = _("Return"), callback = can_borrow
             and function() BibloItem.returnLoan(work, work.loan, reopen) end or nil }
+        if work.loan.renewable then
+            actions.extra = { { text = _("Renew loan"), callback = function()
+                BibloItem.renew({ work.loan }, reopen)
+            end } }
+        end
+    elseif work.reservation and work.reservation.status == "ready" then
+        actions.primary = { text = _("Borrow"), callback = can_borrow and function()
+            BibloItem.convertReservation(work.reservation, work.title, reopen)
+        end or nil }
+        actions.secondary = { text = _("Cancel reservation"), callback = function()
+            UIManager:show(ConfirmBox:new{
+                text = T(_("Cancel your reservation of “%1”? It goes to the next in the queue."), work.title),
+                ok_text = _("Cancel reservation"),
+                ok_callback = function()
+                    local ok, e = BibloApi:call("cancel_reservation",
+                        { reservationId = work.reservation.reservationId,
+                          account = work.reservation.account and work.reservation.account.id or nil })
+                    if not ok then return notice(e) end
+                    reopen()
+                end,
+            })
+        end }
     elseif work.reservation then
         actions.primary = { text = _("Cancel reservation"), callback = function()
             UIManager:show(ConfirmBox:new{
@@ -331,6 +498,18 @@ function BibloItem.render(host, work, on_back)
         actions.secondary = wantToRead
     end
 
+    -- The free sample is a plain EPUB: something this plugin can really open.
+    local has_ebook = false
+    for _i, rec in ipairs(work.records or {}) do
+        if rec.format == "ebook" then has_ebook = true break end
+    end
+    if has_ebook and not work.loan then
+        actions.extra = actions.extra or {}
+        table.insert(actions.extra, { text = _("Read a sample"), callback = function()
+            BibloItem.readSample(work, page)
+        end })
+    end
+
     ------------------------------------------------------------- sections
     for _i, link in ipairs(work.related or {}) do
         local label = RELATED_LABELS[link.type]
@@ -346,6 +525,12 @@ function BibloItem.render(host, work, on_back)
                 end)
             end)
         end
+    end
+    if work.records and #work.records > 0 then
+        section(T(_("Editions (%1)"), #work.records), function()
+            if page then UIManager:close(page) end
+            BibloItem.showEditions(host, work, on_back)
+        end)
     end
     if work.cover then
         section(_("View cover full size"), function() showCover(work) end)

@@ -7,17 +7,22 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 |---|---|
 | ![Front page](docs/screenshots/front-page.png) | ![Categories](docs/screenshots/categories.png) |
 | The front page, with the same editorial shelves the Biblo app shows. | A curated category, shelf by shelf. |
-| ![Search results](docs/screenshots/search-results.png) | ![Title](docs/screenshots/title.png) |
-| Search results, cover-first. | A title: blurb, formats, where you stand with it, and related lists. |
-| ![Loans](docs/screenshots/loans.png) | ![Account](docs/screenshots/account.png) |
-| Everyone's loans on a shared device, each with whose it is. | The people on the device, the active card and its quota. |
-| ![Whose card](docs/screenshots/household.png) | |
-| Borrowing on a shared device: whose card? | |
+| ![Search results](docs/screenshots/search-results.png) | ![Filters](docs/screenshots/filters.png) |
+| Search results, cover-first, e-books only by default. | Narrow a search with Biblo's own filters. |
+| ![Title](docs/screenshots/title.png) | ![Sample](docs/screenshots/sample.png) |
+| A title: where you stand with it, the actions, the blurb, editions and related lists. | A free sample opens as a real book in KOReader's reader. |
+| ![Loans](docs/screenshots/loans.png) | ![Reservations](docs/screenshots/reservations.png) |
+| Everyone's loans on a shared device, with expiry, Renew and the fee notice. | Ready to borrow first (with the deadline), then the queue. |
+| ![Account](docs/screenshots/account.png) | ![Messages](docs/screenshots/messages.png) |
+| Card, quota as borrowed / left, your shelf, and who is reading. | Messages from the library. |
+| ![Settings](docs/screenshots/settings.png) | ![Whose card](docs/screenshots/household.png) |
+| Your details and reminders, PIN, library, help. | Borrowing on a shared device: whose card? |
 
 <sub>Screenshots from the KOReader 2026.07.1 desktop emulator at Kobo Libra 2
 geometry, offline against the recorded sample data (`BIBLO_MOCK=all`), signed
 in to the sample patron. On a greyscale e-reader the covers are, of course,
-grey. The loans, account and borrow screens show a household of two.</sub>
+grey. The loans, account and borrow screens show a household of two.
+Sample covers and pages come from the network.</sub>
 
 ## Status: what is real and what is simulated
 
@@ -34,8 +39,12 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   - **Borrowing and returning.** Biblo hands a book's key only to its own app,
     so Borrow and Return are greyed out with a note to use the Biblo app;
     loans made there show up here.
-  - **Reading.** There is no download, for the same reason; a loan's **Read**
-    button is greyed out.
+  - **Reading a loan.** There is no download, for the same reason; a loan's
+    **Read** button is greyed out. Samples are the exception: they are plain
+    EPUBs and open for real.
+  - **Live writes untested.** Renew, reserve, want-to-read, messages,
+    contact details and PIN change call Biblo's real API in live mode, but
+    have only been exercised against the demo patrons.
 
 The mode is the `biblo_mock` setting: `""` (the default: everything real),
 `"account"` (demo patrons over the live catalogue; they can borrow and return)
@@ -47,17 +56,29 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
 - **Browse** the library's front page and the page of titles that are always
   available (they never count toward your loans), switched with the star in
   the title bar.
-- **Search** the catalogue, with suggestions, and browse the curated categories.
+- **Search** the catalogue, with suggestions, recent searches and Biblo's
+  filters (language, genre, audience, …). Results are e-books only by default;
+  switch that off on the Search tab or in Filters.
+- **Read a sample**: every title with an e-book has a free sample, an ordinary
+  EPUB, which opens in KOReader's reader. The one thing you can really read
+  here today.
 - **Titles** show the blurb, formats, year, language, publisher and series,
   whether you can borrow or reserve it, and links to more by the author, the
-  rest of the series and what other readers borrowed.
-- **Borrow**, **return early**, **reserve** and keep a **want-to-read** list.
+  rest of the series and what other readers borrowed, plus every edition with
+  its details (ISBN, pages, publisher, language, contributors).
+- **Borrow**, **return early**, **renew**, **reserve** and keep a
+  **want-to-read** list. Reservations show when they're ready to borrow and
+  until when, or the expected date while in the queue.
 - **A shared device**: several people can each sign in with their own card.
   Loans and reservations show everyone's, marked with whose; borrowing asks
   whose card to use; the Account tab switches between people without a PIN.
   With one person signed in nothing of this shows.
-- **Account**: loans with due dates, reservations, want-to-read, your loan
-  quota, and the library you belong to (any of the 101 Danish public libraries).
+- **Account**: your quota the way Biblo shows it (borrowed / left, and the
+  30-title cap on always-available titles), with "How loans work"; loans with
+  how soon they expire; reservations; want-to-read; messages from the
+  library; and a notice when you have unpaid fees.
+- **Settings**: your email and phone with their reminders, change PIN, add a
+  person, change library (any of the 101 Danish public libraries), help.
 - Every list switches between a cover grid and a denser list from the title bar.
 
 ## Install

@@ -141,7 +141,8 @@ end
 --- Open one screen straight away. Used by BIBLO_DEMO for screenshots:
 --   frontpage | always | categories | category:<n> | search:<query> |
 --   title:<workId> | mytitle:<workId> | loans | reservations | favorites |
---   account | signin | shared:<any of these>
+--   account | signin | messages | settings | fees | rules | sample:<workId> |
+--   editions:<workId> | searchstart | filters:<query> | shared:<any of these>
 function BibloCatalog:runDemo(spec)
     local BibloApi = require("bibloapi")
     local BibloItem = require("bibloitem")
@@ -154,7 +155,8 @@ function BibloCatalog:runDemo(spec)
         return self:runDemo(arg)
     end
     -- "mytitle" is "title" as the signed-in sample patron, so loans show.
-    local account_screens = { borrow = true, loans = true, reservations = true, favorites = true, account = true, mytitle = true }
+    local account_screens = { borrow = true, loans = true, reservations = true, favorites = true, account = true,
+        mytitle = true, messages = true, settings = true, fees = true, rules = true }
     if account_screens[what] and not BibloApi:signedIn() then
         BibloApi:call("login", { card = "0101231234", pin = "1234" })
     end
@@ -183,6 +185,33 @@ function BibloCatalog:runDemo(spec)
         self.switchTo("account", self.account, function() self.account:showReservations() end)
     elseif what == "favorites" then
         self.switchTo("account", self.account, function() self.account:showFavorites() end)
+    elseif what == "messages" then
+        self.switchTo("account", self.account, function() self.account:showMessages() end)
+    elseif what == "fees" then
+        self.switchTo("account", self.account, function() self.account:showFees() end)
+    elseif what == "settings" then
+        self.switchTo("account", self.account, function()
+            self.account:showSettings(BibloApi:call("account") or {})
+        end)
+    elseif what == "rules" then
+        self.switchTo("account", self.account, function() self.account:showStart() end)
+        BibloItem.showLoanRules()
+    elseif what == "sample" then
+        local work = BibloApi:call("work", { id = arg })
+        if work then BibloItem.readSample(work) end
+    elseif what == "editions" then
+        local work = BibloApi:call("work", { id = arg })
+        if work then BibloItem.showEditions(self.browser, work) end
+    elseif what == "searchstart" then
+        -- Two earlier searches, so "Recent searches" has something to show.
+        BibloApi:call("search", { query = "tove ditlevsen" })
+        BibloApi:call("search", { query = "orwell", filters = self.search:activeFilters() })
+        self.switchTo("search", self.search)
+        self.search:showStart()
+    elseif what == "filters" then
+        self.switchTo("search", self.search)
+        self.search:runSearch(arg, 0)
+        self.search:showFilters(arg)
     elseif what == "account" or what == "signin" then
         self.switchTo("account", self.account, function() self.account:showStart() end)
         if what == "signin" then self.account:signInDialog() end
