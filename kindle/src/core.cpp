@@ -264,14 +264,6 @@ bool Core::fetchFile(const std::string& url, const std::string& path) {
     return true;
 }
 
-// DBC's image service takes the width in the path ("/960px!..."); a list
-// cover never needs more than about 480 px on a 300 dpi Kindle.
-static std::string smallerCover(std::string url) {
-    auto p = url.find("/960px!");
-    if (p != std::string::npos) url.replace(p, 7, "/480px!");
-    return url;
-}
-
 std::string Core::coverPath(const Book& bk) {
     if (bk.coverUrl.empty()) return "";
     std::string name = bk.id;
@@ -279,7 +271,6 @@ std::string Core::coverPath(const Book& bk) {
     fs::create_directories(dataDir_ + "/covers");
     std::string path = dataDir_ + "/covers/" + name;
     if (fs::exists(path)) return path;
-    if (fetchFile(smallerCover(bk.coverUrl), path)) return path;
     return fetchFile(bk.coverUrl, path) ? path : "";
 }
 
