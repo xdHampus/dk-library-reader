@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace {
 
@@ -158,7 +159,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"When a reservation is ready or a loan is ending", "Når en reservering er klar, eller et lån udløber"},
         {"Phone", "Telefon"}, {"SMS reminders", "Påmindelser på sms"}, {"Security", "Sikkerhed"},
         {"Change PIN", "Skift pinkode"}, {"About", "Om"},
-        {"Automatic (%1)", "Automatisk (%1)"}, {"Dansk", "Dansk"}, {"English", "English"},
+        {"Automatic (%1)", "Automatisk (%1)"},
         {"Phone number", "Telefonnummer"},
         {"Your library uses it to remind you when a reservation is ready or a loan is ending.",
          "Biblioteket bruger den til at minde dig om, når en reservering er klar, eller et lån udløber."},
@@ -223,6 +224,12 @@ const std::unordered_map<std::string, std::string>& table() {
 
 namespace i18n {
 
+std::vector<std::string> tableKeys() {
+    std::vector<std::string> out;
+    for (const auto& [en, da] : table()) out.push_back(en);
+    return out;
+}
+
 void init(const std::string& dataDir) {
     g_dataDir = dataDir;
     g_choice = "auto";
@@ -259,48 +266,55 @@ std::string tr(const char* en) {
     return it == table().end() ? std::string(en) : it->second;
 }
 
-std::string trf(const char* en, std::initializer_list<std::string> args) {
-    std::string s = tr(en);
-    int i = 1;
-    for (const auto& a : args) {
-        std::string key = "%" + std::to_string(i++);
-        size_t p = 0;
-        while ((p = s.find(key, p)) != std::string::npos) { s.replace(p, key.size(), a); p += a.size(); }
+namespace {
+
+// Fills %1..%9 in one pass, so a value that itself contains "%2" (a title,
+// a name) is left as it is.
+std::string fill(const std::string& pattern, const std::vector<std::string>& args) {
+    std::string out;
+    for (size_t i = 0; i < pattern.size(); ++i) {
+        char c = pattern[i];
+        if (c == '%' && i + 1 < pattern.size() && pattern[i + 1] >= '1' && pattern[i + 1] <= '9') {
+            size_t n = pattern[i + 1] - '1';
+            if (n < args.size()) { out += args[n]; ++i; continue; }
+        }
+        out += c;
     }
-    return s;
+    return out;
+}
+
+}  // namespace
+
+std::string trf(const char* en, std::initializer_list<std::string> args) {
+    return fill(tr(en), std::vector<std::string>(args));
 }
 
 std::string trf(const char* en, std::initializer_list<long long> args) {
-    std::string s = tr(en);
-    int i = 1;
-    for (long long n : args) {
-        std::string key = "%" + std::to_string(i++), a = std::to_string(n);
-        size_t p = 0;
-        while ((p = s.find(key, p)) != std::string::npos) { s.replace(p, key.size(), a); p += a.size(); }
-    }
-    return s;
+    std::vector<std::string> text;
+    for (long long n : args) text.push_back(std::to_string(n));
+    return fill(tr(en), text);
 }
 
 std::string trError(const std::string& code, const std::string& fallback) {
     // English keeps the library's own, more specific wording.
     if (!g_danish && !fallback.empty()) return fallback;
     static const std::unordered_map<std::string, const char*> byCode{
-        {"wrong_credentials", "Wrong card number or PIN."},
-        {"network", "Couldn't reach the library. Check the wifi connection."},
-        {"offline", "That isn't in the offline demo data."},
-        {"unauthorized", "Sign in first."},
-        {"unsupported", "That isn't possible from the Kindle yet. Use the Biblo app."},
-        {"quota", "You've used all your loans for now."},
-        {"already_loaned", "You already have this on loan."},
-        {"already_reserved", "You've already reserved this."},
-        {"not_found", "Couldn't find it."},
-        {"rejected", "The library didn't accept that."},
-        {"not_renewable", "This loan can't be renewed."},
-        {"no_library", "Choose your library first."},
-        {"login_failed", "Sign-in failed. Try again later."},
-        {"forbidden", "The library doesn't allow this."},
-        {"server", "The library's service isn't answering properly. Try again later."},
-        {"available", "It's available now, borrow it instead."},
+        {"wrong_credentials", N_("Wrong card number or PIN.")},
+        {"network", N_("Couldn't reach the library. Check the wifi connection.")},
+        {"offline", N_("That isn't in the offline demo data.")},
+        {"unauthorized", N_("Sign in first.")},
+        {"unsupported", N_("That isn't possible from the Kindle yet. Use the Biblo app.")},
+        {"quota", N_("You've used all your loans for now.")},
+        {"already_loaned", N_("You already have this on loan.")},
+        {"already_reserved", N_("You've already reserved this.")},
+        {"not_found", N_("Couldn't find it.")},
+        {"rejected", N_("The library didn't accept that.")},
+        {"not_renewable", N_("This loan can't be renewed.")},
+        {"no_library", N_("Choose your library first.")},
+        {"login_failed", N_("Sign-in failed. Try again later.")},
+        {"forbidden", N_("The library doesn't allow this.")},
+        {"server", N_("The library's service isn't answering properly. Try again later.")},
+        {"available", N_("It's available now, borrow it instead.")},
     };
     auto it = byCode.find(code);
     if (it != byCode.end()) return tr(it->second);

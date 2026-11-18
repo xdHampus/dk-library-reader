@@ -435,7 +435,8 @@ std::string formatDate(int64_t t) { return formatDate(t, static_cast<int64_t>(ti
 
 std::string formatDate(int64_t t, int64_t nowSeconds) {
     if (t <= 0) return tr("unknown");
-    static const char* months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+    static const char* months[] = {N_("Jan"), N_("Feb"), N_("Mar"), N_("Apr"), N_("May"), N_("Jun"),
+                                   N_("Jul"), N_("Aug"), N_("Sep"), N_("Oct"), N_("Nov"), N_("Dec")};
     time_t tt = static_cast<time_t>(t);
     struct tm tmv;
     localtime_r(&tt, &tmv);

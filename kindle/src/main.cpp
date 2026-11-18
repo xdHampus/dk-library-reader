@@ -20,6 +20,7 @@
 #include "async.h"
 #include "core.h"
 #include "i18n.h"
+#include "text.h"
 
 #include <gtk/gtk.h>
 #include <pango/pangocairo.h>
@@ -277,10 +278,6 @@ static void showPanel(const std::string& title, const std::string& body,
     redraw();
 }
 static bool shared() { return A.people.size() > 1; }
-static std::string firstName(const std::string& name) {
-    auto sp = name.find(' ');
-    return sp == std::string::npos ? name : name.substr(0, sp);
-}
 
 // ---------------------------------------------------------------- drawing helpers
 
@@ -591,8 +588,8 @@ static void bottomNav(cairo_t* cr) {
     double y = A.H - px(NAV);
     rule(cr, 0, y, A.W, 0.8);
     struct Tab { Icon ic; const char* label; Screen sc; };
-    Tab tabs[] = {{Icon::Home, "Home", Screen::Home}, {Icon::Search, "Search", Screen::Search},
-                  {Icon::Book, "My Loans", Screen::Loans}, {Icon::Person, "Account", Screen::Account}};
+    Tab tabs[] = {{Icon::Home, N_("Home"), Screen::Home}, {Icon::Search, N_("Search"), Screen::Search},
+                  {Icon::Book, N_("My Loans"), Screen::Loans}, {Icon::Person, N_("Account"), Screen::Account}};
     double tw = A.W / 4.0;
     Screen root = rootTab();
     for (int i = 0; i < 4; ++i) {
@@ -666,13 +663,6 @@ static void openRelated(const Related& r) {
             A.shelf.items = std::move(items);
             redraw();
         });
-}
-
-static std::string formatName(const std::string& f) {
-    if (f == "ebook") return tr("E-book");
-    if (f == "audiobook") return tr("Audiobook");
-    if (f == "podcast") return tr("Podcast");
-    return tr("Other");
 }
 
 static std::string formatList(const Book& b) {
@@ -822,16 +812,6 @@ static void drawRows(cairo_t* cr, const std::vector<Row>& rows, double top) {
         y += h;
     }
     pager(cr, pages);
-}
-
-static std::string kroner(double amount) {
-    char buf[32];
-    if (amount == (long)amount) snprintf(buf, sizeof buf, "%ld kr", (long)amount);
-    else snprintf(buf, sizeof buf, "%.2f kr", amount);
-    std::string s2 = buf;
-    auto dot = s2.find('.');
-    if (dot != std::string::npos) s2[dot] = ',';
-    return s2;
 }
 
 static void openMessages() { A.back.push_back(A.screen); go(Screen::Messages); }
@@ -998,9 +978,9 @@ static void showHowLoansWork() {
 static double quotaStrip(cairo_t* cr, double y, double width) {
     const AccountInfo& a = A.account;
     struct Col { const char* label; int used, max; };
-    Col cols[] = {{"E-BOOKS", a.ebookLoansUsed, a.ebookLoansMax},
-                  {"AUDIOBOOKS", a.audioLoansUsed, a.audioLoansMax},
-                  {"ALWAYS AVAILABLE", a.blueUsed, a.blueMax}};
+    Col cols[] = {{N_("E-BOOKS"), a.ebookLoansUsed, a.ebookLoansMax},
+                  {N_("AUDIOBOOKS"), a.audioLoansUsed, a.audioLoansMax},
+                  {N_("ALWAYS AVAILABLE"), a.blueUsed, a.blueMax}};
     double w = width / 3.0;
     for (int i = 0; i < 3; ++i) {
         double x = px(MARGIN) + i * w;
@@ -1324,21 +1304,6 @@ static void drawSearch(cairo_t* cr) {
     bookList(cr, A.results, y, searchDetail);
 }
 
-// "george orwell" -> "George Orwell" (UTF-8 aware, for names the catalogue
-// keeps in lower case).
-static std::string titleCase(const std::string& in) {
-    std::string out;
-    bool start = true;
-    for (const char* p = in.c_str(); *p; p = g_utf8_next_char(p)) {
-        gunichar c = g_utf8_get_char(p);
-        if (start) c = g_unichar_totitle(c);
-        char buf[8];
-        out.append(buf, g_unichar_to_utf8(c, buf));
-        start = g_unichar_isspace(c) || c == '-';
-    }
-    return out;
-}
-
 static void toggleFilter(const std::string& id, const std::string& key) {
     bool on = false;
     if (A.filters.contains(id))
@@ -1365,11 +1330,11 @@ static void drawFilters(cairo_t* cr) {
     static const std::vector<std::string> order{"canAlwaysBeLoaned", "childrenOrAdults", "fictionNonfiction", "age",
                                                 "genreAndForm", "mainLanguages", "creators", "subjects", "year"};
     static const std::map<std::string, std::string> names{
-        {"canAlwaysBeLoaned", "Only titles that are always available"}, {"childrenOrAdults", "Children or adults"},
-        {"creators", "Author"}, {"fictionNonfiction", "Fiction or non-fiction"}, {"genreAndForm", "Genre"},
-        {"mainLanguages", "Language"}, {"subjects", "Subjects"}, {"year", "Year published"}, {"age", "Age"}};
+        {"canAlwaysBeLoaned", N_("Only titles that are always available")}, {"childrenOrAdults", N_("Children or adults")},
+        {"creators", N_("Author")}, {"fictionNonfiction", N_("Fiction or non-fiction")}, {"genreAndForm", N_("Genre")},
+        {"mainLanguages", N_("Language")}, {"subjects", N_("Subjects")}, {"year", N_("Year published")}, {"age", N_("Age")}};
     static const std::map<std::string, std::string> terms{
-        {"FICTION", "Fiction"}, {"NONFICTION", "Non-fiction"}, {"til voksne", "For adults"}, {"til børn", "For children"}};
+        {"FICTION", N_("Fiction")}, {"NONFICTION", N_("Non-fiction")}, {"til voksne", N_("For adults")}, {"til børn", N_("For children")}};
     std::vector<Section> sections;
     for (const auto& id : order) {
         for (const auto& f : A.facets) {
@@ -1636,13 +1601,6 @@ static void doConvert(const Book& b) {
 static std::string docsDir() {
     const char* d = getenv("BIBLO_DOCUMENTS");
     return d ? d : A.core->dataDir() + "/documents";
-}
-
-static std::string sampleBase(const Book& b) {
-    std::string n = "Sample - " + b.title;
-    for (auto& c : n)
-        if (!(isalnum((unsigned char)c) || c == ' ' || c == '-' || (unsigned char)c >= 0x80)) c = '_';
-    return n.substr(0, 120);
 }
 
 static bool sampleOnKindle(const Book& b) {
@@ -2110,7 +2068,7 @@ static void drawLogin(cairo_t* cr) {
                   ? tr("Sign in with another library card. Everyone stays signed in, and you switch between people on the Account page.")
                   : tr("Sign in with your library card to borrow ebooks from Danish public libraries."),
               32, false, 0.25, w, 3) + px(70);
-    const char* labels[] = {"Library", "Card number or CPR", "PIN"};
+    const char* labels[] = {N_("Library"), N_("Card number or CPR"), N_("PIN")};
     for (int i = 0; i < 3; ++i) {
         text(cr, x, y, tr(labels[i]), 30, true);
         y += px(54);
@@ -2494,7 +2452,9 @@ static void drawHelp(cairo_t* cr) {
     header(cr, tr("Help and support"), true);
     double x = px(MARGIN), w = A.W - 2 * px(MARGIN), y = contentTop() + px(50);
     // libbiblo's help text is English; the known sentences have Danish versions.
-    std::string title = tr(A.help.value("title", "Help with Biblo").c_str());
+    [[maybe_unused]] static const char* const libbibloHelp[] = {
+        N_("Problems or questions about Biblo? Det Digitale Folkebibliotek's support answers them.")};
+    std::string title = tr(A.help.value("title", N_("Help with Biblo")).c_str());
     y += text(cr, x, y, title, 44, true, 0, w, 2) + px(24);
     y += text(cr, x, y, tr(A.help.value("text", "").c_str()), 32, false, 0.15, w, 6) + px(40);
     auto block = [&](const std::string& label, const std::string& value) {

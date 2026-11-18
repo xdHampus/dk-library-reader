@@ -49,6 +49,9 @@
 
       apps.${system}.mcp = { type = "app"; program = "${mcp}/bin/biblo-mcp"; };
 
+      # Kindle app: unit tests, i18n key check, offline smoke run under Xvfb.
+      checks.x86_64-linux.kindle-tests = pkgs.callPackage ./kindle/check.nix { };
+
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           cmake gnumake pkg-config gdb
