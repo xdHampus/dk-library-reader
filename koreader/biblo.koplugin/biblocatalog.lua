@@ -141,13 +141,20 @@ end
 --- Open one screen straight away. Used by BIBLO_DEMO for screenshots:
 --   frontpage | always | categories | category:<n> | search:<query> |
 --   title:<workId> | mytitle:<workId> | loans | reservations | favorites |
---   account | signin
+--   account | signin | shared:<any of these>
 function BibloCatalog:runDemo(spec)
     local BibloApi = require("bibloapi")
     local BibloItem = require("bibloitem")
     local what, arg = spec:match("^([^:]+):?(.*)$")
+    -- "shared:<screen>": two people signed in on the device, the first active.
+    if what == "shared" then
+        local first = BibloApi:call("login", { card = "0101231234", pin = "1234" })
+        BibloApi:call("login", { card = "1503085678", pin = "1234" })
+        if first then BibloApi:call("switch_account", { id = first.id }) end
+        return self:runDemo(arg)
+    end
     -- "mytitle" is "title" as the signed-in sample patron, so loans show.
-    local account_screens = { loans = true, reservations = true, favorites = true, account = true, mytitle = true }
+    local account_screens = { borrow = true, loans = true, reservations = true, favorites = true, account = true, mytitle = true }
     if account_screens[what] and not BibloApi:signedIn() then
         BibloApi:call("login", { card = "0101231234", pin = "1234" })
     end
@@ -166,6 +173,10 @@ function BibloCatalog:runDemo(spec)
         if cat then self.search:showCategory(cat) end
     elseif what == "title" or what == "mytitle" then
         BibloItem.show(self.browser, { id = arg })
+    elseif what == "borrow" then
+        -- The borrow flow for a title (on a shared device: whose card?).
+        local work = BibloApi:call("work", { id = arg })
+        if work then BibloItem.borrow(work) end
     elseif what == "loans" then
         self.switchTo("loans", self.account, function() self.account:showLoans(true) end)
     elseif what == "reservations" then

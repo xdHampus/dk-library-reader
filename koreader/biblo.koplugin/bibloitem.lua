@@ -13,6 +13,7 @@ Biblo delivers books encrypted for its own reader. A loan therefore offers a
 clear "not yet" rather than a download.
 ]]
 
+local ButtonDialog = require("ui/widget/buttondialog")
 local ConfirmBox = require("ui/widget/confirmbox")
 local ImageViewer = require("ui/widget/imageviewer")
 local InfoMessage = require("ui/widget/infomessage")
@@ -51,15 +52,47 @@ local function needSignIn()
     notice(_("Sign in on the Account tab to borrow, reserve or keep a want-to-read list."))
 end
 
+--- On a shared device, ask whose card to use; with one account, just go.
+-- `callback(account_id_or_nil)`; nil means the active account.
+function BibloItem.chooseAccount(title, callback)
+    local accounts = BibloApi:accounts()
+    if #accounts <= 1 then return callback(nil) end
+    local dialog
+    local buttons = {}
+    for _i, acc in ipairs(accounts) do
+        local label = acc.name ~= "" and acc.name or acc.card
+        local info = BibloApi:call("account", { account = acc.id })
+        for _j, q in ipairs(info and info.quotas or {}) do
+            if q.kind == "ebook" then label = T(_("%1 · %2 of %3 loans used"), label, q.used, q.max) end
+        end
+        table.insert(buttons, { {
+            text = label,
+            callback = function()
+                UIManager:close(dialog)
+                callback(acc.id)
+            end,
+        } })
+    end
+    table.insert(buttons, { { text = _("Cancel"), callback = function() UIManager:close(dialog) end } })
+    dialog = ButtonDialog:new{ title = title, title_align = "center", buttons = buttons }
+    UIManager:show(dialog)
+end
+
 function BibloItem.borrow(work, reopen)
     if not BibloApi:signedIn() then return needSignIn() end
+    BibloItem.chooseAccount(T(_("Borrow “%1” on whose card?"), work.title), function(account)
+        BibloItem.borrowAs(work, account, reopen)
+    end)
+end
+
+function BibloItem.borrowAs(work, account, reopen)
     local quota_line = ""
     if not work.blue then
-        local account = BibloApi:call("account")
-        for _i, q in ipairs(account and account.quotas or {}) do
+        local info = BibloApi:call("account", { account = account })
+        for _i, q in ipairs(info and info.quotas or {}) do
             if q.kind == "ebook" and q.max and q.max > 0 then
                 if q.used >= q.max then
-                    notice(T(_("You have used all %1 of your e-book loans. One frees up when a loan ends or you return it."), q.max))
+                    notice(T(_("All %1 e-book loans on this card are in use. One frees up when a loan ends or is returned."), q.max))
                     return
                 end
                 quota_line = T(_("\n\nThis uses e-book loan %1 of %2."), q.used + 1, q.max)
@@ -74,7 +107,7 @@ function BibloItem.borrow(work, reopen)
         ok_text = _("Borrow"),
         ok_callback = function()
             NetworkMgr:runWhenOnline(function()
-                local loan, err = BibloApi:call("borrow", { id = work.id })
+                local loan, err = BibloApi:call("borrow", { id = work.id, account = account })
                 if not loan then
                     notice(T(_("Could not borrow “%1”:\n%2"), work.title, err))
                     return
@@ -95,7 +128,8 @@ function BibloItem.returnLoan(work, loan, reopen)
         text = T(_("Return “%1” now?\n\nIt frees up the loan straight away."), work.title),
         ok_text = _("Return"),
         ok_callback = function()
-            local ok, err = BibloApi:call("return", { loanId = loan.loanId })
+            local ok, err = BibloApi:call("return",
+                { loanId = loan.loanId, account = loan.account and loan.account.id or nil })
             if not ok then return notice(err) end
             notice(T(_("Returned “%1”."), work.title), 2)
             if reopen then reopen() end
@@ -105,14 +139,16 @@ end
 
 function BibloItem.reserve(work, reopen)
     if not BibloApi:signedIn() then return needSignIn() end
+    BibloItem.chooseAccount(T(_("Reserve “%1” on whose card?"), work.title), function(account)
     NetworkMgr:runWhenOnline(function()
-        local res, err = BibloApi:call("reserve", { id = work.id })
+        local res, err = BibloApi:call("reserve", { id = work.id, account = account })
         if not res then
             notice(T(_("Could not reserve “%1”:\n%2"), work.title, err))
             return
         end
         notice(T(_("Reserved “%1”. You'll get it when a copy is free."), work.title), 2)
         if reopen then reopen() end
+    end)
     end)
 end
 
@@ -162,7 +198,9 @@ local function statusOf(work)
         local days = BibloApi.daysLeft(work.loan.dueDate)
         local left = days and days >= 0
             and (days == 1 and _("1 day left. ") or T(_("%1 days left. "), days)) or ""
-        return { title = T(_("On loan until %1"), BibloApi.formatDate(work.loan.dueDate)),
+        local owner = BibloApi:shared() and BibloApi.ownerName(work.loan)
+        return { title = owner and T(_("On loan to %1 until %2"), owner, BibloApi.formatDate(work.loan.dueDate))
+                    or T(_("On loan until %1"), BibloApi.formatDate(work.loan.dueDate)),
                  detail = left .. _("Reading in KOReader isn't available yet.") }
     end
     if work.reservation then
@@ -172,7 +210,8 @@ local function statusOf(work)
         local when = work.reservation.expectedDate and work.reservation.expectedDate > 0
             and T(_("Expected around %1."), BibloApi.formatDate(work.reservation.expectedDate))
             or _("You'll get it when a copy is free.")
-        return { title = _("Reserved"), detail = when }
+        local owner = BibloApi:shared() and BibloApi.ownerName(work.reservation)
+        return { title = owner and T(_("Reserved by %1"), owner) or _("Reserved"), detail = when }
     end
     local ebook = ebookAvailability(work)
     if not ebook then
@@ -265,7 +304,8 @@ function BibloItem.render(host, work, on_back)
                 ok_text = _("Cancel reservation"),
                 ok_callback = function()
                     local ok, e = BibloApi:call("cancel_reservation",
-                        { reservationId = work.reservation.reservationId })
+                        { reservationId = work.reservation.reservationId,
+                          account = work.reservation.account and work.reservation.account.id or nil })
                     if not ok then return notice(e) end
                     reopen()
                 end,

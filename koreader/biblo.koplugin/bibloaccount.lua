@@ -88,8 +88,27 @@ function BibloAccount:showStart()
             return
         end
         local rows = {}
-        table.insert(rows, header(_("Library card")))
-        if account.name and account.name ~= "" then table.insert(rows, setting(_("Name"), account.name)) end
+        local accounts = BibloApi:accounts()
+        local shared = #accounts > 1
+        if shared then
+            -- Everyone on this device; tap a name to switch, no PIN needed.
+            table.insert(rows, header(_("People on this device")))
+            for _i, acc in ipairs(accounts) do
+                if acc.active then
+                    table.insert(rows, setting(acc.name, _("Active")))
+                else
+                    table.insert(rows, setting(acc.name, _("Switch ›"), nil, function()
+                        local ok, e = BibloApi:call("switch_account", { id = acc.id })
+                        if not ok then return notice(e) end
+                        notice(T(_("Switched to %1."), acc.name), 1)
+                        self:showStart()
+                    end))
+                end
+            end
+            table.insert(rows, setting(_("Add another person"), "+", nil, function() self:signInDialog() end))
+        end
+        table.insert(rows, header(shared and T(_("%1's card"), account.name) or _("Library card")))
+        if not shared and account.name and account.name ~= "" then table.insert(rows, setting(_("Name"), account.name)) end
         table.insert(rows, setting(_("Card"), account.card or ""))
         table.insert(rows, setting(_("Library"), account.agencyName or account.agencyId))
 
@@ -99,7 +118,9 @@ function BibloAccount:showStart()
             table.insert(rows, setting(ebook and _("E-book loans") or _("Audiobook loans"),
                 T(_("%1 of %2"), q.used, q.max)))
         end
-        table.insert(rows, setting(_("Loans"), tostring(account.loans or 0), nil, function() self:showLoans() end))
+        table.insert(rows, setting(_("Loans"), tostring(account.loans or 0), nil, function()
+            self:showLoans(false, shared and account.id or nil)
+        end))
         table.insert(rows, setting(_("Reservations"),
             account.reservationMax and account.reservationMax > 0
                 and T(_("%1 of %2"), account.reservations or 0, account.reservationMax)
@@ -107,7 +128,11 @@ function BibloAccount:showStart()
             nil, function() self:showReservations() end))
         table.insert(rows, setting(_("Want to read"), tostring(account.favorites or 0), nil, function() self:showFavorites() end))
 
-        table.insert(rows, buttonRow(_("Sign out"), function() self:signOut() end))
+        if not shared then
+            table.insert(rows, setting(_("Add another person"), "+", nil, function() self:signInDialog() end))
+        end
+        table.insert(rows, buttonRow(shared and T(_("Sign out %1"), account.name) or _("Sign out"),
+            function() self:signOut(account) end))
         local terms = T(_("Loans run %1 days. Always-available titles don't count toward the limit."), account.loanDays or 30)
         if BibloApi:mockMode() ~= "" then
             terms = terms .. " " .. _("Demo account: nothing is sent to the library.")
@@ -173,12 +198,14 @@ function BibloAccount:signIn(card, pin)
     end)
 end
 
-function BibloAccount:signOut()
+function BibloAccount:signOut(account)
+    local shared = BibloApi:shared()
     UIManager:show(ConfirmBox:new{
-        text = _("Sign out of Biblo on this device?"),
+        text = shared and T(_("Sign %1 out of Biblo on this device? Everyone else stays signed in."), account.name)
+            or _("Sign out of Biblo on this device?"),
         ok_text = _("Sign out"),
         ok_callback = function()
-            BibloApi:call("logout")
+            BibloApi:call("logout", { account = account and account.id or nil })
             self:showStart()
         end,
     })
@@ -189,11 +216,13 @@ function BibloAccount:needSignIn(title)
 end
 
 --- `as_tab`: opened from the Loans tab, so there is nothing to go back to.
-function BibloAccount:showLoans(as_tab)
+--- `account`: one person's loans; by default everyone's on this device.
+function BibloAccount:showLoans(as_tab, account)
     local title = _("Loans")
     NetworkMgr:runWhenOnline(function()
         if not BibloApi:signedIn() then return self:needSignIn(title) end
-        local loans, err = BibloApi:call("loans")
+        local shared = BibloApi:shared()
+        local loans, err = BibloApi:call("loans", { account = account })
         if not loans then return self:showPage(title, { row(err) }) end
         local rows = {}
         if #loans == 0 then table.insert(rows, row(_("No loans right now"))) end
@@ -201,9 +230,11 @@ function BibloAccount:showLoans(as_tab)
             local days = BibloApi.daysLeft(loan.dueDate)
             local status = T(_("until %1"), BibloApi.formatDate(loan.dueDate))
             if days and days >= 0 and days <= 7 then status = T(_("%1 days left"), days) end
+            local owner = shared and not account and BibloApi.ownerName(loan)
+            if owner then status = T(_("%1 · %2"), owner, status) end
             local entry = BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status)
             entry.action = { text = _("Return"), callback = function()
-                BibloItem.returnLoan(loan, loan, function() self:showLoans(as_tab) end)
+                BibloItem.returnLoan(loan, loan, function() self:showLoans(as_tab, account) end)
             end }
             table.insert(rows, entry)
         end
@@ -223,6 +254,8 @@ function BibloAccount:showReservations()
             local status = r.status == "ready" and _("ready for you")
                 or (r.expectedDate and r.expectedDate > 0
                     and T(_("expected %1"), BibloApi.formatDate(r.expectedDate)) or _("waiting"))
+            local owner = BibloApi:shared() and BibloApi.ownerName(r)
+            if owner then status = T(_("%1 · %2"), owner, status) end
             table.insert(rows, BibloView.recordRow(r, function() BibloItem.show(self, r) end, status))
         end
         self:showPage(title, rows)

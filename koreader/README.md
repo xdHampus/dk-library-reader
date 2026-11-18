@@ -10,12 +10,14 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 | ![Search results](docs/screenshots/search-results.png) | ![Title](docs/screenshots/title.png) |
 | Search results, cover-first. | A title: blurb, formats, where you stand with it, and related lists. |
 | ![Loans](docs/screenshots/loans.png) | ![Account](docs/screenshots/account.png) |
-| Your loans, with return dates. | Your card, library and loan quota. |
+| Everyone's loans on a shared device, each with whose it is. | The people on the device, the active card and its quota. |
+| ![Whose card](docs/screenshots/household.png) | |
+| Borrowing on a shared device: whose card? | |
 
 <sub>Screenshots from the KOReader 2026.07.1 desktop emulator at Kobo Libra 2
 geometry, offline against the recorded sample data (`BIBLO_MOCK=all`), signed
 in to the sample patron. On a greyscale e-reader the covers are, of course,
-grey.</sub>
+grey. The loans, account and borrow screens show a household of two.</sub>
 
 ## Status: what is real and what is simulated
 
@@ -51,6 +53,10 @@ environment variable overrides it.
   whether you can borrow or reserve it, and links to more by the author, the
   rest of the series and what other readers borrowed.
 - **Borrow**, **return early**, **reserve** and keep a **want-to-read** list.
+- **A shared device**: several people can each sign in with their own card.
+  Loans and reservations show everyone's, marked with whose; borrowing asks
+  whose card to use; the Account tab switches between people without a PIN.
+  With one person signed in nothing of this shows.
 - **Account**: loans with due dates, reservations, want-to-read, your loan
   quota, and the library you belong to (any of the 101 Danish public libraries).
 - Every list switches between a cover grid and a denser list from the title bar.

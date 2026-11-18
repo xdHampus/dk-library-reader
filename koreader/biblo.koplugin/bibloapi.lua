@@ -92,6 +92,23 @@ function BibloApi:signedIn()
     return self:session().signedIn == true
 end
 
+--- Everyone signed in on this device: { {id, name, card, agencyId, active}, ... }.
+function BibloApi:accounts()
+    return self:call("accounts") or {}
+end
+
+--- True when more than one person is signed in, so lists say whose is whose.
+function BibloApi:shared()
+    return #self:accounts() > 1
+end
+
+--- First name of the account a loan or reservation belongs to, for labels.
+function BibloApi.ownerName(item)
+    local acc = item and item.account
+    if not acc or not acc.name or acc.name == "" then return nil end
+    return acc.name:match("^(%S+)") or acc.name
+end
+
 function BibloApi:agency()
     return G_reader_settings:readSetting(SETTING_AGENCY) or DEFAULT_AGENCY
 end
