@@ -8,7 +8,7 @@ local InputDialog = require("ui/widget/inputdialog")
 local NetworkMgr = require("ui/network/manager")
 local Screen = require("device").screen
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
 local BibloApi = require("bibloapi")
@@ -328,6 +328,7 @@ function BibloSearch:runSearch(query, offset, label, append)
         if n > 0 then table.insert(label_bits, T(_("%1 more"), n)) end
         table.insert(item_table, {
             text = #label_bits > 0 and T(_("Filters: %1 ›"), table.concat(label_bits, ", ")) or _("Filters ›"),
+            bar = "top",
             deletable = false, editable = false,
             callback = function() self:showFilters(query) end,
         })
@@ -346,6 +347,7 @@ function BibloSearch:runSearch(query, offset, label, append)
         if next_offset < total and #(page.items or {}) > 0 then
             table.insert(item_table, {
                 text = T(_("Show more (%1 of %2)"), #rows, total),
+                bar = "bottom",
                 deletable = false, editable = false,
                 callback = function() self:runSearch(query, next_offset, label, true) end,
             })

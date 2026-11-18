@@ -1,7 +1,7 @@
 local Dispatcher = require("dispatcher")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 
 local Biblo = WidgetContainer:extend{
     name = "biblo",

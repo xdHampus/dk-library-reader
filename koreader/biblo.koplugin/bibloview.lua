@@ -44,7 +44,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 
 local BibloCovers = require("biblocovers")
 
@@ -78,9 +78,22 @@ function BibloView:_effectiveMode()
         self._scanned_table = self.item_table
         self._has_records = false
         self._has_shelves = false
+        -- Rows marked `bar` ("top" or "bottom") are not books: in a list of
+        -- books they become thin strips above or below the page instead of
+        -- taking a book's slot (or a cover tile in the grid).
+        self._bars_top, self._bars_bottom, self._paged = {}, {}, {}
         for _, entry in ipairs(self.item_table or {}) do
             if entry.record or entry.cover_url then self._has_records = true end
             if entry.shelf then self._has_shelves = true end
+        end
+        for _, entry in ipairs(self.item_table or {}) do
+            if self._has_records and entry.bar == "bottom" then
+                table.insert(self._bars_bottom, entry)
+            elseif self._has_records and entry.bar then
+                table.insert(self._bars_top, entry)
+            else
+                table.insert(self._paged, entry)
+            end
         end
     end
     if self._has_shelves then return "shelves" end
@@ -590,13 +603,15 @@ function BibloView:_recalculateDimen(no_recalculate_dimen)
     end
 
     self.available_height = self.inner_dimen.h - top_height - bottom_height
+    self.bar_height = math.floor(Screen:scaleBySize(44))
+    self.available_height = self.available_height - (#self._bars_top + #self._bars_bottom) * self.bar_height
     self.item_width = math.floor(self.inner_dimen.w / self.nb_cols)
     self.item_height = math.floor(self.available_height / self.nb_rows)
     self.item_dimen = Geom:new{
         x = 0, y = 0, w = self.item_width, h = self.item_height,
     }
 
-    self.page_num = self:getPageNumber(#self.item_table)
+    self.page_num = self:getPageNumber(#self._paged)
     if self.page > self.page_num then self.page = self.page_num end
     if self.page < 1 then self.page = 1 end
 end
@@ -652,10 +667,21 @@ function BibloView:updateItems(select_number, no_recalculate_dimen)
     local mode = self:_effectiveMode()
     local mosaic = mode == "mosaic"
     local first = (self.page - 1) * self.perpage + 1
-    local last = math.min(first + self.perpage - 1, #self.item_table)
+    local last = math.min(first + self.perpage - 1, #self._paged)
 
     local page_entries = {}
-    for i = first, last do table.insert(page_entries, self.item_table[i]) end
+    for i = first, last do table.insert(page_entries, self._paged[i]) end
+
+    local function addBar(entry)
+        local bar = ListRow:new{
+            entry = entry, menu = self,
+            width = self.inner_dimen.w, height = self.bar_height,
+            show_parent = self.show_parent or self,
+        }
+        table.insert(self.item_group, bar)
+        table.insert(self.layout, { bar })
+    end
+    for _i, entry in ipairs(self._bars_top) do addBar(entry) end
 
     local tiles = {}
     local row_group
@@ -705,6 +731,12 @@ function BibloView:updateItems(select_number, no_recalculate_dimen)
             table.insert(self.item_group, tile)
         end
         table.insert(self.layout, { tile })
+    end
+
+    -- Bottom strips ("Show more") belong after the last books only; on other
+    -- pages their space stays empty so the pages line up.
+    if self.page == self.page_num then
+        for _i, entry in ipairs(self._bars_bottom) do addBar(entry) end
     end
 
     self:updatePageInfo(select_number)

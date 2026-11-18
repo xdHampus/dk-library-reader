@@ -24,6 +24,13 @@ in to the sample patron. On a greyscale e-reader the covers are, of course,
 grey. The loans, account and borrow screens show a household of two.
 Sample covers and pages come from the network.</sub>
 
+På dansk:
+
+| | |
+|---|---|
+| ![Lån](docs/screenshots/da/loans.png) | ![Konto](docs/screenshots/da/account.png) |
+| Lån på en delt enhed. | Konto med kvoter og beskeder. |
+
 ## Status: what is real and what is simulated
 
 eReolen stopped lending in November 2026 and its API went with it; this is the
@@ -36,9 +43,10 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   form, as in the Biblo app (the PIN is not stored, only the session), and
   your loans, reservations, want-to-read list and quotas are the real ones.
 - **Not built yet:**
-  - **Borrowing and returning.** Biblo hands a book's key only to its own app,
-    so Borrow and Return are greyed out with a note to use the Biblo app;
-    loans made there show up here.
+  - **Borrowing.** Biblo hands a book's key only to its own app, so Borrow is
+    greyed out with a note to use the Biblo app; loans made there show up
+    here. There is no Return in live mode at all: Biblo has no early return
+    for e-books and audiobooks, not even in its own app. A loan ends by itself.
   - **Reading a loan.** There is no download, for the same reason; a loan's
     **Read** button is greyed out. Samples are the exception: they are plain
     EPUBs and open for real.
@@ -47,7 +55,8 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
     have only been exercised against the demo patrons.
 
 The mode is the `biblo_mock` setting: `""` (the default: everything real),
-`"account"` (demo patrons over the live catalogue; they can borrow and return)
+`"account"` (demo patrons over the live catalogue; they can borrow, and return
+early for the sake of trying it)
 or `"all"` (everything from the bundled snapshot, fully offline). The
 `BIBLO_MOCK` environment variable overrides it.
 
@@ -66,9 +75,12 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
   whether you can borrow or reserve it, and links to more by the author, the
   rest of the series and what other readers borrowed, plus every edition with
   its details (ISBN, pages, publisher, language, contributors).
-- **Borrow**, **return early**, **renew**, **reserve** and keep a
+- **Borrow** (demo patrons for now), **renew**, **reserve** and keep a
   **want-to-read** list. Reservations show when they're ready to borrow and
   until when, or the expected date while in the queue.
+- **Danish and English.** Settings › Language: Automatic follows KOReader's
+  language, or pick Dansk or English. The Danish wording follows the official
+  Biblo app (Lån, Reservér, Huskeliste, Udgaver, Sådan fungerer lån).
 - **A shared device**: several people can each sign in with their own card.
   Loans and reservations show everyone's, marked with whose; borrowing asks
   whose card to use; the Account tab switches between people without a PIN.

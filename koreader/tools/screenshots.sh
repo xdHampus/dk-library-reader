@@ -6,7 +6,7 @@
 # PLUGIN_PARENT is a directory holding biblo.koplugin (e.g. result/ from
 # `nix build .#koplugin`). Each name=demo pair is one KOReader run with
 # BIBLO_DEMO=demo (see BibloCatalog:runDemo) and BIBLO_MOCK=all, saved as
-# OUT_DIR/name.png in grayscale. Kobo Libra 2 geometry, 1264x1680 at 300 dpi.
+# OUT_DIR/name.png in grayscale. BIBLO_LANG=da takes the shots in Danish. Kobo Libra 2 geometry, 1264x1680 at 300 dpi.
 #
 # Runs nixpkgs' KOReader (same nixpkgs as the plugin, so one glibc) under Xvfb.
 # Needs network only for cover images; the catalogue comes from lib/mock.
@@ -38,7 +38,7 @@ return {
 LUA
     ( cd "$root" && nix develop --command env HOME="$home" XDG_CONFIG_HOME="$home/.config" \
         EMULATE_READER_W=1264 EMULATE_READER_H=1680 EMULATE_READER_DPI=300 \
-        BIBLO_MOCK=all BIBLO_DEMO="$demo" \
+        BIBLO_MOCK=all BIBLO_DEMO="$demo" BIBLO_LANG="${BIBLO_LANG:-en}" \
         xvfb-run -a -s '-screen 0 1264x1680x24' sh -c '
             "$0/bin/koreader" "$1/books" > "$1/ko.log" 2>&1 &
             pid=$!

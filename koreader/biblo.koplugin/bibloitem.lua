@@ -22,7 +22,7 @@ local TextViewer = require("ui/widget/textviewer")
 local Screen = require("device").screen
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
 local BibloApi = require("bibloapi")
@@ -341,7 +341,7 @@ local function statusOf(work)
         local owner = BibloApi:shared() and BibloApi.ownerName(work.loan)
         return { title = owner and T(_("On loan to %1 until %2"), owner, BibloApi.formatDate(work.loan.dueDate))
                     or T(_("On loan until %1"), BibloApi.formatDate(work.loan.dueDate)),
-                 detail = left .. _("Read it in the Biblo app for now.") }
+                 detail = left .. _("The loan ends by itself. Read it in the Biblo app for now.") }
     end
     if work.reservation then
         if work.reservation.status == "ready" then
@@ -447,12 +447,18 @@ function BibloItem.render(host, work, on_back)
         -- Read stays visible but disabled: it is the thing a loan is for, and
         -- the status line above says why it can't be done yet.
         actions.primary = { text = _("Read") }
-        actions.secondary = { text = _("Return"), callback = can_borrow
-            and function() BibloItem.returnLoan(work, work.loan, reopen) end or nil }
-        if work.loan.renewable then
-            actions.extra = { { text = _("Renew loan"), callback = function()
-                BibloItem.renew({ work.loan }, reopen)
-            end } }
+        local renew = work.loan.renewable and { text = _("Renew loan"), callback = function()
+            BibloItem.renew({ work.loan }, reopen)
+        end } or nil
+        if can_borrow then
+            -- Demo patrons can return early; Biblo itself has no early
+            -- return for e-books and audiobooks, so live loans show none.
+            actions.secondary = { text = _("Return"), callback = function()
+                BibloItem.returnLoan(work, work.loan, reopen)
+            end }
+            if renew then actions.extra = { renew } end
+        else
+            actions.secondary = renew
         end
     elseif work.reservation and work.reservation.status == "ready" then
         actions.primary = { text = _("Borrow"), callback = can_borrow and function()

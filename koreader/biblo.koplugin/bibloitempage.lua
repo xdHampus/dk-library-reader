@@ -37,7 +37,7 @@ local TitleBar = require("ui/widget/titlebar")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 
 local BibloItemPage = InputContainer:extend{
     -- Filled in by the caller.

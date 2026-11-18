@@ -7,7 +7,7 @@ local VerticalGroup = require("ui/widget/verticalgroup")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 local Screen = require("device").screen
 local BibloNavBar = require("biblonavbar")
 
@@ -25,7 +25,7 @@ function BibloCatalog:init()
     local nav_h = math.floor(Screen:getHeight() * 0.085)
     local page_h = Screen:getHeight() - nav_h
     local biblo_browser = BibloBrowser:new{
-        title = "Frontpage",
+        title = _("Front"),
         show_parent = self,
         height = page_h,
         is_popout = false,
@@ -37,7 +37,7 @@ function BibloCatalog:init()
         -- vanished with no error. The CLOSE tab below is the way out.
     }
     local biblo_search = BibloSearch:new{
-        title = "Search",
+        title = _("Search"),
         show_parent = self,
         height = page_h,
         is_popout = false,
@@ -45,7 +45,7 @@ function BibloCatalog:init()
         has_close_button = false,
     }
     local biblo_account = BibloAccount:new{
-        title = "Account",
+        title = _("Account"),
         show_parent = self,
         height = page_h,
         is_popout = false,

@@ -10,7 +10,7 @@ local InfoMessage = require("ui/widget/infomessage")
 local NetworkMgr = require("ui/network/manager")
 local Screen = require("device").screen
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 
 local BibloApi = require("bibloapi")
 local BibloItem = require("bibloitem")

@@ -16,7 +16,7 @@ local TextViewer = require("ui/widget/textviewer")
 local NetworkMgr = require("ui/network/manager")
 local Screen = require("device").screen
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
 local BibloApi = require("bibloapi")
@@ -229,14 +229,18 @@ function BibloAccount:showLoans(as_tab, account)
         local owed = 0
         for _i, f in ipairs(fees) do owed = owed + (f.amount or 0) end
         if owed > 0 then
-            table.insert(rows, row(T(_("Unpaid fees: %1 · see Account"), BibloApi.formatKroner(owed)),
-                function() self:showFees() end))
+            local fee = row(T(_("Unpaid fees: %1 · see Account"), BibloApi.formatKroner(owed)),
+                function() self:showFees() end)
+            fee.bar = "top"
+            table.insert(rows, fee)
         end
         local renewable = {}
         for _i, loan in ipairs(loans) do if loan.renewable then table.insert(renewable, loan) end end
         if #renewable > 1 then
-            table.insert(rows, row(T(_("Renew all renewable (%1)"), #renewable),
-                function() BibloItem.renew(renewable, reload) end))
+            local renew_all = row(T(_("Renew all renewable (%1)"), #renewable),
+                function() BibloItem.renew(renewable, reload) end)
+            renew_all.bar = "top"
+            table.insert(rows, renew_all)
         end
         if #loans == 0 then table.insert(rows, row(_("No loans right now"))) end
         for _i, loan in ipairs(loans) do
@@ -422,11 +426,45 @@ function BibloAccount:showSettings(account)
     table.insert(rows, header(_("This device")))
     table.insert(rows, setting(_("Add another person"), "+", nil, function() self:signInDialog() end))
     table.insert(rows, setting(_("Change library"), account.agencyName, nil, function() self:changeLibrary() end))
+    table.insert(rows, setting(_("Language"), self:languageLabel(), nil, function() self:chooseLanguage(account) end))
     table.insert(rows, setting(_("Help and support"), nil, nil, function() self:showHelp() end))
     table.insert(rows, buttonRow(BibloApi:shared() and T(_("Sign out %1"), account.name) or _("Sign out"),
         function() self:signOut(account) end))
     table.insert(rows, note(T(_("Biblo for KOReader · libbiblo %1"), BibloApi.version())))
     self:showRecords(_("Settings"), rows, back)
+end
+
+local LANGUAGE_NAMES = { da = "Dansk", en = "English" }
+
+function BibloAccount:languageLabel()
+    local I18n = require("bibloi18n")
+    local choice = I18n.setting()
+    if choice == "da" or choice == "en" then return LANGUAGE_NAMES[choice] end
+    return T(_("Automatic (%1)"), LANGUAGE_NAMES[I18n.language()])
+end
+
+--- Automatic (follow KOReader) / Dansk / English. The tab bar picks the
+-- change up the next time Biblo opens; everything else at once.
+function BibloAccount:chooseLanguage(account)
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local I18n = require("bibloi18n")
+    local dialog
+    local function pick(value)
+        UIManager:close(dialog)
+        I18n.setSetting(value)
+        self:showSettings(account)
+    end
+    dialog = ButtonDialog:new{
+        title = _("Language"),
+        title_align = "center",
+        buttons = {
+            { { text = _("Automatic"), callback = function() pick("auto") end } },
+            { { text = "Dansk", callback = function() pick("da") end } },
+            { { text = "English", callback = function() pick("en") end } },
+            { { text = _("Cancel"), callback = function() UIManager:close(dialog) end } },
+        },
+    }
+    UIManager:show(dialog)
 end
 
 --- Email or phone: change it, switch its reminders, or remove it.
