@@ -25,6 +25,13 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 ![Account](docs/compare/account.png)
 ![Settings](docs/compare/settings.png)
 
+Both apps speak Danish and English: they follow the device's language, and
+Settings can choose one. Danish wording follows the Biblo app's own
+(Lån, Reservér, Huskeliste, Udgaver). In Danish:
+
+![Forside](docs/compare/da/front-page.png)
+![Lån](docs/compare/da/loans.png)
+
 ## Status
 
 - **Browsing is real**: libraries, the front page, categories, search, titles
@@ -32,10 +39,13 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 - **Sign-in is real.** Card number and PIN go through login.bib.dk's library
   form, as in the Biblo app, and the account is your real one: loans,
   reservations, want-to-read and loan quotas, live.
-- **Borrowing and returning are not built yet.** A real loan hands the book's
-  key only to the official app; until that's decided, Borrow and Return are
-  greyed out with a note to use the Biblo app. Loans made there show up here.
-  Demo patrons (`BIBLO_MOCK=account`) can borrow and return, for trying it out.
+- **Borrowing is not built yet; returning doesn't exist.** Creating a loan
+  turns out to need no keys (only opening the book does), so real borrowing
+  is possible but not switched on yet: Borrow is greyed out with a note to use
+  the Biblo app, and loans made there show up here. Biblo has no early return
+  at all: e-book loans end by themselves (the API refuses returns from the
+  Biblo app type), so live mode shows no Return. Demo patrons
+  (`BIBLO_MOCK=account`) can borrow and return, for trying it out.
 - **Shared devices**: several people can sign in on one e-reader. Lists show
   everyone's loans with whose they are, borrowing asks whose card, and
   switching person needs no PIN. One person signed in looks as before.
