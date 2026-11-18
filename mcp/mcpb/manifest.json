@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.3",
+  "name": "biblo",
+  "display_name": "Biblo",
+  "version": "0.1.0",
+  "description": "Search and borrow e-books and audiobooks from Danish public libraries (Biblo).",
+  "long_description": "Search the catalogue, browse the front page and categories, see loans, reservations and the want-to-read list for everyone signed in, borrow and reserve, renew, and download free samples. Sign in once in a terminal with `biblo-mcp login`; the PIN never goes through the model.",
+  "author": { "name": "biblo-ereader contributors" },
+  "server": {
+    "type": "binary",
+    "entry_point": "server/biblo-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/biblo-mcp",
+      "args": [],
+      "env": { "BIBLO_LIBRARY": "${user_config.library}" }
+    }
+  },
+  "user_config": {
+    "library": {
+      "type": "string",
+      "title": "Library id",
+      "description": "Your library for browsing before you sign in, e.g. 746100 for Odense (`biblo-mcp libraries` lists them).",
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["linux", "darwin"] }
+}

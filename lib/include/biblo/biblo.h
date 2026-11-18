@@ -25,8 +25,8 @@
 //   mock = "all"      every request, fully offline (screenshots, tests)
 //   mock = "account"  only what needs a signed-in user; browsing stays live
 //   mock = ""         nothing (default)
-// Borrowing is always mocked for now: the real checkout hands back a key
-// wrapped to the client, which this library does not implement.
+// Borrowing is real; reading a loan is not: the files are encrypted with a
+// key bound to the reading app, which this library does not implement.
 #pragma once
 
 #include <nlohmann/json.hpp>

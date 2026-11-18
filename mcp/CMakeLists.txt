@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.17)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
+    message(FATAL_ERROR "Build out of source: cmake -S mcp -B build/mcp")
+endif()
+
+project(biblo-mcp VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+include(GNUInstallDirs)
+
+find_package(nlohmann_json 3.2.0 REQUIRED)
+find_package(cpr REQUIRED)
+find_package(CURL REQUIRED)
+
+# One self-contained program: libbiblo's sources are compiled in, so there is
+# no shared library to install next to it.
+set(LIBBIBLO ${PROJECT_SOURCE_DIR}/../lib)
+add_executable(biblo-mcp
+    src/main.cpp
+    ${LIBBIBLO}/src/client.cpp
+    ${LIBBIBLO}/src/http.cpp
+    ${LIBBIBLO}/src/mock.cpp
+    ${LIBBIBLO}/src/normalize.cpp
+    ${LIBBIBLO}/src/weblogin.cpp)
+target_include_directories(biblo-mcp PRIVATE ${LIBBIBLO}/include)
+target_compile_definitions(biblo-mcp PRIVATE BIBLO_VERSION="0.2.0")
+target_compile_options(biblo-mcp PRIVATE -Wall -Wextra)
+target_link_libraries(biblo-mcp PRIVATE nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
+
+install(TARGETS biblo-mcp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# The demo data (BIBLO_MOCK=all), found next to the binary.
+install(DIRECTORY ${LIBBIBLO}/mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)

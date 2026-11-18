@@ -20,13 +20,16 @@
       koplugin = pkgs.callPackage ./koreader/package.nix { inherit libbiblo; };
       koboLib = pkgs.callPackage ./lib/cross/kobo/default.nix { };
       koboPlugin = pkgs.callPackage ./koreader/kobo.nix { libbibloKobo = koboLib; };
+      mcp = pkgs.callPackage ./mcp/package.nix { };
     in {
       packages.${system} = {
         default = koplugin;
-        inherit libbiblo koplugin;
+        inherit libbiblo koplugin mcp;
         kobo = koboPlugin;
         kobo-lib = koboLib;
       };
+
+      apps.${system}.mcp = { type = "app"; program = "${mcp}/bin/biblo-mcp"; };
 
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [

@@ -10,6 +10,7 @@ KOReader plugin and the Kindle port), with their history kept.
 | [`lib/`](lib/README.md) | **libbiblo**, a C++ client for Biblo's API. `libbiblo.so` for C++, `libbiblo_lua.so` for Lua. |
 | [`koreader/`](koreader/README.md) | **biblo.koplugin**, a KOReader plugin. Desktop and Kobo builds. |
 | [`kindle/`](kindle/README.md) | **Biblo for Kindle**, a native GTK 2 app for jailbroken Kindles (desktop preview so far). |
+| [`mcp/`](mcp/README.md) | **biblo-mcp**, an MCP server so an assistant can search, check loans and borrow (`nix run .#mcp`). |
 | [`docs/api.md`](docs/api.md) | The reverse-engineered API reference. |
 
 KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
