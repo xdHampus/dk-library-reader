@@ -1068,7 +1068,7 @@ static void runStep(const std::string& st) {
     else if (k == "libraries") { A.back = {Screen::Login}; go(Screen::Libraries); }
     else if (k == "signin") {
         std::string e;
-        A.core->login("1234567890", "1234", e);
+        A.core->login("0101231234", "1234", e);
         if (!e.empty()) g_printerr("signin: %s\n", e.c_str());
         redraw();
     }

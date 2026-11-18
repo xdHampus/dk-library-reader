@@ -102,8 +102,13 @@ bool isAccountPath(const std::string& path) {
 }
 
 std::string maskCard(const std::string& card) {
-    if (card.size() <= 4) return card;
-    return "•••• " + card.substr(card.size() - 4);
+    // Hide the last four digits and show the rest. For a 10-digit CPR number
+    // that leaves the birth date, the way Danish services print one:
+    // "010190-••••".
+    if (card.size() <= 4) return "••••";
+    std::string head = card.substr(0, card.size() - 4);
+    bool cpr = card.size() == 10 && card.find_first_not_of("0123456789") == std::string::npos;
+    return head + (cpr ? "-" : "") + "••••";
 }
 
 }  // namespace

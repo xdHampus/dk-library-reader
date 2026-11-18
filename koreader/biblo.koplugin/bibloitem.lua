@@ -156,30 +156,40 @@ local RELATED_LABELS = {
     RECOMMENDATION = function() return _("Readers also borrowed") end,
 }
 
---- Statement of where the title stands for this patron.
+--- Where the title stands for this patron: a bold line and a quiet one.
 local function statusOf(work)
     if work.loan then
         local days = BibloApi.daysLeft(work.loan.dueDate)
-        local left = days and days >= 0 and T(_(" · %1 days left"), days) or ""
-        return T(_("On loan until %1%2"), BibloApi.formatDate(work.loan.dueDate), left)
+        local left = days and days >= 0
+            and (days == 1 and _("1 day left. ") or T(_("%1 days left. "), days)) or ""
+        return { title = T(_("On loan until %1"), BibloApi.formatDate(work.loan.dueDate)),
+                 detail = left .. _("Reading in KOReader isn't available yet.") }
     end
     if work.reservation then
-        if work.reservation.status == "ready" then return _("Reserved · ready for you") end
-        if work.reservation.expectedDate and work.reservation.expectedDate > 0 then
-            return T(_("Reserved · expected around %1"), BibloApi.formatDate(work.reservation.expectedDate))
+        if work.reservation.status == "ready" then
+            return { title = _("Reserved · ready for you"), detail = _("Borrow it before the reservation runs out.") }
         end
-        return _("Reserved")
+        local when = work.reservation.expectedDate and work.reservation.expectedDate > 0
+            and T(_("Expected around %1."), BibloApi.formatDate(work.reservation.expectedDate))
+            or _("You'll get it when a copy is free.")
+        return { title = _("Reserved"), detail = when }
     end
     local ebook = ebookAvailability(work)
     if not ebook then
-        if work.format == "audiobook" then return _("Audiobook only") end
-        if work.format == "podcast" then return _("Podcast") end
-        return _("Not available as an e-book")
+        if work.format == "audiobook" then
+            return { title = _("Audiobook only"), detail = _("Biblo has no e-book edition of this title.") }
+        end
+        if work.format == "podcast" then return { title = _("Podcast") } end
+        return { title = _("Not available as an e-book") }
     end
-    if work.blue then return _("Always available · doesn't count toward your loans") end
-    if ebook.available then return _("Available to borrow") end
-    if ebook.reservable then return _("All copies are out · you can reserve it") end
-    return _("Not available right now")
+    if work.blue then
+        return { title = _("Available to borrow"), detail = _("Always available: doesn't count toward your loans.") }
+    end
+    if ebook.available then return { title = _("Available to borrow"), detail = _("Uses one of your e-book loans.") } end
+    if ebook.reservable then
+        return { title = _("All copies are out"), detail = _("Reserve it and borrow it when it's your turn.") }
+    end
+    return { title = _("Not available right now") }
 end
 
 --- Open `item`'s title page over the current screen.
@@ -203,7 +213,6 @@ function BibloItem.render(host, work, on_back)
     end
 
     local actions, sections = {}, {}
-    local function action(text, callback) table.insert(actions, { text = text, callback = callback }) end
     local function section(text, callback) table.insert(sections, { text = text, callback = callback }) end
 
     --------------------------------------------------------------- header
@@ -225,12 +234,32 @@ function BibloItem.render(host, work, on_back)
     end
 
     -------------------------------------------------------------- actions
+    -- One main action and want-to-read beside it.
     local ebook = ebookAvailability(work)
+    local wantToRead
+    if work.favorite then
+        wantToRead = { text = _("On your list"), callback = function()
+            local ok, e = BibloApi:call("favorite", { id = work.id, on = false })
+            if not ok then return notice(e) end
+            reopen()
+        end }
+    else
+        wantToRead = { text = _("Want to read"), callback = function()
+            if not BibloApi:signedIn() then return needSignIn() end
+            local ok, e = BibloApi:call("favorite", { id = work.id, on = true })
+            if not ok then return notice(e) end
+            notice(_("Added to your want-to-read list."), 2)
+            reopen()
+        end }
+    end
+
     if work.loan then
-        action(_("Read"), function() BibloItem.read(work) end)
-        action(_("Return early"), function() BibloItem.returnLoan(work, work.loan, reopen) end)
+        -- Read stays visible but disabled: it is the thing a loan is for, and
+        -- the status line above says why it can't be done yet.
+        actions.primary = { text = _("Read") }
+        actions.secondary = { text = _("Return"), callback = function() BibloItem.returnLoan(work, work.loan, reopen) end }
     elseif work.reservation then
-        action(_("Cancel reservation"), function()
+        actions.primary = { text = _("Cancel reservation"), callback = function()
             UIManager:show(ConfirmBox:new{
                 text = T(_("Cancel your reservation of “%1”?"), work.title),
                 ok_text = _("Cancel reservation"),
@@ -241,27 +270,17 @@ function BibloItem.render(host, work, on_back)
                     reopen()
                 end,
             })
-        end)
+        end }
+        actions.secondary = wantToRead
     elseif ebook and (ebook.available or work.blue) then
-        action(_("Borrow"), function() BibloItem.borrow(work, reopen) end)
+        actions.primary = { text = _("Borrow"), callback = function() BibloItem.borrow(work, reopen) end }
+        actions.secondary = wantToRead
     elseif ebook and ebook.reservable then
-        action(_("Reserve"), function() BibloItem.reserve(work, reopen) end)
-    end
-
-    if work.favorite then
-        action(_("Remove from want-to-read"), function()
-            local ok, e = BibloApi:call("favorite", { id = work.id, on = false })
-            if not ok then return notice(e) end
-            reopen()
-        end)
+        actions.primary = { text = _("Reserve"), callback = function() BibloItem.reserve(work, reopen) end }
+        actions.secondary = wantToRead
     else
-        action(_("Want to read"), function()
-            if not BibloApi:signedIn() then return needSignIn() end
-            local ok, e = BibloApi:call("favorite", { id = work.id, on = true })
-            if not ok then return notice(e) end
-            notice(_("Added to your want-to-read list."), 2)
-            reopen()
-        end)
+        actions.primary = { text = _("Borrow") }
+        actions.secondary = wantToRead
     end
 
     ------------------------------------------------------------- sections
@@ -307,7 +326,7 @@ function BibloItem.render(host, work, on_back)
         headline = joinList(work.creators),
         facts = #facts > 0 and table.concat(facts, " · ") or nil,
         series = series,
-        status_text = statusOf(work),
+        status = statusOf(work),
         summary = work.description,
         actions = actions,
         sections = sections,

@@ -55,14 +55,23 @@ function BibloAccount:libraryName()
     return agency and agency.name or BibloApi:agency()
 end
 
+local function header(text) return { kind = "header", text = text, deletable = false, editable = false } end
+local function note(text) return { kind = "note", text = text, deletable = false, editable = false } end
+local function setting(text, value, hint, callback)
+    return { text = text, value = value, hint = hint, callback = callback, deletable = false, editable = false }
+end
+local function buttonRow(text, callback)
+    return { kind = "button", text = text, callback = callback, deletable = false, editable = false }
+end
+
 function BibloAccount:signedOutRows()
-    local mock = BibloApi:mockMode()
     local rows = {
-        row(T(_("Library: %1"), self:libraryName()), function() self:showLibraries() end),
-        row(_("Sign in with your library card"), function() self:signInDialog() end),
+        header(_("Your library")),
+        setting(_("Library"), self:libraryName(), nil, function() self:showLibraries() end),
+        buttonRow(_("Sign in with your library card"), function() self:signInDialog() end),
     }
-    if mock ~= "" then
-        table.insert(rows, row(_("Test mode: any card and PIN opens a sample account.")))
+    if BibloApi:mockMode() ~= "" then
+        table.insert(rows, note(_("Demo mode: any card number and PIN opens a sample account. Nothing is sent to the library.")))
     end
     return rows
 end
@@ -79,20 +88,31 @@ function BibloAccount:showStart()
             return
         end
         local rows = {}
-        local who = account.name and account.name ~= "" and account.name or _("Signed in")
-        table.insert(rows, row(T(_("%1 · card %2"), who, account.card or "")))
-        table.insert(rows, row(T(_("Library: %1"), account.agencyName or account.agencyId)))
+        table.insert(rows, header(_("Library card")))
+        if account.name and account.name ~= "" then table.insert(rows, setting(_("Name"), account.name)) end
+        table.insert(rows, setting(_("Card"), account.card or ""))
+        table.insert(rows, setting(_("Library"), account.agencyName or account.agencyId))
+
+        table.insert(rows, header(_("Borrowing")))
         for _i, q in ipairs(account.quotas or {}) do
-            local label = q.kind == "ebook" and _("E-book loans") or _("Audiobook loans")
-            table.insert(rows, row(T(_("%1: %2 of %3 used"), label, q.used, q.max)))
+            local ebook = q.kind == "ebook"
+            table.insert(rows, setting(ebook and _("E-book loans") or _("Audiobook loans"),
+                T(_("%1 of %2"), q.used, q.max)))
         end
-        table.insert(rows, row(T(_("Loans (%1)"), account.loans or 0), function() self:showLoans() end))
-        table.insert(rows, row(T(_("Reservations (%1)"), account.reservations or 0), function() self:showReservations() end))
-        table.insert(rows, row(T(_("Want to read (%1)"), account.favorites or 0), function() self:showFavorites() end))
-        table.insert(rows, row(_("Sign out"), function() self:signOut() end))
+        table.insert(rows, setting(_("Loans"), tostring(account.loans or 0), nil, function() self:showLoans() end))
+        table.insert(rows, setting(_("Reservations"),
+            account.reservationMax and account.reservationMax > 0
+                and T(_("%1 of %2"), account.reservations or 0, account.reservationMax)
+                or tostring(account.reservations or 0),
+            nil, function() self:showReservations() end))
+        table.insert(rows, setting(_("Want to read"), tostring(account.favorites or 0), nil, function() self:showFavorites() end))
+
+        table.insert(rows, buttonRow(_("Sign out"), function() self:signOut() end))
+        local terms = T(_("Loans run %1 days. Always-available titles don't count toward the limit."), account.loanDays or 30)
         if BibloApi:mockMode() ~= "" then
-            table.insert(rows, row(_("Test mode: a sample account. Borrowing is simulated.")))
+            terms = terms .. " " .. _("Demo account: nothing is sent to the library.")
         end
+        table.insert(rows, note(terms))
         self:showRecords(_("Account"), rows)
     end)
 end
@@ -181,7 +201,11 @@ function BibloAccount:showLoans(as_tab)
             local days = BibloApi.daysLeft(loan.dueDate)
             local status = T(_("until %1"), BibloApi.formatDate(loan.dueDate))
             if days and days >= 0 and days <= 7 then status = T(_("%1 days left"), days) end
-            table.insert(rows, BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status))
+            local entry = BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status)
+            entry.action = { text = _("Return"), callback = function()
+                BibloItem.returnLoan(loan, loan, function() self:showLoans(as_tab) end)
+            end }
+            table.insert(rows, entry)
         end
         if as_tab then self:showRecords(title, rows) else self:showPage(title, rows) end
     end)

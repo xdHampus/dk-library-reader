@@ -15,6 +15,7 @@ where you were with no reload.
 
 local BD = require("ui/bidi")
 local Blitbuffer = require("ffi/blitbuffer")
+local Button = require("ui/widget/button")
 local ButtonTable = require("ui/widget/buttontable")
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Device = require("device")
@@ -45,9 +46,9 @@ local BibloItemPage = InputContainer:extend{
     headline = nil,      -- author line
     facts = nil,         -- "E-bog · 2019 · Dansk · Gyldendal"
     series = nil,
-    status_text = nil,   -- "Borrowed — expires 2026-08-24"
+    status = nil,        -- { title = "On loan until 24 Nov", detail = "6 days left. ..." }
     summary = nil,
-    actions = nil,       -- { {text=, callback=, disabled=}, ... }  shown as buttons
+    actions = nil,       -- { primary = {text=, callback=}, secondary = {...} }; no callback = disabled
     sections = nil,      -- { {text=, callback=}, ... }             shown as rows
     on_close = nil,
 }
@@ -103,7 +104,6 @@ function BibloItemPage:init()
     line(self.headline, Font:getFace("cfont", 18), Size.padding.small)
     line(self.facts, Font:getFace("cfont", 15), Size.padding.default)
     line(self.series, Font:getFace("cfont", 15), Size.padding.small)
-    line(self.status_text, Font:getFace("tfont", 16), Size.padding.default)
 
     local cover
     if self.cover_bb then
@@ -139,26 +139,61 @@ function BibloItemPage:init()
         facts,
     })
 
-    ----------------------------------------------------------------- actions
-    if self.actions and #self.actions > 0 then
+    ------------------------------------------------------------------ status
+    -- Where the title stands, in one bold line and one quiet one, directly
+    -- above the buttons that act on it.
+    if self.status and self.status.title then
         table.insert(body, VerticalSpan:new{ width = pad })
-        -- One per row. Two side by side looked tidier until a label like
-        -- "Remove from want-to-read" ran off the end of its half.
-        local rows = {}
-        for i = 1, #self.actions do
-            local action = self.actions[i]
-            table.insert(rows, { {
-                text = action.text,
-                enabled = action.callback ~= nil,
-                callback = action.callback and function() action.callback() end or nil,
-            } })
-        end
-        table.insert(body, ButtonTable:new{
+        table.insert(body, TextBoxWidget:new{
+            text = self.status.title,
+            face = Font:getFace("tfont", 18),
             width = inner_w,
-            buttons = rows,
-            zero_sep = true,
-            show_parent = self,
         })
+        if self.status.detail and self.status.detail ~= "" then
+            table.insert(body, VerticalSpan:new{ width = Size.padding.small })
+            table.insert(body, TextBoxWidget:new{
+                text = self.status.detail,
+                face = Font:getFace("cfont", 15),
+                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+                width = inner_w,
+            })
+        end
+    end
+
+    ----------------------------------------------------------------- actions
+    -- Two buttons side by side: the main action filled black, the other
+    -- outlined. A main action that can't be taken (Read, for now) is drawn
+    -- outlined and greyed, so it never looks tappable.
+    if self.actions and (self.actions.primary or self.actions.secondary) then
+        table.insert(body, VerticalSpan:new{ width = pad })
+        local gap = pad
+        local half = math.floor((inner_w - gap) / 2)
+        local function makeButton(spec, primary)
+            local enabled = spec.callback ~= nil
+            local filled = primary and enabled
+            local b = Button:new{
+                text = spec.text,
+                width = half,
+                text_font_size = 20,
+                text_font_bold = true,
+                padding_v = Size.padding.large,
+                bordersize = Size.border.thick,
+                radius = Size.radius.button,
+                background = filled and Blitbuffer.COLOR_BLACK or nil,
+                enabled = enabled,
+                callback = enabled and function() spec.callback() end or nil,
+                show_parent = self,
+            }
+            if filled then b.label_widget.fgcolor = Blitbuffer.COLOR_WHITE end
+            return b
+        end
+        local row = HorizontalGroup:new{ align = "center" }
+        if self.actions.primary then table.insert(row, makeButton(self.actions.primary, true)) end
+        if self.actions.primary and self.actions.secondary then
+            table.insert(row, HorizontalSpan:new{ width = gap })
+        end
+        if self.actions.secondary then table.insert(row, makeButton(self.actions.secondary, false)) end
+        table.insert(body, row)
     end
 
     ----------------------------------------------------------------- summary
@@ -168,7 +203,6 @@ function BibloItemPage:init()
             text = self.summary,
             face = Font:getFace("cfont", 18),
             width = inner_w,
-            justified = true,
         })
     end
 
@@ -182,7 +216,7 @@ function BibloItemPage:init()
         local rows = {}
         for _, section in ipairs(self.sections) do
             table.insert(rows, { {
-                text = section.text,
+                text = section.text .. "  ›",
                 align = "left",
                 callback = function() section.callback() end,
             } })

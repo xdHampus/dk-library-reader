@@ -21,6 +21,7 @@ can mix navigation into a grid without a second widget.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
+local Button = require("ui/widget/button")
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Device = require("device")
 local Font = require("ui/font")
@@ -32,6 +33,8 @@ local HorizontalSpan = require("ui/widget/horizontalspan")
 local ImageWidget = require("ui/widget/imagewidget")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local LeftContainer = require("ui/widget/container/leftcontainer")
+local LineWidget = require("ui/widget/linewidget")
+local RightContainer = require("ui/widget/container/rightcontainer")
 local Menu = require("ui/widget/menu")
 local Screen = Device.screen
 local Size = require("ui/size")
@@ -266,28 +269,29 @@ function ListRow:update()
     local inner_h = self.height - 2 * pad
 
     if not (entry.record or entry.cover_url) then
-        self[1] = FrameContainer:new{
-            width = self.width,
-            height = self.height,
-            margin = 0,
-            padding = pad,
-            bordersize = 0,
-            background = Blitbuffer.COLOR_WHITE,
-            LeftContainer:new{
-                dimen = Geom:new{ w = self.width - 2 * pad, h = inner_h },
-                TextWidget:new{
-                    text = entry.text or "",
-                    face = Font:getFace("cfont", 19),
-                    max_width = self.width - 2 * pad,
-                },
-            },
-        }
+        self[1] = self:plainRow(entry, pad, inner_h)
         return
     end
 
     local thumb_h = inner_h
     local thumb_w = math.floor(thumb_h / COVER_RATIO)
     local text_w = self.width - 2 * pad - thumb_w - Size.padding.large
+    -- An optional action on the right, e.g. Return on a loan.
+    local action_button
+    if entry.action then
+        local action = entry.action
+        action_button = Button:new{
+            text = action.text,
+            width = math.floor(self.width * 0.22),
+            text_font_size = 18,
+            text_font_bold = true,
+            bordersize = Size.border.thick,
+            radius = Size.radius.button,
+            callback = function() action.callback() end,
+            show_parent = self.show_parent,
+        }
+        text_w = text_w - action_button:getSize().w - Size.padding.large
+    end
 
     local lines = VerticalGroup:new{ align = "left" }
     table.insert(lines, TextWidget:new{
@@ -333,8 +337,122 @@ function ListRow:update()
                     lines,
                 },
             },
+            action_button and HorizontalSpan:new{ width = Size.padding.large } or nil,
+            action_button,
         },
     }
+end
+
+--- A row with no cover, in one of a few settings-page styles:
+--   kind = "header"  small grey capitals, a section label
+--   kind = "button"  an outlined, centred button (e.g. Sign out)
+--   kind = "note"    small grey text
+--   default          text on the left; `value` right-aligned, or a chevron
+--                    when the row opens something; optional `hint` below
+function ListRow:plainRow(entry, pad, inner_h)
+    local w = self.width - 2 * pad
+    local function frame(widget, bottom_rule)
+        local group = VerticalGroup:new{ align = "left", widget }
+        if bottom_rule then
+            table.insert(group, LineWidget:new{
+                background = Blitbuffer.COLOR_LIGHT_GRAY,
+                dimen = Geom:new{ w = w, h = Size.line.thin },
+            })
+        end
+        return FrameContainer:new{
+            width = self.width, height = self.height,
+            margin = 0, padding = pad, padding_bottom = 0, bordersize = 0,
+            background = Blitbuffer.COLOR_WHITE,
+            group,
+        }
+    end
+    local h = inner_h + pad - Size.line.thin
+
+    if entry.kind == "header" then
+        return frame(LeftContainer:new{
+            dimen = Geom:new{ w = w, h = h },
+            VerticalGroup:new{
+                align = "left",
+                VerticalSpan:new{ width = math.floor(h * 0.35) },
+                TextWidget:new{
+                    text = (entry.text or ""):upper(),
+                    face = Font:getFace("cfont", 14),
+                    bold = true,
+                    fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+                    max_width = w,
+                },
+            },
+        }, false)
+    end
+
+    if entry.kind == "note" then
+        return frame(LeftContainer:new{
+            dimen = Geom:new{ w = w, h = h },
+            TextBoxWidget:new{
+                text = entry.text or "",
+                face = Font:getFace("cfont", 14),
+                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+                width = w,
+            },
+        }, false)
+    end
+
+    if entry.kind == "button" then
+        local menu, e = self.menu, entry
+        return frame(CenterContainer:new{
+            dimen = Geom:new{ w = w, h = h },
+            Button:new{
+                text = entry.text,
+                width = w,
+                text_font_size = 20,
+                text_font_bold = true,
+                bordersize = Size.border.thick,
+                radius = Size.radius.button,
+                callback = function() if menu then menu:onMenuSelect(e) end end,
+                show_parent = self.show_parent,
+            },
+        }, false)
+    end
+
+    local value = entry.value
+    if (not value or value == "") and entry.callback then value = "›" end
+    local value_w = 0
+    local right
+    if value and value ~= "" then
+        right = TextWidget:new{
+            text = value,
+            face = Font:getFace("cfont", value == "›" and 24 or 18),
+            fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+            max_width = math.floor(w * 0.45),
+        }
+        value_w = right:getSize().w + Size.padding.large
+    end
+    local left = VerticalGroup:new{
+        align = "left",
+        TextWidget:new{
+            text = entry.text or "",
+            face = Font:getFace("cfont", 19),
+            bold = entry.bold ~= false and entry.value ~= nil,
+            max_width = w - value_w,
+        },
+    }
+    if entry.hint and entry.hint ~= "" then
+        table.insert(left, VerticalSpan:new{ width = Size.padding.small })
+        table.insert(left, TextWidget:new{
+            text = entry.hint,
+            face = Font:getFace("cfont", 14),
+            fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+            max_width = w - value_w,
+        })
+    end
+    local row = HorizontalGroup:new{
+        align = "center",
+        LeftContainer:new{ dimen = Geom:new{ w = w - value_w, h = h }, left },
+    }
+    if right then
+        table.insert(row, RightContainer:new{ dimen = Geom:new{ w = value_w, h = h }, right })
+    end
+    return frame(row, entry.rule ~= false)
 end
 
 ListRow.setCover = RecordTile.setCover
