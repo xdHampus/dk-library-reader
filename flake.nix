@@ -18,8 +18,16 @@
       libbiblo = pkgs.callPackage ./lib/package.nix { lua = pkgs.luajit; };
 
       koplugin = pkgs.callPackage ./koreader/package.nix { inherit libbiblo; };
-      koboLib = pkgs.callPackage ./lib/cross/kobo/default.nix { };
-      koboPlugin = pkgs.callPackage ./koreader/kobo.nix { libbibloKobo = koboLib; };
+      # ARM builds of the Lua module, and the plugin with each one in lib/.
+      koboLib = pkgs.callPackage ./lib/cross/ereader { };
+      koboPlugin = pkgs.callPackage ./koreader/ereader.nix { libbibloArm = koboLib; };
+      # KOReader's kindlepw2 family: jailbroken Kindles on firmware 5.16.2 and
+      # below. Recipe by tblum (ereolenWrapper#28).
+      kindlepw2Lib = pkgs.callPackage ./lib/cross/ereader { target = "kindlepw2"; };
+      kindlepw2Plugin = pkgs.callPackage ./koreader/ereader.nix {
+        libbibloArm = kindlepw2Lib;
+        target = "kindlepw2";
+      };
       mcp = pkgs.callPackage ./mcp/package.nix { };
     in {
       packages.${system} = {
@@ -27,6 +35,8 @@
         inherit libbiblo koplugin mcp;
         kobo = koboPlugin;
         kobo-lib = koboLib;
+        kindlepw2 = kindlepw2Plugin;
+        kindlepw2-lib = kindlepw2Lib;
       };
 
       apps.${system}.mcp = { type = "app"; program = "${mcp}/bin/biblo-mcp"; };

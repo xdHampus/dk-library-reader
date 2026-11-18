@@ -95,7 +95,9 @@ Re-record the offline snapshot by running the CLI live with `--record
 --mock-dir lib/mock`: every successful catalogue GET is saved, one file per
 request.
 
-`cross/kobo` cross-builds `libbiblo_lua.so` for Kobo e-readers.
+`cross/ereader` cross-builds `libbiblo_lua.so` for Kobo e-readers and for
+KOReader on jailbroken Kindles (`kindlepw2`); `cross/kobo` has the standalone
+Kobo build script and QEMU smoke test.
 
 ## Notes on the API
 

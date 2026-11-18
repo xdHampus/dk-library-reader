@@ -8,6 +8,10 @@ nix build .#kobo-lib    # -> result/lib/libbiblo_lua.so
 nix build .#kobo        # -> result/biblo.koplugin, ready to copy
 ```
 
+The Nix recipes live in [../ereader/](../ereader/README.md), shared with the
+`kindlepw2` Kindle target. The standalone scripts here and the device notes
+below are Kobo-only.
+
 Every download is a fixed-output derivation, so the build itself runs offline
 and the result is cached like any other package. The toolchain alone is 288 MB
 unpacked and the first build takes a few minutes; after that only a change to
@@ -21,13 +25,13 @@ nix shell nixpkgs#cmake nixpkgs#pkg-config --command ./cross/kobo/build.sh
 
 It fetches into `cross/kobo/work/` (gitignored) and is the quicker loop when
 iterating on the cross build itself, since it reuses one build tree instead of
-starting clean. Both paths share `kobo.cmake` and compile the library with the
+starting clean. Both paths share [../ereader/toolchain.cmake](../ereader/toolchain.cmake) and compile the library with the
 same flags — `-Wall -Wextra -O2 -std=gnu++17 -fPIC` — so they produce
 equivalent binaries.
 
 Two things the Nix path needs that a normal shell hides:
 
-  * **binutils by name.** `kobo.cmake` sets `CMAKE_AR` and friends with `FORCE`.
+  * **binutils by name.** `toolchain.cmake` sets `CMAKE_AR` and friends with `FORCE`.
     Creating an archive is arch-agnostic enough that the host's `ar` works, so
     a shell with binutils installed never notices they were never configured;
     a Nix build has no `ar` at all and fails at "Linking CXX static library"

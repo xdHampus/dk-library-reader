@@ -120,6 +120,17 @@ nix build .#kobo
 scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
 ```
 
+**Kindle** (jailbroken, with KOReader; the PW2 family on firmware 5.16.2 and
+below, KOReader's `kindlepw2` build)
+
+```sh
+nix build .#kindlepw2
+cp -rL result/biblo.koplugin /mnt/kindle/koreader/plugins/   # Kindle mounted over USB
+```
+
+The Kindle build recipe is tblum's, from ereolenWrapper#28. It has not been
+tried on a device with Biblo yet.
+
 **Desktop**
 
 ```sh

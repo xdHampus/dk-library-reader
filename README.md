@@ -8,7 +8,7 @@ KOReader plugin and the Kindle port), with their history kept.
 | Part | What it is |
 |---|---|
 | [`lib/`](lib/README.md) | **libbiblo**, a C++ client for Biblo's API. `libbiblo.so` for C++, `libbiblo_lua.so` for Lua. |
-| [`koreader/`](koreader/README.md) | **biblo.koplugin**, a KOReader plugin. Desktop and Kobo builds. |
+| [`koreader/`](koreader/README.md) | **biblo.koplugin**, a KOReader plugin. Desktop, Kobo and Kindle (KOReader) builds. |
 | [`kindle/`](kindle/README.md) | **Biblo for Kindle**, a native GTK 2 app for jailbroken Kindles (desktop preview so far). |
 | [`mcp/`](mcp/README.md) | **biblo-mcp**, an MCP server so an assistant can search, check loans and borrow (`nix run .#mcp`). |
 | [`docs/api.md`](docs/api.md) | The reverse-engineered API reference. |
@@ -58,7 +58,9 @@ Settings can choose one. Danish wording follows the Biblo app's own
   change PIN, change library, help). The physical-library parts of DDF's apps
   (pickup branches, events, opening hours) are left out.
 - **Reading a loan is not implemented** (samples are the exception).
-- **Devices**: the Kobo plugin builds (`nix build .#kobo`). The Kindle app runs
+- **Devices**: the plugin builds for Kobo (`nix build .#kobo`) and for KOReader
+  on jailbroken Kindles of the PW2 family, firmware 5.16.2 and below
+  (`nix build .#kindlepw2`, not yet tried on a device with Biblo). The Kindle app runs
   as a desktop preview; its device build is still to do.
 
 ## Build
@@ -67,6 +69,7 @@ Settings can choose one. Danish wording follows the Biblo app's own
 nix develop                       # compilers, libcpr, LuaJIT headers, GTK 2, Xvfb
 nix build .#koplugin              # the plugin for desktop KOReader
 nix build .#kobo                  # the plugin for a Kobo
+nix build .#kindlepw2             # the plugin for KOReader on a Kindle
 kindle/tools/preview.sh           # the Kindle app at Paperwhite size under Xvfb
 koreader/tools/screenshots.sh     # regenerate the KOReader screenshots
 ```

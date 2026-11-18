@@ -1,16 +1,19 @@
-# The plugin as a directory you can drop straight onto a Kobo.
+# The plugin as a directory you can drop straight onto an e-reader.
 #
 #   nix build .#kobo
 #   scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
+#
+#   nix build .#kindlepw2
+#   cp -r result/biblo.koplugin /mnt/us/koreader/plugins/   (on the Kindle)
 #
 # Same Lua as the ordinary package, but with the ARM build of the library
 # instead of the host one. The .so goes in lib/ because that is the only place
 # KOReader looks: pluginloader.lua puts "<plugin_root>/lib/?.so" on
 # package.cpath and nothing else.
-{ lib, stdenvNoCC, libbibloKobo }:
+{ lib, stdenvNoCC, libbibloArm, target ? "kobo" }:
 
 stdenvNoCC.mkDerivation {
-  pname = "biblo-koplugin-kobo";
+  pname = "biblo-koplugin-${target}";
   version = "0.2.0";
 
   src = lib.cleanSource ./biblo.koplugin;
@@ -30,14 +33,14 @@ stdenvNoCC.mkDerivation {
     mkdir -p "$dir/lib"
     cp *.lua "$dir/"
     cp -r icons "$dir/icons"
-    cp ${libbibloKobo}/lib/libbiblo_lua.so "$dir/lib/"
+    cp ${libbibloArm}/lib/libbiblo_lua.so "$dir/lib/"
     cp -r "$mock" "$dir/mock"
     chmod -R u+w "$dir/mock"
     runHook postInstall
   '';
 
   meta = {
-    description = "biblo.koplugin with the Kobo (ARM) build of libbiblo";
+    description = "biblo.koplugin with the ${target} (ARM) build of libbiblo";
     license = lib.licenses.gpl3Plus;
     platforms = [ "x86_64-linux" ];
   };
