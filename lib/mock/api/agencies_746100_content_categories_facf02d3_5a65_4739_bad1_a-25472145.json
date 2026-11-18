@@ -1,0 +1,423 @@
+{
+ "data": {
+  "description": null,
+  "id": "f4f63640-e9f3-4283-8d11-2cfbb11f754e",
+  "priorityMaterialType": null,
+  "title": "Spicy julefortællinger",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/DcBCnFaWS7mYRaT-nWAagQ/960px!AUIyuIOcllfVW0EigExyud5XbLF6uQWULithK3a0C4L-ZA",
+    "creators": [
+     "Johanne Bille"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139751442",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "People's",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Boghandel Blåregn-serie"
+     }
+    ],
+    "title": "Et øjeblik i december",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/3W44DMxiR_qBrrf973izVw/960px!AUKJ0pamFo9Ywjo8FHoiVzZozE7ubCNRLHOsXf3XIxHYEQ",
+    "creators": [
+     "Jeanett Veronica Hindberg"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:52716403",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "PS. Trænger til flødeskum"
+     }
+    ],
+    "title": "PS. trænger til risalamande (og adventsdiller)",
+    "workYear": "2016"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0wRoPA03RHidU4r_NIIuuA/960px!AUL-AFzO2HgObnstWkBLJLZBXWy9xdpyMMql4l2qu_qnfQ",
+    "creators": [
+     "Amber Kelly"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139185099",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gydendal",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Lake Mistletoe"
+     }
+    ],
+    "title": "Jul i Lake Mistletoe"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/G-MnDrSXTduQ791cEgLcVw/960px!AUJxZP60HmzzC6-YzTxKbSs8UNtEx0CsU59Xun9UM-0UXw",
+    "creators": [
+     "Laurie Gilmore"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141395629",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "HarperCollins Nordic",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Dream Harbor"
+     }
+    ],
+    "title": "Juletræsplantagen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/T4gaZ4NCS8Wy8x07WUTqoQ/960px!AUKvP54cpT9nUNle8j53eNKhu1TuaP0GSKeXbSR-7M4Yvg",
+    "creators": [
+     "L. Sherman"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137504421",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Augusta",
+    "series": [
+     {
+      "numberInSeries": "1. bind",
+      "title": "Single i London-serien"
+     }
+    ],
+    "title": "Single i London",
+    "workYear": "2023"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RwUl7N-7ReC-451GOcOV-g/960px!AUJ-n15Mspb3YY5w0PrwFIoT6S3XfWE-UprpZsI3v_osTQ",
+    "creators": [
+     "Amber Kelly"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142037637",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Lake Mistletoe"
+     }
+    ],
+    "title": "Strandet i Lake Mistletoe"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/9yOlU3QrTdacUzv2QHFC6w/960px!AUIkZeC8_TVP3gkWhD4OXCU7Hog-VYMELRWTOL9M1qlAhg",
+    "creators": [
+     "Jana Aston"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:31809568",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Reindeer Falls"
+     }
+    ],
+    "title": "Chefen, der stjal julen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/N6Bbk56HRQ6diM0tUlhY4Q/960px!AUL0Fb4yqbbsUiT_wDvzIVAwBgNqKOmyeHtiMI82S-QJRg",
+    "creators": [
+     "Amber Kelly"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139185013",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Lake Mistletoe"
+     }
+    ],
+    "title": "Forelsket i Lake Mistletoe"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/j-WfFpouSei2bh41YHn9cQ/960px!AUIsgRhkiXMf6Leip7ftaNsLWUOVg2PRWu8RWZahr4PAsw",
+    "creators": [
+     "Lucy Felthouse"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141539361",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Sweetheart Ink",
+    "series": [],
+    "title": "En juleoverraskelse"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mJyxVKBQQ5unU8ZL3lNjcQ/960px!AUJ_QEhlzBn5nZrqNiSP3Arol_1g0D-fqO9wyZ4WZitFow",
+    "creators": [
+     "Robyn Carr"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:135781916",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio",
+    "series": [
+     {
+      "numberInSeries": "Del 4",
+      "title": "Virgin River"
+     }
+    ],
+    "title": "Virgin River - når sneen falder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/f8D0EHC0TbC2FLSHsJKExQ/960px!AUJJ22S01Jdy2HaRA_PmvmsN-3lOtfS2RTeVk5q8fNMKfQ",
+    "creators": [
+     "Jana Aston"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:31809576",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Reindeer Falls"
+     }
+    ],
+    "title": "Duften af jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lSOHMGu8TiiCRt3Oxl3MFw/960px!AUJveAVW_hEi0j7XQmmgo22d0Kca4B47SK76_7uI1_9QpA",
+    "creators": [
+     "Anne-Cathrine Jensen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:31790751",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [],
+    "title": "Julefantasier",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ffxzu-ywS3u1G0RW1_EuyA/960px!AUKN5pofJd8bSQ9t249Ra9tMhvFTRbhz4ypsLV6WAhfDTw",
+    "creators": [
+     "Amanda Hellberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62986298",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Ulltuna-suiten"
+     }
+    ],
+    "title": "Jul i krinoline"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mNxg1UHlQdmOvi9ywpj-NQ/960px!AUJ0oWR_mQCW5QjpTPoRQbn4CGX31JxbTjFtyFWp9HIQnQ",
+    "creators": [],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62987715",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [],
+    "title": "Julefantasier",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/gnsLF03PTEGG3A-DUkTrIw/960px!AUK7gnrEwwVTYBBCA_x0Ml34bSOxTygSXm1TzsZG1q5zkQ",
+    "creators": [
+     "Amanda Hellberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62987928",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Ulltuna-suiten"
+     }
+    ],
+    "title": "Jul i rubinrødt"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/HDo0hpBhTCmOVUoAg3vpAA/960px!AULDfjqznhxbH6lrk5IHIQa3nGhCDCzXCCBw_BCqWXTN3Q",
+    "creators": [
+     "Susan Mallery"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141539388",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Sweetheart Ink",
+    "series": [],
+    "title": "En lykkelig familie",
+    "workYear": "2025"
+   }
+  ]
+ }
+}

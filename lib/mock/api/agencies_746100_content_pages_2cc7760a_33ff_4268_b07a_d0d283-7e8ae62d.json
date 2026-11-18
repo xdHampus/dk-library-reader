@@ -1,0 +1,867 @@
+{
+ "data": {
+  "description": null,
+  "id": "76ba28d9-f798-41ce-9f40-44f361aa17a6",
+  "priorityMaterialType": null,
+  "title": "Godt anmeldte",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2DZcM879SeipuO631w_uTg/960px!AULjH6oq0uUwry4T4p_ZZ29eDN3t9ZC2Zl0i9OsudLkX1Q",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141099639",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Ude for uden",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2626WBoSSB-G4deMxMVnOA/960px!AUKRIZcegE4Bk8t4w72W45HLhhACq56gyMN6q1fULJ-lkw",
+    "creators": [
+     "Jakob Ellemann-Jensen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143300269",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Forlaget 28B",
+    "series": [],
+    "shelfmark": "99.4 Ellemann-Jensen, Jakob",
+    "title": "Udvalgte kolbøtter"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/XbSv8c5GQYCfnoGEkmrSqg/960px!AUIJMy_mLnoCtdiUXEVzn_TsgyvPvlMvhBv4YXMYiJ6Fpg",
+    "creators": [
+     "Caro Claire Burke"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143466965",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Yesteryear"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ays8GBjiQcebQnz0FtTsHw/960px!AUJz_E6AzxPQMVFqTtvpOcdnorqRL1MkdQFL-lvTej1NbQ",
+    "creators": [
+     "Åsne Seierstad"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142130998",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "JP/Politikens Forlag",
+    "series": [],
+    "shelfmark": "97.933",
+    "title": "Ufred"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/SbkFO7FTTv6KOLgUu4PPRQ/960px!AUIXFgRUxkR-DOGXkKJ3ATT-JvxIIpEPQlK5bv7NuWL61g",
+    "creators": [
+     "Sigrid Kraglund Adamsson"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142458756",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gads Forlag",
+    "series": [],
+    "title": "Skyerne",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CLIKx56WRD2Ve6Yv1gXRGw/960px!AUKbhMT54pAbB9QD60WhNO5g42b3qf31zwaekxDVpb7mCw",
+    "creators": [
+     "Nanna Holm (f. 1977)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143015955",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [],
+    "title": "Røde port",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/WcW5xeOITFmyZIbBmRee-w/960px!AUI-UYnbtWo091YjsWKgFia5NEE469kneQ5H2BRwNEsh5w",
+    "creators": [
+     "Rune Skyum-Nielsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62913975",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Amdi bliver til"
+     }
+    ],
+    "shelfmark": "99.4 Petersen, Mogens Amdi",
+    "title": "Amdi bliver til"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/E3V1a1ijRYeNQwGCn3x9Gw/960px!AUKOXHnHemaJswWI7G1p6qTA4X_6y7-GQxlSTi4sc6nBrg",
+    "creators": [
+     "Kim Hundevadt"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142545314",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "JP/Politikens Forlag",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Moll & Mielcke-serien"
+     }
+    ],
+    "title": "Fenris",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yVKRGaz-TR-MyflRcKpWsQ/960px!AUKraAUWge89CUn7Dfn0bYUKBoGdvO8k-KduWD7pPqnDNA",
+    "creators": [
+     "Dean Butt (f. 1993)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142775654",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gads Forlag",
+    "series": [],
+    "title": "Vi er rigtige engle",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/9SqgoGNvTz67sgJmMC9lZQ/960px!AUK4g98FBm-ZIBax6vlN5Zip_5IdWWGXaXmUvJP2Ppc9sw",
+    "creators": [
+     "Klara Trebbien Rasmussen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142967693",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [],
+    "shelfmark": "63.64",
+    "title": "Flæsk"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5c9CPm3cQVKVlMaWhi-2gg/960px!AUJzAgg8pUEVVXwoJ4WingFNktLFGaLqLtqBUCZqswIctw",
+    "creators": [
+     "Majse Aymo-Boot"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143505979",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Tingene",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/qZte0c0eQIeBUeRdZa865A/960px!AULduKDOEuE5KiSXXbPbuKTSyuuw6rDJv5xoQan8xERecw",
+    "creators": [
+     "Per Petterson"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143301052",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Batzer & Co",
+    "series": [],
+    "title": "Du er hjemme nu"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/F2WgnxEUSdaIqQoKZpCWrA/960px!AUK5j7qM36njhhqTNOL2ok3qUiGgfvM8mvBViiTfQRE2ww",
+    "creators": [
+     "Caroline Albertine Minor"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143305619",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [],
+    "title": "Den forelskede ven",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0wSKeThLRBqYkMsGGGdCDw/960px!AUKDjNHlYkQfXGZOTQpBhp0AK1HBKybXPNLFO6FA3L0IvA",
+    "creators": [
+     "Jacqueline Harpman (f. 1929)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142344858",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gads Forlag",
+    "series": [],
+    "title": "Jeg som aldrig har kendt mænd",
+    "workYear": "1995"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/DeQ7gjx7TSW5MGtS11am0Q/960px!AUIjfNBjW0ovqVwlu-9ZBD2UI3kdjPmhYxOyZbfix7_Rpw",
+    "creators": [
+     "Carl Frode Tiller"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139046943",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Arbejderhjerte"
+     }
+    ],
+    "title": "Arbejderhjerte I",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5fUa6K67TQqO-_l1SB75EQ/960px!AUIuCyKc-1jgTY81NDz3ENKycS0cgfc8MIerU0boFz6D_Q",
+    "creators": [
+     "Giuliano Da Empoli (f. 1973)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143069907",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [],
+    "shelfmark": "32.1",
+    "title": "Kaosingeniørerne",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/3s2GPePSTdeMpRHQKYYI7Q/960px!AUJCB6o5aijGudG3o_KeRe1kFB6Tq4iwzkSP62TkQrV_zQ",
+    "creators": [
+     "Niels Barfoed"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143458059",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "99.4 Barfoed, Niels",
+    "title": "Jeg finder selv ud"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/u8qne0_gSwy9ncBQy76miQ/960px!AULyjYyMigkxwK1yLjmZWDpCi6n7v3gyTcZ1Df3vQAQP2A",
+    "creators": [
+     "Maria Lundborg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143130169",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Forlaget Rød Panda",
+    "series": [],
+    "title": "Bjørg",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hA7ELQJQT2ixb0qE-H-A6A/960px!AUI4FVlHkRYKRTEpP8b9-bhyQT5KgMpC9etQGRBfCRUfNg",
+    "creators": [
+     "Erling Jepsen (f. 1956)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143764885",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Min mor og Doktor Goebbels",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xby7QjwTR3O2070w4VYHbQ/960px!AUKdjqqr36VKKaw0-L0VCISmI0oefq6Pgeo2-RaVF1TWkg",
+    "creators": [
+     "Rosalinde Mynster"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142569604",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Skønheden",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/S6yGdy6uReuy8z_SR7VEGg/960px!AULCg9CEELMCVaM9H14T947rffm0lfI2aE6s8ejRr7b91A",
+    "creators": [
+     "Neige Sinno (f. 1977)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:140721956",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Vinter Forlag",
+    "series": [],
+    "shelfmark": "99.4 Sinno, Neige",
+    "title": "Trist tiger"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2DNagpdKSuy3JZKvzZs6MA/960px!AULy-zy3COgr_6GjDupRSEkZFD-RnW9dcWiq8YJsJqQ6Cg",
+    "creators": [
+     "Sofie Lene Bak"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141399268",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "99.4 Eggers, Olga",
+    "title": "Trods og tragedie"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_0lNoXXVSbuPzuTpSGI_gA/960px!AUJjxpnB052nhxLB2yX8yYS2A6DWBHFWIeh0I28Jv1S9ZQ",
+    "creators": [
+     "Sandrine Collette (f. 1970)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142476983",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Vi var ulve",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZC42VhF6R6q9lB_hFqUmOA/960px!AUJCgQOAUAVseqzIRvOinyjRGCItCjavMiBwHBTvAp82RQ",
+    "creators": [
+     "Rasmus Daugbjerg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142848988",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [],
+    "title": "Rasmus Nielsøn",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/x8FNrWAxTe-_M8r9JbOTIA/960px!AUJtibymvV1Rd_E9cdaoGjCYDHpXAqS4-73x7AivqMNtGA",
+    "creators": [
+     "Maria Hesselager"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143069656",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [],
+    "title": "I mit hus",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/VCGRiOLZQS26CErTnUVwVQ/960px!AULtXHRvpLopEInGUN4RsxvAr24B7ec-ZLj91TN67kVg3A",
+    "creators": [
+     "Ragnar Jónasson (f. 1976)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142687941",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gads Forlag",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "En Helgi Reykdal-krimi"
+     }
+    ],
+    "title": "Hvid død"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/D_R7zc00Q1e3CEWnthmq8g/960px!AUIxvvGIYxZhSAcwOuMgZbLf9a7Zvcj6kEMpCiSxJGLA2g",
+    "creators": [
+     "Inger Smærup Sørensen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143505812",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Fru S",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/jRAcC4khS3WvO1yRjtgLNQ/960px!AULG6g_3lgkkmXMltYNa4jMA-nvwq1m-XH8HxNGiWTydiA",
+    "creators": [
+     "Kristian Himmelstrup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142744368",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "En sølvsky ud i luften",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hcLyS5UCRCaDrSMCY3grVg/960px!AUK2MZds2cuml4EvbkXXAoqH4ZZRIGe-FIFtUbjmbvaVvg",
+    "creators": [
+     "Andreas Fulda (f. 1977)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143352056",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Kristeligt Dagblads Forlag",
+    "series": [],
+    "shelfmark": "32.7",
+    "title": "Hvis Kina vinder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/DHq_UPkMS-OnUBsRQkeYJg/960px!AUJOjMHYp_O1EQ-uLSh8ozF4qsusf8hL7BOk7JgstLSZsA",
+    "creators": [
+     "Lena Andersson (f. 1970)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142523361",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "En roman om kærlighed"
+     }
+    ],
+    "title": "Mænd og kvinder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CYzC3oiOSxu2i3-wGmx9cg/960px!AULAXswXPgUApHj6IXxyq1UBEK9R4WnSzmq4RXp9PKJcSw",
+    "creators": [
+     "Benn Q. Holm (f. 1962)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143078108",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alpha",
+    "series": [],
+    "shelfmark": "99.4 Holm, Benn Q.",
+    "title": "Ankomster og afgange"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/flp2RPP3SCOTmRXCbx7qVg/960px!AUJtNQIU1fU1elGuIDq1BrFh1TAwt0nfwX7Ue8rNyDtPRA",
+    "creators": [
+     "Laura Ringo (f. 1990)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143747182",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alpha",
+    "series": [],
+    "title": "Nogen der kender nogen",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mBh89XxMTPG5Cqg7GpVtcA/960px!AULNxpl7XTrqhW4Vbk_cCHvU4pMxUKYTo_Rd36lXh5jRkg",
+    "creators": [
+     "Susanne Cordes"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143203301",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Grønningen 1",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Jeg udånder spøgelser"
+     }
+    ],
+    "title": "Vildskabt",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/QjCw-wt4S-y7Fpw-HtBCTA/960px!AUJlV3NufIdHuyky7WNjm-gpF0Zx0Vr9vz69DeKU3Cru0w",
+    "creators": [
+     "Martha Flyvholm Tode (f. 1993)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142785269",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Den eneste",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/D55Xf_54RPW-dSJttyTAqg/960px!AUIKZo882SMVj6djFL6GBWdXQ7Kk6ku5LLwmm7GeSQiAzA",
+    "creators": [
+     "Helga Flatland"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143109305",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Turbine",
+    "series": [],
+    "title": "Så gør vi sådan",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JUA9hVmdQQGig6tOZnl8Kg/960px!AUIlvr0LsDIhuoxOfMHyYS89YvdLft-2MPecChIFLTHMRQ",
+    "creators": [
+     "Thomas Boberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143305902",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Abens maske",
+    "workYear": "2026"
+   }
+  ]
+ }
+}

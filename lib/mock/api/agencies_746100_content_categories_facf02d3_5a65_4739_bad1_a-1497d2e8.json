@@ -1,0 +1,647 @@
+{
+ "data": {
+  "description": null,
+  "id": "97f320b1-b588-43f8-8c68-6622f6e83300",
+  "priorityMaterialType": null,
+  "title": "Juleklip og pynt",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZwZWgBgFSCeZg6uYQLyntg/960px!AUJb_JzFIYG8suCDmBs72oTKFlV-_PZFHERzEJAz4L7zTA",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:46936809",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Mikkeline Bang",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Mikkeline's julepynt af perleplader"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eyupCQXfTMSkTj4QmQS9Wg/960px!AUK4cIECarPVSgmzSw7xR8IBDKd0XA16ROusnKdvL--iPg",
+    "creators": [
+     "Christina Kronborg",
+     "Louise Kronborg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139770145",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "DreamLitt",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Julepynt i miniperler"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dfgpNU7NT4abg4DcTrUsoQ/960px!AULFFZAN1PDmian68qmygEcFF3c9vvyH2C4C3hO3Vd8Qog",
+    "creators": [
+     "Emilie Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:140629286",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "64.67",
+    "title": "Brodér smukt julepynt i korssting"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/QJ6K8HCTRoW8xyfRzR3Cxw/960px!AUL216MipHrCV4vLIXOneW8tiJfhIGtJuxP6sr36EuN0Kw",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:38219197",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Mikkeline Bang",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Julepynt af krympeplast"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/HiiDpqZ2SqmODDe9qJs4CA/960px!AUKytp4ucOk4VMtDNYr3fJbI1ll2_7ZrsZRxoqutBI03fw",
+    "creators": [
+     "Christina Kronborg",
+     "Louise Kronborg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141639951",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Dreamlitt",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Julepynt i miniperler 3D"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xHkRQLXgTAu_8QOnffzTeQ/960px!AULua6LEHmlB3jkHsbPsUQ_DeMF1nlAyBQAxqtreLML1sw",
+    "creators": [
+     "Lisbeth Damgaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:51907450",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [],
+    "shelfmark": "76.99",
+    "title": "Jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hksDAKKGSLqO8Dn46LvR2Q/960px!AUI418N4YQaWfqPbWBOgb6L32GRt2IdkrhR64OwGRwxJ6g",
+    "creators": [
+     "Tobias Hamann"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53611834",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Tobias' jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yh3ywPioSEmA7KRvaL5GMw/960px!AUJT7npVHir-Tqwhf0wVWW4Patr1sJ_OjqURCqj_KOJMeA",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:28557671",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "135 skabeloner til juleklip"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lj0Pu5WcTl-oBrYTrBsNpg/960px!AUJmDD1FtfOhvz83Kql3JwuuLU-0gSZLcXWm7euetal-jA",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61600833",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Papir, saks & juleklip"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/rXfgjBFzSF2GiQkZnSnqDQ/960px!AULk8sr_DDKs6CwwEllp_xt3rUju8ztGXfAVceyyQgIZCQ",
+    "creators": [
+     "Lene Nissen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:52037697",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Muusmann",
+    "series": [
+     {
+      "title": "Mussmann'DIY"
+     }
+    ],
+    "shelfmark": "76.99",
+    "title": "Den store gør det selv-bog om jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/3klPaVNmQRiF1LzuYy0jug/960px!AUK4uEaQOTThksXreJ-0JhFuX-1wRoZiGuHZvAunE0w46Q",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:47059682",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "De fineste juleklip til hele familien"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8AuyFW6RTuiR8HxH7_B72w/960px!AUJxaNJruhCb6fZD_qaQvoRVU4UcdHRtepsH-Cr6GfMi_g",
+    "creators": [
+     "Katja Svedstrup Westh Gross"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:54218095",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "mellemgaard",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Kreative stjerner"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8Lo_TzINT9y8rZuo4NkXdQ/960px!AUKjVLpv0OmSQO-XD7xY0H6VRCgIkp4p52XXCP2R_IVMPw",
+    "creators": [
+     "Søren Thaae"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:07270917",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Thaae Publishing",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Klip til jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Sjz20CBISRyNKJq84-ZuZQ/960px!AUITXdPDKQzhYFTCoMMHrHtwEmYSSW-vPvxrwDiQNrGyTw",
+    "creators": [
+     "Karoline Dahrling Hughes"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61705546",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Linasdatter",
+    "series": [
+     {
+      "title": "Petunia krea"
+     }
+    ],
+    "shelfmark": "76.99",
+    "title": "Julekrea"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/OM0gjrPQQOq91gVFSPQVMw/960px!AUI3b0fqMVSwCXOMehGBfkKSjFjk5GdjtrYPyr1-BfFzWg",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61745289",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.99",
+    "title": "Jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/aJMG0h5ESqCOKqAZsoQVIg/960px!AUKjeodGI2S2z6nLEioTPJi6KSQ-Rf8Gpo6hD2kqQhfl1g",
+    "creators": [
+     "Søren Thaae"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:21014303",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Thaae Publishing",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Juleklipperier"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/agh-s7wATgO9a-a9vOlKjA/960px!AUJoHcK7DQ6Xw6-B3yFiXw1dPoARmCEzq894uQqmOSIwtg",
+    "creators": [
+     "Søren Thaae"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:23658046",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Thaae Publishing",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Frem med julesaksen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RbO8KxkjQZSiALKGCnzH0w/960px!AUKEcNaMCvb8ujYX7Wc0uTXIgyHlagfS_r1kBvD-bgJNyw",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61600825",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Poetiske papirklip"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/bU2qXPnQTgWG2Fzxm8y3wg/960px!AUIeh_l5WbvdksiHXmjVZMQFCCdN7u_Z3evTfURzn_5-yw",
+    "creators": [
+     "Betina Houlind Kruse"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61539263",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "DreamLitt",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Juleperler"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/StRKYkugSlW_cUm0BRIEHQ/960px!AUL9mR8Wlbf5nxic1dDRx99GtdS-mAr40dlq0BUYvSh_Zw",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:54471815",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Mikkeline Bang",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Den store iskrystalbog"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZSDI5BLSSCKP7LYTTWAuZA/960px!AUIOl14wnEAAFQGHwt8oX1wB77MyS46XP-fPmC8MfQF_1Q",
+    "creators": [
+     "Anja Takacs"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:47301939",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "People'sPress",
+    "series": [
+     {
+      "title": "Perlerier"
+     }
+    ],
+    "shelfmark": "76.9",
+    "title": "Perlejul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eWElro6vTGOBp6gqCFgOTA/960px!AUIbCrCCWPoYYAJ2XoDddZXMlV4MtTzKdygDxcjXJugdiw",
+    "creators": [
+     "Iben Schrader"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61707492",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "DreamLitt",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Kernelæder til jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lijjGiaySXe2SJ9_AJdYNQ/960px!AUL3cDWkNyiCYftnWBWFtTLpGR7dSgJax06d_IoyCWSccQ",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:134579102",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Perlenisser"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JkapQrlgSnu2C0LSPVAPgQ/960px!AULCmqgDlhtGfQGfn0NOS63M8k7pDxNUKX-pOLtS8f8qSg",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:54471823",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Mikkeline Bang",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Det yndigste nisselandskab af perleplader"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dQqimHx3RN2TsT_oP_t-Jw/960px!AUKm97vKxHnIW51mC35LMyRP56Hdk5L0uAMPWeqb3be8iw",
+    "creators": [
+     "Emilie Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:138875962",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "64.67",
+    "title": "Julebroderi i korssting"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/n2V7qn_2T868K28WhHUH7g/960px!AUKCZ2gDXD4gbgMJF9gCQYPxpE4GKKdugX5hDnZBArhsRw",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:135020699",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Nisseperlerier"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/U7YeUyEqSse4qtCKFyNuTg/960px!AUJKM4F5mhGKtvPunnwGpFXd08bRCaY4PixTwSQ8pkBVug",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:134819642",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Julenisser af krympeplast"
+     }
+    ],
+    "shelfmark": "76.9",
+    "title": "Julenisser af krympeplast"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xmnjAuPXQ9WH24z7_gTx4A/960px!AUKRdYvQOKXex8jclrPRRh_vEt2LLBJb_8LcTv42X08OYw",
+    "creators": [
+     "Camilla Tønning"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143930343",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Farverige Dage",
+    "series": [],
+    "shelfmark": "76.99",
+    "title": "Julegodter du ikke kan spise"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7QfR6XpyTEiefrAZRd2_eQ/960px!AUJVaVxuhb9v0zyae7CduvWZCsCpAMxoHWZrdC59Rc5eQQ",
+    "creators": [
+     "Stine Haagemann Larsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144011864",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Eapos",
+    "series": [
+     {
+      "title": "Eapos creative"
+     }
+    ],
+    "shelfmark": "76.99",
+    "title": "10 min. i jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dkLMsbX0QK67RmJI6dkMOQ/960px!AUL0fPOLdv_bNmBPPgWTKJTSGDuvy04nUhkc-YdU-Mf8Bw",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:134819618",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Julenisser af krympeplast"
+     }
+    ],
+    "shelfmark": "76.9",
+    "title": "Flere julenisser af krympeplast"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/r7XzoFDdRH-A0H2wGIQsPw/960px!AUJUY7F8dICju2cV3P9igkOkc1SptFLt1__QVXXDICbv3w",
+    "creators": [
+     "Mikkeline Bang"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141600761",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "76.9",
+    "title": "Queer nisser af perleplader"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/jZ5unT5PTP6gQiw4tRfuWg/960px!AUKjLPIy_lnJG_2FOLzjUaX8B9Gj04q2HHhrbPrjOvzU2w",
+    "creators": [
+     "Emilie Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:140748048",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "KreaSøster",
+    "series": [],
+    "shelfmark": "76.8",
+    "title": "Klimavenligt stjernedrys"
+   }
+  ]
+ }
+}

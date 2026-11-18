@@ -1,0 +1,26 @@
+{
+ "data": [
+  {
+   "available": true,
+   "blueTitle": false,
+   "materialType": {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   },
+   "reservable": true,
+   "source": "digital"
+  },
+  {
+   "available": true,
+   "blueTitle": false,
+   "materialType": {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   "reservable": true,
+   "source": "digital"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "data": {
+  "description": null,
+  "id": "946be7d1-09e1-4b16-8c9d-aa194d4e39aa",
+  "priorityMaterialType": null,
+  "title": "Populære titler",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2DZcM879SeipuO631w_uTg/960px!AULjH6oq0uUwry4T4p_ZZ29eDN3t9ZC2Zl0i9OsudLkX1Q",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141099639",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Ude for uden",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/W-fawK2TRjmidXGOceOypw/960px!AUIjiAvw5W3MYqINeyKyWy97YbYZQyh-X6a5K6KLRPUunw",
+    "creators": [
+     "Benjamin Koppel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62591943",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Annas sang"
+     }
+    ],
+    "title": "Annas sang",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/UfW2L73fT126UukDqTI3OA/960px!AUIEZecbUI5pJqYniMNA-bi8GW2_SUJEGV1W2eP-KRAP2g",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46536827",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Ulrik Torp-serien"
+     }
+    ],
+    "title": "Mørkeland",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/m6vOLIk_T-qtGeq6q1K4DA/960px!AULrno0h_VJKs9snhzOx2yhxa6i6Q0txEWV6n8sYVjWW3w",
+    "creators": [
+     "Elle Kennedy"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:52281121",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Off-campus"
+     }
+    ],
+    "title": "Aftalt spil"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Y_tOFsOxRyaQyUs7nFnhTQ/960px!AUK9bz62vIkdcJgIc0KR56kMZQUMyNIfqhVSoTKBiPBl7g",
+    "creators": [
+     "Anna Juul"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142927926",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Sød tøs",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/VWUPYpuFRR-91lVUDFSf7A/960px!AUJBR2uidlHdKcR8Z2g2htG7k8NrqdvBGXGt3LlyBI-5mQ",
+    "creators": [
+     "Anette Harbech Olesen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:136999125",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "61.3",
+    "title": "7 veje til et langt liv"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5GUIhoKaQku62exXl6zpkQ/960px!AUJyuiw-BSB8Nhxda5NqmM-C5C4udTP-eI6i1oDZh4vUoQ",
+    "creators": [
+     "Stine Askov"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62186925",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Stereo",
+    "series": [],
+    "title": "Nøjsomheden",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RTFOCeRXT4-EkdJvYtrf3w/960px!AULNuwSMIdp4vloNxGSvl2Okm-nfrVfj8xrvqetBH8hNdQ",
+    "creators": [
+     "Tine Jørgensen (f. 1991)",
+     "Simon Weisdorf"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143392155",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "61.28",
+    "title": "Supernerven"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/nhVB4w8hRG-hI60s5dQluw/960px!AUI_e-FURqehPHjZpX8X22WmMuLQ8ZMcntJEvdF2fzbtfQ",
+    "creators": [
+     "Jenny Erpenbeck"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:29678944",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gads Forlag",
+    "series": [],
+    "title": "Hjemsøgelse"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0ShProlKRVue0vndWmj7yg/960px!AULGL5JX5qDXApbULKlPk4yHMHVnjVpXkyw2G0tD-3Dtbg",
+    "creators": [
+     "Elena Armas"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62884789",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [
+     {
+      "title": "Den spanske kærlighedsaffære"
+     }
+    ],
+    "title": "Den spanske kærlighedsaffære"
+   }
+  ]
+ }
+}

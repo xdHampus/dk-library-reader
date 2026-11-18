@@ -1,0 +1,225 @@
+{
+ "data": {
+  "abstract": "\"Mørkeland\" er Niels Kraus-Kjærs uafhængige fortsættelse af den filmatiserede bestseller-roman \"Kongekabale\".Mistanke om svindel på højeste plan viser sig at trække tråde langt ind i det danske demokrati. En ung fuldmægtig i indenrigsministeriet myrdes, dagen før der udskrives folketingsvalg. Journalisten Ulrik Torp, der efter en fyringsrunde er endt på kontanthjælp, sendes af Jobcenteret i virksomhedspraktik på Dagbladet og begynder at skrive om mordet. Den unge fuldmægtig havde angiveligt fået færten af et omfattende bedrag, og sammen med en praktikant kommer Ulrik Torp på sporet af en lille kreds af tidligere politikere og topembedsmænd, der med alle midler synes parate til at forsvare samfundet mod en illiberal dagsorden styret af tweets og facebookopslag.Ligesom \"Kongekabale\" bevæger \"Mørkeland\" sig i grænselandet mellem medier og politik og beskriver aktuelle politiske dilemmaer, ligesom den trækker den faktuelle historie om Firmaet – en privat efterretningstjeneste i Danmark dannet efter Anden Verdenskrig og angiveligt lukket ned i 1960‘erne – ind i en nutidig sammenhæng.Niels Krause-Kjær (1963) er uddannet journalist og arbejder i dag som vært på DR2 Deadline. Tidligere har han blandt andet været journalist på Jyllands-Posten og pressechef for Den Konservative Folketingsgruppe.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/UfW2L73fT126UukDqTI3OA/960px!AUIEZecbUI5pJqYniMNA-bi8GW2_SUJEGV1W2eP-KRAP2g",
+  "creators": [
+   "Niels Krause-Kjær"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Søren Pilmark"
+   ],
+   "edition": "2019",
+   "extent": "8 t., 14 min.",
+   "genre": [
+    "romaner",
+    "spænding",
+    "politisk thriller"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "year": "2019"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:46536827",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Niels Krause-Kjær",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Niels%20Krause-Kj%C3%A6r"
+   },
+   {
+    "title": "Ulrik Torp-serien",
+    "type": "SERIES",
+    "url": "/v1/agencies/746100/series/b62ce1d7ea11f0342bc1c38ecaaef9532aedfc800067ee18db234590e2ea7b59"
+   },
+   {
+    "title": "Søren Pilmark",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=S%C3%B8ren%20Pilmark"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:46536827/recommendations"
+   }
+  ],
+  "series": [
+   {
+    "description": "Politisk spændingsserie, som bevæger sig i grænselandet mellem medier og politik og beskriver magtspillet i kulissen",
+    "members": [
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/GjGIEzlZQJuE59xsI9Keww/960px!AULmdrZq5xsZvdYEd3E4xBeyhkTbXRnvgfpYYxXSU3T2rg",
+      "numberInSeries": "Del 1",
+      "title": "Kongekabale",
+      "workId": "work-of:870970-basis:25420810"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/UfW2L73fT126UukDqTI3OA/960px!AUIEZecbUI5pJqYniMNA-bi8GW2_SUJEGV1W2eP-KRAP2g",
+      "numberInSeries": "Del 2",
+      "title": "Mørkeland",
+      "workId": "work-of:870970-basis:46536827"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/waFO4vFjR9WXaFDSadojoA/960px!AULo3eFlulbSsjqvp6cghZmTt_QUE9nm1Sy-tMxWwOBsTA",
+      "numberInSeries": "Del 3",
+      "title": "Fandens forår",
+      "workId": "work-of:870970-basis:48925758"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/UAGigg4_RGC6WDy7fNHdlg/960px!AUL7JMpqu5QBFp4O4FETw8NGq8zT93TvveGSmP26Z72c4Q",
+      "numberInSeries": "Del 4",
+      "title": "Nedsmeltning",
+      "workId": "work-of:870970-basis:135366269"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/aGgPsUvgRkeY7dmbrpFGIw/960px!AUIeHpBH6Lmu3HAlosRx3kE0bN91_sPfoQR-XGEV0La2Uw",
+      "numberInSeries": "Del 5",
+      "title": "Jagttegn",
+      "workId": "work-of:870970-basis:137938456"
+     }
+    ],
+    "numberInSeries": "Del 2",
+    "seriesId": "b62ce1d7ea11f0342bc1c38ecaaef9532aedfc800067ee18db234590e2ea7b59",
+    "title": "Ulrik Torp-serien"
+   }
+  ],
+  "subjects": [
+   "Ulrik Torp",
+   "bedrag",
+   "politik",
+   "manipulation",
+   "mord",
+   "Danmark",
+   "København",
+   "spænding",
+   "2010'erne",
+   "spændende",
+   "dramatisk",
+   "intellektuel",
+   "intelligent",
+   "3. person-fortæller",
+   "almindeligt sprog",
+   "detaljeret sprog",
+   "fremadskridende",
+   "overklassen",
+   "storbyen",
+   "realistisk"
+  ],
+  "title": "Mørkeland",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Søren Pilmark",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/UfW2L73fT126UukDqTI3OA/960px!AUIEZecbUI5pJqYniMNA-bi8GW2_SUJEGV1W2eP-KRAP2g",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "edition": "2019",
+    "extent": "8 t., 14 min.",
+    "genre": [
+     "spænding",
+     "politisk thriller",
+     "romaner"
+    ],
+    "isbn": "9788726141429",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2019. ISBN: 9788711910283",
+     "Bogens originaludgave: 2019"
+    ],
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:47754186",
+    "series": true,
+    "shelfmark": {
+     "name": "Krause-Kjær"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Mørkeland",
+    "workId": "work-of:870970-basis:46536827",
+    "year": "2019"
+   },
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/GG_1hefiTuqJNGsXO1rn8Q/960px!AUKVuBGUzCQ7g2roXrfSuFEzamL95WMCA6FjhLcQSZpeQQ",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "edition": "2019 (1. e-bogsudgave)",
+    "extent": "298 sider",
+    "genre": [
+     "romaner",
+     "spænding",
+     "politisk thriller"
+    ],
+    "isbn": "9788711910290",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave: 2019"
+    ],
+    "numberOfPages": 298,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:46545737",
+    "series": true,
+    "shelfmark": {
+     "name": "Krause-Kjær"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Mørkeland",
+    "workId": "work-of:870970-basis:46536827",
+    "year": "2019"
+   }
+  ]
+ },
+ "isExternal": false
+}

@@ -1,0 +1,293 @@
+{
+ "data": {
+  "abstract": "Uhyggelig realistisk skildring af et fremtidssamfund, hvor tre superstater har delt verden mellem sig. Winston Smith lever i Oceanien, som beherskes af \"partiet\", der med Store Broder i spidsen kontrollerer alt - selv tanker lader sig pejle. Alligevel har Winston forbudte tanker, og han kommer i kontakt med andre oprørere, bl.a. pigen Julia, som han forelsker sig i, hvilket i øvrigt også er forbudt.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+  "creators": [
+   "George Orwell"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Kasper Leisner"
+   ],
+   "edition": "2021",
+   "extent": "10 t., 38 min.",
+   "genre": [
+    "romaner",
+    "fremtidsfortællinger",
+    "dystopier",
+    "science fiction"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "originalTitle": "Nineteen-eighty-four",
+   "publisher": "Gyldendal",
+   "year": "1949"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:07813414",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "George Orwell",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=George%20Orwell"
+   },
+   {
+    "title": "Gyldendals klassikerkasse",
+    "type": "SERIES",
+    "url": "/v1/agencies/746100/series/ed8b69ccd9d50dfc381e3b9113af92790fc3f6859ff8a8a96d5796888da7e29d"
+   },
+   {
+    "title": "Kasper Leisner",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Kasper%20Leisner"
+   },
+   {
+    "title": "Paul Becker",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Paul%20Becker"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:07813414/recommendations"
+   }
+  ],
+  "series": [
+   {
+    "members": [
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+      "title": "1984",
+      "workId": "work-of:870970-basis:07813414"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/q8xWUzcpS0mlDkEvVxy9Ww/960px!AUJntxAZEbFvvRYJQQsWTIGq4hppP9zx3m1EeHS8b-N5tQ",
+      "title": "Mrs. Dalloway",
+      "workId": "work-of:870970-basis:04145704"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/-5iGZmv1TJCPLRAG2deIdA/960px!AUL5hcFw13ufwPN35AxBVGPh595TmpMmIdOZmD_VFV61tA",
+      "title": "Sult",
+      "workId": "work-of:800010-katalog:99122568206005763"
+     }
+    ],
+    "seriesId": "ed8b69ccd9d50dfc381e3b9113af92790fc3f6859ff8a8a96d5796888da7e29d",
+    "title": "Gyldendals klassikerkasse"
+   }
+  ],
+  "subjects": [
+   "Winston Smith",
+   "Julia (1984)",
+   "overvågningssamfund",
+   "borgerlige rettigheder",
+   "staten",
+   "fremtiden",
+   "Oceanien (fiktivt sted)",
+   "fiktive steder",
+   "England",
+   "1984 (UK, Michael Radford, 1984)",
+   "fremtidsfortællinger",
+   "Julia (George Orwell)",
+   "Fremtidsromaner",
+   "1980'erne",
+   "oprivende",
+   "dyster",
+   "foruroligende",
+   "dybsindig",
+   "filosofisk",
+   "intellektuel",
+   "reflekterende",
+   "tankevækkende",
+   "3. person-fortæller",
+   "almindeligt sprog",
+   "dvælende",
+   "futuristisk"
+  ],
+  "title": "1984",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Kasper Leisner",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+    "creators": [
+     "George Orwell"
+    ],
+    "edition": "2021",
+    "extent": "10 t., 38 min.",
+    "genre": [
+     "fremtidsfortællinger",
+     "dystopier",
+     "romaner"
+    ],
+    "isbn": "9788702316759",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Bogforlæg ikke oplyst"
+    ],
+    "originalTitle": "Nineteen eighty-four",
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:38584286",
+    "series": true,
+    "shelfmark": {
+     "name": "Orwell"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "1984 (Ved Kasper Leisner)",
+    "workId": "work-of:870970-basis:07813414",
+    "year": "2021"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Paul Becker",
+      "roles": [
+       "indlæser"
+      ]
+     },
+     {
+      "name": "Rasmus Hastrup",
+      "roles": [
+       "oversætter"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7VzNMA2YT2OPgZzf9IZF5w/960px!AUIZ-Kvlpjmg_VH-KgygJicdi4el3AB89s8Bn47-knNcmQ",
+    "creators": [
+     "George Orwell"
+    ],
+    "edition": "2021",
+    "extent": "10 t., 12 min.",
+    "genre": [
+     "dystopier",
+     "fremtidsfortællinger",
+     "romaner"
+    ],
+    "isbn": "9788726697506",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "George Orwell pseudonym for: Eric Arthur Blair",
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter udgaven: 2020. ISBN: 9788711985328"
+    ],
+    "originalTitle": "Nineteen eighty-four",
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:38513613",
+    "series": true,
+    "shelfmark": {
+     "name": "Orwell"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "1984 (Ved Rasmus Hastrup, ved Paul Becker)",
+    "workId": "work-of:870970-basis:07813414",
+    "year": "2021"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Paul Monrad",
+      "roles": [
+       "oversætter"
+      ]
+     },
+     {
+      "name": "Per Stig Møller",
+      "roles": [
+       "forord"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/iRDKnwUOQz-yPQGSs27Ulg/960px!AUJ_qRdp7BqK5YTjtadkqMX_5Ke_gpYNx7uz_6yHKYMVOg",
+    "creators": [
+     "George Orwell"
+    ],
+    "edition": "2017 (1. e-bogsudgave 2019)",
+    "extent": "244 sider",
+    "genre": [
+     "romaner",
+     "fremtidsfortællinger"
+    ],
+    "isbn": "9788702191271",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "George Orwell pseudonym for: Eric Arthur Blair"
+    ],
+    "numberOfPages": 244,
+    "originalTitle": "Nineteen eighty-four",
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:46633881",
+    "series": true,
+    "shelfmark": {
+     "name": "Orwell"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "1984",
+    "workId": "work-of:870970-basis:07813414",
+    "year": "2017"
+   }
+  ]
+ },
+ "isExternal": false
+}

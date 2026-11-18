@@ -1,0 +1,814 @@
+{
+ "data": {
+  "description": null,
+  "id": "08e99b37-7b98-46e7-9bef-cff152338883",
+  "priorityMaterialType": null,
+  "title": "Nye podcastepisoder",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-dIZOtrFQTW1pPxqQCuJ8w/960px!AUIGuo6riavLzvAq-t9rIJghC2DX9aSZlVVA88NN1rToFA",
+    "creators": [
+     "Berit Freyheit"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:53962823",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker, Lyd",
+    "series": [
+     {
+      "numberInSeries": "Del 26",
+      "title": "Bag om København"
+     }
+    ],
+    "shelfmark": "61.612",
+    "title": "Den sorte død - København 1711"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/91RQpwowQRSq8BWE6RpLag/960px!AUITKNlLA4p97TpcHdmQRlRBFOIMUvQJX_s3PFgnkavbFA",
+    "creators": [
+     "Berit Freyheit"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:45751295",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker, Lyd",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Bag om København"
+     }
+    ],
+    "shelfmark": "61.612",
+    "title": "København i koleraens tid"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/YvxcbmMFQbi51fzwKdPBcw/960px!AUJURl4Ze0oibTMts4P32lNMjmMzT2vPPiWGqzcb7MNrFA",
+    "creators": [
+     "Victor Ovesen",
+     "Viggo Ahlgren"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38584251",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Greve Bibliotek",
+    "series": [
+     {
+      "numberInSeries": "Del 12",
+      "title": "Lytteklubben"
+     }
+    ],
+    "shelfmark": "99.4 Pilgaard, Stine",
+    "title": "Meter i sekundet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JYqQObJsSO-loioVSAqSfA/960px!AUKrcZf5dj2iD0-Q9g4ZtGsc39W0Ve3LXxFvuol3Mwr0Tw",
+    "creators": [],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:142591049",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker",
+    "series": [
+     {
+      "numberInSeries": "Del 128",
+      "title": "Bag om København"
+     }
+    ],
+    "title": "9788790255152"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RT7LROAjTROaEEPcrvpJlQ/960px!AUIiIjcD6DK1dWK1JTziRrOrc3KiW4PNQuuAn1-L1RUisA",
+    "creators": [
+     "Jasmin Gabay",
+     "Amanda Lagoni"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:62060107",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Lyst"
+     }
+    ],
+    "shelfmark": "13.17",
+    "title": "Lyst. 5 : Lyst til smæk - BDSM"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/MFmywgubSuWLfPKFW642_Q/960px!AUJ4qUj0tYIZ4XjVovrVnKpM8S5uLD61vga5g6AR1KC_bQ",
+    "creators": [
+     "Nanna Bille Bornelsen",
+     "Amalie Dahlerup Hermansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38738828",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Studenterradio",
+    "series": [
+     {
+      "numberInSeries": "Del 6",
+      "title": "Harry Pottcast & Flammernes Pokal"
+     },
+     {
+      "title": "Harry Pottcast"
+     }
+    ],
+    "shelfmark": "81.3",
+    "title": "Harry Pottcast & Flammernes Pokal. 6"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dEcz_pEyQdGyw5wW5y-R4g/960px!AULOOD0t8hO3zKbpipMOXfB030JvXEvVdVYMLWPqtfIdZA",
+    "creators": [
+     "Nanna Bille Bornelsen",
+     "Amalie Dahlerup Hermansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38799053",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Studenterradio",
+    "series": [
+     {
+      "title": "Harry Pottcast"
+     }
+    ],
+    "shelfmark": "81.3",
+    "title": "Harry Pottcast & Flammernes Pokal. 13"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/fBum1Ll6Q66LsIp8tWb1Eg/960px!AULofJX4hqAuYLyOMPmKGK7bZzFcWqi_nusSTMqBqgF_vw",
+    "creators": [
+     "Emma Severinsen",
+     "Florence McLean (f. 1965)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:39565498",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Hvorfor bliver man seriemorder?"
+     }
+    ],
+    "shelfmark": "34.31",
+    "title": "Hvorfor bliver man seriemorder?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8zy-tokeTCyKChKXEyVW7A/960px!AULGRrkn__rxUWdUxYas7xERwTGc1j9mcWE2qwgjEywB9w",
+    "creators": [
+     "Troels Staehelin Jensen",
+     "Lisbeth Brocelius Meléndez"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46199707",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Universitetsforlag",
+    "series": [
+     {
+      "title": "Podcasten tænkepauser"
+     }
+    ],
+    "shelfmark": "61.6",
+    "title": "Smerte"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/f9m_llxiSe2WMwkdVoqqJQ/960px!AUJYJn7ta3RAUoTHDJuaYt3uTxGIKYfY_5z63hQQPNNvhg",
+    "creators": [
+     "Jais Baggestrøm Koch",
+     "Asbjørn Mølgaard Sørensen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38970801",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Videnskab.dk",
+    "series": [
+     {
+      "numberInSeries": "Del 23",
+      "title": "Brainstorm. 2"
+     }
+    ],
+    "shelfmark": "30.1664",
+    "title": "Unge føler mere stress, ensomhed og nedtrykthed - skyldes det sociale medier?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Oo_zZFeSTzaTLX90njVVoA/960px!AUKQ9JMoBCEVWbqJzUazE55NI1uUDKcw5wO7SiMA7ZoQrg",
+    "creators": [
+     "Janus Camara",
+     "Sara Blædel",
+     "Mads Peder Nordbo"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:61520295",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [
+     {
+      "numberInSeries": "Del 68",
+      "title": "Tid til bøger"
+     }
+    ],
+    "shelfmark": "99.4 Blædel, Sara",
+    "title": "Sara Blædel og Mads Peder Nordbo"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/nZb1OKftSBeFGzXqgV3Zaw/960px!AUJ2YWCoGVKAd5ZRA2RyIPamJbxr98bKJFNSmHiKTsbKDg",
+    "creators": [
+     "Mette Klein",
+     "Teddy Stecher Tofte"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:39047357",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Hvidovre Bibliotekerne",
+    "series": [
+     {
+      "title": "Rejser i tid og rum"
+     }
+    ],
+    "shelfmark": "77.6986",
+    "title": "Star wars. 1"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Mm3_5XRAR2m6aEtHm444_g/960px!AUKHp8PVe6MQ7-5jTOVlnYNfk_M2YJvloDkkJqHGZ7sTUQ",
+    "creators": [
+     "Berit Freyheit"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38584235",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker, Lyd",
+    "series": [
+     {
+      "numberInSeries": "Del 58",
+      "title": "Bag om København"
+     }
+    ],
+    "shelfmark": "61.603",
+    "title": "Spyt ikke på fortovet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yMZG_dWuRYeJ0EkdeHPlww/960px!AUJ0E2X4aaYiq7eaH1Cckyr5ETTqK_HBOGLi1psI3jNayA",
+    "creators": [
+     "Janus Camara",
+     "Birgithe Kosović"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48887422",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [
+     {
+      "numberInSeries": "Del 59",
+      "title": "Tid til bøger"
+     }
+    ],
+    "shelfmark": "99.4 Kosovic, Birgithe",
+    "title": "Birgithe Kosovic - Det du ikke vil vide"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/L_nxdfPeQIGfmf4S5SNQLQ/960px!AUKL1xoo_F5l4r1Hr9u82gmdowTIt_Zg87qsDYii4JADHg",
+    "creators": [
+     "Victor Ovesen",
+     "Viggo Ahlgren"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48712444",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Greve Bibliotek",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Lytteklubben"
+     }
+    ],
+    "shelfmark": "99.4 Shelley, Mary",
+    "title": "Frankenstein"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cYI_uKO4Rhmq1iHuYm412w/960px!AULy2OTLUNZTXVUFMge-v8xuSE4fiM9nYr4eH1N7KfDPUg",
+    "creators": [
+     "Nanna Bille Bornelsen",
+     "Amalie Dahlerup Hermansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47683033",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Studenterradio",
+    "series": [
+     {
+      "title": "Harry Pottcast"
+     }
+    ],
+    "shelfmark": "81.3",
+    "title": "Harry Pottcast & Flammernes Pokal. 2"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/H-mJEURkTRWGNQaan20wjg/960px!AUJTmOfc913Jpm7TKrnKRhzQ5eUD0QHHzG1h__oeE7i2Fg",
+    "creators": [
+     "Nanna Bille Bornelsen",
+     "Amalie Dahlerup Hermansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48612555",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Studenterradio",
+    "series": [
+     {
+      "numberInSeries": "Del 8",
+      "title": "Harry Pottcast & Flammernes Pokal"
+     },
+     {
+      "title": "Harry Pottcast"
+     }
+    ],
+    "shelfmark": "81.3",
+    "title": "Harry Pottcast & Flammernes Pokal. 8"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ewpJfKAJRhCY9-rzt8CyMQ/960px!AUJThGDrYwncjlrtfLfgussLNHdhEWbUAAITME-lhG03UA",
+    "creators": [
+     "Nanna Bille Bornelsen",
+     "Amalie Dahlerup Hermansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48141757",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Studenterradio",
+    "series": [
+     {
+      "numberInSeries": "Del 4",
+      "title": "Harry Pottcast & Flammernes Pokal"
+     },
+     {
+      "title": "Harry Pottcast"
+     }
+    ],
+    "shelfmark": "81.3",
+    "title": "Harry Pottcast & Flammernes Pokal. 4"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cYoiS-VJRQ6BtEEEYri7Nw/960px!AUJm4EYCDyUizs-gEZzaOhc0-z_KiRR6Y-L57lCfm896QQ",
+    "creators": [],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47995949",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Gotvedinstituttet",
+    "series": [
+     {
+      "numberInSeries": "Del 10",
+      "title": "Få det bedre med Gotvedgymnastik"
+     }
+    ],
+    "shelfmark": "61.37",
+    "title": "Fra regnorm til anakonda - bækkenbund for mænd"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/iZCHBpabQBeW1bo52MGnhA/960px!AUKqwJQ9XqaOsr2GWDxqx3GzKji9bthZRXZn4NNkC44KbQ",
+    "creators": [],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48535712",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker",
+    "series": [
+     {
+      "numberInSeries": "Del 26",
+      "title": "Kundskabens Hotel"
+     }
+    ],
+    "shelfmark": "99.4 Calvino, Italo",
+    "title": "De usynlige byer"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/wNw4JgfRQeeJHUuHZh34sQ/960px!AUJlPPB8inx-EIDTNOx8twWvxf0tPHTawtPvGzbedW6SgQ",
+    "creators": [
+     "Victor Ovesen",
+     "Viggo Ahlgren"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38493485",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Greve Bibliotek",
+    "series": [
+     {
+      "numberInSeries": "Del 11",
+      "title": "Lytteklubben"
+     }
+    ],
+    "shelfmark": "99.4 Nordenhof, Asta Olivia",
+    "title": "Penge på lommen (Scandinavian Star del 1)"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/l4zLF7eQRYSbjUpEF076aA/960px!AULorqa5m3uV304qTpHg0-mhohki4vfzd9pRJD7Zk5XryA",
+    "creators": [
+     "Jais Baggestrøm Koch",
+     "Asbjørn Mølgaard Sørensen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46847369",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Videnskab.dk",
+    "series": [
+     {
+      "numberInSeries": "2. episode",
+      "title": "Seriemordere på hjernen"
+     },
+     {
+      "numberInSeries": "Del 7",
+      "title": "Brainstorm"
+     }
+    ],
+    "shelfmark": "61.646",
+    "title": "Kan hjernescanninger forklare, hvorfor psykopater er voldelige?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/sZmPUvpFT9q6njvsfRTCKw/960px!AUKoAyUOKgXxtVQIQiebwSafSIJ134ji9aNe7AE5e9I33g",
+    "creators": [
+     "Berit Freyheit"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46729196",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker, Lyd",
+    "series": [
+     {
+      "numberInSeries": "Del 42",
+      "title": "Bag om København"
+     }
+    ],
+    "shelfmark": "38.51",
+    "title": "Eksperimentet - med 22 grønlandske børn"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/rTXpeaEkTV258-0Jg3Qklg/960px!AUL6Rs4urtjsLUPaMGSHByUKu8CzgHy5Bv_qlNNJI2DwWQ",
+    "creators": [
+     "Elisabeth Friis",
+     "Klaus Rothstein"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47183162",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Universitetsforlag",
+    "series": [
+     {
+      "title": "50 værker"
+     }
+    ],
+    "shelfmark": "99.4 Lispector, Clarice",
+    "title": "Clarice Lispector - Passionen ifølge G.H."
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/I1x_dFQHTTKnHRVMWCd0FQ/960px!AUIqxqqUr335CeIBQD0EMlbU6TE0URzyfBpA-6rKGOdZEg",
+    "creators": [
+     "Christoffer Greenfort",
+     "Andreas Illum"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47537622",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Jeffrey Dahmer"
+     },
+     {
+      "numberInSeries": "Del 36",
+      "title": "På stribe : din seriemorderpodcast"
+     }
+    ],
+    "shelfmark": "99.4 Dahmer, Jeffrey",
+    "title": "Jeffrey Dahmer. 1"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/6xFEOmBuRUWN810PIFV3jQ/960px!AULifCor8PEQVtYHu6-s8dBAmfQfHPOAxZ8L0DXBe73D8Q",
+    "creators": [
+     "Janus Camara",
+     "Jussi Adler-Olsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46711424",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [
+     {
+      "numberInSeries": "Del 21",
+      "title": "Tid til bøger"
+     },
+     {
+      "numberInSeries": "Del 1",
+      "title": "Jussi Adler-Olsen"
+     }
+    ],
+    "shelfmark": "99.4 Adler-Olsen, Jussi",
+    "title": "Jussi Adler-Olsen. 1 : Jeg har været meget bekymret for Assad"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/GhjV81xOQNeTX5bB2Kyeeg/960px!AUJBxZQCOd6lOkOMYAhvuCcU6GVBtBSIuzTulKcZ_vEPDw",
+    "creators": [
+     "Jais Baggestrøm Koch",
+     "Asbjørn Mølgaard Sørensen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47493439",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Videnskab.dk",
+    "series": [
+     {
+      "numberInSeries": "Del 40",
+      "title": "Brainstorm"
+     }
+    ],
+    "shelfmark": "13.3",
+    "title": "Narcissisme, egoisme og sadisme"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/sKnhyCmyR22XW8el3ednGw/960px!AUIgTMnXMEaV1TGePNZ5kn6Vqh95yyznz76IgVFDj3wNqQ",
+    "creators": [
+     "Klaus Rothstein",
+     "Mads Rosendahl Thomsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47183081",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Universitetsforlag",
+    "series": [
+     {
+      "title": "50 værker"
+     }
+    ],
+    "shelfmark": "99.4",
+    "title": "Jorge Luis Borges - Fiktioner"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/bkhyeGcGTbWLetAm6XB9pQ/960px!AUI9TRXefK6Nt1MrGTCpMg8urz-omkqvslunOEPj8pQIQg",
+    "creators": [
+     "Jais Baggestrøm Koch",
+     "Asbjørn Mølgaard Sørensen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:46847407",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Videnskab.dk",
+    "series": [
+     {
+      "numberInSeries": "Del 6",
+      "title": "Brainstorm"
+     },
+     {
+      "numberInSeries": "Del 1",
+      "title": "Seriemordere på hjernen"
+     }
+    ],
+    "shelfmark": "61.646",
+    "title": "Derfor slår psykopater ihjel"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yYdoM6JKQaG2Tg9smjgW1Q/960px!AUL7hWtN2UPkC4364p7IuFtfMbMbooEguT2oVBJ16sbfCA",
+    "creators": [
+     "Berit Freyheit"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54206178",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Københavns Biblioteker, Lyd",
+    "series": [
+     {
+      "numberInSeries": "Del 30",
+      "title": "Bag om København"
+     }
+    ],
+    "shelfmark": "61.43",
+    "title": "Den perfekte dansker"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/b9iGcrKzTTGLWXn1UoVq3g/960px!AUJO5pa8cNV0bMhgLHPYzfavuU1tZbaXYNHRWI8vSYH1Jw",
+    "creators": [
+     "Leif Østergaard",
+     "Lisbeth Brocelius Meléndez"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54942850",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Universitetsforlag",
+    "series": [
+     {
+      "title": "Podcasten tænkepauser"
+     }
+    ],
+    "shelfmark": "61.28",
+    "title": "Hjernen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/tRD6nDc5QgOiN6P0HISozA/960px!AULugc5jjhKmmafaDZt_mMBEAxVeaKynBd1rPdycHUYVYw",
+    "creators": [
+     "Gunver Lystbæk Vestergård (f. 1983)",
+     "Line Friis Frederiksen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54945477",
+    "materialTypes": [
+     {
+      "category": "PODCASTS",
+      "display": "podcast",
+      "displayWithPronoun": "Denne podcast"
+     }
+    ],
+    "publisher": "Aarhus Universitetsforlag",
+    "series": [
+     {
+      "title": "50 opfindelser"
+     }
+    ],
+    "shelfmark": "61.37",
+    "title": "P-pillen"
+   }
+  ]
+ }
+}

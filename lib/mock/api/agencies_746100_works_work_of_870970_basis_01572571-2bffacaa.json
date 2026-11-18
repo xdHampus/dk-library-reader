@@ -1,0 +1,186 @@
+{
+ "data": {
+  "abstract": "Anført af grisene gør dyrene på Grevefarmen oprør mod deres forsumpede herre og opretter et strengt socialistisk samfund. Det varer imidlertid ikke længe, før grisen Snowball må overlade magten til Napoleon, som indfører et terrorregime ved hjælp af sin hundelivvagt og gør grisene til den herskende overklasse.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/cefD1ZAlQP68oobr5IQ-kw/960px!AULxJhfK8prkB5Mt2Orpgmu5lRlW0Nb8foqEMMLiOub5Cw",
+  "creators": [
+   "George Orwell"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Peter Secher Schmidt",
+    "Ole Brandstrup"
+   ],
+   "edition": "2021",
+   "extent": "3 t., 20 min.",
+   "genre": [
+    "romaner",
+    "samfundssatire",
+    "allegorier",
+    "dyrefortællinger",
+    "humor"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "originalTitle": "Animal farm",
+   "publisher": "Gyldendal",
+   "year": "1945"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:01572571",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "George Orwell",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=George%20Orwell"
+   },
+   {
+    "title": "Peter Secher Schmidt",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Peter%20Secher%20Schmidt"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:01572571/recommendations"
+   }
+  ],
+  "subjects": [
+   "eventyrromaner",
+   "allegorier",
+   "dyrefortællinger",
+   "humor",
+   "samfundssatire",
+   "Arbejderromaner"
+  ],
+  "title": "Kammerat Napoleon",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Peter Secher Schmidt",
+      "roles": [
+       "indlæser"
+      ]
+     },
+     {
+      "name": "Ole Brandstrup",
+      "roles": [
+       "oversætter"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cefD1ZAlQP68oobr5IQ-kw/960px!AULxJhfK8prkB5Mt2Orpgmu5lRlW0Nb8foqEMMLiOub5Cw",
+    "creators": [
+     "George Orwell"
+    ],
+    "edition": "2021",
+    "extent": "3 t., 20 min.",
+    "genre": [
+     "samfundssatire",
+     "allegorier",
+     "romaner"
+    ],
+    "isbn": "9788702316766",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "George Orwell pseudonym for: Eric Arthur Blair",
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 6. udgave. 2019. ISBN: 9788702291865",
+     "Også med titel: Dyregården"
+    ],
+    "originalTitle": "Animal farm",
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:38584219",
+    "series": false,
+    "shelfmark": {
+     "name": "Orwell"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Kammerat Napoleon",
+    "workId": "work-of:870970-basis:01572571",
+    "year": "2021"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Ole Brandstrup",
+      "roles": [
+       "oversætter"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/I-l6_Ea1S3WbTyZJ2LABXA/960px!AUKrmvcuBSs2rzw1VrxNrnpCVaKAD33v7gQIVAH-y2J5eA",
+    "creators": [
+     "George Orwell"
+    ],
+    "edition": "2018",
+    "extent": "128 sider",
+    "genre": [
+     "romaner",
+     "samfundssatire",
+     "allegorier"
+    ],
+    "isbn": "9788702151046",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Digitalisering af trykt bog"
+    ],
+    "numberOfPages": 128,
+    "originalTitle": "Animal farm",
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:54322429",
+    "series": false,
+    "shelfmark": {
+     "name": "Orwell"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Kammerat Napoleon",
+    "workId": "work-of:870970-basis:01572571",
+    "year": "2018"
+   }
+  ]
+ },
+ "isExternal": false
+}

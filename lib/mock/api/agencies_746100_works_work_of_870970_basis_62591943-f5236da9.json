@@ -1,0 +1,219 @@
+{
+ "data": {
+  "abstract": "1930’ernes København. Hannah vokser op som den yngste af fem børn i den jødiske emigrantfamilie Koppelman. Hun drømmer om at blive musiker ligesom sine brødre, og da hun bliver optaget på konservatoriet og forelsker sig i den unge idealist Aksel, er friheden og lykken inden for rækkevidde.Men i det jødiske miljø betyder slægten og traditionerne alt, og til den viljestærke mor Bruches sorg forkaster Hannahs brødre de kvinder, ægteskabsmægleren finder til dem. En efter en gifter de sig med danske kvinder, og mor Bruche og far Yitzhak bliver forvist til de bagerste rækker i synagogen. Nu er det kun Hannah, der kan redde familiens ære. Skal hun ofre sig og opgive musikken og den mand, hun elsker?ANNAS SANG er en dramatisk og medrivende fortælling om pligtens pris, ensomhed og krig, men også om ukueligt livsmod og altovervindende kærlighed.Bogen, der er Benjamin Koppels første roman, er inspireret af sande historier.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/W-fawK2TRjmidXGOceOypw/960px!AUIjiAvw5W3MYqINeyKyWy97YbYZQyh-X6a5K6KLRPUunw",
+  "creators": [
+   "Benjamin Koppel"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Iben Hjejle"
+   ],
+   "edition": "2022",
+   "extent": "11 t., 48 min.",
+   "genre": [
+    "romaner",
+    "slægtsromaner"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Gyldendal",
+   "year": "2022"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:62591943",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Benjamin Koppel",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Benjamin%20Koppel"
+   },
+   {
+    "title": "Annas sang",
+    "type": "SERIES",
+    "url": "/v1/agencies/746100/series/f7f54aef0f6c56c23ef471f84721457cca31879de5be64df2d3b3ba6efbcb5d9"
+   },
+   {
+    "title": "Iben Hjejle",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Iben%20Hjejle"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:62591943/recommendations"
+   }
+  ],
+  "series": [
+   {
+    "description": "Serie der dykker ned i fortællingerne om den jødiske Koppelman-slægt gennem næsten hundrede år. Bygger på forfatterens egen familiehistorie",
+    "members": [
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/W-fawK2TRjmidXGOceOypw/960px!AUIjiAvw5W3MYqINeyKyWy97YbYZQyh-X6a5K6KLRPUunw",
+      "numberInSeries": "Del 1",
+      "title": "Annas sang",
+      "workId": "work-of:870970-basis:62591943"
+     },
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/mWfgcZ7MR8-JFcSuwkzNxA/960px!AULqHMnLIsgH0dyR5dZdrEr-SQx7Q-Joubgo6ynLr7N2HA",
+      "numberInSeries": "Del 2",
+      "title": "Sommerfuglens stemme",
+      "workId": "work-of:870970-basis:139028384"
+     }
+    ],
+    "numberInSeries": "Del 1",
+    "seriesId": "f7f54aef0f6c56c23ef471f84721457cca31879de5be64df2d3b3ba6efbcb5d9",
+    "title": "Annas sang"
+   }
+  ],
+  "subjects": [
+   "familien",
+   "forelskelse",
+   "følelser",
+   "kærlighed",
+   "ægteskab",
+   "jødedom",
+   "jøder",
+   "social kontrol",
+   "den 2. verdenskrig",
+   "hustruvold",
+   "psykisk vold",
+   "Danmark",
+   "Frankrig",
+   "København",
+   "Paris",
+   "dansk skønlitteratur",
+   "Historical fiction, Danish",
+   "jøder -- 1900-1999 -- 2000-2009 -- 2010-2019 -- romaner -- slægtsromaner.$2 dbcsh",
+   "1900-tallet",
+   "2000'erne",
+   "2010'erne",
+   "sørgmunter",
+   "lun humor",
+   "skæbnesvanger",
+   "gribende",
+   "følelsesladet",
+   "bevægende",
+   "bittersød",
+   "tankevækkende",
+   "alvidende fortæller",
+   "almindeligt sprog",
+   "fremadskridende",
+   "storbyen",
+   "jødisk miljø",
+   "realistisk"
+  ],
+  "title": "Annas sang",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Iben Hjejle",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/W-fawK2TRjmidXGOceOypw/960px!AUIjiAvw5W3MYqINeyKyWy97YbYZQyh-X6a5K6KLRPUunw",
+    "creators": [
+     "Benjamin Koppel"
+    ],
+    "edition": "2022",
+    "extent": "11 t., 48 min.",
+    "genre": [
+     "romaner",
+     "slægtsromaner"
+    ],
+    "isbn": "9788702324662",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2022. ISBN: 9788702324648",
+     "Originaludgave: 2022"
+    ],
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:62887389",
+    "series": true,
+    "shelfmark": {
+     "name": "Koppel"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Annas sang",
+    "workId": "work-of:870970-basis:62591943",
+    "year": "2022"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/XoRP7YX4RIOAQd3JntDsuA/960px!AUI8XH1qD_5r72UBEYQLpZqWjsxRlHj6FdpiGaKPxp2zrw",
+    "creators": [
+     "Benjamin Koppel"
+    ],
+    "edition": "2022 (1. e-bogsudgave)",
+    "extent": "505 sider",
+    "genre": [
+     "romaner",
+     "slægtsromaner"
+    ],
+    "isbn": "9788702324655",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave: 2022"
+    ],
+    "numberOfPages": 505,
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:62619295",
+    "series": true,
+    "shelfmark": {
+     "name": "Koppel"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Annas sang",
+    "workId": "work-of:870970-basis:62591943",
+    "year": "2022"
+   }
+  ]
+ },
+ "isExternal": false
+}

@@ -1,0 +1,338 @@
+{
+ "data": {
+  "description": null,
+  "id": "ef380168-3c90-4f51-8631-2f2ac142b28f",
+  "priorityMaterialType": null,
+  "title": "Julekonfekt, knas og kager",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ubng7M4_QoG2CMwKL2gCqw/960px!AUIVv4T7j-j-rUXUsbHtFUo6QkAgOZxOuSGiXbh4NeXSSQ",
+    "creators": [
+     "Iben Devantie (f. 1977)",
+     "Annemette Voss"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61509569",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Chokoladesucces"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8p0231CpSvi1EUC9tD5UeQ/960px!AUJrdfqM3vTlN61bU_cZNPBvP4ByngUMX9cNYbwxwxsdkg",
+    "creators": [
+     "Annemette Voss"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53374166",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Konfekt"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Up5z6nXTQMyRQU9vCOGJqw/960px!AUKx08mtfjlwOfhtgWRDzjCNF5S4eh99-vpBdKwbpXGokA",
+    "creators": [
+     "Annemette Voss"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:54945213",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.12",
+    "title": "Julebag"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/OM0gjrPQQOq91gVFSPQVMw/960px!AUI3b0fqMVSwCXOMehGBfkKSjFjk5GdjtrYPyr1-BfFzWg",
+    "creators": [
+     "Melike Fürstenberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61745289",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Melike Fürstenberg",
+    "series": [],
+    "shelfmark": "76.99",
+    "title": "Jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-NEa3hJHT7SCBv4wzHzoXQ/960px!AUJEG4aSQtfATPtCHe2Dpi2WE1heHlBqssxtYNKoCU-gyw",
+    "creators": [
+     "Louisa Lorang"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:61406026",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Konfekt"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RbcIcs9ORAWDnoZj_D7FdQ/960px!AUJRiVQ1PuZjUWq1nKKYPRGlWEAYu_pmNUhZ60xXtCSe5w",
+    "creators": [
+     "Mette J. Blomsterberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:48888607",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "64.1",
+    "title": "Min jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hksDAKKGSLqO8Dn46LvR2Q/960px!AUI418N4YQaWfqPbWBOgb6L32GRt2IdkrhR64OwGRwxJ6g",
+    "creators": [
+     "Tobias Hamann"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53611834",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Tobias' jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CH3f9dbDSs6Z3pxhn9VNZg/960px!AULAf_C-VD7vtI7nDf1SAGpAlIWXNfN9_d2Wp8Kh26SEBA",
+    "creators": [
+     "Anne au Chocolat",
+     "Maja Ambeck Vase"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:50978443",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.17",
+    "title": "Lykken er chokolade"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-1GxD1Z2RQ-fetw2X_NNMw/960px!AULwc8z7ODY3Yqq6HUSHt8emXw-5rU80VSTVdRKADVwkKw",
+    "creators": [
+     "Claus Meyer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:51983491",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "64.1",
+    "title": "Meyers julemad"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/bSS0VJbaSuOREgB2Tkee2Q/960px!AULgxJqt5bUhZ108-3YKFIb2PaFXq4-TGIjRzq_kjqNcBQ",
+    "creators": [
+     "Bjarne Als",
+     "Anne-Mette Juul Svensson"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137259079",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Muusmann",
+    "series": [],
+    "shelfmark": "64.12",
+    "title": "Smagen & duften af jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lRIw2EYlTGeN49zbKiw--A/960px!AULJ0EVeONg2SrxsqPCo_cjwszl7ImIfeDbPEk_yjjBCqQ",
+    "creators": [
+     "Micki Cheng"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:134286644",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.12",
+    "title": "Din bedste bagebog"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/t1rUzdwhTlS157ruh1I_sA/960px!AULYK8AfDSyzFQ0M_zGRDy1N23JlKqaSykrFe18SNZv0PQ",
+    "creators": [
+     "Hélène Wagn",
+     "Sarah Wagn Møller"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137382237",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "39.55",
+    "title": "Børnenes store bog om jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/caimlrcOS0K5QdOoVdukTQ/960px!AUK4xtcXo0YVoyVx7k3HolvcO1gsRnVpJOjiYmMjeDLsyQ",
+    "creators": [
+     "Pia Krøyer"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:52178606",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "25 opskrifter på konfekt"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ld40NhygRROe9lxfTvVEnQ/960px!AUJGRHIuG0_Iel64HeMfZtMemMx8NVXV3I4sjOzcl-eNyQ",
+    "creators": [
+     "Anne Hjernøe"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:52094739",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Unit E",
+    "series": [],
+    "shelfmark": "64.1",
+    "title": "24 opskrifter til jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/D4joS6z5Qpq7EQOUlDr1hw/960px!AUKEWIEpZuA8FYfZwpac6E5Xdi91tNFBmr1jzjddx4q5aA",
+    "creators": [
+     "Isabella Svensson"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:38302515",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "mellemgaard",
+    "series": [],
+    "shelfmark": "64.12",
+    "title": "Kager'lighed"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vzVzaT2jTWSYxHf_HP3rgQ/960px!AUJOrd-9hrKqfVtDQ2je55zGvhLZR03shQUie9DqvuX0uQ",
+    "creators": [
+     "Kristine Marie Jensen (f. 1858)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61473181",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "64.1",
+    "title": "Frøken Jensens julebog"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/9-4r1mqpRGuIspBFeB_P3g/960px!AUJHX7MSXOaqbZomqMy1Ny4qf2CYgcUYJzv6-_lxc58eEA",
+    "creators": [
+     "Pia Krøyer"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:28029128",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "64.18",
+    "title": "Konfektbogen"
+   }
+  ]
+ }
+}

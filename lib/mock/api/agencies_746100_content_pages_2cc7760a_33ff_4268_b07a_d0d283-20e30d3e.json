@@ -1,0 +1,199 @@
+{
+ "data": {
+  "elements": [
+   {
+    "id": "5a6f8418-760c-40f7-b60b-014a121f769f",
+    "linkedPages": [
+     "eec1a843-5a70-4b11-96bd-7f661e679998"
+    ],
+    "type": "AppContentElementNavSpotsManual"
+   },
+   {
+    "description": null,
+    "id": "946be7d1-09e1-4b16-8c9d-aa194d4e39aa",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/946be7d1-09e1-4b16-8c9d-aa194d4e39aa"
+    },
+    "priorityMaterialType": null,
+    "title": "Populære titler",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "c8aec857-294c-4d27-ba39-d5189d183f7e",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/c8aec857-294c-4d27-ba39-d5189d183f7e"
+    },
+    "priorityMaterialType": null,
+    "title": "Ting, vi taler om",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "id": "b6648dc7-8a2c-4a64-875e-ffe9f4a0e1fc",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/b6648dc7-8a2c-4a64-875e-ffe9f4a0e1fc"
+    },
+    "orientation": "HORIZONTAL",
+    "thumbnailUrl": "https://delingstjenesten.dk/sites/default/files/videotool_thumbnails/557_2026110409414716505508418786.jpg",
+    "title": null,
+    "type": "AppContentElementVideo"
+   },
+   {
+    "description": null,
+    "id": "690f3d06-47c7-4057-9b77-ffb7934a3d73",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/690f3d06-47c7-4057-9b77-ffb7934a3d73"
+    },
+    "priorityMaterialType": null,
+    "title": "Sikre hits for børnefamilier",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "76ba28d9-f798-41ce-9f40-44f361aa17a6",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/76ba28d9-f798-41ce-9f40-44f361aa17a6"
+    },
+    "priorityMaterialType": null,
+    "title": "Godt anmeldte",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "id": "7878c345-9ff3-4643-a3a5-1ac76cf6e92c",
+    "linkedPages": [
+     "2561a1b3-ed34-4565-affd-ccc6acd66448"
+    ],
+    "type": "AppContentElementNavSpotsManual"
+   },
+   {
+    "description": null,
+    "id": "a60023d5-b6ca-4c10-b571-a2753078b319",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/a60023d5-b6ca-4c10-b571-a2753078b319"
+    },
+    "priorityMaterialType": null,
+    "title": "Slow Horses og noget, der ligner",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "539d14d4-9af3-42de-9209-a23327d7b986",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/539d14d4-9af3-42de-9209-a23327d7b986"
+    },
+    "priorityMaterialType": null,
+    "title": "Redaktionen anbefaler",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "07fa826e-fa75-47ba-bd57-d0e2c9fede0f",
+    "imagePositionRight": false,
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/07fa826e-fa75-47ba-bd57-d0e2c9fede0f"
+    },
+    "title": "Læs med DR Romanlæseklubberne",
+    "type": "AppContentElementRecommendation"
+   },
+   {
+    "description": null,
+    "id": "bb3074ac-3174-496e-bd6d-360cd7a4fab9",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/bb3074ac-3174-496e-bd6d-360cd7a4fab9"
+    },
+    "priorityMaterialType": null,
+    "title": "Brugerne anbefaler",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "f76b4df3-6894-40b4-a0bd-3f0aac26954d",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/f76b4df3-6894-40b4-a0bd-3f0aac26954d"
+    },
+    "priorityMaterialType": null,
+    "title": "Lydbøger, du altid kan høre",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "738493c5-beb5-4794-a7b7-7bf34f20357f",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/738493c5-beb5-4794-a7b7-7bf34f20357f"
+    },
+    "priorityMaterialType": null,
+    "title": "Nye lydbøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "754c3e73-873f-4a24-a2ce-b5e5a92e62f4",
+    "imagePositionRight": false,
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/754c3e73-873f-4a24-a2ce-b5e5a92e62f4"
+    },
+    "title": "Debat",
+    "type": "AppContentElementRecommendation"
+   },
+   {
+    "description": null,
+    "id": "85f1a3b5-9bbb-4dcd-b211-317abb2a86c6",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/85f1a3b5-9bbb-4dcd-b211-317abb2a86c6"
+    },
+    "priorityMaterialType": null,
+    "title": "Nye ebøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "b60787fd-bc67-46ef-84fd-7bdf05aaa869",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/b60787fd-bc67-46ef-84fd-7bdf05aaa869"
+    },
+    "priorityMaterialType": null,
+    "title": "Nye, udvalgte fagbøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "fe3eac11-48fd-4e55-a4b2-77653da227cf",
+    "imagePositionRight": false,
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/fe3eac11-48fd-4e55-a4b2-77653da227cf"
+    },
+    "title": "Lyt til verdenshistorien sammen",
+    "type": "AppContentElementRecommendation"
+   },
+   {
+    "description": null,
+    "id": "9206c1c0-9141-42b4-858b-adafcb28cd6e",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4/elements/9206c1c0-9141-42b4-858b-adafcb28cd6e"
+    },
+    "priorityMaterialType": null,
+    "title": "Nye børnebøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   }
+  ],
+  "image": "https://delingstjenesten.dk/sites/default/files/2025-09/Next-grafikker%20%2837%29.jpg",
+  "subtitle": "På denne side finder du inspiration til din næste læseoplevelse blandt eReolens ebøger, lydbøger og podcasts, hvis du vil læse og lytte på hjemmesiden.\r\nVær opmærksom på, at du vil få vist den fysiske bog som det første, når du klikker dig ind på en bog. Herefter skal du vælge mellem ebogen eller lydbogen.",
+  "title": "eReolens inspirationsside"
+ }
+}

@@ -1,0 +1,793 @@
+{
+ "data": {
+  "description": null,
+  "id": "cfbb2985-5542-4697-afcf-616751402abd",
+  "priorityMaterialType": null,
+  "title": "Børnenes kalenderbøger",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/HcIMAVZPQfqGB9lMY0Y5TQ/960px!AUIrOGlDWxe-gzQC1wzLd6jueHoIgmeOvNv2wjk2hRYCUw",
+    "creators": [
+     "Anne Sofie Hammer (f. 1972-02-05)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:29613435",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Rosinante",
+    "series": [
+     {
+      "title": "Villads fra Valby"
+     }
+    ],
+    "title": "Villads fra Valby holder jul",
+    "workYear": "2012"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ji6n_KpKRy-5h1CJOnCX_Q/960px!AULCjtXWiMKsAFE0He_JHFFkuFvfQJCGeSq5r0XFACYR1g",
+    "creators": [
+     "Gunnar Wille"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:05865891",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Ritas jul",
+    "workYear": "2010"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/LlFqOZ8BS9eetIfz8DLQRw/960px!AUKdBQGs_Ev7YNL4OjxILNjh2cjgMz9ys-eu8X8_jTdcrA",
+    "creators": [
+     "Michael Kamp (f. 1974)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:62980575",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [
+     {
+      "title": "Simba"
+     }
+    ],
+    "title": "Simbas jul",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vWIhURvwSL63W7AZhKfZDg/960px!AUIi3lAWnB0u1t-r2zTreNzSeh3O-1pMHpC62GM0PGr4cw",
+    "creators": [
+     "Jørn Birkeholm",
+     "Franz Berliner"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:20780789",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Jul på Fyrø",
+    "workYear": "1994"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dFGhVm4KRMO3oVMKP-60lA/960px!AUKg5wsOHy8SxMwbxE5EoWaSktHKo7tLdov-5YRQEnKibA",
+    "creators": [
+     "René Feodor (f. 1967)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:47339308",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lytteratur",
+    "series": [],
+    "title": "Den vildeste jul",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/baJBhtynTs2MPQtxnm0_hw/960px!AUIMIEb0s9B5VuWh17VFXUsCmt2-fmdb-_ob4MNBUoLGNw",
+    "creators": [
+     "Lars Daneskov"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:61494278",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Stereo",
+    "series": [],
+    "title": "Otto holder jul",
+    "workYear": "2021"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/VeIvf-J-Sb2Hpvzer7K-WA/960px!AUJQM77PRZq7eGhgwRMoYPEoa2Eh_OcUHt4xp_FQumFDgw",
+    "creators": [
+     "Gitte Løkkegaard",
+     "Kenneth Jakobsen Bøye"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:61614664",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alinea",
+    "series": [],
+    "title": "Ruth-Violas jul",
+    "workYear": "2021"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/c3-OwIQ8S4yDs9XN8vJXHQ/960px!AUIVFUNGV70rjZsKdG5aJ-RpxSbletVA6C3l7t6XoiwTZg",
+    "creators": [
+     "Thomas Winding"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:24304248",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [],
+    "title": "Jul hele året",
+    "workYear": "1997"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lYFdlyMFQM25Xgtv-upFPw/960px!AULW7NJsSREQIhAi-jS51E4vqZeRb6i8wM1DdNJ65b9DmQ",
+    "creators": [
+     "Merlin P. Mann"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139717198",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "title": "Valdes jul",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/3WHVBLgqTMaLXJgOxiTtng/960px!AUKSZWwZIxxm93y6WKqyQ1_hs1Hs4h6GPCdszKAH8T0pPg",
+    "creators": [
+     "Elisabeth Kiertzner"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:53679196",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Ramajetternes jul",
+    "workYear": "2017"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7qkh_pmZSmCO_M93yu0Z5w/960px!AUJ6vvcGmY9PbzDWnmE-nsOuPj8uicLI31x2cNhp1dETCQ",
+    "creators": [
+     "Tomas Lagermand Lundme"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47203643",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Hanne Hundige"
+     }
+    ],
+    "title": "Hanne Hundiges jul",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/trFs0xS_Rl-mResJRvM7zQ/960px!AUJuHZy9ZVLjvWIdcHnVLAvANFpvVLWEINg4MfPO0ObrFw",
+    "creators": [
+     "Annette Sohn"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139208102",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "mellemgaard",
+    "series": [
+     {
+      "title": "Serien om Asta Viola"
+     }
+    ],
+    "title": "Asta Violas jul",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/R71oHqaRQ5-ZqqqfZFWrag/960px!AULJbVAV32m18nJoS8-TDtPXKjtSyvfzmjcApiFLeSeeEg",
+    "creators": [
+     "Bjarne Reuter"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:24936198",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 4",
+      "title": "Kaptajn Bimse"
+     }
+    ],
+    "title": "Kaptajn Bimses jul",
+    "workYear": "2003"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/QmQN0LEASc6oKCqzrUKm_Q/960px!AUKa2LNhzkrmRULb_2qet9dmtODBdyMP59yqWa2fKQm_3Q",
+    "creators": [
+     "Nicole Boyle Rødtnes",
+     "Salina Schjødt Larsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:39524473",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alvilda",
+    "series": [],
+    "title": "Jul i den magiske luftballon",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/A3gpvWSETWOz5lhceEXV3g/960px!AUJo5qM_0-8ktgbiLE2eA8tQXxdlHpiaBvM3N5_Tx6UoaQ",
+    "creators": [
+     "Karin Heurlin"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:133999124",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Grønningen 1",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Olgas hemmelige Coronadagbog"
+     }
+    ],
+    "title": "Olgas jul",
+    "workYear": "2021"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/DBS5h6uCQeap3LaZ6EBW4w/960px!AUIjRMGxoWN3lZl2X35C1JC4iIsgep-TArbeze26EiTumg",
+    "creators": [
+     "Peter Gotthardt"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27587852",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [],
+    "title": "Jul på den gamle herregård",
+    "workYear": "2008"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/b-VhgMMTTXCkK1nowg9o3Q/960px!AUKZArMKRSJRk_BKyBEhgB4b26K0PlDtcTvGD7Xng0NN5g",
+    "creators": [
+     "Kirsten Ahlburg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:46883748",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Nis holder jul"
+     },
+     {
+      "title": "Nis-bøgerne"
+     }
+    ],
+    "title": "Nis holder jul",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZHJtZHkbTaG81oApiuwkmg/960px!AUJydGGHMux5fvQb6GO1D39V181qqMGqxGuhk0yDOoPQSw",
+    "creators": [
+     "Carsten Sommerskov"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62991909",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Vækst",
+    "series": [],
+    "title": "Jul i nuslingetræet",
+    "workYear": "2018"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/SesstODaRUalPFFxJQ1lRA/960px!AUJFha6X-bb8ok3wS-Bg-ukL4lKtXEEDwUV2j2VhJz_Rbw",
+    "creators": [
+     "Jesper Manniche (f. 1982-03-28)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:51292383",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "ABC Forlag",
+    "series": [],
+    "title": "Jul - det er en ordre!"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Vnh8vZ5ASmOHLiY3SIOXTA/960px!AUIGnnQzXNYmDWAHg6E0lX4nFOzbdeMdJcSGrvNW2flp0w",
+    "creators": [
+     "Bodin Madsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:48967833",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "DreamLitt",
+    "series": [],
+    "title": "24 prutter til jul",
+    "workYear": "2020"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4RVi5_9oT-mJsh9XVFNawg/960px!AUJnPdl71jQhLPKo918L_6aqfmgymtffZ2-YyGE2i5MeYQ",
+    "creators": [
+     "Kirsten Ahlburg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:31794188",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "title": "Nis-bøgerne"
+     },
+     {
+      "numberInSeries": "Del 2",
+      "title": "Nis holder jul"
+     }
+    ],
+    "title": "Nis holder jul 2"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8Gw7_J88R7iszVZQME1lZg/960px!AUK4fl9FXt6W4Ygit7U6NTkiAZQ6NCTPMOFtvh6_R0u9KA",
+    "creators": [
+     "Carsten Sommerskov"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139886984",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Vækst",
+    "series": [],
+    "title": "Jul på Saturn",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/gpVDpyw9RIO-bl28Tql9mw/960px!AULI291RLOLm4yWL9VqvxaBAfscjHmyEx0UhTsVpPqCZJQ",
+    "creators": [
+     "Kim Langer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47321115",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [],
+    "title": "Julestjerner",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/slFrCPpcR-22ppN50QK_5w/960px!AUIAeAnfkfghdqVFedSFakjUCfOf_dBP-TuNKJF9hERYrg",
+    "creators": [
+     "Martin Miehe-Renard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:21116904",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Alle tiders jul"
+     }
+    ],
+    "title": "Alle tiders nisse",
+    "workYear": "1995"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/YMxSF3_XRWWVZbZSq89Y5A/960px!AULWjJZW5umOIEcWG2HIlna_ZxjU80sTZRGqrao_4z_fXw",
+    "creators": [
+     "Kirsten Ahlburg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:138792412",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "title": "En serie om jul, nisser og drilleri"
+     }
+    ],
+    "title": "Nissen Brille (Samlet udgave)"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ULGIF0H_QFas6cuDC7jYRQ/960px!AUKgFvKkW8EeUgsrt3-o8oOs35kaGOFSPFzTm0VSgkMhfQ",
+    "creators": [
+     "Kristoffer Verholt (f. 1975)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:138854647",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Brændpunkt",
+    "series": [],
+    "title": "Sagas juleeventyr og 23 andre julehistorier",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/L5pAFHz0SVWmQNamN2N9gA/960px!AUIBtZxqpLflDhEL5QtYCWAoDr8b53pj6dvpBo4p0b1meA",
+    "creators": [
+     "Bjarne Reuter"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:50835847",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Børnenes julekalender",
+    "workYear": "1979"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/671zNY8SSeelIUTmViN-SQ/960px!AUJd3S32G2gWlRPuHlS7uI4mq5rHiaVL-HScXX_b3qtQ5w",
+    "creators": [
+     "Kim Fupz Aakeson"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:55110832",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "title": "Vitello"
+     }
+    ],
+    "title": "Vitello",
+    "workYear": "2018"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/o1FU-SmRRseLjzYONQlGSA/960px!AUKoOcoijS32K1kcmtxKmtzEpIFWJ8SVAYb6GppVBz2r7A",
+    "creators": [
+     "Ole Lund Kirkegaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:06461271",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Mig og bedstefar - og så Nisse Pok",
+    "workYear": "1982"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lVQHRc4lT_OtZHdOZ33UvA/960px!AUKoYheIPCEnF4Q6X0rzrHSDt4MRbSXEcjBllKCNTX1IiA",
+    "creators": [
+     "Bjarne Reuter"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47273552",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "title": "Historien om Karl og Vida"
+     }
+    ],
+    "title": "Historien om nissen",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ks2ey-TsRym2rkS3zIrBZQ/960px!AUJ5PsqWeNCc5lcgkJX7Z1b3Ufya_JVAZdZiA8ebTlhZvg",
+    "creators": [
+     "Henrik Nilaus"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:51933206",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [
+     {
+      "title": "Pinligt!-serien"
+     }
+    ],
+    "title": "Pinligt! - fire gode julegerninger",
+    "workYear": "2015"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/l7inR6OmQk2kl6jZ7uGLaQ/960px!AUKH65IqK7KCUGmVJznsFHPRSGrRXiSt_Cvf6VT4LTPtIg",
+    "creators": [
+     "Sigurd Barrett"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:134611383",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "shelfmark": "39.55",
+    "title": "Sigurd fortæller om julens traditioner"
+   }
+  ]
+ }
+}

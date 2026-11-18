@@ -1,0 +1,288 @@
+{
+ "data": {
+  "elements": [
+   {
+    "body": "<p>Vær opmærksom på, at det ikke altid er både e-bogen og lydbogen, der kan lånes uden for din normale kvote, selvom bøgerne på denne side præsenteres som hele værker frem for enkeltmaterialer.</p>",
+    "id": "a29bf98d-2c48-45c7-a5ec-614512fe43a6",
+    "type": "AppContentElementText"
+   },
+   {
+    "description": null,
+    "id": "0cad23a3-09ee-4b01-af03-1d797409187d",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0cad23a3-09ee-4b01-af03-1d797409187d"
+    },
+    "priorityMaterialType": null,
+    "title": "Nyheder",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "97bce153-e1fa-48e2-8539-395d1eba9717",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/97bce153-e1fa-48e2-8539-395d1eba9717"
+    },
+    "priorityMaterialType": null,
+    "title": "Efterårslæsning, du altid kan låne",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "c01c3861-6e5a-44f1-92a6-16342dac5184",
+    "imagePositionRight": false,
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/c01c3861-6e5a-44f1-92a6-16342dac5184"
+    },
+    "title": "Bogen bag Netflix-serien",
+    "type": "AppContentElementRecommendation"
+   },
+   {
+    "description": null,
+    "id": "f2d132cb-d79b-470b-ae9d-f3d47c7e1be6",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/f2d132cb-d79b-470b-ae9d-f3d47c7e1be6"
+    },
+    "priorityMaterialType": null,
+    "title": "Psykologiske thrillers",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "id": "751a0be4-50e7-4470-9b46-d7d4ae610311",
+    "linkedPages": [
+     "8fef2bbe-94da-465c-a510-8ae4517445af"
+    ],
+    "type": "AppContentElementNavSpotsManual"
+   },
+   {
+    "description": null,
+    "id": "545f8685-4765-4d8a-b41b-af9050937e88",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/545f8685-4765-4d8a-b41b-af9050937e88"
+    },
+    "priorityMaterialType": null,
+    "title": "Lydbøger, du altid kan høre",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "id": "8bb33f3b-fb53-44d6-b37f-0501551f8875",
+    "linkedPages": [
+     "61730981-cab6-4945-bbca-aa4e10f1e314"
+    ],
+    "type": "AppContentElementNavSpotsManual"
+   },
+   {
+    "description": null,
+    "id": "08e99b37-7b98-46e7-9bef-cff152338883",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/08e99b37-7b98-46e7-9bef-cff152338883"
+    },
+    "priorityMaterialType": null,
+    "title": "Nye podcastepisoder",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "id": "6dce0bd7-54d1-44c8-b29c-9e77c38d011a",
+    "linkedPages": [
+     "5f6ee6d3-3abd-440a-bf96-13aa660924f9"
+    ],
+    "type": "AppContentElementNavSpotsManual"
+   },
+   {
+    "description": null,
+    "id": "83dc6d78-97ab-46e4-9aad-cc7d1295a573",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/83dc6d78-97ab-46e4-9aad-cc7d1295a573"
+    },
+    "priorityMaterialType": null,
+    "title": "Faglitteratur",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "5e31765e-beb3-4f32-a7f3-b35144016a71",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5e31765e-beb3-4f32-a7f3-b35144016a71"
+    },
+    "priorityMaterialType": null,
+    "title": "Klassikere",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "e74f6425-820b-4f91-b55d-ad57b56c25e6",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/e74f6425-820b-4f91-b55d-ad57b56c25e6"
+    },
+    "priorityMaterialType": null,
+    "title": "Ebøger, du altid kan læse",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "10754304-6fde-491f-b673-ad93fcc74c16",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/10754304-6fde-491f-b673-ad93fcc74c16"
+    },
+    "priorityMaterialType": null,
+    "title": "Slægtsromaner",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "0c29a31c-c53c-441c-a6c0-773caa1107b3",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0c29a31c-c53c-441c-a6c0-773caa1107b3"
+    },
+    "priorityMaterialType": null,
+    "title": "Feel good",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "0eb46c2d-8be9-4d6a-ad86-28e50ae6f6c9",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0eb46c2d-8be9-4d6a-ad86-28e50ae6f6c9"
+    },
+    "priorityMaterialType": null,
+    "title": "Krimier",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "3355da5a-da59-4b37-a295-11b8068fce1c",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/3355da5a-da59-4b37-a295-11b8068fce1c"
+    },
+    "priorityMaterialType": null,
+    "title": "Sjove bøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "52c6e97a-1744-4189-84ed-af9c3a6868c9",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/52c6e97a-1744-4189-84ed-af9c3a6868c9"
+    },
+    "priorityMaterialType": null,
+    "title": "Gys og horror",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "a9769072-68b0-44fb-b385-da88c168bb06",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/a9769072-68b0-44fb-b385-da88c168bb06"
+    },
+    "priorityMaterialType": null,
+    "title": "Romance",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "38862a65-70ca-4ccf-8cad-e5788d20b48f",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/38862a65-70ca-4ccf-8cad-e5788d20b48f"
+    },
+    "priorityMaterialType": null,
+    "title": "Noveller",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "3c6bb489-6545-4f4f-a942-907a015c0581",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/3c6bb489-6545-4f4f-a942-907a015c0581"
+    },
+    "priorityMaterialType": null,
+    "title": "Biografier",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "c4a66fa9-f388-4238-b5cb-baeca3f0001d",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/c4a66fa9-f388-4238-b5cb-baeca3f0001d"
+    },
+    "priorityMaterialType": null,
+    "title": "Young adult",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "a494ffb1-1702-442d-8b48-61048a3b9efe",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/a494ffb1-1702-442d-8b48-61048a3b9efe"
+    },
+    "priorityMaterialType": null,
+    "title": "Fantasy",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "5ef4c370-ac3b-4aee-b130-53611ff4431e",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5ef4c370-ac3b-4aee-b130-53611ff4431e"
+    },
+    "priorityMaterialType": null,
+    "title": "Sci-fi",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "d3ec77fa-638b-44a3-a81c-33398adad812",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/d3ec77fa-638b-44a3-a81c-33398adad812"
+    },
+    "priorityMaterialType": null,
+    "title": "Essays",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "5aa33d10-f124-4f7a-94c8-62a4d10c02d7",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5aa33d10-f124-4f7a-94c8-62a4d10c02d7"
+    },
+    "priorityMaterialType": null,
+    "title": "Digte",
+    "type": "AppContentElementMaterialGridAutomatic"
+   },
+   {
+    "description": null,
+    "id": "55b9a2b0-c828-49c7-9a1c-eb11b34ac7b2",
+    "link": {
+     "type": "CONTENT_ELEMENT",
+     "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa/elements/55b9a2b0-c828-49c7-9a1c-eb11b34ac7b2"
+    },
+    "priorityMaterialType": null,
+    "title": "Engelske bøger",
+    "type": "AppContentElementMaterialGridAutomatic"
+   }
+  ],
+  "image": "https://delingstjenesten.dk/sites/default/files/2026-08/B%C3%B8ger%2C%20du%20altid%20kan%20l%C3%A5ne.jpg",
+  "subtitle": "Her finder du inspiration til ebøger, lydbøger og podcasts, der ikke tæller med i din udlånskvote.",
+  "title": "Bøger, du altid kan låne"
+ }
+}

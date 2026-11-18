@@ -1,0 +1,174 @@
+{
+ "data": {
+  "abstract": "Det danske forsvar er kollapset. Det består af skibe, der ikke kan sejle. Fly, der ikke kan flyve. Kanoner, der ikke kan skyde. Og kaserner i forfald. Der mangler soldater, artilleri, kampvogne, luftværn, ammunition, reservedele, uniformer, moderne IT – og printerpapir.Hvordan kunne det gå så galt? En lille skare af politikere, embedsmænd og topofficerer har spillet hasard med Danmarks sikkerhed for at fremme egne interesser. De har ødelagt kommandostrukturen, fjernet forsvarschefens helhedsansvar og skabt en civil organisation uden beslutningskompetence. Samtidig har de indført et tavshedsregime, hvor kritik bliver opfattet som illoyalitet og straffet med fyringer og horisontale karriereforløb.”Forsvarsløs” er journalist Peter Ernstved Rasmussens personlige beretning om, hvordan Forsvarsministeriet blev en magnet for skandaler og fyringer. Bogen beskriver en kulturkamp om magt, hvor civile embedsfolk og politikere fik bugt med den militære faglighed.Peter Ernstved Rasmussen (f. 1971) er journalist og forfatter. Han driver det uafhængige forsvarsmedie OLFI, som han etablerede i 2016, og er vært på Frontlinjen på RADIO IIII. Han er uddannet journalist fra Syddansk Universitet i Odense i 2002 og har en fortid som reserveofficer i Den Kgl. Livgarde. Han har været udsendt i 1993 som FN-soldat til Bosnien-Hercegovina og i 2004-05 som presse- og informationsofficer til Irak. Han har tidligere udgivet ”Soldat for Danmark – Oversergent Jakob Birger Hansen” og har modtaget flere priser for sin journalistik: i 2020 Publicistklubbens nyskaberpris for etableringen af OLFI, i 2008 og 2019 Graverprisen af Foreningen for Undersøgende Journalistik (FUJ).",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/KriXgrlpQN-_s7cQy19cUA/960px!AUJqM93dpLsmt1cmomhqcP81QtlK2CikW1KAGWr0gVbKFQ",
+  "creators": [
+   "Peter Ernstved Rasmussen"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Jesper Gaarskjær"
+   ],
+   "edition": "2024",
+   "extent": "15 t., 15 min.",
+   "genre": [],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "shelfmark": {
+    "display": "35.5",
+    "number": "35.5"
+   },
+   "year": "2024"
+  },
+  "fictionNonfiction": "faglitteratur",
+  "id": "work-of:870970-basis:139272358",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Peter Ernstved Rasmussen",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Peter%20Ernstved%20Rasmussen"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:139272358/recommendations"
+   }
+  ],
+  "subjects": [
+   "forsvarspolitik",
+   "politiske forhold",
+   "magtkamp",
+   "Danmark",
+   "Forsvar",
+   "forsvarspolitik -- 1990-1999 -- 2000-2009 -- 2010-2019 -- 2020-2029",
+   "politiske forhold -- 1990-1999 -- 2000-2009 -- 2010-2019 -- 2020-2029",
+   "magtkamp -- 1990-1999 -- 2000-2009 -- 2010-2019 -- 2020-2029",
+   "Danske hær",
+   "Organisation",
+   "Forsvarspolitik, Danmark",
+   "Sikkerhedspolitik, Danmark",
+   "Forsvaret",
+   "Forsvarsministeriet",
+   "1990'erne",
+   "2000'erne",
+   "2010'erne",
+   "2020'erne"
+  ],
+  "title": "Forsvarsløs",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [
+     {
+      "name": "Jesper Gaarskjær",
+      "roles": [
+       "redaktør"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KriXgrlpQN-_s7cQy19cUA/960px!AUJqM93dpLsmt1cmomhqcP81QtlK2CikW1KAGWr0gVbKFQ",
+    "creators": [
+     "Peter Ernstved Rasmussen"
+    ],
+    "edition": "2024",
+    "extent": "15 t., 15 min.",
+    "genre": [],
+    "isbn": "9788727202808",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2024. ISBN: 9788727138510"
+    ],
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:139796152",
+    "series": false,
+    "shelfmark": {
+     "display": "35.5",
+     "name": "Ernstved",
+     "number": "35.5"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Forsvarsløs",
+    "workId": "work-of:870970-basis:139272358",
+    "year": "2024"
+   },
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [
+     {
+      "name": "Jesper Gaarskjær",
+      "roles": [
+       "redaktør"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/OCfjE4y7SUKDIMYO96PXDg/960px!AUL1Ru4OOWd6eAkPLjNb6-aQNTw6JUHJlOZ3_22FmjMepA",
+    "creators": [
+     "Peter Ernstved Rasmussen"
+    ],
+    "edition": "2024 (1. e-bogsudgave)",
+    "extent": "391 sider",
+    "genre": [],
+    "isbn": "9788727223551",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format"
+    ],
+    "numberOfPages": 391,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:139637135",
+    "series": false,
+    "shelfmark": {
+     "display": "35.5",
+     "name": "Ernstved",
+     "number": "35.5"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Forsvarsløs",
+    "workId": "work-of:870970-basis:139272358",
+    "year": "2024"
+   }
+  ]
+ },
+ "isExternal": false
+}

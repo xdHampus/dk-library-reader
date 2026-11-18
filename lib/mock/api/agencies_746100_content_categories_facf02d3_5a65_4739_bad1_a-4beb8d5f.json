@@ -1,0 +1,396 @@
+{
+ "data": {
+  "description": null,
+  "id": "f4a47422-3b16-4a23-8025-98c6a414f40b",
+  "priorityMaterialType": null,
+  "title": "Nye og gamle juleklassikere",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xXPNgv42SY692F_HxGzyIw/960px!AUJH4vR3Ufw0QfGcQZ8e235oLTcSGpAzWWIF2XQph3sR2g",
+    "creators": [
+     "Ingvild H. Rishøi (f. 1978)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61793704",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Batzer & Co",
+    "series": [],
+    "title": "Stargate"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xUKW4rmwRkyRE7chPrVVOg/960px!AULmAcVbvzRnaYiBcY2GQDeyU4D6b3sWI_NpICcvoGHgUQ",
+    "creators": [
+     "Siegfried Lenz"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:55103151",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lytteratur",
+    "series": [],
+    "title": "Vinter- og julefortællinger"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/WOLCy33fQk6MqbDW0n8o5w/960px!AUJr2zcznfLwy1j1lUSeCwlCSS0ZgCNaqTCsGg3AHUr2wg",
+    "creators": [],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62994746",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "title": "Julefortællinger",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/NUvRT-p6QOuinilz9LGxSg/960px!AUKHtAbOKcQffrHF_R5UVgrjQrX4DSRldf1C0vrcWN2nHA",
+    "creators": [
+     "Charles Dickens"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122895943805763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [],
+    "title": "Et juleeventyr",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0HCxWtRJRySIYvfXkPFrPw/960px!AULDBHa2tI5aoCYsjlkOrSvCECqvJRWQxIrDWZMt6AipUQ",
+    "creators": [
+     "Agatha Christie"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:23273217",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "title": "Hercule Poirot"
+     }
+    ],
+    "title": "Hercule Poirots jul",
+    "workYear": "1938"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0kyqDuUfSCS74oQ1ngUBwg/960px!AUJc6CoC7zan1ZxryrTEKxY_kyERCDOYCA_QXUwkWVFLBQ",
+    "creators": [
+     "Astrid Lindgren"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141626302",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Jul med Astrid Lindgren",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/VSqbN9yER_SvLk_uquDEmA/960px!AUIQqbgS8wLWGvrt0PLmBmMBWzAnfDDzb1WFhfm5JdC1mQ",
+    "creators": [
+     "Thomas Korsgaard (f. 1995)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139137264",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [],
+    "title": "Tændstikkerne",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ygB-aZ1HTCOA3mJzXHBGZw/960px!AUJMf1mwjo9TIzDUqite1nrU_-jDCfBRhk9yIV0jPQhSpA",
+    "creators": [
+     "Jeppe Aakjær"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:25489217",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "AV Forlaget Den Grimme Ælling",
+    "series": [],
+    "title": "Mod Jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vPg_MERzTca7pGJ8g8pwOQ/960px!AUIntS7JgcKbv4fWUyQWq7rBTCPelj2xhakUrV2ir0xWcg",
+    "creators": [
+     "H.C. Andersen (f. 1805)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:22697579",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Høst",
+    "series": [],
+    "title": "Juleeventyr"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/kO5gIdLvQg6Gx5uEwJGQhA/960px!AUJrSTywLjp5kgR0VtLfO78ppUn2AzmgJXpdH703lpcmAQ",
+    "creators": [
+     "J. Krohn",
+     "Mads Stage"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122562341205763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [],
+    "title": "Peters jul",
+    "workYear": "1866"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/LfjRTHIZTLK0ul1SuYgu1w/960px!AUJLcu7LhSdDAbEHQPHioq0pZARES4gvXfnjP8dFCQ4KOg",
+    "creators": [
+     "Tim Burton"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139129229",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Kids",
+    "series": [],
+    "title": "Tim Burton's The nightmare before Christmas"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/u8Ntz6YsQnOv5dNUsDdyiw/960px!AUKkcsQSxxf7Zzvdiw8wzqmTWACQfTnySNKEtawSKsLXhA",
+    "creators": [
+     "H.C. Andersen (f. 1805)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:22882147",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [
+     {
+      "title": "Mine første eventyr"
+     }
+    ],
+    "title": "Snedronningen",
+    "workYear": "1844"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_gYi-jgqSZuLnw7c3AZMgw/960px!AUI2P-CFwTxR9UMwZ9OEN2ogLEwi4XhSiDqdruvchXJmJw",
+    "creators": [
+     "Walt Disney (firma)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:47493404",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [],
+    "title": "Fra alle os til alle jer"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/fcVutdArTGqjTuwh9PfcyQ/960px!AUI4B2KpcpKW_6lFufYn9TUj2G4MVl16AM8KGEAuTONoIQ",
+    "creators": [
+     "H.C. Andersen (f. 1805)",
+     "Svend Otto"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:26564360",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Eudor",
+    "series": [],
+    "title": "Den lille pige med svovlstikkerne"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vxhThalnRIqw6k5RXAKJgw/960px!AULlgxFqMwB3hGODCHYcw6yZPemIfbp4k1LSIPqEjyu4fQ",
+    "creators": [
+     "Preben Harris",
+     "Elith Reumert",
+     "Henrik Scharling"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:06125026",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [],
+    "title": "Nøddebo Præstegård",
+    "workYear": "1984"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/i_eJxHf4QgSgrgnpQ7E-1A/960px!AUJ9TCwz9hytcLjXVaEhF5JJB3c0oZI0a2DL_wfWhASkEw",
+    "creators": [
+     "Theodor Seuss Geisel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143907597",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Da Grinchen stjal julen!"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PPm1JXI7R66DSq0dKPY0Iw/960px!AUL8Xo4_vMLIgj4jXNFuPx38XLAIUfBL7jNgH-vuuKxu3w",
+    "creators": [
+     "H.C. Andersen (f. 1805)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:01121790",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Grantræet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JB4RWRe5Ri6Nnn8Iq8rJPg/960px!AUKel6mDzFO4DG_4ElabOsHFKWF_Okp87Drxy0HZeIG0tw",
+    "creators": [],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141741438",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 2025",
+      "title": "Gyldendals julebog"
+     }
+    ],
+    "title": "Nordisk jul"
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "data": {
+  "description": "To par bytter hus i sommerferien, så det ene kommer til Californien og det andet til Stockholm. Noget er helt galt. Det ene hus er forkert, det andet er overvåget i mindste detalje. Og har parrene hemmeligheder for hinanden? Til læsere, der efterspørger psykologisk spænding fra øverste hylde.",
+  "id": "c01c3861-6e5a-44f1-92a6-16342dac5184",
+  "imagePositionRight": false,
+  "title": "Bogen bag Netflix-serien",
+  "type": "AppContentElementRecommendation",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eQR2VKp2Tu-tXrK0JLrldg/960px!AUIIyH8VxVTGwJtYaJWuh-21I8nM0Rx8z-W3vWSS79yywg",
+    "creators": [
+     "Stefan Ahnhem"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137181681",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Byttet"
+   }
+  ]
+ }
+}

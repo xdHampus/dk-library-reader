@@ -1,0 +1,211 @@
+{
+ "data": {
+  "abstract": "Erik drømmer om at erobre verden. Om at få en bid af det forjættede Ude for uden. Han og hans generation var for unge til at spille en rolle i modstandsbevægelsen, men som landmænd skal de nu redde Danmark i de moderne tider, der venter efter Anden Verdenskrig. Erik bliver gift med Lisbet og køber et lille landbrug med solide jorde. Gennem tørke, tragedie, op- og nedture bliver Erik og Lisbet førstehåndsvidner til, at den eneste kultur og livsform, de for alvor kender, forsvinder for øjnene af dem. Fra at være helte, bliver de skurke.Erik betror sig gennem et halvt århundrede til tre kammerater i en vandrebog, de etablerede, da de som 19-årige mødtes på Rødding højskole. Flere år efter Eriks død finder hans søn Svend bogen. Han er i dag skilt, bor i København, er folketingsmedlem og forfølges af Ekstra Bladet, der har opsnuset en historie, som kan ødelægge hans politiske karriere. Med bogen i hånden bliver rejsen tilbage til hjemegnen et smertefuldt møde med et liv og en kultur, han vendte ryggen. Samtidig gemmer vandrebogen på hemmeligheder, der i sidste ende får afgørende betydning ham selv. Niels Krause-Kjær (f. 1963) er journalist og arbejder i dag som fuldtidsforfatter. I 2000 skrev han Kongekabale, der senere blev filmatiseret. Opfølgeren Mørkeland kom i 2019, og filmen havde premiere i 2024. I 2021, 2023 og 2024 fulgte Fandens forår, Nedsmeltning og Jagttegn.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/2DZcM879SeipuO631w_uTg/960px!AULjH6oq0uUwry4T4p_ZZ29eDN3t9ZC2Zl0i9OsudLkX1Q",
+  "creators": [
+   "Niels Krause-Kjær"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Peter Secher Schmidt"
+   ],
+   "edition": "2025",
+   "extent": "9 t., 15 min.",
+   "genre": [
+    "romaner",
+    "slægtsromaner"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "year": "2025"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:141099639",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Niels Krause-Kjær",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Niels%20Krause-Kj%C3%A6r"
+   },
+   {
+    "title": "Peter Secher Schmidt",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Peter%20Secher%20Schmidt"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:141099639/recommendations"
+   }
+  ],
+  "subjects": [
+   "familien",
+   "følelser",
+   "identitet",
+   "kærlighed",
+   "ægteskab",
+   "venskab",
+   "samfundsforhold",
+   "landbrug",
+   "landarbejdere",
+   "landmænd",
+   "landskaber",
+   "afgrøder",
+   "køer",
+   "Danmark",
+   "Jylland",
+   "dansk skønlitteratur",
+   "1940'erne",
+   "1950'erne",
+   "1960'erne",
+   "1970'erne",
+   "1980'erne",
+   "1990'erne",
+   "2020'erne",
+   "entusiastisk",
+   "optimistisk",
+   "positiv",
+   "tør humor",
+   "charmerende",
+   "følsom",
+   "sanselig",
+   "overraskende",
+   "følelsesladet",
+   "bittersød",
+   "nostalgisk",
+   "vemodig",
+   "oplysende",
+   "reflekterende",
+   "tankevækkende",
+   "3. person-fortæller",
+   "skiftende synsvinkler",
+   "almindeligt sprog",
+   "meget dialog",
+   "handling på flere niveauer",
+   "spring i tid",
+   "lukket slutning",
+   "stort persongalleri",
+   "korte kapitler",
+   "fremadskridende",
+   "landet",
+   "landliv",
+   "naturen",
+   "gårde",
+   "realistisk",
+   "historisk"
+  ],
+  "title": "Ude for uden",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Peter Secher Schmidt",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2DZcM879SeipuO631w_uTg/960px!AULjH6oq0uUwry4T4p_ZZ29eDN3t9ZC2Zl0i9OsudLkX1Q",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "edition": "2025",
+    "extent": "9 t., 15 min.",
+    "genre": [
+     "romaner",
+     "slægtsromaner"
+    ],
+    "isbn": "9788727248912",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2025. ISBN: 9788727186139",
+     "Originaludgave: 2025"
+    ],
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:141442856",
+    "series": false,
+    "shelfmark": {
+     "name": "Krause-Kjær"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Ude for uden",
+    "workId": "work-of:870970-basis:141099639",
+    "year": "2025"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0NqaiywAQ5OtIWHqRbYJyg/960px!AULUAb1meIxye3tRFLSu9bYq6qd4XJY4QY01lsexxNELCw",
+    "creators": [
+     "Niels Krause-Kjær"
+    ],
+    "edition": "2025 (1. e-bogsudgave)",
+    "extent": "294 sider",
+    "genre": [
+     "romaner",
+     "slægtsromaner"
+    ],
+    "isbn": "9788727265247",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave 2025"
+    ],
+    "numberOfPages": 294,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:141240749",
+    "series": false,
+    "shelfmark": {
+     "name": "Krause-Kjær"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Ude for uden",
+    "workId": "work-of:870970-basis:141099639",
+    "year": "2025"
+   }
+  ]
+ },
+ "isExternal": false
+}

@@ -1,0 +1,143 @@
+{
+ "data": {
+  "abstract": "Jeg mener, at jeg gik ind i politik af alle de rigtige grunde.Jeg ved, at jeg gik ud af politik af alle de rigtige grunde.Det her er min fortælling om nogle af de kolbøtter, livet og jeg slog i tiden derimellem",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/2626WBoSSB-G4deMxMVnOA/960px!AUKRIZcegE4Bk8t4w72W45HLhhACq56gyMN6q1fULJ-lkw",
+  "creators": [
+   "Jakob Ellemann-Jensen"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Andreas Fugl Thøgersen",
+    "Jakob Ellemann-Jensen"
+   ],
+   "edition": "2026",
+   "extent": "9 t., 12 min.",
+   "genre": [
+    "biografier",
+    "erindringer"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Forlaget 28B",
+   "shelfmark": {
+    "display": "99.4 Ellemann-Jensen, Jakob",
+    "number": "99.4"
+   },
+   "year": "2026"
+  },
+  "fictionNonfiction": "faglitteratur",
+  "id": "work-of:870970-basis:143300269",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   }
+  ],
+  "related": [
+   {
+    "title": "Jakob Ellemann-Jensen",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Jakob%20Ellemann-Jensen"
+   },
+   {
+    "title": "Jakob Ellemann-Jensen",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Jakob%20Ellemann-Jensen"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:143300269/recommendations"
+   }
+  ],
+  "subjects": [
+   "politikere",
+   "politik",
+   "stress",
+   "politiske partier",
+   "politisk ledelse",
+   "politiske forhold",
+   "Danmark",
+   "Biografier",
+   "Politics",
+   "Politicians",
+   "Political parties",
+   "Biographies",
+   "politikere -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "politik -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "stress -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "politiske partier -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "politisk ledelse -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "politiske forhold -- 2010-2019 -- 2020-2029 -- biografier -- erindringer",
+   "Jakob Ellemann-Jensen",
+   "Venstre",
+   "2010'erne",
+   "2020'erne"
+  ],
+  "title": "Udvalgte kolbøtter",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Andreas Fugl Thøgersen",
+      "roles": [
+       "forfatter"
+      ]
+     },
+     {
+      "name": "Jakob Ellemann-Jensen",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2626WBoSSB-G4deMxMVnOA/960px!AUKRIZcegE4Bk8t4w72W45HLhhACq56gyMN6q1fULJ-lkw",
+    "creators": [
+     "Jakob Ellemann-Jensen"
+    ],
+    "edition": "2026",
+    "extent": "9 t., 12 min.",
+    "genre": [
+     "biografier",
+     "erindringer"
+    ],
+    "isbn": "9788794568012",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2026. ISBN: 9788794568005"
+    ],
+    "publisher": [
+     "Forlaget 28B"
+    ],
+    "recordId": "870970-basis:143747301",
+    "series": false,
+    "shelfmark": {
+     "display": "99.4 Ellemann-Jensen, Jakob",
+     "name": "Ellemann-Jensen",
+     "number": "99.4"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Udvalgte kolbøtter",
+    "workId": "work-of:870970-basis:143300269",
+    "year": "2026"
+   }
+  ]
+ },
+ "isExternal": false
+}

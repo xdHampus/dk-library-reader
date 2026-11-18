@@ -1,0 +1,187 @@
+{
+ "data": {
+  "description": null,
+  "id": "f2d132cb-d79b-470b-ae9d-f3d47c7e1be6",
+  "priorityMaterialType": null,
+  "title": "Psykologiske thrillers",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ib4Izv_JROaQW3yqwt4MGg/960px!AUJcr64dmalSQuY-Du8kWPGaoRSydiFuQnEeWd5bUq7GJQ",
+    "creators": [
+     "Iain Reid (f. 1980)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:53017088",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Jeg overvejer at gøre det forbi",
+    "workYear": "2017"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/TImgm55nSweb7KejCaxXGQ/960px!AUL16AKWBeAHyatVJkVEEDT3J4Y-jEc6UQJ9I_E5dnTZNg",
+    "creators": [
+     "Donna Tartt"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:20595051",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Den hemmelige historie"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/zK9VsgKPTziGc7W4sX9rPg/960px!AUIiWyZS_YBEvMPsYqINHGRFisU9Oi2E0l2vfmoaayF_aQ",
+    "creators": [
+     "Karin Wik (f. 1979)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:62012234",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Kostskolen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-UcI6OUxRHaNiUfFwZyInA/960px!AULBxi_KMGYYwIgqZuo34wzlOlwUeVKRoEct54UCJ61RpA",
+    "creators": [
+     "Stina Jackson (f. 1983)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48488102",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Ødemark"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/tif2gnZ6RAySZ_TMBmMW1A/960px!AUKzsy-WZQ9d-aqr66GcBfnVR0EDGei--SkmAfTy2i1JuQ",
+    "creators": [
+     "A.J. Finn"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54123485",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Kvinden i vinduet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/W76S5Q_7Tvi70vU56TDhLA/960px!AUKTWDuXIJhsxOOR7x0-Gt4J3Up0vz-R19mmpNikmLweZQ",
+    "creators": [
+     "J.P. Delaney"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:53106595",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Kvinden før",
+    "workYear": "2017"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PC_x1l0kTuGvHITKgdDRLQ/960px!AULwTVOWVQIY1vAthD0AsxKwnMBD8JCsnfKRa3FmSBLdhg",
+    "creators": [
+     "Gillian Flynn"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27992730",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Mørke steder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/e3HZTYHRR9qk60vT8h-zdQ/960px!AUI59nq-dQeNtlRGR6siPilSlb_f5kYc8O4A_ihBKDZdxw",
+    "creators": [
+     "Gillian Flynn"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:26541336",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Skarpe genstande"
+   }
+  ]
+ }
+}

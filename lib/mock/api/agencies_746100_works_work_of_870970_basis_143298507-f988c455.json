@@ -1,0 +1,184 @@
+{
+ "data": {
+  "abstract": "FORSVAR FOR POESIEN giver et enestående indblik i Tove Ditlevsens lidenskabelige forhold til lyrikken og præsenterer samtidig hendes helt egen poetik og lyrikkanon. Her åbner hun vores øjne for digtenes magiske kraft og viser – med eksempler fra Ovid til B.S Ingemann og Hulda Lütken – at digte ikke behøver være svære at forstå.FORSVAR FOR POESIEN er et drillende, drømmende og rapkæftet opgør med en indforstået, svært tilgængelig litteratur og et forsvar for en lyrik, som går lige til hjertet, uden om tanken.Teksten blev oprindeligt trykt som tolv klummer i BT i 1972 og har aldrig før været udgivet i bogform.Redigeret og med forord af Jens Andersen.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/nzTF_IUvQRqNbJw7z2-04Q/960px!AUK426GUGof0bDbVbDNnAWzpLB11B45F8tYuyF1WbWpriw",
+  "creators": [
+   "Tove Ditlevsen"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Laura Drasbæk",
+    "Jens Andersen"
+   ],
+   "edition": "2026",
+   "extent": "86 min.",
+   "genre": [
+    "klummer"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Gyldendal",
+   "shelfmark": {
+    "display": "81.69",
+    "number": "81.69"
+   },
+   "year": "2026"
+  },
+  "fictionNonfiction": "faglitteratur",
+  "id": "work-of:870970-basis:143298507",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Tove Ditlevsen",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Tove%20Ditlevsen"
+   },
+   {
+    "title": "Laura Drasbæk",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Laura%20Drasb%C3%A6k"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:143298507/recommendations"
+   }
+  ],
+  "subjects": [
+   "dansk litteratur",
+   "poesi",
+   "lyrik",
+   "digte",
+   "Danmark",
+   "dansk skønlitteratur",
+   "1970'erne"
+  ],
+  "title": "Forsvar for poesien",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Laura Drasbæk",
+      "roles": [
+       "indlæser"
+      ]
+     },
+     {
+      "name": "Jens Andersen",
+      "roles": [
+       "redaktør",
+       "forord"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/nzTF_IUvQRqNbJw7z2-04Q/960px!AUK426GUGof0bDbVbDNnAWzpLB11B45F8tYuyF1WbWpriw",
+    "creators": [
+     "Tove Ditlevsen"
+    ],
+    "edition": "2026",
+    "extent": "86 min.",
+    "genre": [
+     "klummer"
+    ],
+    "isbn": "9788702445008",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2026. ISBN: 9788702444988"
+    ],
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:143304299",
+    "series": false,
+    "shelfmark": {
+     "display": "81.69",
+     "name": "Ditlevsen",
+     "number": "81.69"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Forsvar for poesien",
+    "workId": "work-of:870970-basis:143298507",
+    "year": "2026"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Jens Andersen",
+      "roles": [
+       "redaktør",
+       "forord"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/A2gWO_KjQgW7cXGAL-U_MA/960px!AULFHk5cSHUyJIUlpGS8m6JeeQRSU9t72ccqxbUdLjnsAQ",
+    "creators": [
+     "Tove Ditlevsen"
+    ],
+    "edition": "2026 (1. e-bogsudgave)",
+    "extent": "94 sider",
+    "genre": [
+     "klummer"
+    ],
+    "isbn": "9788702444995",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Klummerne tidligere offentliggjort i: B.T.. 1972"
+    ],
+    "numberOfPages": 94,
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:143298493",
+    "series": false,
+    "shelfmark": {
+     "display": "81.69",
+     "name": "Ditlevsen",
+     "number": "81.69"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Forsvar for poesien",
+    "workId": "work-of:870970-basis:143298507",
+    "year": "2026"
+   }
+  ]
+ },
+ "isExternal": false
+}

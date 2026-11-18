@@ -1,0 +1,517 @@
+{
+ "data": {
+  "description": null,
+  "id": "690f3d06-47c7-4057-9b77-ffb7934a3d73",
+  "priorityMaterialType": null,
+  "title": "Sikre hits for børnefamilier",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/47dex4v8TcK0DugpMvqFOQ/960px!AULXdgJ0GrR1HuJ1B9GvxK7Iv_KZNgMicercsq3yAe4uyA",
+    "creators": [
+     "Jakob Martin Strid"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:29861935",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Den utrolige historie om den kæmpestore pære",
+    "workYear": "2012"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/umT0uyEUQ0SHxuBP_b6Raw/960px!AUJ85eqUgTJocALsbIBq_Rwih0C_OpeaGflzIlcC3CRbjw",
+    "creators": [
+     "Anne Sofie Hammer (f. 1972-02-05)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27580750",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Rosinante",
+    "series": [
+     {
+      "title": "Villads fra Valby"
+     }
+    ],
+    "title": "Villads fra Valby",
+    "workYear": "2009"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Y9XEMItsSVa75wOa1aMVSw/960px!AUJHQrX9FWYlJSl3YMtdPx2jIabwkhi8Gv4JS7oufeOjqQ",
+    "creators": [
+     "Joanne K. Rowling"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:22252852",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Pottermore Publishing",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Harry Potter"
+     }
+    ],
+    "title": "Harry Potter og De Vises Sten",
+    "workYear": "1997"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/1UhHXzg9TECeO7EuDH1kyA/960px!AUJBzH86tvRsGPxVX_6X0JWQyO1_Dew8BIxqM2cOCnEWRQ",
+    "creators": [
+     "Thomas Brunstrøm",
+     "Thorbjørn Christoffersen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:51602099",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [
+     {
+      "title": "Sallys far-bøgerne"
+     }
+    ],
+    "title": "Dengang Sallys far var dreng",
+    "workYear": "2015"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Eh4GP_q3Q0eul-bYHu_QPg/960px!AUKeVJ8C_8t-BDrL416Vgyt2aZK8Ge43cj-I9yXhxrN25w",
+    "creators": [
+     "Anna James"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:39239655",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "HarperChildren",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Den magiske boghandel"
+     }
+    ],
+    "title": "Den magiske boghandel - Tilly og bogvandrerne"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/twfTHgJhSdKKKIj8FjAGcw/960px!AUJ6pVc0ZwAPZdHuOZDbMYF4xkaMzEVYbxrg0jaobY-2Lg",
+    "creators": [
+     "Anders Matthesen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53123465",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Høst og Søn",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Ternet Ninja"
+     }
+    ],
+    "title": "Ternet Ninja",
+    "workYear": "2016"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/IxiD6X-bQdK4Azbe2lwHnA/960px!AULGB0oG6tH61M_voF7SnQxaF6IayL5Jg57ayvdY0aX-mg",
+    "creators": [
+     "Mette Finderup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53917119",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alvilda",
+    "series": [
+     {
+      "title": "Lasse-Leif & Luske-Lise"
+     }
+    ],
+    "title": "Lasse-Leif - perlepladens forbandelse",
+    "workYear": "2014"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/h163gQuoSb6MZXzbs6gMDA/960px!AUI3U0T36v6UaD6kVk48pkffvx8x7YGPxQT1fSO9LrqEOw",
+    "creators": [
+     "Stine Askov"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142687453",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Stine går agurk",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/pbAkVGiLSBCa3d3Tu71nfw/960px!AUKkaLshhlLMY3fzWowmAeQioTL2LV-q62Gh1p2fv8GwQg",
+    "creators": [
+     "Sebastian Klein"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:38846736",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [
+     {
+      "title": "Verdens 100"
+     }
+    ],
+    "shelfmark": "56.1",
+    "title": "Verdens 100 mest truede dyr"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2FU7YJfxSdCOG9z3fhJVqQ/960px!AUJDu8CZsHcBqLJaU1T9joQ0C5YHitivAI7pC_0HBBAG6Q",
+    "creators": [
+     "Lakserytteren"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:48191037",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Legender fra Odysïa"
+     }
+    ],
+    "title": "Legender fra Odysïa - griskernes hemmelighed",
+    "workYear": "2020"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cqUQ4R2EQnGmvshoxrQGEA/960px!AULctYI4SgT9VUqk5xpRkr8ueCDVrrqKeaW5ocASWF6peA",
+    "creators": [
+     "Bent Solhof"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:20474300",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Prop & Berta",
+    "workYear": "2013"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/N_ozGWUFSD-Bb0uFpUAcKw/960px!AULNJ5HJ2TlL2ZtpNlIqAhpSew6VRz4g6FMxZNlyKk3lPQ",
+    "creators": [
+     "Kim Fupz Aakeson",
+     "Niels Bo Bojesen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27262546",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "title": "Vitello"
+     }
+    ],
+    "title": "Vitello ridser en bil",
+    "workYear": "2008"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Yaj6EhB7RiCHTmukIxzwKg/960px!AULekhoYDM6GdOvsnSPDW0MsB-c6P_rpyHrYQNpltixmpQ",
+    "creators": [
+     "Bjarne Reuter"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:20463007",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup.dk",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Kaptajn Bimse"
+     }
+    ],
+    "title": "Kaptajn Bimse & Goggeletten",
+    "workYear": "1992"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_RKmuKkQTmm91dXWhGPdVg/960px!AUKqjitFL9McqxsV8uQmMOvEHsie7xl9UHr8TsP2JawQcw",
+    "creators": [
+     "Flemming Quist Møller"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:01198297",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Lyd",
+    "series": [
+     {
+      "title": "Gyldendals klassikere for børn"
+     }
+    ],
+    "title": "Bennys badekar"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/oKeLCUz1S6myb2CaqjdOag/960px!AUKJfcKLIgWw9u7TVvNXxitVBGy605y2W4YMdo_5LIWd4A",
+    "creators": [
+     "Benny Andersen (f. 1929)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:01194283",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Snøvsen"
+     }
+    ],
+    "title": "Snøvsen og Eigil og katten i sækken",
+    "workYear": "1967"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/S3bqsd0aSE-ClHBi3ttoYA/960px!AULdEw6O5E7JHujtqd3uPfBnQ_tqWIzDB77t-Cvxv6F11A",
+    "creators": [
+     "Flemming Quist Møller"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:800010-katalog:99122013766305763",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Lyd",
+    "series": [],
+    "title": "Cykelmyggen Egon",
+    "workYear": "1967"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Q8zxtqqHR2yt-UV7_8ZaSA/960px!AULSi3aIMf4mf9uMtww3dS4gA5r5KirBSaBpz0SyQRfAhA",
+    "creators": [
+     "Cecil Bødker"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:03804577",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Silas-serien"
+     }
+    ],
+    "title": "Silas og den sorte hoppe",
+    "workYear": "1967"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/i4cGQOcIRLy1Zm5J9hsOTw/960px!AUJnlmioteWEKjytCS0fBiefBbnQVWfc7VZv4C5edwvj3Q",
+    "creators": [
+     "Hanne Hastrup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:800010-katalog:99122893568205763",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Rosinante",
+    "series": [],
+    "title": "Cirkeline",
+    "workYear": "1969"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/bG2iK6jDSHua8O63szfJhw/960px!AUI08eBjJu1ezlg8PJnnqT3bjlMg6Lks_CElQxeouZdsyw",
+    "creators": [
+     "Per Sanderhage"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:51385888",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "billedbog (online)",
+      "displayWithPronoun": "Denne billedbog (online)"
+     }
+    ],
+    "publisher": "Carlsen",
+    "series": [
+     {
+      "title": "Rasmus Klump"
+     }
+    ],
+    "title": "Rasmus Klump som brandmand",
+    "workYear": "2003"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/TABCkCfKRz6yA31MZuGXVA/960px!AUKgiNTO6NAWkct1vMWGMKsUFQUb0Tm0ApYb7KcIr8jEfw",
+    "creators": [
+     "H.C. Andersen (f. 1805)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:01123017",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "People'sPress",
+    "series": [
+     {
+      "title": "Læs højt for de små"
+     }
+    ],
+    "title": "Udvalgte eventyr"
+   }
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "data": {
+  "abstract": "I en verden vævet af magi og hærget af sorte skygger lever Kayla et håbløst liv på fattiggården, indtil hun en skæbnesvanger dag bliver udvalgt og kastes ind i dronningens garde. Her opdager hun ikke blot sin slumrende jordmagi, men også en uimodståelig tiltrækning til en gådefuld, mørk general.Intet på slottet er dog, hvad det giver sig ud for at være. Kayla forsøger at navigere i dronningens farlige magtspil, mens hun må lære at mestre de kræfter, hun knap forstår. På samme tid ulmer en forbudt romance under overfladen. Men skyggerne venter, guderne frygter, og et forestående bryllup truer med at rive de elskende fra hinanden. Vil Kayla og Alaric kunne trodse deres pligter og omfavne den kærlighed, der kan være nøglen til at redde hele verden – eller vil de gå til grunde i kampen mod mørket?Jordens Sten er første bind i ‘Skæbnens Væv’, en serie om væversken Kayla, begær, undergang og overlevelse.L. Sherman er et af de største forfattere indenfor romance og feelgood i Danmark. Jordens sten er første bind i en ny episk romantasy-serie.L. Sherman er pseudonym for Ulrika Louisa Bjerregaard.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/6dMWJnVnRxyGP-gUoPEfiQ/960px!AUK4oXruB23ZRsEP3ZF00bAeXHVItCeqizCGHFci5zb6Xw",
+  "creators": [
+   "L. Sherman"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Mikkel Hansen (f. 1984-07-27)",
+    "Sara Line Møller Olsen"
+   ],
+   "edition": "2025",
+   "extent": "9 t., 31 min.",
+   "genre": [
+    "romaner",
+    "romantasy",
+    "fantasy"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "year": "2025"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:142310864",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "L. Sherman",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=L.%20Sherman"
+   },
+   {
+    "title": "Skæbnens væv",
+    "type": "SERIES",
+    "url": "/v1/agencies/746100/series/c25c0265f2e37dc56954cbbaa91b94a86afd4697b98786bf89c1a4a6d2e7ee90"
+   },
+   {
+    "title": "Mikkel Hansen (f. 1984-07-27)",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Mikkel%20Hansen%20(f.%201984-07-27)"
+   },
+   {
+    "title": "Sara Line Møller Olsen",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Sara%20Line%20M%C3%B8ller%20Olsen"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:142310864/recommendations"
+   }
+  ],
+  "series": [
+   {
+    "description": "Sexet romantasy-serie for voksne om væversken Kayla, begær, undergang og overlevelse",
+    "members": [
+     {
+      "coverUrl": "https://fbiinfo-present.dbc.dk/images/6dMWJnVnRxyGP-gUoPEfiQ/960px!AUK4oXruB23ZRsEP3ZF00bAeXHVItCeqizCGHFci5zb6Xw",
+      "numberInSeries": "Del 1",
+      "title": "Jordens sten",
+      "workId": "work-of:870970-basis:142310864"
+     }
+    ],
+    "numberInSeries": "Del 1",
+    "seriesId": "c25c0265f2e37dc56954cbbaa91b94a86afd4697b98786bf89c1a4a6d2e7ee90",
+    "title": "Skæbnens væv"
+   }
+  ],
+  "subjects": [
+   "undertrykkelse",
+   "klasseforskelle",
+   "magi",
+   "overnaturlige væsener",
+   "overnaturlige evner",
+   "sex",
+   "kærlighed",
+   "venskab",
+   "fattiggårde",
+   "fattigdom",
+   "soldater",
+   "kongehuse",
+   "forræderi",
+   "ritualer",
+   "enhjørninger",
+   "feer",
+   "genfærd",
+   "Drauvik",
+   "fiktive steder",
+   "lidenskabelig",
+   "forførende",
+   "fortryllende",
+   "sexet",
+   "dramatisk",
+   "følelsesladet",
+   "skæbnesvanger",
+   "spændende",
+   "voldelig",
+   "kynisk",
+   "eventyrlig",
+   "jeg-fortæller",
+   "skiftende synsvinkler",
+   "almindeligt sprog",
+   "fremadskridende",
+   "fantastisk"
+  ],
+  "title": "Jordens sten",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [
+     {
+      "name": "Mikkel Hansen (f. 1984-07-27)",
+      "roles": [
+       "indlæser"
+      ]
+     },
+     {
+      "name": "Sara Line Møller Olsen",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/6dMWJnVnRxyGP-gUoPEfiQ/960px!AUK4oXruB23ZRsEP3ZF00bAeXHVItCeqizCGHFci5zb6Xw",
+    "creators": [
+     "L. Sherman"
+    ],
+    "edition": "2025",
+    "extent": "9 t., 31 min.",
+    "genre": [
+     "romantasy",
+     "fantasy",
+     "romaner"
+    ],
+    "isbn": "9788727278742",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2025. ISBN: 9788727278735",
+     "Originaludgave: 2025"
+    ],
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:142483491",
+    "series": true,
+    "shelfmark": {
+     "name": "Sherman"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Jordens sten",
+    "workId": "work-of:870970-basis:142310864",
+    "year": "2025"
+   },
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/09Yer0TsQ3ewfib1uoiUXg/960px!AUKhCozmsBMdzbXGQFMtDeE0RPgrLXxG0M-QlFkSeZ7A-Q",
+    "creators": [
+     "L. Sherman"
+    ],
+    "edition": "2025 (1. e-bogsudgave)",
+    "extent": "294 sider",
+    "genre": [
+     "romaner",
+     "romantasy",
+     "fantasy"
+    ],
+    "isbn": "9788727293240",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave: 2025"
+    ],
+    "numberOfPages": 294,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:142310856",
+    "series": true,
+    "shelfmark": {
+     "name": "Sherman"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Jordens sten",
+    "workId": "work-of:870970-basis:142310864",
+    "year": "2025"
+   }
+  ]
+ },
+ "isExternal": false
+}

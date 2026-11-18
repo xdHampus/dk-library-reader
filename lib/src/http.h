@@ -1,0 +1,37 @@
+// Internal: one HTTP exchange, and the hook that lets the mock backend answer
+// instead of the network.
+#pragma once
+#include <map>
+#include <string>
+#include <vector>
+
+namespace biblo::detail {
+
+struct HttpRequest {
+    std::string method = "GET";  // GET, POST, PUT, PATCH, DELETE
+    std::string path;            // relative to the base URL, e.g. "v1/agencies"
+    std::vector<std::pair<std::string, std::string>> query;
+    std::map<std::string, std::string> headers;
+    std::string body;            // already encoded
+    std::string contentType;     // "" when there is no body
+};
+
+struct HttpResponse {
+    long status = 0;             // 0: never reached the server
+    std::string body;
+    std::string error;           // transport error, when status == 0
+};
+
+struct HttpOptions {
+    std::string baseUrl;
+    std::string caBundle;
+    std::string userAgent;
+    long timeoutMs = 30000;
+};
+
+HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
+
+std::string urlEncode(const std::string& s);
+std::string formEncode(const std::vector<std::pair<std::string, std::string>>& fields);
+
+}  // namespace biblo::detail

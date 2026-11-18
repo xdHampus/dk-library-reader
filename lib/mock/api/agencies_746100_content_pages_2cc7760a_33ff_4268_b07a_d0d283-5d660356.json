@@ -1,0 +1,245 @@
+{
+ "data": {
+  "description": null,
+  "id": "c8aec857-294c-4d27-ba39-d5189d183f7e",
+  "priorityMaterialType": null,
+  "title": "Ting, vi taler om",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/d_evsMxBSle_qU9qCErC-g/960px!AUIrg5zC_1tknOtwVsy20hAd0JCiArv2ezR0RPVd7GAfNw",
+    "creators": [
+     "Søs Marie Serup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142560194",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "JP/Politikens Forlag",
+    "series": [],
+    "shelfmark": "32.269 Venstre",
+    "title": "Vind eller forsvind"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/pT8Tq2uvT1GfMidn4oHcUg/960px!AUKjKcz9BZ-DF1FMJP4eVkUtlZ677DUKJ4f06EfsnnOgbw",
+    "creators": [
+     "Christina Ehrenskjöld (f. 1982)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141258699",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [],
+    "shelfmark": "34.31",
+    "title": "27 timer"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_Y3bDdhuSSOBgt6M2U5mbg/960px!AUIRaqP-3-C0VdipMHMbrlPDzMr31exAzTXvO2uDOI4awQ",
+    "creators": [
+     "Julia Cagé",
+     "Thomas Piketty"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:138875431",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Information",
+    "series": [],
+    "shelfmark": "92",
+    "title": "Den politiske konflikts historie"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mpKGFvRQQCmTZnCsf_6p4Q/960px!AULwOunAQvd9mir-WFfkBGKOo0e5MY07SEGuJPcHLzPTtQ",
+    "creators": [
+     "Jan Kaastrup",
+     "Michael Sjøberg",
+     "Ida Nyegård Espersen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142702525",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [],
+    "shelfmark": "34.31",
+    "title": "Usynlig fjende"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4qOJtzdjSc67rX9I99RPkQ/960px!AUKvNMnAzX2OyRgcxy4BFThsjeSUXlDCTKXpZ_02kGu0sg",
+    "creators": [
+     "Anna Thygesen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141445952",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politikens Forlag",
+    "series": [],
+    "shelfmark": "34.31",
+    "title": "Det er Christian fra banken"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xTkbiumrRYqoHHHQrdfUhQ/960px!AUI0WlKKZYbFRs4_aMMs9aCXA9o6MJjnlXEiwLe0d-lFcA",
+    "creators": [
+     "Astrid Sejersen",
+     "Mette Faaborg Legarth Carlsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138829596",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "61.49",
+    "title": "Kriseklar?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/H3sO7EI4RqWcJ5EgRDjgcQ/960px!AUL0ixvHbFcMmfRnVp5b3NpBo_BdGiZdFFW02-vHkabq3w",
+    "creators": [
+     "Christian Have"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:136177397",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "shelfmark": "19.631",
+    "title": "Kunstig intelligens"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/axi3f3YfQJqT1Gv2KdWRHw/960px!AULxotD8eIJrfb6L-myweVAFubwxHQv649d6HHNc-dSIeQ",
+    "creators": [
+     "Flemming Splidsboel Hansen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142657449",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Informations Forlag",
+    "series": [
+     {
+      "numberInSeries": "no 33",
+      "title": "Moderne ideer"
+     }
+    ],
+    "shelfmark": "62.67",
+    "title": "Hvordan forsvarer vi os mod hybridkrig?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/sCOBcrg_Tv-rlHYjOqP9Tg/960px!AUJb_e_TzAqqs0jksSblOy8qrdcsJkbL8AteBToUBpQcOg",
+    "creators": [
+     "Christian Bitz"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:46910036",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "61.38",
+    "title": "Det kan jeg ikke li' - endnu!"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/g5CsAs1wQ1KbqkV7D8ag-Q/960px!AUIpM11ZOOfu5jkhbvPsCYTLjxfGJESaI55FfaWIKQ-7FA",
+    "creators": [
+     "Anne Mette Lundtofte"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143911063",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "shelfmark": "61.26",
+    "title": "Det store danske sædeventyr"
+   }
+  ]
+ }
+}

@@ -1,0 +1,772 @@
+{
+ "data": {
+  "description": null,
+  "id": "83dc6d78-97ab-46e4-9aad-cc7d1295a573",
+  "priorityMaterialType": null,
+  "title": "Faglitteratur",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vC0XiU78SmaUL7x3EGngUg/960px!AUI_Nmal3JDtW1Yd6yhO6rBTpnjjneWDoxium7B-6_1bWg",
+    "creators": [
+     "Martin Holmgaard Laursen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137627884",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Muusmann",
+    "series": [],
+    "shelfmark": "15.2",
+    "title": "At være med det, der er svært"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Rw0Ffz9pTWutyZmKxItA4Q/960px!AUJ_VoKgSDj8KP12dlG3YSdJOI-Ob43fVS7YWyk_yQ_AGg",
+    "creators": [
+     "Kristian Leth (f. 1980)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138829928",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [],
+    "shelfmark": "22",
+    "title": "Verdens vigtigste bog"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5MrqtuvkS0SExwvR9Vp5vg/960px!AULTHEIYHsy9CCBuvKTCLMqiGpT53Q2CfbZdZBa8FSpsFA",
+    "creators": [
+     "Yuval Noah Harari"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139028902",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "19.5",
+    "title": "Nexus"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KriXgrlpQN-_s7cQy19cUA/960px!AUJqM93dpLsmt1cmomhqcP81QtlK2CikW1KAGWr0gVbKFQ",
+    "creators": [
+     "Peter Ernstved Rasmussen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139272358",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "35.5",
+    "title": "Forsvarsløs"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/r8jvjSr8TveTgMucLekZrA/960px!AUK5jgBGqHgAZYw2vejXmCJteWFx5GBUWa0kpPmPgd7aDg",
+    "creators": [
+     "Sebastian Swane",
+     "Frederik Dirks Gottlieb"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138529916",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "61.644",
+    "title": "Uden angst"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/doRayrXNSy6-Ku6cZYp3qg/960px!AUJpZ21NU81MUCpXjWJEqVuKqiAsw6zznmnbTmEYp48Kxg",
+    "creators": [
+     "Sarah Smed",
+     "Stine Grønbæk Jensen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137872234",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "38.78",
+    "title": "Pigerne fra Sprogø"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/g72vfVkySembFL2Z5zJjcw/960px!AUL2Z1xj58btwnQKnA7ZQIhYYQve2tu-PKXkHa3yLHqDrQ",
+    "creators": [
+     "Jane Ellegaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139607406",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [],
+    "shelfmark": "30.1664",
+    "title": "Myter om unges mistrivsel"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/8yKk4Q5PTJ6UsJcxVjD3Gg/960px!AULTtwL5-KzbshcTStg9A2fZoCyiMZ3t2499vWBzPBNgkw",
+    "creators": [
+     "Pernille Oldgaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137735954",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "64.7",
+    "title": "Overblik"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/fjhnh-tZQFeEbp-BZOVJ9A/960px!AUL4EqdYuWTCkwTdYWKB0TeuL9vSz4sErI4T8inSDqq64A",
+    "creators": [
+     "Wael (f. 1993)",
+     "Svante Karlshøj Ipsen (f. 1984)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138308596",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Wael",
+    "title": "Hvidvaskeren"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4GpWa4aiSGyiSPlP0JLP9w/960px!AUIMMdkGtl5-bU4mJ0lLn0goqSpkfk-LaJfUzuNwCsy53A",
+    "creators": [
+     "Rudolf Höss"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:41509058",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "94.41",
+    "title": "Kommandant i Auschwitz",
+    "workYear": "1959"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eCwsTSElQrmIL_DxMfxHLA/960px!AUKz-3gRsOA7-dBm32FW1LIqAxcrzcQhq-5T7MA6BV4RSg",
+    "creators": [
+     "Jesper Clemmensen",
+     "Ole Sønnichsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138862011",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "shelfmark": "99.4 Sørensen, Flemming",
+    "title": "Farlig mand"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/utE9vEp4TLKmY2EdQOj1xg/960px!AUJrst-7DtfGFhkym1jYGkjEeq1fuvOjvAl0-ryMVmUQiA",
+    "creators": [
+     "Geo (f. 1975)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139133463",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Geo",
+    "title": "Er jeg (også) psykopat?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/yE_WX-g3R1eIQ_dZSS0vpw/960px!AUICo_mNIfRzPQWR_EPWkeWofEFvp_EjVmtPyGXJoAj6Ow",
+    "creators": [
+     "Leonora Christina Ulfeldt"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122249857905763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Praxis",
+    "series": [
+     {
+      "title": "Det til dansk. Kanonværker"
+     }
+    ],
+    "shelfmark": "99.4 Ulfeldt, Leonora Christina",
+    "title": "Jammers minde",
+    "workYear": "1673"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Tjs927oBSACeYGngSrkGBQ/960px!AUJykflpS_sqcFvUkmvHHvgryac2Qt0GZGOol7FztVT_Dw",
+    "creators": [
+     "Andreas Gylling Æbelø",
+     "Sune Gylling Æbelø"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138797198",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Æbelø, Andreas Gylling",
+    "title": "De fortabte sønner"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dg7TV-5tTcuCkIaHc8HjSw/960px!AUIiyzSHOwuYRmTAAOR4uhPvST28f5YYeiWbgZZMAbGleg",
+    "creators": [
+     "Tommy Heisz"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140362212",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "34.31",
+    "title": "De dømte kvinder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/1zvWa0NFRXiZ_4OtxjPPLw/960px!AUJ_cSRVoPaWGfmS4ao5BbEYoKVhkseCVBal3PfJfTYPrg",
+    "creators": [
+     "Nanna Hyldgaard Hansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140486949",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "shelfmark": "41.04",
+    "title": "Togrejser for begyndere"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mJAvrDm8T_GtVND6fXAACg/960px!AUIETIXZRvOractWza8D9zin5Kp_t4z4TNNpLGDhq9NmWQ",
+    "creators": [
+     "Bjarne Henrik Lundis"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138848361",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "30.171",
+    "title": "Regnbueland"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/WPUOeFFpSy6CvEKqikZfjA/960px!AULwN_2ON114yXo_4-F1kBJvgRy46olEgPYvUg39vjOLIQ",
+    "creators": [
+     "Poul Nyrup Rasmussen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139618645",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Nyrup Rasmussen, Poul",
+    "title": "Kan vi ikke gøre det lidt bedre"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/G-1VKCKZQ3y9jI1Y_zyeJg/960px!AUI4ZP8-_BZVfQz5f9RBELfJiu4Zx5fxk9CXPItur6HnPA",
+    "creators": [
+     "Peter Harmsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139205103",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "46.79",
+    "title": "Grønland i krig"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Rvu0iIQdRT-GLmHbSEKV2g/960px!AUI7qeZS0_0w4yLj_1fPImLvHI2_uLm9GO2c_zro4-NBAw",
+    "creators": [
+     "Mette Louise Holland"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137936534",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [],
+    "shelfmark": "61.36",
+    "title": "Let - skabt til forandring"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CDbORC_kTTatPp2JZIw_6A/960px!AUKGDOOpH-u8p63K8AxFL_yvMyHH4IV_tcwLELd6wpIZXg",
+    "creators": [
+     "Morten Møller (f. 1978)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139631137",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Vestager, Margrethe",
+    "title": "Vestagers verden"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PJo36rxrR6eoaubRLq-EWw/960px!AUJqo0q7sSo5CGAb7JmbPaIaavnzjShtMOFX28s2EjuyPQ",
+    "creators": [
+     "Sofi Oksanen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138773507",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "shelfmark": "97.933",
+    "title": "Samme flod to gange"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4DEte0M1RbaPAGNNQ6ooXg/960px!AULr99RclEb8LAJpZ3zW-G2KQetgjORD63S7e6XIBASEFg",
+    "creators": [
+     "Sofie Hagen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140364134",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "30.177",
+    "title": "Får jeg nogensinde sex igen?"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/h58sFHo2Qo6PD3_qTbPfOQ/960px!AUKOCdm-w-xMebfPc_4SnxLlyT2aDqW1If0IhH1w-hZnbg",
+    "creators": [
+     "Maria Felding"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139791363",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Muusmann",
+    "series": [],
+    "shelfmark": "61.38",
+    "title": "En ulige kamp"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/EqLNUS84R5OC-zpOoTT_ww/960px!AUJsLsjHtHVozeh6HzdT3ZUGqS9BqWo_3HPP5F9n7JcG0g",
+    "creators": [
+     "Florence McLean (f. 1965)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140183148",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "34.31",
+    "title": "Et forstyrret sind"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/6rOh20U2Tsa7vSdSH64cmA/960px!AUJjqzcHpgaHVqP78wo01JIZO_7dYNV_hjGIeCl36IwXpw",
+    "creators": [
+     "Mette Holm (f. 1973)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139757068",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [],
+    "shelfmark": "61.36",
+    "title": "Dit lys er skabt af dit mørke"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/4aq1ei3wQcespecwJcCZEA/960px!AUJTr_hd5LXgquqefZUMoeQzVC2K6jmuYqp0bYPMsFa9Gw",
+    "creators": [
+     "Cecilie Haugaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137787482",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "19.6393",
+    "title": "Instagrim"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/mr8SwN8eTE6KMFk9e_U_sA/960px!AULy50HIGns8MjoKQSq7vyP0hibD2QCtO4yb8SBO3lyGYQ",
+    "creators": [
+     "Ahmed Samsam",
+     "Jens Anton Bjørnager"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137954842",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Samsam, Ahmed",
+    "title": "Samsam"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/81MdYW2PRhagnrOFZaSX5Q/960px!AULl7S_QUSM2r696LTqIfSPtGFcvj9mlYF89nh3TUx-Jew",
+    "creators": [
+     "Kurt Strand"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137944693",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.4 Petersen, Friis Arne",
+    "title": "Den forandrede verden"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/EZAhqanaSr2LyEfHAgqKig/960px!AUIyI6yBoF9yRdbzmclyrBqJvefZyG1DCP3AXAm06NFOIw",
+    "creators": [
+     "Carolyne Kaddu Rasmussen (f. 1970)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138776328",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "99.94 Kaddu",
+    "title": "Omfavnet af et moderhjerte"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Raa0kmEyQhyvh-C6lycBxQ/960px!AUJtwAjukq-aGVPuLM6MNrP-Qr5Hlho9o27DMALTKQHCrQ",
+    "creators": [
+     "Anders Lundt Hansen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138797554",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "91.155",
+    "title": "Kong Haralds ringborge"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xTkbiumrRYqoHHHQrdfUhQ/960px!AUI0WlKKZYbFRs4_aMMs9aCXA9o6MJjnlXEiwLe0d-lFcA",
+    "creators": [
+     "Astrid Sejersen",
+     "Mette Faaborg Legarth Carlsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138829596",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "shelfmark": "61.49",
+    "title": "Kriseklar?"
+   }
+  ]
+ }
+}

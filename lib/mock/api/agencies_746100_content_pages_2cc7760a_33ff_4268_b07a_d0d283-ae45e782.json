@@ -1,0 +1,35 @@
+{
+ "data": {
+  "description": "Tre kvinders liv krydser hinanden gennem deres tilknytning til et lille hus og den samme mand. Det er en fortælling om magt, relationer og hvordan mennesker påvirker hinandens liv. For læsere af stemningsfuld og eftertænksom dansk prosa.",
+  "id": "07fa826e-fa75-47ba-bd57-d0e2c9fede0f",
+  "imagePositionRight": false,
+  "title": "Læs med DR Romanlæseklubberne",
+  "type": "AppContentElementRecommendation",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/x8FNrWAxTe-_M8r9JbOTIA/960px!AUJtibymvV1Rd_E9cdaoGjCYDHpXAqS4-73x7AivqMNtGA",
+    "creators": [
+     "Maria Hesselager"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143069656",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gutkind",
+    "series": [],
+    "title": "I mit hus",
+    "workYear": "2026"
+   }
+  ]
+ }
+}

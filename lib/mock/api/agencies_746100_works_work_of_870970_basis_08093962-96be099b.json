@@ -1,0 +1,173 @@
+{
+ "data": {
+  "abstract": "En københavnsk baggårdspiges barndom og tidligste ungdom i 1930'erne, da hun forgæves stræber bort fra barndomsmiljøet.En af de helt store klassikere i dansk litteratur.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/u7vrDZH3RTmDkdAKUfUHqw/960px!AUJMLdVLdZUqcJdPw4oVKjxHPbRwAakvhOiQo530FY63XA",
+  "creators": [
+   "Tove Ditlevsen"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [],
+   "edition": "2025 (2. e-bogsudgave)",
+   "genre": [
+    "romaner",
+    "biografiske romaner",
+    "barndomserindringer"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Gyldendal",
+   "year": "1943"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:08093962",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Tove Ditlevsen",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Tove%20Ditlevsen"
+   },
+   {
+    "title": "Sara Hjort Ditlevsen",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Sara%20Hjort%20Ditlevsen"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:08093962/recommendations"
+   }
+  ],
+  "subjects": [
+   "barndomserindringer",
+   "København",
+   "Vesterbro",
+   "børn",
+   "unge",
+   "barndom",
+   "Danmark",
+   "erindringer",
+   "dansk skønlitteratur",
+   "roman",
+   "arbejdermiljø",
+   "Udgaver",
+   "Børn og unge -- Danmark",
+   "piger",
+   "udvikling",
+   "Tove Ditlevsen",
+   "1930'erne",
+   "1920'erne",
+   "1900-1940",
+   "1900-1939"
+  ],
+  "title": "Barndommens gade",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/u7vrDZH3RTmDkdAKUfUHqw/960px!AUJMLdVLdZUqcJdPw4oVKjxHPbRwAakvhOiQo530FY63XA",
+    "creators": [
+     "Tove Ditlevsen"
+    ],
+    "edition": "2025 (2. e-bogsudgave)",
+    "genre": [
+     "romaner",
+     "biografiske romaner"
+    ],
+    "isbn": "9788702440744",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave: 1943"
+    ],
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:140486191",
+    "series": false,
+    "shelfmark": {
+     "name": "Ditlevsen"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Barndommens gade",
+    "workId": "work-of:870970-basis:08093962",
+    "year": "2025"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Sara Hjort Ditlevsen",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/iBrLXJb4TRaqCVaOyDSCKQ/960px!AUJvxbzD6Ho3fngRNsMsne3ej1RNa0RbqGiZYIiAdsl-Ww",
+    "creators": [
+     "Tove Ditlevsen"
+    ],
+    "edition": "2020",
+    "extent": "5 t., 52 min.",
+    "genre": [
+     "biografiske romaner",
+     "romaner"
+    ],
+    "isbn": "9788702304794",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Bogforlæg ikke oplyst",
+     "Bogens originaludgave: 1943"
+    ],
+    "publisher": [
+     "Gyldendal"
+    ],
+    "recordId": "870970-basis:48276121",
+    "series": false,
+    "shelfmark": {
+     "name": "Ditlevsen"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Barndommens gade (Ved Sara Hjort Ditlevsen)",
+    "workId": "work-of:870970-basis:08093962",
+    "year": "2020"
+   }
+  ]
+ },
+ "isExternal": false
+}

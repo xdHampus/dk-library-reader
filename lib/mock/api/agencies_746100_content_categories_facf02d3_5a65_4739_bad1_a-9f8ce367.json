@@ -1,0 +1,171 @@
+{
+ "data": {
+  "description": null,
+  "id": "616902ef-5fb4-45d6-8166-d6e0a3387c3f",
+  "priorityMaterialType": null,
+  "title": "Cozy crimes",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/UnbK2ejCSKSbIG3pUTIJ5Q/960px!AUIHW0kznP6jEWRys5vYmnddcW5bEtdxpRRyxlOiJGqB6A",
+    "creators": [
+     "Christoffer Holst (f. 1990)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61634525",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "En Cilla Storm-krimi"
+     }
+    ],
+    "title": "Kolde, hvide vinternætter"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hEXsi-fsRWSRhdKsMBn2jg/960px!AULyFXvkPYyc1lifemoanSP6h52evBI52ssb7uq8t6e2Eg",
+    "creators": [
+     "Marianne Cedervall"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139227352",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Karlsson & Fridman"
+     }
+    ],
+    "title": "En dødbringende arv"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/g-hSLhvdR_-pdupwQeaEdw/960px!AUK2KkKrCkq5SdnGThxIPQDqdZcLHYhRB-kIkvuGjRCVCw",
+    "creators": [
+     "Anna Ihrén"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62993065",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Mordene på Smögen"
+     }
+    ],
+    "title": "Julemord i skærgården"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/pFvsPK7-QWqpmj1COPak9Q/960px!AUKZLKtVsAIIucok21AyFLuebM3AMMojS92Jee65GPwomQ",
+    "creators": [
+     "Kirsten Sonne (f. 1962)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142646994",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Alhambra",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "En bornholmerkrimi"
+     }
+    ],
+    "title": "Når engle dør",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cR9rqGe3QaOL6Cr76e_qFA/960px!AUIX5qdSxbIb5tQgMSeTtfcUMwcInUAAI723XbIhW-Nc6w",
+    "creators": [
+     "David Safier"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142310848",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "mellemgaard",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Miss Merkel"
+     }
+    ],
+    "title": "Miss Merkel - mord under juletræet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vYHySYjSTja_9wQNx2lwow/960px!AUIrYGsX4V03wQ25YsxyxziOTP8KNnwzCvESxwdxMqlnyg",
+    "creators": [
+     "Per Jacobsen (f. 1981)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141631616",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "HumbleBooks",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "24 dage"
+     }
+    ],
+    "title": "24 dage",
+    "workYear": "2025"
+   }
+  ]
+ }
+}

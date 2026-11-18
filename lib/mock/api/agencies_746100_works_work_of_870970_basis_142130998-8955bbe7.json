@@ -1,0 +1,192 @@
+{
+ "data": {
+  "abstract": "Norges største fagbogsforfatter bringer i denne bog læseren helt tæt på, hvordan krigen mellem Rusland og Ukraine opleves af de russere, der lever midt i den. I ly af polarmørket går en soldat i januar 2023 over grænsen ved Pasvikelva i Finnmark og ind i Norge. Han er afhopper fra den berygtede Wagner-styrke i Ukraine og søger norsk asyl. Med udgangspunkt i den unge mands dramatiske historie begynder Åsne Seierstad sin beretning om Putins Rusland. Samtidig med at Rusland isolerer sig fra Europa, og mange vestlige medier henter deres korrespondenter hjem, begiver Seierstad sig ud på lange rejser i det enorme land. Hun tager læseren med til landsbyer i Sibirien, hvor Putin rekrutterer sine soldater, og til storbyer, hvor folk gør, hvad de kan for, at krigen ikke skal påvirke hverdagen. På rejsen møder hun både dem, der støtter regimet, dem, der er ligeglade, og dem, der kæmper imod. Undervejs flytter hun ind hos Wagner-soldatens tante, bliver vidne til et mislykket attentat og lærer regimets kritikere – de forfulgte og chikanerede – at kende.Med sit unikke blik på og sin evne til at få den almindelige russer i tale giver Åsne Seierstad i Ufred – Russere i krig et dybdegående indblik i et land, mange har en mening om, men få kender under overfladen. Tilsammen danner de mennesker, hun møder, et fascine­rende portræt af landet i en tid, hvor det er vigtigere end nogensinde at forstå vores store nabo i øst.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/ays8GBjiQcebQnz0FtTsHw/960px!AUJz_E6AzxPQMVFqTtvpOcdnorqRL1MkdQFL-lvTej1NbQ",
+  "creators": [
+   "Åsne Seierstad"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Stine Stengade",
+    "Camilla Gellert Nielsen"
+   ],
+   "edition": "2025",
+   "extent": "21 t., 37 min.",
+   "genre": [
+    "rejsebeskrivelser"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "originalTitle": "Ufred (norsk)",
+   "publisher": "JP/Politikens Forlag",
+   "shelfmark": {
+    "display": "97.933",
+    "number": "97.933"
+   },
+   "year": "2025"
+  },
+  "fictionNonfiction": "faglitteratur",
+  "id": "work-of:870970-basis:142130998",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Åsne Seierstad",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=%C3%85sne%20Seierstad"
+   },
+   {
+    "title": "Stine Stengade",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Stine%20Stengade"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:142130998/recommendations"
+   }
+  ],
+  "subjects": [
+   "Samfundsbeskrivelser",
+   "Sociale forhold",
+   "Politiske forhold",
+   "russere",
+   "Samfundsforhold",
+   "Historie",
+   "krigen i Ukraine",
+   "Rusland",
+   "russere -- 2020-2029 -- rejsebeskrivelser",
+   "samfundsforhold -- 2020-2029 -- rejsebeskrivelser",
+   "historie -- 2020-2029 -- rejsebeskrivelser",
+   "krigen i Ukraine -- 2020-2029 -- rejsebeskrivelser",
+   "Krigen i Ukraine 2022",
+   "2020'erne"
+  ],
+  "title": "Ufred",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Stine Stengade",
+      "roles": [
+       "indlæser"
+      ]
+     },
+     {
+      "name": "Camilla Gellert Nielsen",
+      "roles": [
+       "oversætter"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ays8GBjiQcebQnz0FtTsHw/960px!AUJz_E6AzxPQMVFqTtvpOcdnorqRL1MkdQFL-lvTej1NbQ",
+    "creators": [
+     "Åsne Seierstad"
+    ],
+    "edition": "2025",
+    "extent": "21 t., 37 min.",
+    "genre": [
+     "rejsebeskrivelser"
+    ],
+    "isbn": "9788740057812",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2025. ISBN: 9788740097306"
+    ],
+    "originalTitle": "Ufred (norsk)",
+    "publisher": [
+     "JP/Politikens Forlag"
+    ],
+    "recordId": "870970-basis:142744805",
+    "series": false,
+    "shelfmark": {
+     "display": "97.933",
+     "name": "Seierstad",
+     "number": "97.933"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Ufred",
+    "workId": "work-of:870970-basis:142130998",
+    "year": "2025"
+   },
+   {
+    "audience": [],
+    "blueTitle": false,
+    "contributors": [
+     {
+      "name": "Camilla Gellert Nielsen",
+      "roles": [
+       "oversætter"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xq2iKxy6Qy6uUjVQDabiUg/960px!AUJpMRvO_yrwl1XjYCHKrzLJ6Qn-eftMSGaPbZr_ct74ow",
+    "creators": [
+     "Åsne Seierstad"
+    ],
+    "edition": "2025 (1. e-bogsudgave)",
+    "extent": "549 sider",
+    "genre": [
+     "rejsebeskrivelser"
+    ],
+    "isbn": "9788740057782",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "På andet titelskærmbillede: Rusland indefra",
+     "Downloades i EPUB-format"
+    ],
+    "numberOfPages": 549,
+    "originalTitle": "Ufred (norsk)",
+    "publisher": [
+     "Politikens Forlag"
+    ],
+    "recordId": "870970-basis:142226081",
+    "series": false,
+    "shelfmark": {
+     "display": "97.933",
+     "name": "Seierstad",
+     "number": "97.933"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Ufred",
+    "workId": "work-of:870970-basis:142130998",
+    "year": "2025"
+   }
+  ]
+ },
+ "isExternal": false
+}

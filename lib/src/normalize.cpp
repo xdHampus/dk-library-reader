@@ -1,0 +1,266 @@
+#include "normalize.h"
+
+#include <cstdio>
+#include <ctime>
+
+namespace biblo::detail {
+
+std::string str(const json& j, const char* key) {
+    if (!j.is_object()) return "";
+    auto it = j.find(key);
+    if (it == j.end() || !it->is_string()) return "";
+    return it->get<std::string>();
+}
+
+bool flag(const json& j, const char* key) {
+    if (!j.is_object()) return false;
+    auto it = j.find(key);
+    return it != j.end() && it->is_boolean() && it->get<bool>();
+}
+
+static json strings(const json& j, const char* key) {
+    json out = json::array();
+    if (!j.is_object()) return out;
+    auto it = j.find(key);
+    if (it == j.end() || !it->is_array()) return out;
+    for (const auto& v : *it)
+        if (v.is_string()) out.push_back(v);
+    return out;
+}
+
+static std::string join(const json& arr, const char* sep) {
+    std::string out;
+    for (const auto& v : arr) {
+        if (!v.is_string()) continue;
+        if (!out.empty()) out += sep;
+        out += v.get<std::string>();
+    }
+    return out;
+}
+
+// "Anne Sofie Hammer (f. 1972-02-05)" -> "Anne Sofie Hammer". The catalogue
+// disambiguates people with birth dates; a reader's list has no use for them.
+static std::string cleanName(std::string n) {
+    auto p = n.find(" (");
+    if (p != std::string::npos && n.back() == ')') n.erase(p);
+    return n;
+}
+
+static json cleanNames(const json& arr) {
+    json out = json::array();
+    for (const auto& v : arr)
+        if (v.is_string()) out.push_back(cleanName(v.get<std::string>()));
+    return out;
+}
+
+std::string formatOf(const json& mt) {
+    std::string c = str(mt, "category");
+    if (c == "EBOOKS") return "ebook";
+    if (c == "AUDIO_BOOKS_ONLINE" || c == "AUDIO_BOOKS") return "audiobook";
+    if (c == "PODCASTS") return "podcast";
+    return "other";
+}
+
+// The work's formats in a stable order, ebook first: this is an e-reader app.
+static json formatsOf(const json& materialTypes) {
+    bool e = false, a = false, p = false, o = false;
+    if (materialTypes.is_array())
+        for (const auto& mt : materialTypes) {
+            auto f = formatOf(mt);
+            e |= f == "ebook"; a |= f == "audiobook"; p |= f == "podcast"; o |= f == "other";
+        }
+    json out = json::array();
+    if (e) out.push_back("ebook");
+    if (a) out.push_back("audiobook");
+    if (p) out.push_back("podcast");
+    if (o) out.push_back("other");
+    return out;
+}
+
+int64_t parseTime(const std::string& s) {
+    int Y, M, D, h = 0, m = 0, sec = 0;
+    if (std::sscanf(s.c_str(), "%d-%d-%d", &Y, &M, &D) != 3) return 0;
+    auto t = s.find('T');
+    int64_t offset = 0;
+    if (t != std::string::npos) {
+        std::sscanf(s.c_str() + t + 1, "%d:%d:%d", &h, &m, &sec);
+        // Offset: trailing Z, or +HH:MM / -HH:MM after the time.
+        auto z = s.find_first_of("Z+-", t + 1);
+        if (z != std::string::npos && s[z] != 'Z') {
+            int oh = 0, om = 0;
+            std::sscanf(s.c_str() + z + 1, "%d:%d", &oh, &om);
+            offset = (oh * 3600 + om * 60) * (s[z] == '-' ? -1 : 1);
+        }
+    }
+    std::tm tm{};
+    tm.tm_year = Y - 1900;
+    tm.tm_mon = M - 1;
+    tm.tm_mday = D;
+    tm.tm_hour = h;
+    tm.tm_min = m;
+    tm.tm_sec = sec;
+    return static_cast<int64_t>(timegm(&tm)) - offset;
+}
+
+std::string isoTime(int64_t t) {
+    std::time_t tt = static_cast<std::time_t>(t);
+    std::tm tm{};
+    gmtime_r(&tt, &tm);
+    char buf[32];
+    std::strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%SZ", &tm);
+    return buf;
+}
+
+static void setIf(json& out, const char* key, const std::string& v) {
+    if (!v.empty()) out[key] = v;
+}
+
+json workLight(const json& w) {
+    json out;
+    out["id"] = str(w, "id");
+    out["title"] = str(w, "title");
+    out["creators"] = cleanNames(strings(w, "creators"));
+    out["creator"] = join(out["creators"], ", ");
+    setIf(out, "cover", str(w, "coverUrl"));
+    setIf(out, "year", str(w, "workYear"));
+    setIf(out, "publisher", str(w, "publisher"));
+    out["formats"] = formatsOf(w.value("materialTypes", json::array()));
+    out["format"] = out["formats"].empty() ? "other" : out["formats"][0];
+    out["blue"] = flag(w, "hasRecordWithBlueTitle");
+    if (w.contains("series") && w["series"].is_array() && !w["series"].empty()) {
+        const auto& s = w["series"][0];
+        json series{{"title", str(s, "title")}};
+        setIf(series, "number", str(s, "numberInSeries"));
+        out["series"] = series;
+    }
+    return out;
+}
+
+json works(const json& arr) {
+    json out = json::array();
+    if (arr.is_array())
+        for (const auto& w : arr) out.push_back(workLight(w));
+    return out;
+}
+
+json workFull(const json& w, const json& statusList) {
+    json out = workLight(w);
+    const json details = w.value("details", json::object());
+    setIf(out, "year", str(details, "year"));
+    setIf(out, "publisher", str(details, "publisher"));
+    setIf(out, "description", str(w, "abstract"));
+    setIf(out, "originalTitle", str(details, "originalTitle"));
+    setIf(out, "extent", str(details, "extent"));
+    json langs = strings(details, "languages");
+    if (!langs.empty()) out["language"] = join(langs, ", ");
+    out["subjects"] = strings(w, "subjects");
+    out["genre"] = strings(details, "genre");
+
+    // Series: the full DTO has an id and the member list.
+    if (w.contains("series") && w["series"].is_array() && !w["series"].empty()) {
+        const auto& s = w["series"][0];
+        json series{{"id", str(s, "seriesId")}, {"title", str(s, "title")}};
+        setIf(series, "number", str(s, "numberInSeries"));
+        out["series"] = series;
+    }
+
+    // Manifestations. The ebook edition is the one an e-reader borrows.
+    json records = json::array();
+    for (const auto& r : w.value("variations", json::array())) {
+        json rec{{"recordId", str(r, "recordId")},
+                 {"format", formatOf(r.value("materialType", json::object()))},
+                 {"title", str(r, "title")},
+                 {"blue", flag(r, "blueTitle")}};
+        setIf(rec, "isbn", str(r, "isbn"));
+        setIf(rec, "year", str(r, "year"));
+        setIf(rec, "edition", str(r, "edition"));
+        setIf(rec, "extent", str(r, "extent"));
+        setIf(rec, "cover", str(r, "coverUrl"));
+        if (r.contains("publisher") && r["publisher"].is_array() && !r["publisher"].empty())
+            rec["publisher"] = join(r["publisher"], ", ");
+        records.push_back(rec);
+    }
+    out["records"] = records;
+    for (const auto& rec : records) {
+        if (rec["format"] == "ebook") {
+            out["materialId"] = rec["recordId"];
+            if (rec.contains("isbn")) out["isbn"] = rec["isbn"];
+            if (rec["blue"].get<bool>()) out["blue"] = true;
+            break;
+        }
+    }
+    if (!out.contains("materialId") && !records.empty()) out["materialId"] = records[0]["recordId"];
+    if (!out.contains("cover"))
+        for (const auto& rec : records)
+            if (rec.contains("cover")) { out["cover"] = rec["cover"]; break; }
+
+    // Related lists (author, series, recommendations, ...): API paths the
+    // client can open with the "related" operation.
+    json related = json::array();
+    for (const auto& l : w.value("related", json::array())) {
+        std::string type = str(l, "type");
+        if (type == "NARRATOR") continue;  // audiobook readers; not useful on an e-reader
+        related.push_back({{"type", type}, {"title", str(l, "title")}, {"url", str(l, "url")}});
+    }
+    out["related"] = related;
+
+    // Availability per format, from material-type-status.
+    json avail = json::array();
+    if (statusList.is_array())
+        for (const auto& s : statusList) {
+            if (str(s, "source") == "physical") continue;
+            avail.push_back({{"format", formatOf(s.value("materialType", json::object()))},
+                             {"available", flag(s, "available")},
+                             {"reservable", flag(s, "reservable")},
+                             {"blue", flag(s, "blueTitle")}});
+        }
+    out["availability"] = avail;
+    for (const auto& a : avail)
+        if (a["format"] == "ebook" && a["blue"].get<bool>()) out["blue"] = true;
+    return out;
+}
+
+json loan(const json& l) {
+    const json rec = l.value("record", json::object());
+    json out;
+    out["loanId"] = str(l, "id");
+    out["materialId"] = str(rec, "recordId");
+    out["workId"] = str(rec, "workId");
+    out["title"] = str(rec, "title");
+    out["creator"] = cleanName(str(rec, "author"));
+    setIf(out, "cover", str(rec, "coverUrl"));
+    setIf(out, "year", str(rec, "publishYear"));
+    setIf(out, "isbn", str(rec, "isbn"));
+    out["format"] = formatOf(rec.value("materialType", json::object()));
+    out["blue"] = flag(rec, "blueTitle");
+    out["loanDate"] = parseTime(str(l, "loanDate"));
+    out["dueDate"] = parseTime(str(l, "dueDate"));
+    out["renewable"] = flag(l, "isRenewable");
+    return out;
+}
+
+json reservation(const json& r) {
+    const json d = r.value("details", json::object());
+    json out;
+    out["reservationId"] = str(r, "id");
+    out["materialId"] = str(d, "recordId");
+    out["workId"] = str(d, "workId");
+    out["title"] = str(d, "title");
+    out["creator"] = cleanName(str(d, "author"));
+    setIf(out, "cover", str(d, "coverUrl"));
+    out["format"] = formatOf(d.value("materialType", json::object()));
+    out["status"] = str(r, "state") == "READY_FOR_PICKUP" ? "ready" : "waiting";
+    out["reservationDate"] = parseTime(str(r, "reservationDate"));
+    if (r.contains("claim") && r["claim"].is_object()) out["claimId"] = str(r["claim"], "id");
+    if (r.contains("digital") && r["digital"].is_object())
+        out["expectedDate"] = parseTime(str(r["digital"], "loanDate"));
+    return out;
+}
+
+json agency(const json& a) {
+    json out{{"id", str(a, "id")}, {"name", str(a, "name")}};
+    if (a.contains("address") && a["address"].is_object()) setIf(out, "city", str(a["address"], "city"));
+    return out;
+}
+
+}  // namespace biblo::detail

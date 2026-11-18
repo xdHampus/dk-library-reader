@@ -1,0 +1,48 @@
+{
+ "data": {
+  "agencyId": "746100",
+  "features": {
+   "scanAndLoan": false
+  },
+  "fees": {
+   "informationUrl": "https://www.odensebib.dk/takster",
+   "paymentButtonLabel": "Betal (via 'Betal din kommune')",
+   "paymentUrl": "https://odense.osiapp.dk/payment-app"
+  },
+  "pincodeRules": {
+   "maxLength": 16,
+   "pinLength": 4
+  },
+  "preferences": {
+   "municipalityLogoUrl": "https://www.odensebib.dk/sites/default/files/obib_logo.png"
+  },
+  "reservations": {
+   "defaultExpiryInterval": {
+    "label": "6 måneder",
+    "value": 180
+   },
+   "expiryIntervals": [
+    {
+     "label": "1 måned",
+     "value": 30
+    },
+    {
+     "label": "2 måneder",
+     "value": 60
+    },
+    {
+     "label": "3 måneder",
+     "value": 90
+    },
+    {
+     "label": "6 måneder",
+     "value": 180
+    },
+    {
+     "label": "12 måneder",
+     "value": 360
+    }
+   ]
+  }
+ }
+}

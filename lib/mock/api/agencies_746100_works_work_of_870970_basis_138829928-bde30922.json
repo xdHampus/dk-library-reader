@@ -1,0 +1,173 @@
+{
+ "data": {
+  "abstract": "KRISTENDOMMEN danner grundlag for vores bevidsthedBIBELEN er verdens vigtigste bogGUD er måske ikke den du trorJESUS vendte verden på hovedetPAULUS grundlagde kristendommenTRO er en revolutionær tankeDE KRISTNE blev opfattet som asociale ateisterDJÆVLEDYRKELSE er en moderne opfindelseHIMLEN og HELVEDE findes ikke i BibelenDOMMEDAG skulle være sket for 2000 år siden.Vi danskere er måske ikke så sekulære som vi selv går rundt og bilder os ind. KRISTIAN LETH knækker den store kode som har formet vores samfund siden år 0.Kristian Leth (f. 1980) er forfatter, musiker og vært på radioprogrammet ”Bibelen Leth fortalt”.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/Rw0Ffz9pTWutyZmKxItA4Q/960px!AUJ_VoKgSDj8KP12dlG3YSdJOI-Ob43fVS7YWyk_yQ_AGg",
+  "creators": [
+   "Kristian Leth (f. 1980)"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Jon Lange"
+   ],
+   "edition": "2024",
+   "extent": "6 t., 44 min.",
+   "genre": [
+    "bibelstudier",
+    "bibelfortolkninger",
+    "fortolkninger"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "SAGA Egmont",
+   "shelfmark": {
+    "display": "22",
+    "number": "22"
+   },
+   "year": "2024"
+  },
+  "fictionNonfiction": "faglitteratur",
+  "id": "work-of:870970-basis:138829928",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Kristian Leth (f. 1980)",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Kristian%20Leth%20(f.%201980)"
+   },
+   {
+    "title": "Jon Lange",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Jon%20Lange"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:138829928/recommendations"
+   }
+  ],
+  "subjects": [
+   "tro",
+   "kristendom",
+   "tekstlæsning",
+   "bibelfortolkning",
+   "bibelsyn",
+   "Bibelen",
+   "tekstforståelse"
+  ],
+  "title": "Verdens vigtigste bog",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [
+     {
+      "name": "Jon Lange",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Rw0Ffz9pTWutyZmKxItA4Q/960px!AUJ_VoKgSDj8KP12dlG3YSdJOI-Ob43fVS7YWyk_yQ_AGg",
+    "creators": [
+     "Kristian Leth (f. 1980)"
+    ],
+    "edition": "2024",
+    "extent": "6 t., 44 min.",
+    "genre": [
+     "bibelstudier",
+     "bibelfortolkninger",
+     "fortolkninger"
+    ],
+    "isbn": "9788727205694",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2024. ISBN: 9788727145945"
+    ],
+    "publisher": [
+     "SAGA Egmont"
+    ],
+    "recordId": "870970-basis:139882792",
+    "series": false,
+    "shelfmark": {
+     "display": "22",
+     "name": "Leth",
+     "number": "22"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Verdens vigtigste bog",
+    "workId": "work-of:870970-basis:138829928",
+    "year": "2024"
+   },
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/XZzO95qgSLquPCGaHWXwpQ/960px!AUIziYc4cg6UGYbKIJaDjZ42WscYAwKSyXt0Vy2-AN-fAg",
+    "creators": [
+     "Kristian Leth (f. 1980)"
+    ],
+    "edition": "2024 (1. e-bogsudgave)",
+    "extent": "302 sider",
+    "genre": [
+     "bibelstudier",
+     "bibelfortolkninger",
+     "fortolkninger"
+    ],
+    "isbn": "9788727205571",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format"
+    ],
+    "numberOfPages": 302,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:138829901",
+    "series": false,
+    "shelfmark": {
+     "display": "22",
+     "name": "Leth",
+     "number": "22"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "Verdens vigtigste bog",
+    "workId": "work-of:870970-basis:138829928",
+    "year": "2024"
+   }
+  ]
+ },
+ "isExternal": false
+}

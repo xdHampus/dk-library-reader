@@ -1,0 +1,174 @@
+{
+ "data": {
+  "abstract": "Den tidligere efterretningsofficer Peter Bojden er flyttet til Malaga, efter han røg ud af PET på grund af en MeToo-sag. Her bliver han en dag opsøgt af spiontjenestens nye chef. Hun vil have ham med tilbage til København, hvor Bojdens tidligere ven og kollega Kasper Bork sidder fængslet i en skandalesag om at lække informationer til medierne. Bork står til en lang fængselsdom, og systemet ønsker i virkeligheden ikke en opklaring, men Peter Bojden indleder sin efterforskning, som både bringer ham til Berlin og Japan. Det bliver en rejse mellem oprigtige fjender og tvivlsomme venner. ”I skyggen af krigen” er en topaktuel spændingsroman, hvor Leif Davidsen igen viser sin dybe indsigt i Putins Rusland.Leif Davidsen (f. 1950) debuterede i 1984 med ”Uhellige alliancer” og har i de mellemliggende knap 40 år skrevet en stribe spændingsromaner, to rejsebøger og tre novellesamlinger, der ikke blot er blevet bestsellere i Danmark, men også er oversat til i alt 15 sprog. Forfatterskabet er tildelt flere priser, bl.a. Læsernes bogpris, Boghandlernes Gyldne Laurbær og Glasnøglen for årets krimi i Skandinavien.",
+  "coverUrl": "https://fbiinfo-present.dbc.dk/images/k0DF_2rZRhCd6BQxNJOG_Q/960px!AULtqUzm2EfKES8HVutJ3fEQYFTxL8nFeexCS7o9AXiDMA",
+  "creators": [
+   "Leif Davidsen"
+  ],
+  "details": {
+   "audience": [],
+   "contributors": [
+    "Lars Bom"
+   ],
+   "edition": "2024",
+   "extent": "8 t., 24 min.",
+   "genre": [
+    "romaner",
+    "spænding"
+   ],
+   "languages": [
+    "dansk"
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "year": "2024"
+  },
+  "fictionNonfiction": "skønlitteratur",
+  "id": "work-of:870970-basis:138105156",
+  "materialTypes": [
+   {
+    "category": "AUDIO_BOOKS_ONLINE",
+    "display": "lydbog (online)",
+    "displayWithPronoun": "Denne lydbog (online)"
+   },
+   {
+    "category": "EBOOKS",
+    "display": "e-bog",
+    "displayWithPronoun": "Denne e-bog"
+   }
+  ],
+  "related": [
+   {
+    "title": "Leif Davidsen",
+    "type": "AUTHOR",
+    "url": "/v1/agencies/746100/search/query?author=Leif%20Davidsen"
+   },
+   {
+    "title": "Lars Bom",
+    "type": "NARRATOR",
+    "url": "/v1/agencies/746100/search/query?narrator=Lars%20Bom"
+   },
+   {
+    "title": "Anbefalinger",
+    "type": "RECOMMENDATION",
+    "url": "/v1/agencies/746100/works/work-of:870970-basis:138105156/recommendations"
+   }
+  ],
+  "subjects": [
+   "spionage",
+   "krig",
+   "efterforskning",
+   "metoo",
+   "København",
+   "Danmark",
+   "Berlin",
+   "Tyskland",
+   "Tokyo",
+   "Japan",
+   "2020'erne",
+   "spændende",
+   "alvidende fortæller",
+   "almindeligt sprog",
+   "fremadskridende",
+   "efterretningstjenester",
+   "realistisk"
+  ],
+  "title": "I skyggen af krigen",
+  "variations": [
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [
+     {
+      "name": "Lars Bom",
+      "roles": [
+       "indlæser"
+      ]
+     }
+    ],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/k0DF_2rZRhCd6BQxNJOG_Q/960px!AULtqUzm2EfKES8HVutJ3fEQYFTxL8nFeexCS7o9AXiDMA",
+    "creators": [
+     "Leif Davidsen"
+    ],
+    "edition": "2024",
+    "extent": "8 t., 24 min.",
+    "genre": [
+     "romaner",
+     "spænding"
+    ],
+    "isbn": "9788727174914",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    },
+    "notes": [
+     "Downloades i MP3-format",
+     "Gengivelse af bogen",
+     "Indlæst efter 1. udgave. 2024. ISBN: 9788727096032",
+     "Originaludgave: 2024"
+    ],
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:138558282",
+    "series": false,
+    "shelfmark": {
+     "name": "Davidsen"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "I skyggen af krigen",
+    "workId": "work-of:870970-basis:138105156",
+    "year": "2024"
+   },
+   {
+    "audience": [],
+    "blueTitle": true,
+    "contributors": [],
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eZ8eeRzlTwOR892jE4CptA/960px!AUIhaOirPJFjlIBH8HVUvT2wlRoPxVteXZLsTPVgCBMOZQ",
+    "creators": [
+     "Leif Davidsen"
+    ],
+    "edition": "2024 (1. e-bogsudgave)",
+    "extent": "318 sider",
+    "genre": [
+     "romaner",
+     "spænding"
+    ],
+    "isbn": "9788727096063",
+    "languages": [
+     "dansk"
+    ],
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "notes": [
+     "Downloades i EPUB-format",
+     "Originaludgave: 2024"
+    ],
+    "numberOfPages": 318,
+    "publisher": [
+     "Lindhardt og Ringhof"
+    ],
+    "recordId": "870970-basis:138105148",
+    "series": false,
+    "shelfmark": {
+     "name": "Davidsen"
+    },
+    "source": [
+     "eReolen"
+    ],
+    "title": "I skyggen af krigen",
+    "workId": "work-of:870970-basis:138105156",
+    "year": "2024"
+   }
+  ]
+ },
+ "isExternal": false
+}

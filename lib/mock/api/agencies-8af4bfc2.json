@@ -1,0 +1,1216 @@
+{
+ "data": [
+  {
+   "address": {
+    "city": "Tórshavn",
+    "postalCode": "110",
+    "street": "J.C. Svabos gøta 16, Postboks 61"
+   },
+   "email": "lbs@landsbokasavnid.fo",
+   "id": "900450",
+   "name": "Landsbókasavnið",
+   "phone": "+298 34 05 25",
+   "urlDomain": "landsbokasavnid.fo"
+  },
+  {
+   "address": {
+    "city": "Hvidovre",
+    "postalCode": "2650",
+    "street": "Hvidovrevej 280"
+   },
+   "email": "hvbib@hvidovre.dk",
+   "id": "716700",
+   "name": "HvidovreBibliotekerne",
+   "phone": "+45 36 39 20 00",
+   "urlDomain": "www.hvidovrebib.dk"
+  },
+  {
+   "address": {
+    "city": "Vallensbæk Strand",
+    "postalCode": "2665",
+    "street": "Vallensbæk Stationstorv 40"
+   },
+   "email": "hbu@vallensbaek.dk",
+   "id": "718700",
+   "name": "Vallensbæk Bibliotek",
+   "phone": "+45 47 97 47 00",
+   "urlDomain": "kulturogborgerhus.vallensbaek.dk"
+  },
+  {
+   "address": {
+    "city": "Kirke Hyllinge",
+    "postalCode": "4070",
+    "street": "Bygaden 53"
+   },
+   "email": "biblioteket@lejre.dk",
+   "id": "735000",
+   "name": "Lejre Bibliotek & Arkiv",
+   "phone": "+45 46 46 16 46",
+   "urlDomain": "lejrebib.dk"
+  },
+  {
+   "address": {
+    "city": "Rudkøbing",
+    "postalCode": "5900",
+    "street": "Østerport 5-7"
+   },
+   "email": "langeland.bibliotek@langelandkommune.dk",
+   "id": "748200",
+   "name": "Langeland Bibliotek",
+   "phone": "+45 63 51 63 30",
+   "urlDomain": "langelandbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Padborg",
+    "postalCode": "6330",
+    "street": "Norderstrasse 59, 24939 Flensburg"
+   },
+   "email": "dcb@dcbib.dk",
+   "id": "700400",
+   "name": "Dansk Centralbibliotek for Sydslesvig e.V.",
+   "phone": "+49 46 18 69 70",
+   "urlDomain": "www.dcbib.dk"
+  },
+  {
+   "address": {
+    "city": "København K",
+    "postalCode": "1172",
+    "street": "Krystalgade 15"
+   },
+   "email": "bibliotek@kff.kk.dk",
+   "id": "710100",
+   "name": "Københavns Biblioteker",
+   "phone": "+45 33 66 30 00",
+   "urlDomain": "bibliotek.kk.dk"
+  },
+  {
+   "address": {
+    "city": "Frederiksberg",
+    "postalCode": "2000",
+    "street": "Falkonér Plads 3"
+   },
+   "email": "biblioteket@frederiksberg.dk",
+   "id": "714700",
+   "name": "Biblioteket Frederiksberg",
+   "phone": "+45 38 21 18 00",
+   "urlDomain": "fkb.dk"
+  },
+  {
+   "address": {
+    "city": "Ballerup",
+    "postalCode": "2750",
+    "street": "Banegårdspladsen 1"
+   },
+   "email": "Ballerup-bibliotek@balk.dk",
+   "id": "715100",
+   "name": "Ballerup Bibliotekerne",
+   "phone": "+45 44 77 33 33",
+   "urlDomain": "bib.ballerup.dk"
+  },
+  {
+   "address": {
+    "city": "Brøndby",
+    "postalCode": "2605",
+    "street": "Nygårds Plads 31"
+   },
+   "email": "bibliotek@brondby.dk",
+   "id": "715300",
+   "name": "Brøndby-Bibliotekerne",
+   "phone": "+45 43 28 20 00",
+   "urlDomain": "www.brondby-bibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Dragør",
+    "postalCode": "2791",
+    "street": "Vestgrønningen 18-20"
+   },
+   "email": "bibliotek@dragoer.dk",
+   "id": "715500",
+   "name": "Dragør Bibliotek",
+   "phone": "+45 32 89 04 90",
+   "urlDomain": "www.drabib.dk"
+  },
+  {
+   "address": {
+    "city": "Hellerup",
+    "postalCode": "2900",
+    "street": "Ahlmanns Alle 6"
+   },
+   "email": "bibliotek@gentofte.dk",
+   "id": "715700",
+   "name": "Gentofte Bibliotekerne",
+   "phone": "+45 39 98 58 00",
+   "urlDomain": "genbib.dk"
+  },
+  {
+   "address": {
+    "city": "Søborg",
+    "postalCode": "2860",
+    "street": "Søborg Hovedgade 220"
+   },
+   "email": "bibliotek@gladsaxe.dk",
+   "id": "715900",
+   "name": "Gladsaxe Bibliotekerne",
+   "phone": "+45 39 57 63 00",
+   "urlDomain": "gladbib.dk"
+  },
+  {
+   "address": {
+    "city": "Glostrup",
+    "postalCode": "2600",
+    "street": "Kildevældets Alle 5"
+   },
+   "email": "biblioteket@glostrup.dk",
+   "id": "716100",
+   "name": "Glostrup Bibliotek",
+   "phone": "+45 43 23 68 20",
+   "urlDomain": "www.glostrupbib.dk"
+  },
+  {
+   "address": {
+    "city": "Herlev",
+    "postalCode": "2730",
+    "street": "Herlev Bygade 70"
+   },
+   "email": "post@herlevbibliotek.dk",
+   "id": "716300",
+   "name": "Herlev Bibliotek",
+   "phone": "+45 44 52 57 00",
+   "urlDomain": "www.herlevbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Albertslund",
+    "postalCode": "2620",
+    "street": "Bibliotekstorvet 2"
+   },
+   "email": "bibliotek@albertslund.dk",
+   "id": "716500",
+   "name": "Albertslund Bibliotek",
+   "phone": "+45 43 68 70 00",
+   "urlDomain": "albertslundbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Taastrup",
+    "postalCode": "2630",
+    "street": "Taastrup Hovedgade 86"
+   },
+   "email": "bib@htk.dk",
+   "id": "716900",
+   "name": "Høje-Taastrup Kommunes Biblioteker",
+   "phone": "+45 43 35 20 00",
+   "urlDomain": "bibliotek.htk.dk"
+  },
+  {
+   "address": {
+    "city": "Kongens Lyngby",
+    "postalCode": "2800",
+    "street": "Lyngby Hovedgade 28"
+   },
+   "email": "info@ltk.dk",
+   "id": "717300",
+   "name": "Lyngby-Taarbæk Bibliotekerne",
+   "phone": "+45 45 97 37 00",
+   "urlDomain": "www.lyngbybib.dk"
+  },
+  {
+   "address": {
+    "city": "Rødovre",
+    "postalCode": "2610",
+    "street": "Rødovre Parkvej 140"
+   },
+   "email": "biblioteket@rk.dk",
+   "id": "717500",
+   "name": "Rødovre Bibliotek",
+   "phone": "+45 36 37 97 00",
+   "urlDomain": "www.rdb.dk"
+  },
+  {
+   "address": {
+    "city": "Ishøj",
+    "postalCode": "2635",
+    "street": "Ishøj Store Torv 1"
+   },
+   "email": "isbib@ishoj.dk",
+   "id": "718300",
+   "name": "Kulturium Ishøj Bibliotek",
+   "phone": "+45 43 57 71 71",
+   "urlDomain": "www.ishojbib.dk"
+  },
+  {
+   "address": {
+    "city": "Kastrup",
+    "postalCode": "2770",
+    "street": "Kamillevej 10"
+   },
+   "email": "bibliotek@taarnby.dk",
+   "id": "718500",
+   "name": "Tårnby Kommunebiblioteker",
+   "phone": "+45 32 46 05 00",
+   "urlDomain": "taarnbybib.dk"
+  },
+  {
+   "address": {
+    "city": "Næstved",
+    "postalCode": "4700",
+    "street": "Kvægtorvet 4-6"
+   },
+   "email": "bibliotekerne@naestved.dk",
+   "id": "737000",
+   "name": "Næstved Bibliotek og Borgerservice",
+   "phone": "+45 55 88 55 88",
+   "urlDomain": "www.naesbib.dk"
+  },
+  {
+   "address": {
+    "city": "Nykøbing F",
+    "postalCode": "4800",
+    "street": "Kongensgade 43"
+   },
+   "email": "bibvok@guldborgsund.dk",
+   "id": "737600",
+   "name": "Guldborgsund-bibliotekerne",
+   "phone": "+45 54 73 16 62",
+   "urlDomain": "guldbib.dk"
+  },
+  {
+   "address": {
+    "city": "Vordingborg",
+    "postalCode": "4760",
+    "street": "Sydhavnsvej 6"
+   },
+   "email": "bibliotekerne@vordingborg.dk",
+   "id": "739000",
+   "name": "Vordingborg Bibliotekerne",
+   "phone": "+45 55 36 38 00",
+   "urlDomain": "www.vordingborgbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Rønne",
+    "postalCode": "3700",
+    "street": "Pingels Alle 1"
+   },
+   "email": "roennebibliotek@brk.dk",
+   "id": "740000",
+   "name": "Bornholms Folkebiblioteker",
+   "phone": "+45 56 92 68 00",
+   "urlDomain": "bibliotek.brk.dk"
+  },
+  {
+   "address": {
+    "city": "Middelfart",
+    "postalCode": "5500",
+    "street": "KulturØen, Havnegade 6"
+   },
+   "email": "bibliotek@middelfart.dk",
+   "id": "741000",
+   "name": "Middelfart Bibliotek",
+   "phone": "+45 88 88 52 10",
+   "urlDomain": "www.middelfartbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Assens",
+    "postalCode": "5610",
+    "street": "Willemoes Plads 3"
+   },
+   "email": "assensbib@assens.dk",
+   "id": "742000",
+   "name": "AssensBibliotekerne",
+   "phone": "+45 64 74 79 21",
+   "urlDomain": "www.assensbib.dk"
+  },
+  {
+   "address": {
+    "city": "Faaborg",
+    "postalCode": "5600",
+    "street": "Herregårdscentret"
+   },
+   "email": "bibliotek@fmk.dk",
+   "id": "743000",
+   "name": "Faaborg-Midtfyn Bibliotekerne",
+   "phone": "+45 72 53 81 00",
+   "urlDomain": "fmbib.dk"
+  },
+  {
+   "address": {
+    "city": "Munkebo",
+    "postalCode": "5330",
+    "street": "Lindøalleen 47"
+   },
+   "email": "bibliotek@kerteminde.dk",
+   "id": "744000",
+   "name": "Kerteminde Bibliotekerne",
+   "phone": "+45 65 15 11 10",
+   "urlDomain": "kertemindebibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Sorø",
+    "postalCode": "4180",
+    "street": "Storgade 7"
+   },
+   "email": "biblioteket@soroe.dk",
+   "id": "734000",
+   "name": "Sorø Bibliotek",
+   "phone": "+45 57 87 70 00",
+   "urlDomain": "www.soroebib.dk"
+  },
+  {
+   "address": {
+    "city": "Nakskov",
+    "postalCode": "4900",
+    "street": "Søvej 8"
+   },
+   "email": "bib@lolland.dk",
+   "id": "736000",
+   "name": "LollandBibliotekerne",
+   "phone": "+45 54 67 75 00",
+   "urlDomain": "lollandbib.dk"
+  },
+  {
+   "address": {
+    "city": "Otterup",
+    "postalCode": "5450",
+    "street": "Søndergade 2"
+   },
+   "email": "nfb@nordfynskommune.dk",
+   "id": "748000",
+   "name": "Bibliotek og Borgerservice Nordfyns Kommune",
+   "phone": "+45 64 82 86 80",
+   "urlDomain": "www.nordfynsbib.dk"
+  },
+  {
+   "address": {
+    "city": "Ærøskøbing",
+    "postalCode": "5970",
+    "street": "Søndergade 16B"
+   },
+   "email": "bibliotek@arrebib.dk",
+   "id": "749200",
+   "name": "Ærø Folkebibliotek",
+   "phone": "+45 62 52 14 42",
+   "urlDomain": "www.arrebib.dk"
+  },
+  {
+   "address": {
+    "city": "Haderslev",
+    "postalCode": "6100",
+    "street": "Bispebroen 3"
+   },
+   "email": "haderslevbib@haderslev.dk",
+   "id": "751000",
+   "name": "Haderslev Bibliotekerne",
+   "phone": "+45 74 34 77 77",
+   "urlDomain": "haderslevbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Grindsted",
+    "postalCode": "7200",
+    "street": "Tinghusgade 15"
+   },
+   "email": "bibliotek@billund.dk",
+   "id": "753000",
+   "name": "Billund Bibliotekerne",
+   "phone": "+45 79 72 70 17",
+   "urlDomain": "billundbib.dk"
+  },
+  {
+   "address": {
+    "city": "Sønderborg",
+    "postalCode": "6400",
+    "street": "Nørre Havnegade 15"
+   },
+   "email": "biblioteket@sonderborg.dk",
+   "id": "754000",
+   "name": "Biblioteket Sønderborg",
+   "phone": "+45 88 72 42 00",
+   "urlDomain": "biblioteket.sonderborg.dk"
+  },
+  {
+   "address": {
+    "city": "Tønder",
+    "postalCode": "6270",
+    "street": "Richtsensgade 10"
+   },
+   "email": "biblioteket@toender.dk",
+   "id": "755000",
+   "name": "Tønder Kommunes Biblioteker",
+   "phone": "+45 74 92 98 40",
+   "urlDomain": "tbib.dk"
+  },
+  {
+   "address": {
+    "city": "Esbjerg",
+    "postalCode": "6701",
+    "street": "Nørregade 19, Postbox 69"
+   },
+   "email": "biblio@esbjerg.dk",
+   "id": "756100",
+   "name": "Esbjerg Kommunes Biblioteker",
+   "phone": "+45 75 16 20 00",
+   "urlDomain": "www.esbjergbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Varde",
+    "postalCode": "6800",
+    "street": "Rådhusstræde 2"
+   },
+   "email": "biblioteket@vardebib.dk",
+   "id": "757300",
+   "name": "Varde Bibliotek",
+   "phone": "+45 75 22 10 88",
+   "urlDomain": "www.vardebib.dk"
+  },
+  {
+   "address": {
+    "city": "Vejen",
+    "postalCode": "6600",
+    "street": "Vestergade 2"
+   },
+   "email": "vejbib@vejenkom.dk",
+   "id": "757500",
+   "name": "Vejen Kommunes Biblioteker",
+   "phone": "+45 79 96 52 50",
+   "urlDomain": "vejbib.dk"
+  },
+  {
+   "address": {
+    "city": "Aabenraa",
+    "postalCode": "6200",
+    "street": "Haderslevvej 3"
+   },
+   "email": "aabenraabib@aabenraa.dk",
+   "id": "758000",
+   "name": "Kulturhuse & Biblioteker Aabenraa",
+   "phone": "+45 73 76 80 80",
+   "urlDomain": "www.aabenraabib.dk"
+  },
+  {
+   "address": {
+    "city": "Fredericia",
+    "postalCode": "7000",
+    "street": "Prinsessegade 27"
+   },
+   "email": "biblioteket@fredericia.dk",
+   "id": "760700",
+   "name": "Fredericia Bibliotek",
+   "phone": "+45 72 10 68 00",
+   "urlDomain": "fredericiabib.dk"
+  },
+  {
+   "address": {
+    "city": "Horsens",
+    "postalCode": "8700",
+    "street": "Tobaksgården 12"
+   },
+   "email": "bibliotek@horsens.dk",
+   "id": "761500",
+   "name": "Horsens Kommunes Biblioteker",
+   "phone": "+45 76 29 24 00",
+   "urlDomain": "horsensbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Kolding",
+    "postalCode": "6000",
+    "street": "Slotssøvejen 4"
+   },
+   "email": "bibliotek@kolding.dk",
+   "id": "762100",
+   "name": "Koldingbibliotekerne",
+   "phone": "+45 79 79 77 00",
+   "urlDomain": "koldingbib.dk"
+  },
+  {
+   "address": {
+    "city": "Vejle",
+    "postalCode": "7100",
+    "street": "Willy Sørensens Plads 1"
+   },
+   "email": "vejlebib@vejlebib.dk",
+   "id": "763000",
+   "name": "Vejle Bibliotekerne",
+   "phone": "+45 76 81 32 00",
+   "urlDomain": "vejlebib.dk"
+  },
+  {
+   "address": {
+    "city": "Herning",
+    "postalCode": "7400",
+    "street": "Østergade 8"
+   },
+   "email": "biblioteket@herning.dk",
+   "id": "765700",
+   "name": "Herning Bibliotekerne",
+   "phone": "+45 96 28 88 00",
+   "urlDomain": "www.herningbib.dk"
+  },
+  {
+   "address": {
+    "city": "Holstebro",
+    "postalCode": "7500",
+    "street": "Kirkestræde 13"
+   },
+   "email": "holstebro.bibliotek@holstebro.dk",
+   "id": "766100",
+   "name": "Holstebro Bibliotek",
+   "phone": "+45 96 11 68 00",
+   "urlDomain": "www.holstebrobibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Lemvig",
+    "postalCode": "7620",
+    "street": "Skolegade 3"
+   },
+   "email": "bibliotek@lemvig.dk",
+   "id": "766500",
+   "name": "Lemvig Bibliotek",
+   "phone": "+45 96 63 15 00",
+   "urlDomain": "www.lemvigbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Struer",
+    "postalCode": "7600",
+    "street": "Smedegade 1"
+   },
+   "email": "bibliotek@struer.dk",
+   "id": "767100",
+   "name": "Struer Bibliotek",
+   "phone": "+45 96 84 85 00",
+   "urlDomain": "www.struerbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Rønde",
+    "postalCode": "8410",
+    "street": "Skolevej 12"
+   },
+   "email": "syddjursbibliotek@syddjurs.dk",
+   "id": "770600",
+   "name": "Syddjurs Bibliotek",
+   "phone": "+45 87 53 57 10",
+   "urlDomain": "syddjursbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Grenaa",
+    "postalCode": "8500",
+    "street": "N. P. Josiassensvej 17"
+   },
+   "email": "grenaa.bib@norddjurs.dk",
+   "id": "770700",
+   "name": "Norddjurs Biblioteker",
+   "phone": "+45 89 59 10 40",
+   "urlDomain": "norddjursbib.dk"
+  },
+  {
+   "address": {
+    "city": "Hinnerup",
+    "postalCode": "8382",
+    "street": "Skovvej 18"
+   },
+   "email": "favrskovbibliotekerne@favrskov.dk",
+   "id": "771000",
+   "name": "Favrskov Bibliotekerne",
+   "phone": "+45 89 64 14 55",
+   "urlDomain": "favrskovbib.dk"
+  },
+  {
+   "address": {
+    "city": "Odder",
+    "postalCode": "8300",
+    "street": "Mejerivej 14"
+   },
+   "email": "bibliotek@odder.dk",
+   "id": "772700",
+   "name": "Odder Bibliotek",
+   "phone": "+45 87 80 35 50",
+   "urlDomain": "www.bibliotek.odder.dk"
+  },
+  {
+   "address": {
+    "city": "Randers C",
+    "postalCode": "8900",
+    "street": "Stemannsgade 2"
+   },
+   "email": "hovedbiblioteket@randersbib.dk",
+   "id": "773000",
+   "name": "Randers Bibliotek",
+   "phone": "+45 87 10 68 00",
+   "urlDomain": "www.randersbib.dk"
+  },
+  {
+   "address": {
+    "city": "Silkeborg",
+    "postalCode": "8600",
+    "street": "Hostrupsgade 41 A"
+   },
+   "email": "silkeborgbibliotek@silkeborgbib.dk",
+   "id": "774000",
+   "name": "Silkeborg Bibliotekerne",
+   "phone": "+45 87 22 19 00",
+   "urlDomain": "silkeborgbib.dk"
+  },
+  {
+   "address": {
+    "city": "Samsø",
+    "postalCode": "8305",
+    "street": "Marsk Stigs Vej 5A"
+   },
+   "email": "bibliotek@samsoe.dk",
+   "id": "774100",
+   "name": "Samsø Bibliotek",
+   "phone": "+45 87 92 23 55",
+   "urlDomain": "bibliotek.samsoe.dk"
+  },
+  {
+   "address": {
+    "city": "Skanderborg",
+    "postalCode": "8660",
+    "street": "Parkvej 10B"
+   },
+   "email": "biblioteket@skanderborg.dk",
+   "id": "774600",
+   "name": "Skanderborg Bibliotek",
+   "phone": "+45 87 94 29 60",
+   "urlDomain": "www.bibliotek.skanderborg.dk"
+  },
+  {
+   "address": {
+    "city": "Aarhus C",
+    "postalCode": "8000",
+    "street": "Hack Kampmanns Plads 2"
+   },
+   "email": "borgerserviceogbiblioteker@aarhus.dk",
+   "id": "775100",
+   "name": "Aarhus Kommunes Biblioteker",
+   "phone": "+45 89 40 92 00",
+   "urlDomain": "www.aakb.dk"
+  },
+  {
+   "address": {
+    "city": "Ikast",
+    "postalCode": "7430",
+    "street": "Grønnegade 25"
+   },
+   "email": "ikastbibliotek@ikast-brande.dk",
+   "id": "775600",
+   "name": "Ikast-Brande Bibliotek",
+   "phone": "+45 99 60 51 20",
+   "urlDomain": "www.ikast-brandebibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Ringkøbing",
+    "postalCode": "6950",
+    "street": "Ved Fjorden 6"
+   },
+   "email": "ringbib@rksk.dk",
+   "id": "776000",
+   "name": "Ringkøbing-Skjern Bibliotekerne",
+   "phone": "+45 99 74 26 00",
+   "urlDomain": "riskbib.dk"
+  },
+  {
+   "address": {
+    "city": "Hedensted",
+    "postalCode": "8722",
+    "street": "Østerbrogade 26"
+   },
+   "email": "hedenstedbib@hedensted.dk",
+   "id": "776600",
+   "name": "Hedensted Bibliotekerne",
+   "phone": "+45 79 74 13 70",
+   "urlDomain": "hedenstedbib.dk"
+  },
+  {
+   "address": {
+    "city": "Nykøbing M",
+    "postalCode": "7900",
+    "street": "Støberiet, Holgersgade 7"
+   },
+   "email": "bibliotek@morsoe.dk",
+   "id": "777300",
+   "name": "Morsø Folkebibliotek",
+   "phone": "+45 99 70 60 00",
+   "urlDomain": "www.bibliotekmorsoe.dk"
+  },
+  {
+   "address": {
+    "city": "Skive",
+    "postalCode": "7800",
+    "street": "Østergade 25"
+   },
+   "email": "skivebibliotek@skivekommune.dk",
+   "id": "777900",
+   "name": "Skive Bibliotek",
+   "phone": "+45 99 15 70 00",
+   "urlDomain": "www.skivebibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Thisted",
+    "postalCode": "7700",
+    "street": "Tingstrupvej 19"
+   },
+   "email": "bibliotek@thisted.dk",
+   "id": "778700",
+   "name": "Biblioteket i Thy",
+   "phone": "+45 99 17 28 00",
+   "urlDomain": "bib.kulturrummet.dk"
+  },
+  {
+   "address": {
+    "city": "Viborg",
+    "postalCode": "8800",
+    "street": "Vesterbrogade 15, Postbox 514"
+   },
+   "email": "viborgbibliotekerne@viborg.dk",
+   "id": "779100",
+   "name": "Viborg Bibliotekerne",
+   "phone": "+45 87 87 34 34",
+   "urlDomain": "viborgbib.dk"
+  },
+  {
+   "address": {
+    "city": "Brønderslev",
+    "postalCode": "9700",
+    "street": "P.N. Jensens Plads 5"
+   },
+   "email": "bibliotek@99454545.dk",
+   "id": "781000",
+   "name": "Brønderslev Bibliotek",
+   "phone": "+45 99 45 47 47",
+   "urlDomain": "www.bronderslevbib.dk"
+  },
+  {
+   "address": {
+    "city": "Frederikshavn",
+    "postalCode": "9900",
+    "street": "Parallelvej 16"
+   },
+   "email": "bibl@frederikshavn.dk",
+   "id": "781300",
+   "name": "Bibliotek & Borgerservice Frederikshavn Kommune",
+   "phone": "+45 98 45 62 42",
+   "urlDomain": "bibl.frederikshavn.dk"
+  },
+  {
+   "address": {
+    "city": "Aars",
+    "postalCode": "9600",
+    "street": "Søndergade 24"
+   },
+   "email": "bibliotek@vesthimmerland.dk",
+   "id": "782000",
+   "name": "Vesthimmerlands Biblioteker",
+   "phone": "+45 99 66 85 10",
+   "urlDomain": "www.vhbib.dk"
+  },
+  {
+   "address": {
+    "city": "Læsø",
+    "postalCode": "9940",
+    "street": "Byrum Hovedgade 58"
+   },
+   "email": "bibliotek@laesoe.dk",
+   "id": "782500",
+   "name": "Læsø Bibliotek",
+   "phone": "+45 24 65 63 06",
+   "urlDomain": "biblioteket.laesoe.dk"
+  },
+  {
+   "address": {
+    "city": "Støvring",
+    "postalCode": "9530",
+    "street": "Grangårdsvej 13"
+   },
+   "email": "bibliotek@rebild.dk",
+   "id": "784000",
+   "name": "Rebild Bibliotekerne",
+   "phone": "+45 99 88 77 40",
+   "urlDomain": "www.rebildbib.dk"
+  },
+  {
+   "address": {
+    "city": "Hobro",
+    "postalCode": "9500",
+    "street": "Adelgade 28-30"
+   },
+   "email": "hobrobibliotek@mariagerfjord.dk",
+   "id": "784600",
+   "name": "Mariagerfjord Bibliotekerne",
+   "phone": "+45 97 11 52 00",
+   "urlDomain": "mfbib.dk"
+  },
+  {
+   "address": {
+    "city": "Brovst",
+    "postalCode": "9460",
+    "street": "Rotfeldsvej 11"
+   },
+   "email": "hovedbibliotek@jammerbugt.dk",
+   "id": "784900",
+   "name": "Jammerbugt Bibliotekerne",
+   "phone": "+45 72 57 85 00",
+   "urlDomain": "www.jammerbugtbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Aalborg",
+    "postalCode": "9100",
+    "street": "Rendsburggade 2, Postbox 839"
+   },
+   "email": "bibliotek@aalborg.dk",
+   "id": "785100",
+   "name": "Aalborg Bibliotekerne",
+   "phone": "+45 99 31 44 00",
+   "urlDomain": "www.aalborgbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Hjørring",
+    "postalCode": "9800",
+    "street": "Østergade 30"
+   },
+   "email": "bibliotekerne@hjoerring.dk",
+   "id": "786000",
+   "name": "Hjørring Bibliotekerne",
+   "phone": "+45 72 33 48 00",
+   "urlDomain": "hjbib.dk"
+  },
+  {
+   "address": {
+    "city": "Tórshavn",
+    "postalCode": "100",
+    "street": "Niels Finsens gøta 7"
+   },
+   "email": "bbs@bbs.fo",
+   "id": "911116",
+   "name": "Býarbókasavnið",
+   "phone": "+298 30 20 30",
+   "urlDomain": "www.bbs.fo"
+  },
+  {
+   "address": {
+    "city": "Nuuk",
+    "postalCode": "3900",
+    "street": "Imaneq 26, Postbox 1011"
+   },
+   "email": "nalib@katak.gl",
+   "id": "911130",
+   "name": "Nunatta Atuagaateqarfia/Det grønlandske Landsbibliotek",
+   "phone": "+299 32 11 56",
+   "urlDomain": "www.katak.gl"
+  },
+  {
+   "address": {
+    "city": "Nykøbing Sj",
+    "postalCode": "4500",
+    "street": "Vesterbro Torv 4"
+   },
+   "email": "biblioteket@odsherred.dk",
+   "id": "730600",
+   "name": "Odsherred Bibliotek, Borgerservice og Kulturhus",
+   "phone": "+45 59 66 50 00",
+   "urlDomain": "odsbib.dk"
+  },
+  {
+   "address": {
+    "city": "Værløse",
+    "postalCode": "3500",
+    "street": "Bymidten 48"
+   },
+   "email": "bibliotek@furesoe.dk",
+   "id": "719000",
+   "name": "Furesø Bibliotek & Borgerservice",
+   "phone": "+45 72 16 40 40",
+   "urlDomain": "furbib.dk"
+  },
+  {
+   "address": {
+    "city": "Allerød",
+    "postalCode": "3450",
+    "street": "Skovensvej 4"
+   },
+   "email": "bibliotek@alleroed.dk",
+   "id": "720100",
+   "name": "Allerød Biblioteker",
+   "phone": "+45 48 12 60 00",
+   "urlDomain": "www.bibliotek.alleroed.dk"
+  },
+  {
+   "address": {
+    "city": "Fredensborg",
+    "postalCode": "3480",
+    "street": "Jernbanegade 3"
+   },
+   "email": "bibliotekerne@fredensborg.dk",
+   "id": "721000",
+   "name": "Fredensborg Bibliotekerne",
+   "phone": "+45 72 56 22 00",
+   "urlDomain": "www.fredensborgbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Helsingør",
+    "postalCode": "3000",
+    "street": "Biblioteket Kulturværftet, Allegade 2"
+   },
+   "email": "biblioteket@helsingor.dk",
+   "id": "721700",
+   "name": "Helsingør Kommunes Biblioteker",
+   "phone": "+45 49 28 36 20",
+   "urlDomain": "helsbib.dk"
+  },
+  {
+   "address": {
+    "city": "Hillerød",
+    "postalCode": "3400",
+    "street": "Christiansgade 1, Postboks 252"
+   },
+   "email": "bibliotek@hillerod.dk",
+   "id": "721900",
+   "name": "Hillerød Bibliotekerne",
+   "phone": "+45 72 32 58 00",
+   "urlDomain": "hilbib.dk"
+  },
+  {
+   "address": {
+    "city": "Hørsholm",
+    "postalCode": "2970",
+    "street": "Bibliotekstorvet 1"
+   },
+   "email": "horsbib@horsholm.dk",
+   "id": "722300",
+   "name": "Hørsholm Bibliotek",
+   "phone": "+45 48 49 00 50",
+   "urlDomain": "biblioteket.horsholm.dk"
+  },
+  {
+   "address": {
+    "city": "Birkerød",
+    "postalCode": "3460",
+    "street": "Stationsvej 38"
+   },
+   "email": "bibliotek@rudersdal.dk",
+   "id": "723000",
+   "name": "Rudersdal Bibliotekerne",
+   "phone": "+45 46 11 57 00",
+   "urlDomain": "rudbib.dk"
+  },
+  {
+   "address": {
+    "city": "Smørum",
+    "postalCode": "2765",
+    "street": "Flodvej 68, Smørumnedre"
+   },
+   "email": "egedalbibliotekerne@egekom.dk",
+   "id": "724000",
+   "name": "Egedal Bibliotekerne",
+   "phone": "+45 72 59 77 00",
+   "urlDomain": "egedalbibliotekerne.dk"
+  },
+  {
+   "address": {
+    "city": "Frederikssund",
+    "postalCode": "3600",
+    "street": "Jernbanegade 24"
+   },
+   "email": "bibliotekerne@frederikssund.dk",
+   "id": "725000",
+   "name": "Frederikssund Bibliotekerne",
+   "phone": "+45 47 35 30 00",
+   "urlDomain": "www.bibliotekerne.frederikssund.dk"
+  },
+  {
+   "address": {
+    "city": "Greve",
+    "postalCode": "2670",
+    "street": "Portalen 2"
+   },
+   "email": "greve@grevebib.dk",
+   "id": "725300",
+   "name": "Greve Bibliotek",
+   "phone": "+45 43 95 80 00",
+   "urlDomain": "www.grevebibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Køge",
+    "postalCode": "4600",
+    "street": "Kirkestræde 18"
+   },
+   "email": "koegebib@koege.dk",
+   "id": "725900",
+   "name": "Køge Bibliotekerne",
+   "phone": "+45 56 67 28 00",
+   "urlDomain": "www.koegebib.dk"
+  },
+  {
+   "address": {
+    "city": "Frederiksværk",
+    "postalCode": "3300",
+    "street": "Torvet 41"
+   },
+   "email": "bibliotek@halsnaes.dk",
+   "id": "726000",
+   "name": "Halsnæs Bibliotekerne",
+   "phone": "+45 47 78 41 00",
+   "urlDomain": "bibliotekerne.halsnaes.dk"
+  },
+  {
+   "address": {
+    "city": "Roskilde",
+    "postalCode": "4000",
+    "street": "Dronning Margrethes Vej 14"
+   },
+   "email": "bibliotek@roskilde.dk",
+   "id": "726500",
+   "name": "Roskilde Bibliotekerne",
+   "phone": "+45 46 31 50 00",
+   "urlDomain": "www.roskildebib.dk"
+  },
+  {
+   "address": {
+    "city": "Solrød Strand",
+    "postalCode": "2680",
+    "street": "Solrød Center 4"
+   },
+   "email": "solbib@solrod.dk",
+   "id": "726900",
+   "name": "Solrød Bibliotek og Kulturhus",
+   "phone": "+45 56 18 28 00",
+   "urlDomain": "solbib.dk"
+  },
+  {
+   "address": {
+    "city": "Helsinge",
+    "postalCode": "3200",
+    "street": "Skolegade 43"
+   },
+   "email": "biblioteket@gribskov.dk",
+   "id": "727000",
+   "name": "Gribskov Biblioteker",
+   "phone": "+45 72 49 60 06",
+   "urlDomain": "www.gribskovbib.dk"
+  },
+  {
+   "address": {
+    "city": "Holbæk",
+    "postalCode": "4300",
+    "street": "Nygade 9-13"
+   },
+   "email": "holbib@holb.dk",
+   "id": "731600",
+   "name": "Holbæk Bibliotekerne",
+   "phone": "+45 72 36 36 06",
+   "urlDomain": "bibliotek.holbaek.dk"
+  },
+  {
+   "address": {
+    "city": "Haslev",
+    "postalCode": "4690",
+    "street": "Jernbanegade 62"
+   },
+   "email": "bibliotek@faxekommune.dk",
+   "id": "732000",
+   "name": "Faxe Kommunes Biblioteker & Borgerservice",
+   "phone": "+45 56 20 28 00",
+   "urlDomain": "www.faxebibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Kalundborg",
+    "postalCode": "4400",
+    "street": "Klostertorvet 2, Postbox 159"
+   },
+   "email": "klbbibliotek@kalundborg.dk",
+   "id": "732600",
+   "name": "Kalundborg Biblioteker",
+   "phone": "+45 59 53 55 60",
+   "urlDomain": "www.kalundborgbib.dk"
+  },
+  {
+   "address": {
+    "city": "Ringsted",
+    "postalCode": "4100",
+    "street": "Tværallé 1-3"
+   },
+   "email": "biblioteket@ringsted.dk",
+   "id": "732900",
+   "name": "Ringsted Bibliotek & Borgerservice",
+   "phone": "+45 57 62 70 01",
+   "urlDomain": "ringstedbib.dk"
+  },
+  {
+   "address": {
+    "city": "Slagelse",
+    "postalCode": "4200",
+    "street": "Stenstuegade 3"
+   },
+   "email": "bibliotek@slagelse.dk",
+   "id": "733000",
+   "name": "Slagelse Biblioteker og Borgerservice",
+   "phone": "+45 58 57 57 57",
+   "urlDomain": "www.slagelsebib.dk"
+  },
+  {
+   "address": {
+    "city": "Store Heddinge",
+    "postalCode": "4660",
+    "street": "Kirketorvet 2"
+   },
+   "email": "bibliotek@stevns.dk",
+   "id": "733600",
+   "name": "Stevns Bibliotekerne",
+   "phone": "+45 56 50 30 70",
+   "urlDomain": "www.stevnsbib.dk"
+  },
+  {
+   "address": {
+    "city": "Nyborg",
+    "postalCode": "5800",
+    "street": "Torvet 11"
+   },
+   "email": "bibliotek@nyborg.dk",
+   "id": "745000",
+   "name": "Nyborg Bibliotek",
+   "phone": "+45 63 33 70 75",
+   "urlDomain": "www.nyborgbibliotek.dk"
+  },
+  {
+   "address": {
+    "city": "Odense C",
+    "postalCode": "5000",
+    "street": "By- og Kulturforvaltningen. Borgernes Hus, Østre Stationsvej 15"
+   },
+   "email": "adm-bib@odense.dk",
+   "id": "746100",
+   "name": "Odense Bibliotekerne",
+   "phone": "+45 66 13 13 72",
+   "urlDomain": "www.odensebib.dk"
+  },
+  {
+   "address": {
+    "city": "Svendborg",
+    "postalCode": "5700",
+    "street": "Svinget 1"
+   },
+   "email": "bibliotek@svendborg.dk",
+   "id": "747900",
+   "name": "Svendborg Bibliotek",
+   "phone": "+45 62 23 50 00",
+   "urlDomain": "svendborgbibliotek.dk"
+  }
+ ]
+}

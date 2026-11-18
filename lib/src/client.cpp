@@ -1,0 +1,914 @@
+#include <unistd.h>
+
+#include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <ctime>
+#include <functional>
+#include <map>
+#include <random>
+
+#include "appid.h"
+#include "biblo/biblo.h"
+#include "http.h"
+#include "mock.h"
+#include "normalize.h"
+
+namespace biblo {
+
+const char* version() {
+#ifdef BIBLO_VERSION
+    return BIBLO_VERSION;
+#else
+    return "dev";
+#endif
+}
+
+using namespace detail;
+
+namespace {
+
+int64_t now() {
+    return std::chrono::duration_cast<std::chrono::seconds>(
+               std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+std::string randomHex(size_t n) {
+    static std::mt19937_64 rng{std::random_device{}() ^ static_cast<uint64_t>(now())};
+    static const char* hex = "0123456789abcdef";
+    std::string s;
+    for (size_t i = 0; i < n; ++i) s.push_back(hex[rng() & 15]);
+    return s;
+}
+
+int intArg(const json& args, const char* key, int dflt) {
+    auto it = args.find(key);
+    if (it == args.end()) return dflt;
+    if (it->is_number()) return it->get<int>();
+    if (it->is_string()) {
+        try { return std::stoi(it->get<std::string>()); } catch (...) {}
+    }
+    return dflt;
+}
+
+std::string strArg(const json& args, const char* key) {
+    auto it = args.find(key);
+    if (it == args.end() || !it->is_string()) return "";
+    return it->get<std::string>();
+}
+
+// "/v1/agencies/746100/series/abc?x=1" -> path "v1/agencies/746100/series/abc", query x=1.
+void splitUrl(const std::string& url, std::string& path,
+              std::vector<std::pair<std::string, std::string>>& query) {
+    std::string u = url;
+    auto scheme = u.find("://");
+    if (scheme != std::string::npos) {
+        auto slash = u.find('/', scheme + 3);
+        u = slash == std::string::npos ? "" : u.substr(slash);
+    }
+    while (!u.empty() && u[0] == '/') u.erase(0, 1);
+    auto q = u.find('?');
+    path = u.substr(0, q);
+    if (q == std::string::npos) return;
+    std::string rest = u.substr(q + 1);
+    size_t start = 0;
+    while (start <= rest.size()) {
+        auto amp = rest.find('&', start);
+        std::string kv = rest.substr(start, amp == std::string::npos ? std::string::npos : amp - start);
+        if (!kv.empty()) {
+            auto eq = kv.find('=');
+            auto decode = [](const std::string& s) {
+                std::string out;
+                for (size_t i = 0; i < s.size(); ++i) {
+                    if (s[i] == '%' && i + 2 < s.size()) {
+                        out.push_back(static_cast<char>(std::stoi(s.substr(i + 1, 2), nullptr, 16)));
+                        i += 2;
+                    } else {
+                        out.push_back(s[i] == '+' ? ' ' : s[i]);
+                    }
+                }
+                return out;
+            };
+            query.emplace_back(decode(kv.substr(0, eq)),
+                               eq == std::string::npos ? "" : decode(kv.substr(eq + 1)));
+        }
+        if (amp == std::string::npos) break;
+        start = amp + 1;
+    }
+}
+
+bool isAccountPath(const std::string& path) {
+    return path.rfind("v1/user/", 0) == 0 || path.find("/account") != std::string::npos;
+}
+
+std::string maskCard(const std::string& card) {
+    if (card.size() <= 4) return card;
+    return "•••• " + card.substr(card.size() - 4);
+}
+
+}  // namespace
+
+struct Client::Impl {
+    Config cfg;
+    HttpOptions http;
+    Mock mock;
+    json session = json::object();  // accessToken, refreshToken, expiresAt, agencyId, card, name, mock
+    std::string installationId;
+    struct Cached { int64_t at; std::string body; };
+    std::map<std::string, Cached> cache;
+    std::map<std::string, std::function<Result(const json&)>> ops;
+
+    explicit Impl(Config c)
+        : cfg(std::move(c)), mock(cfg.mockDir, cfg.stateDir) {
+        http.baseUrl = cfg.baseUrl;
+        http.caBundle = cfg.caBundle;
+        http.userAgent = cfg.userAgent;
+        loadSession();
+        installationId = cfg.stateDir.empty() ? "" : readFile(cfg.stateDir + "/installation-id");
+        while (!installationId.empty() && std::isspace(static_cast<unsigned char>(installationId.back())))
+            installationId.pop_back();
+        if (installationId.size() < 10) {
+            installationId = randomHex(32);
+            if (!cfg.stateDir.empty())
+                writeFileAtomic(cfg.stateDir + "/installation-id", installationId + "\n", true);
+        }
+        registerOps();
+    }
+
+    bool mockAll() const { return cfg.mock == "all"; }
+    bool mockAccount() const { return cfg.mock == "all" || cfg.mock == "account"; }
+
+    // ------------------------------------------------------------ session
+
+    void loadSession() {
+        if (cfg.stateDir.empty()) return;
+        json j = json::parse(readFile(cfg.stateDir + "/session.json"), nullptr, false);
+        if (j.is_object()) session = j;
+        // A mock session must not leak into a live run, nor the other way round.
+        if (session.value("mock", false) != mockAccount()) session = json::object();
+    }
+
+    void saveSession() {
+        if (cfg.stateDir.empty()) return;
+        if (session.empty()) std::remove((cfg.stateDir + "/session.json").c_str());
+        else writeFileAtomic(cfg.stateDir + "/session.json", session.dump() + "\n", true);
+    }
+
+    bool signedIn() const {
+        if (mockAccount()) return session.value("signedIn", false);
+        return !str(session, "accessToken").empty();
+    }
+
+    std::string agencyId() const {
+        std::string a = str(session, "agencyId");
+        if (!a.empty()) return a;
+        return cfg.agencyId;
+    }
+
+    // ------------------------------------------------------------ transport
+
+    Result toResult(const HttpResponse& r, json* raw) {
+        if (r.status == 0) return Result::fail("network", r.error.empty() ? "Could not reach the library" : r.error);
+        json j = json::parse(r.body.empty() ? "{}" : r.body, nullptr, false);
+        if (r.status >= 200 && r.status < 300) {
+            if (j.is_discarded()) return Result::fail("server", "The library sent an unreadable answer", r.status);
+            if (raw) *raw = std::move(j);
+            Result ok;
+            ok.ok = true;
+            ok.status = r.status;
+            return ok;
+        }
+        std::string msg = j.is_object() ? str(j, "message") : "";
+        std::string code = r.status == 401 ? "unauthorized"
+                         : r.status == 403 ? "forbidden"
+                         : r.status == 404 ? "not_found"
+                         : r.status == 400 || r.status == 422 ? "rejected"
+                         : "server";
+        if (msg.empty()) msg = "The library answered with HTTP " + std::to_string(r.status);
+        return Result::fail(code, msg, r.status);
+    }
+
+    bool refreshIfNeeded() {
+        if (mockAccount() || str(session, "refreshToken").empty()) return true;
+        int64_t exp = session.value("expiresAt", int64_t(0));
+        if (exp > now() + 300) return true;
+        return refresh();
+    }
+
+    bool refresh() {
+        HttpRequest req;
+        req.method = "POST";
+        req.path = "v1/auth/token-refresh";
+        req.contentType = "application/x-www-form-urlencoded";
+        req.body = formEncode({{"refresh_token", str(session, "refreshToken")}});
+        HttpResponse r = sendAuth(req);
+        json tok;
+        Result res = toResult(r, &tok);
+        if (!res.ok) {
+            if (r.status == 400 || r.status == 401) { session = json::object(); saveSession(); }
+            return false;
+        }
+        storeTokens(tok);
+        return true;
+    }
+
+    void storeTokens(const json& tok) {
+        session["accessToken"] = str(tok, "access_token");
+        std::string rt = str(tok, "refresh_token");
+        if (!rt.empty()) session["refreshToken"] = rt;
+        session["expiresAt"] = now() + tok.value("expires_in", int64_t(3600));
+        session["mock"] = false;
+        saveSession();
+    }
+
+    void appHeaders(HttpRequest& req) {
+        req.headers["x-app"] = kAppHeader;
+        req.headers["x-app-type"] = kAppType;
+        req.headers["x-installation-id"] = installationId;
+        req.headers["x-api-key"] = kApiKey;
+    }
+
+    // The v1/auth/* client: HTTP Basic with the app's OAuth client.
+    HttpResponse sendAuth(HttpRequest& req) {
+        appHeaders(req);
+        std::string basic = std::string(kClientId) + ":" + kClientSecret;
+        static const char* b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        std::string enc;
+        int val = 0, bits = -6;
+        for (unsigned char c : basic) {
+            val = (val << 8) + c;
+            bits += 8;
+            while (bits >= 0) { enc.push_back(b64[(val >> bits) & 0x3F]); bits -= 6; }
+        }
+        if (bits > -6) enc.push_back(b64[((val << 8) >> (bits + 8)) & 0x3F]);
+        while (enc.size() % 4) enc.push_back('=');
+        req.headers["Authorization"] = "Basic " + enc;
+        return send(http, req);
+    }
+
+    // One API exchange: mock, cache, then network. `raw` gets the parsed body.
+    Result api(HttpRequest req, json* raw, bool needsAuth = false) {
+        appHeaders(req);
+        bool anonymousGet = req.method == "GET" && !needsAuth && !isAccountPath(req.path);
+        HttpResponse r;
+        if (mockAll() && anonymousGet) {
+            if (!mock.serve(req, r))
+                return Result::fail("offline", "Not in the offline sample data: " + req.path, 404);
+            return toResult(r, raw);
+        }
+        if (needsAuth) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to see this");
+            if (!refreshIfNeeded()) return Result::fail("unauthorized", "Your session expired. Sign in again.");
+            req.headers["Authorization"] = "Bearer " + str(session, "accessToken");
+        }
+        std::string key = Mock::fileName(req);
+        if (anonymousGet) {
+            auto it = cache.find(key);
+            if (it != cache.end() && now() - it->second.at < 600) {
+                r.status = 200;
+                r.body = it->second.body;
+                return toResult(r, raw);
+            }
+        }
+        r = send(http, req);
+        if (needsAuth && r.status == 401 && refresh()) {
+            req.headers["Authorization"] = "Bearer " + str(session, "accessToken");
+            r = send(http, req);
+        }
+        if (anonymousGet && r.status == 200) {
+            cache[key] = {now(), r.body};
+            if (cfg.record) mock.record(req, r);
+        }
+        return toResult(r, raw);
+    }
+
+    Result get(const std::string& path, std::vector<std::pair<std::string, std::string>> query, json& out,
+               bool needsAuth = false) {
+        HttpRequest req;
+        req.path = path;
+        req.query = std::move(query);
+        return api(req, &out, needsAuth);
+    }
+
+    Result getUrl(const std::string& url, json& out) {
+        HttpRequest req;
+        splitUrl(url, req.path, req.query);
+        return api(req, &out);
+    }
+
+    std::string agencyPath(const std::string& rest) const { return "v1/agencies/" + agencyId() + "/" + rest; }
+
+    Result needAgency() const {
+        return Result::fail("no_library", "Choose your library first");
+    }
+
+    // ------------------------------------------------------------ content pages
+
+    // A page's elements are links; each shelf has to be fetched ("hydrated").
+    json hydrateShelves(const json& elements, int max) {
+        json shelves = json::array();
+        for (const auto& el : elements) {
+            if ((int)shelves.size() >= max) break;
+            std::string type = str(el, "type");
+            bool works = type.find("MaterialGrid") != std::string::npos ||
+                         type.find("MaterialSlider") != std::string::npos ||
+                         type == "AppContentElementRecommendation";
+            if (!works || !el.contains("link")) continue;
+            json hydrated;
+            if (!getUrl(str(el["link"], "url"), hydrated).ok) continue;
+            const json d = hydrated.value("data", json::object());
+            json items = detail::works(d.value("workResult", json::array()));
+            if (items.empty()) continue;
+            std::string title = str(d, "title");
+            if (title.empty()) title = str(el, "title");
+            shelves.push_back({{"id", str(el, "id")}, {"title", title}, {"items", items}});
+        }
+        return shelves;
+    }
+
+    Result page(const std::string& url, int max) {
+        json raw;
+        Result r = getUrl(url, raw);
+        if (!r.ok) return r;
+        const json d = raw.value("data", json::object());
+        json out{{"title", str(d, "title")}, {"subtitle", str(d, "subtitle")},
+                 {"shelves", hydrateShelves(d.value("elements", json::array()), max)}};
+        return Result::success(out);
+    }
+
+    Result knownPage(const char* which, int max) {
+        if (agencyId().empty()) return needAgency();
+        json raw;
+        Result r = get(agencyPath("content/known-pages"), {}, raw);
+        if (!r.ok) return r;
+        std::string url = str(raw["data"].value(which, json::object()), "url");
+        if (url.empty()) return Result::fail("not_found", "This library has no such page");
+        Result p = page(url, max);
+        if (p.ok && p.data["title"].get<std::string>().empty())
+            p.data["title"] = str(raw["data"][which], "title");
+        return p;
+    }
+
+    // ------------------------------------------------------------ mock account
+
+    json& acct() { return mock.account(); }
+
+    json quotaTotals() {
+        json q = acct().value("quotas", json::object());
+        if (!q.contains("totalLoanQuotas")) q["totalLoanQuotas"] = {{"ebook", 4}, {"audiobook", 4}};
+        if (!q.contains("totalReservationQuotas")) q["totalReservationQuotas"] = {{"ebook", 3}, {"audiobook", 3}};
+        return q;
+    }
+
+    json quotaSummary() {
+        json q = quotaTotals();
+        json used{{"ebook", 0}, {"audiobook", 0}}, usedRes{{"ebook", 0}, {"audiobook", 0}};
+        for (const auto& l : acct().value("loans", json::array())) {
+            const json& rec = l["record"];
+            if (flag(rec, "blueTitle")) continue;  // outside the quota
+            std::string f = formatOf(rec.value("materialType", json::object()));
+            if (used.contains(f)) used[f] = used[f].get<int>() + 1;
+        }
+        for (const auto& r : acct().value("reservations", json::array())) {
+            std::string f = formatOf(r["details"].value("materialType", json::object()));
+            if (usedRes.contains(f)) usedRes[f] = usedRes[f].get<int>() + 1;
+        }
+        json out = q;
+        out["remainingLoanQuotas"] = {
+            {"ebook", q["totalLoanQuotas"]["ebook"].get<int>() - used["ebook"].get<int>()},
+            {"audiobook", q["totalLoanQuotas"]["audiobook"].get<int>() - used["audiobook"].get<int>()}};
+        out["remainingReservationQuotas"] = {
+            {"ebook", q["totalReservationQuotas"]["ebook"].get<int>() - usedRes["ebook"].get<int>()},
+            {"audiobook", q["totalReservationQuotas"]["audiobook"].get<int>() - usedRes["audiobook"].get<int>()}};
+        return out;
+    }
+
+    // Raw WorkDto plus its ebook (or first) manifestation.
+    Result rawWork(const std::string& id, json& work, json& record) {
+        json raw;
+        Result r = get(agencyPath("works/" + id), {}, raw);
+        if (!r.ok) return r;
+        work = raw.value("data", json::object());
+        const json vars = work.value("variations", json::array());
+        record = json();
+        for (const auto& v : vars)
+            if (formatOf(v.value("materialType", json::object())) == "ebook") { record = v; break; }
+        if (record.is_null() && !vars.empty()) record = vars[0];
+        if (record.is_null()) return Result::fail("not_found", "This title has no edition to borrow");
+        return Result::success(nullptr);
+    }
+
+    json recordStub(const json& work, const json& rec) {
+        json creators = work.value("creators", json::array());
+        json out{{"recordId", str(rec, "recordId")},
+                 {"workId", str(work, "id")},
+                 {"title", str(work, "title")},
+                 {"materialType", rec.value("materialType", json::object())},
+                 {"blueTitle", flag(rec, "blueTitle")},
+                 {"series", false}};
+        std::string cover = str(rec, "coverUrl");
+        if (cover.empty()) cover = str(work, "coverUrl");
+        if (!cover.empty()) out["coverUrl"] = cover;
+        if (!creators.empty() && creators[0].is_string()) out["author"] = creators[0];
+        std::string year = str(rec, "year");
+        if (!year.empty()) out["publishYear"] = year;
+        std::string isbn = str(rec, "isbn");
+        if (!isbn.empty()) out["isbn"] = isbn;
+        return out;
+    }
+
+    Result mockBorrow(const json& args) {
+        std::string id = strArg(args, "id");
+        if (id.empty()) return Result::fail("rejected", "No title given");
+        for (const auto& l : acct().value("loans", json::array()))
+            if (str(l["record"], "workId") == id) return Result::fail("already_loaned", "You already have this on loan");
+        json work, rec;
+        Result r = rawWork(id, work, rec);
+        if (!r.ok) return r;
+        std::string fmt = formatOf(rec.value("materialType", json::object()));
+        bool blue = flag(rec, "blueTitle");
+        json q = quotaSummary();
+        if (!blue && q["remainingLoanQuotas"].value(fmt, 0) <= 0)
+            return Result::fail("quota", "You have used all your " + std::string(fmt == "audiobook" ? "audiobook" : "ebook") +
+                                         " loans for now");
+        int days = acct().value("loanDays", 30);
+        json loanDto{{"id", "mock-" + randomHex(12)},
+                     {"loanDate", isoTime(now())},
+                     {"dueDate", isoTime(now() + int64_t(days) * 86400)},
+                     {"isRenewable", false},
+                     {"record", recordStub(work, rec)}};
+        acct()["loans"].push_back(loanDto);
+        // Borrowing a reserved title consumes the reservation.
+        json keep = json::array();
+        for (const auto& res : acct().value("reservations", json::array()))
+            if (str(res["details"], "workId") != id) keep.push_back(res);
+        acct()["reservations"] = keep;
+        mock.save();
+        return Result::success(loan(loanDto));
+    }
+
+    Result mockReturn(const json& args) {
+        std::string id = strArg(args, "loanId");
+        json keep = json::array();
+        bool found = false;
+        for (const auto& l : acct().value("loans", json::array())) {
+            if (str(l, "id") == id) found = true;
+            else keep.push_back(l);
+        }
+        if (!found) return Result::fail("not_found", "No such loan");
+        acct()["loans"] = keep;
+        mock.save();
+        return Result::success(json::object());
+    }
+
+    Result mockReserve(const json& args) {
+        std::string id = strArg(args, "id");
+        for (const auto& r : acct().value("reservations", json::array()))
+            if (str(r["details"], "workId") == id) return Result::fail("already_reserved", "You have already reserved this");
+        json work, rec;
+        Result r = rawWork(id, work, rec);
+        if (!r.ok) return r;
+        json stub = recordStub(work, rec);
+        stub.erase("series");
+        stub.erase("isbn");
+        int queue = 1 + static_cast<int>(std::hash<std::string>{}(id) % 9);
+        json resv{{"id", "mock-" + randomHex(12)},
+                  {"reservationDate", isoTime(now())},
+                  {"state", "RESERVED"},
+                  {"details", stub},
+                  {"digital", {{"loanDate", isoTime(now() + int64_t(queue) * 7 * 86400)}}}};
+        acct()["reservations"].push_back(resv);
+        mock.save();
+        return Result::success(reservation(resv));
+    }
+
+    Result mockCancel(const json& args) {
+        std::string id = strArg(args, "reservationId");
+        json keep = json::array();
+        for (const auto& r : acct().value("reservations", json::array()))
+            if (str(r, "id") != id) keep.push_back(r);
+        acct()["reservations"] = keep;
+        mock.save();
+        return Result::success(json::object());
+    }
+
+    Result mockFavorite(const json& args, bool on) {
+        std::string id = strArg(args, "id");
+        json favs = acct().value("favorites", json::array());
+        json keep = json::array();
+        for (const auto& f : favs)
+            if (f != id) keep.push_back(f);
+        if (on) keep.push_back(id);
+        acct()["favorites"] = keep;
+        mock.save();
+        return Result::success(json::object());
+    }
+
+    // ------------------------------------------------------------ operations
+
+    void registerOps() {
+        ops["session"] = [this](const json&) {
+            json out{{"signedIn", signedIn()}, {"agencyId", agencyId()}, {"mock", cfg.mock}};
+            if (signedIn()) {
+                out["name"] = str(session, "name");
+                out["card"] = str(session, "card");
+            }
+            return Result::success(out);
+        };
+
+        ops["set_agency"] = [this](const json& a) {
+            std::string id = strArg(a, "agency");
+            if (id.empty()) return Result::fail("rejected", "No library given");
+            if (signedIn() && id != agencyId())
+                return Result::fail("rejected", "Sign out before changing library");
+            cfg.agencyId = id;
+            session["agencyId"] = id;
+            if (!signedIn()) session["mock"] = mockAccount();
+            saveSession();
+            return Result::success({{"agencyId", id}});
+        };
+
+        // Card + PIN. Only the mock signs in this way for now: the real flow is
+        // a login.bib.dk web form, see login_url / login_code.
+        ops["login"] = [this](const json& a) {
+            std::string card = strArg(a, "card"), pin = strArg(a, "pin");
+            std::string agency = strArg(a, "agency");
+            if (agency.empty()) agency = agencyId();
+            if (agency.empty()) return needAgency();
+            if (card.empty() || pin.empty()) return Result::fail("rejected", "Enter your card number and PIN");
+            if (!mockAccount())
+                return Result::fail("unsupported",
+                                    "Signing in with card and PIN is not supported yet. Biblo signs in through "
+                                    "login.bib.dk; use login_url and login_code.");
+            session = {{"signedIn", true}, {"mock", true}, {"agencyId", agency},
+                       {"card", maskCard(card)}, {"name", acct().value("name", "Reader")}};
+            saveSession();
+            return ops["session"](json::object());
+        };
+
+        ops["login_url"] = [this](const json& a) {
+            std::string agency = strArg(a, "agency");
+            if (agency.empty()) agency = agencyId();
+            if (agency.empty()) return needAgency();
+            std::string url = std::string(kLoginBase) + "/oauth/authorize?" +
+                              formEncode({{"response_type", "code"}, {"client_id", kClientId},
+                                          {"redirect_uri", kRedirectUri}, {"force_login", "1"},
+                                          {"agency", agency}});
+            return Result::success({{"url", url}, {"redirectUri", kRedirectUri}});
+        };
+
+        ops["login_code"] = [this](const json& a) {
+            std::string code = strArg(a, "code");
+            if (code.empty()) return Result::fail("rejected", "No authorization code");
+            HttpRequest req;
+            req.method = "POST";
+            req.path = "v1/auth/login";
+            req.contentType = "application/x-www-form-urlencoded";
+            req.body = formEncode({{"code", code}, {"redirect_uri", kRedirectUri}});
+            json tok;
+            Result r = toResult(sendAuth(req), &tok);
+            if (!r.ok) return r;
+            std::string agency = strArg(a, "agency");
+            if (!agency.empty()) session["agencyId"] = agency;
+            storeTokens(tok);
+            json acc;
+            if (get(agencyPath("account"), {}, acc, true).ok) {
+                session["name"] = str(acc["data"], "name");
+                saveSession();
+            }
+            return ops["session"](json::object());
+        };
+
+        ops["logout"] = [this](const json&) {
+            if (!mockAccount() && !str(session, "accessToken").empty()) {
+                HttpRequest req;
+                req.method = "POST";
+                req.path = "v1/auth/logout";
+                req.contentType = "application/json";
+                req.body = json{{"accessToken", str(session, "accessToken")}}.dump();
+                sendAuth(req);  // best effort: the local session goes regardless
+            }
+            std::string agency = agencyId();
+            session = json::object();
+            if (!agency.empty()) {
+                session["agencyId"] = agency;
+                session["mock"] = mockAccount();
+            }
+            saveSession();
+            return Result::success(json::object());
+        };
+
+        // ---- catalogue (anonymous)
+
+        ops["agencies"] = [this](const json&) {
+            json raw;
+            Result r = get("v1/agencies", {}, raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& a : raw.value("data", json::array())) out.push_back(agency(a));
+            std::sort(out.begin(), out.end(), [](const json& x, const json& y) {
+                return x["name"].get<std::string>() < y["name"].get<std::string>();
+            });
+            return Result::success(out);
+        };
+
+        ops["agency"] = [this](const json& a) {
+            std::string id = strArg(a, "agency");
+            if (id.empty()) id = agencyId();
+            if (id.empty()) return needAgency();
+            json raw;
+            Result r = get("v1/agencies/" + id, {}, raw);
+            if (!r.ok) return r;
+            json out = agency(raw.value("data", json::object()));
+            json cfgRaw;
+            if (get("v1/agencies/" + id + "/configuration", {}, cfgRaw).ok) {
+                const json& d = cfgRaw["data"];
+                if (d.contains("loans") && d["loans"].is_object())
+                    out["loanDays"] = d["loans"]["digitalLoanDuration"];
+                if (d.contains("preferences")) out["logo"] = str(d["preferences"], "municipalityLogoUrl");
+            }
+            return Result::success(out);
+        };
+
+        ops["front_page"] = [this](const json& a) { return knownPage("explore", intArg(a, "max", 8)); };
+        ops["always_loanable"] = [this](const json& a) { return knownPage("alwaysLoanable", intArg(a, "max", 8)); };
+        ops["page"] = [this](const json& a) { return page(strArg(a, "url"), intArg(a, "max", 8)); };
+
+        ops["categories"] = [this](const json&) {
+            if (agencyId().empty()) return needAgency();
+            json raw;
+            Result r = get(agencyPath("content/categories"), {}, raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& c : raw.value("data", json::array())) {
+                json cat{{"id", str(c, "id")}, {"title", str(c, "title")}};
+                std::string icon = str(c, "icon");
+                if (!icon.empty()) cat["icon"] = icon;
+                out.push_back(cat);
+            }
+            return Result::success(out);
+        };
+
+        ops["category"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            std::string id = strArg(a, "id");
+            json raw;
+            // The list carries every category's elements already; one request.
+            Result r = get(agencyPath("content/categories"), {}, raw);
+            if (!r.ok) return r;
+            for (const auto& c : raw.value("data", json::array())) {
+                if (str(c, "id") != id) continue;
+                json out{{"title", str(c, "title")},
+                         {"shelves", hydrateShelves(c.value("elements", json::array()), intArg(a, "max", 8))}};
+                return Result::success(out);
+            }
+            return Result::fail("not_found", "No such category");
+        };
+
+        ops["search"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            std::string q = strArg(a, "query");
+            if (q.empty()) return Result::fail("rejected", "Nothing to search for");
+            int offset = intArg(a, "offset", 0), limit = intArg(a, "limit", 20);
+            std::vector<std::pair<std::string, std::string>> query{
+                {"q", q}, {"offset", std::to_string(offset)}, {"limit", std::to_string(limit)}};
+            std::string type = strArg(a, "type");
+            query.emplace_back("type", type.empty() ? "all" : type);
+            // Optional facet filters: { filters = { materialTypesGeneral = {"e-bøger"} } }
+            if (a.contains("filters") && a["filters"].is_object())
+                for (const auto& [k, v] : a["filters"].items())
+                    for (const auto& item : v.is_array() ? v : json::array({v}))
+                        if (item.is_string()) query.emplace_back(k, item.get<std::string>());
+            json raw;
+            Result r = get(agencyPath("search/works"), query, raw);
+            if (!r.ok) return r;
+            const json d = raw.value("data", json::object());
+            return Result::success({{"total", d.value("hitcount", 0)}, {"offset", offset},
+                                    {"items", detail::works(d.value("works", json::array()))}});
+        };
+
+        ops["suggest"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            json raw;
+            Result r = get(agencyPath("search/suggest"), {{"q", strArg(a, "query")}}, raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& l : raw.value("data", json::array()))
+                out.push_back({{"title", str(l, "title")}, {"url", str(l, "url")}});
+            return Result::success(out);
+        };
+
+        ops["work"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            std::string id = strArg(a, "id");
+            if (id.empty()) return Result::fail("rejected", "No title given");
+            json raw, status;
+            Result r = get(agencyPath("works/" + id), {}, raw);
+            if (!r.ok) return r;
+            get(agencyPath("works/" + id + "/material-type-status"), {}, status);  // optional
+            json w = workFull(raw.value("data", json::object()), status.value("data", json::array()));
+            // The patron's own relationship to the title.
+            if (signedIn() && mockAccount()) {
+                for (const auto& l : acct().value("loans", json::array()))
+                    if (str(l["record"], "workId") == id) w["loan"] = loan(l);
+                for (const auto& res : acct().value("reservations", json::array()))
+                    if (str(res["details"], "workId") == id) w["reservation"] = reservation(res);
+                for (const auto& f : acct().value("favorites", json::array()))
+                    if (f == id) w["favorite"] = true;
+            }
+            return Result::success(w);
+        };
+
+        // Any related-works link from a Work (author, series, recommendations)
+        // or a search suggestion.
+        ops["related"] = [this](const json& a) {
+            json raw;
+            Result r = getUrl(strArg(a, "url"), raw);
+            if (!r.ok) return r;
+            const json d = raw.value("data", json());
+            json items = d.is_object() ? detail::works(d.value("works", json::array())) : detail::works(d);
+            return Result::success(items);
+        };
+
+        // ---- patron
+
+        ops["account"] = [this](const json&) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to see your account");
+            json acc, quotas, loans, resv;
+            Result r = accountRaw(acc, quotas, loans, resv);
+            if (!r.ok) return r;
+            json out{{"name", str(acc, "name")}, {"card", str(session, "card")}, {"agencyId", agencyId()},
+                     {"loans", loans.size()}, {"reservations", resv.size()}};
+            if (mockAccount()) out["favorites"] = acct().value("favorites", json::array()).size();
+            json ag;
+            if (get("v1/agencies/" + agencyId(), {}, ag).ok) out["agencyName"] = str(ag["data"], "name");
+            json qs = json::array();
+            for (const char* kind : {"ebook", "audiobook"}) {
+                int total = quotas["totalLoanQuotas"].value(kind, 0);
+                int left = quotas["remainingLoanQuotas"].value(kind, 0);
+                qs.push_back({{"kind", kind}, {"used", total - left}, {"max", total}});
+            }
+            out["quotas"] = qs;
+            out["reservationMax"] = quotas["totalReservationQuotas"].value("ebook", 0);
+            out["loanDays"] = acct().value("loanDays", 30);
+            return Result::success(out);
+        };
+
+        ops["loans"] = [this](const json&) {
+            json raw;
+            Result r = patronGet("account/loans", raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& l : raw) out.push_back(loan(l));
+            std::sort(out.begin(), out.end(), [](const json& x, const json& y) {
+                return x["dueDate"].get<int64_t>() < y["dueDate"].get<int64_t>();
+            });
+            return Result::success(out);
+        };
+
+        ops["reservations"] = [this](const json&) {
+            json raw;
+            Result r = patronGet("account/reservations", raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& x : raw) out.push_back(reservation(x));
+            return Result::success(out);
+        };
+
+        ops["favorites"] = [this](const json&) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to see your list");
+            json out = json::array();
+            if (mockAccount()) {
+                for (const auto& id : acct().value("favorites", json::array())) {
+                    json raw;
+                    if (get(agencyPath("works/" + id.get<std::string>()), {}, raw).ok)
+                        out.push_back(workFull(raw["data"], json::array()));
+                }
+                return Result::success(out);
+            }
+            json raw;
+            Result r = get("v1/user/favorites", {}, raw, true);
+            if (!r.ok) return r;
+            for (const auto& w : raw.value("data", json::array())) out.push_back(workFull(w, json::array()));
+            return Result::success(out);
+        };
+
+        // Borrowing is mocked: a real checkout returns the book's key wrapped
+        // to a key pair the client generates, which this library does not do.
+        ops["borrow"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to borrow");
+            if (!mockAccount())
+                return Result::fail("unsupported", "Borrowing is only available in mock mode for now");
+            return mockBorrow(a);
+        };
+
+        ops["return"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            if (!mockAccount()) return Result::fail("unsupported", "Returning is only available in mock mode for now");
+            return mockReturn(a);
+        };
+
+        ops["reserve"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to reserve");
+            if (mockAccount()) return mockReserve(a);
+            json work, rec;
+            Result r = rawWork(strArg(a, "id"), work, rec);
+            if (!r.ok) return r;
+            HttpRequest req;
+            req.method = "POST";
+            req.path = agencyPath("account/reservations");
+            req.contentType = "application/json";
+            req.body = json{{"recordIds", {str(rec, "recordId")}}}.dump();
+            json raw;
+            r = api(req, &raw, true);
+            if (!r.ok) return r;
+            const json d = raw.value("data", json::array());
+            return Result::success(d.empty() ? json::object() : reservation(d[0]));
+        };
+
+        ops["cancel_reservation"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            if (mockAccount()) return mockCancel(a);
+            HttpRequest req;
+            req.method = "DELETE";
+            req.path = agencyPath("account/reservations");
+            req.query = {{"reservationIds", strArg(a, "reservationId")}};
+            return api(req, nullptr, true);
+        };
+
+        ops["favorite"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            bool on = a.value("on", true);
+            if (mockAccount()) return mockFavorite(a, on);
+            HttpRequest req;
+            if (on) {
+                req.method = "PUT";
+                req.path = "v1/user/favorites";
+                req.contentType = "application/json";
+                req.body = json{{"workId", strArg(a, "id")}}.dump();
+            } else {
+                req.method = "DELETE";
+                req.path = "v1/user/favorites/" + strArg(a, "id");
+            }
+            return api(req, nullptr, true);
+        };
+
+        ops["mock_reset"] = [this](const json&) {
+            mock.reset();
+            return Result::success(json::object());
+        };
+    }
+
+    Result patronGet(const std::string& rest, json& out) {
+        if (!signedIn()) return Result::fail("unauthorized", "Sign in to see this");
+        if (mockAccount()) {
+            out = acct().value(rest == "account/loans" ? "loans" : "reservations", json::array());
+            return Result::success(nullptr);
+        }
+        json raw;
+        Result r = get(agencyPath(rest), {}, raw, true);
+        if (r.ok) out = raw.value("data", json::array());
+        return r;
+    }
+
+    Result accountRaw(json& acc, json& quotas, json& loans, json& resv) {
+        if (mockAccount()) {
+            acc = {{"name", acct().value("name", "Reader")}};
+            quotas = quotaSummary();
+            loans = acct().value("loans", json::array());
+            resv = acct().value("reservations", json::array());
+            return Result::success(nullptr);
+        }
+        json raw;
+        Result r = get(agencyPath("account"), {}, raw, true);
+        if (!r.ok) return r;
+        acc = raw.value("data", json::object());
+        if (get(agencyPath("account/quotas"), {}, raw, true).ok) quotas = raw.value("data", json::object());
+        patronGet("account/loans", loans);
+        patronGet("account/reservations", resv);
+        return Result::success(nullptr);
+    }
+};
+
+Client::Client(Config cfg) : impl_(new Impl(std::move(cfg))) {}
+Client::~Client() { delete impl_; }
+
+Result Client::call(const std::string& name, const json& args) {
+    auto it = impl_->ops.find(name);
+    if (it == impl_->ops.end()) return Result::fail("unknown_operation", "No operation named " + name);
+    try {
+        return it->second(args.is_object() ? args : json::object());
+    } catch (const std::exception& e) {
+        return Result::fail("internal", e.what());
+    }
+}
+
+std::vector<std::string> Client::operations() const {
+    std::vector<std::string> out;
+    for (const auto& [k, v] : impl_->ops) out.push_back(k);
+    return out;
+}
+
+bool Client::signedIn() const { return impl_->signedIn(); }
+
+}  // namespace biblo

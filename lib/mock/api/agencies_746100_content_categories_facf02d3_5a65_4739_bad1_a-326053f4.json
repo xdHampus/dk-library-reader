@@ -1,0 +1,819 @@
+{
+ "data": {
+  "description": null,
+  "id": "8b11274b-145d-4177-a052-57fa81e98242",
+  "priorityMaterialType": null,
+  "title": "Juleromancer",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/JNqVk60XSrySNFa9eomCMA/960px!AUIk6BibIJAjFD_GytgSFVmCACWYTQ7pnTg3MJSb71FvWw",
+    "creators": [
+     "Katrine Wessel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61622306",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [
+     {
+      "title": "Wintherdynastiet"
+     }
+    ],
+    "title": "Den største gave"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/2IiSMVvBQ1uwppPmcDDMhg/960px!AUI59IhnLsT1H1N-olk_h_PG6RMfl4zt0NQ0QswYZwylSQ",
+    "creators": [
+     "Jenny Colgan (f. 1972)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:54945620",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Cicero",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Rosie Hopkins"
+     }
+    ],
+    "title": "Rosie Hopkins' søde jul"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/oklUVyXPTLGiaVzp2s5hwA/960px!AUK3KTvTVbZCaQrp6OijwdSdD3xp4Zr1oRIcKDgxYjL8NA",
+    "creators": [
+     "Veronica Henry"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62961767",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Jul i strandhuset"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PbReixp6RyKd2WvsLZdU6Q/960px!AUKJfFGzFmuhTp4L8VT_sYR4N8wFkv5oJ_9q4MmH6XUAjA",
+    "creators": [
+     "Jenny Colgan (f. 1972)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137264781",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Den lille boghandel"
+     }
+    ],
+    "title": "Boghandlen ved midnatstid"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/embaQ2AfRVa11NcmoO_eIA/960px!AUJHOSr-6dcvcAZBJl6s5fdLHG63ACsgmyu2btGXdPZSKA",
+    "creators": [
+     "Susan Mallery"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137235927",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Sweetheart Ink",
+    "series": [],
+    "title": "Hjem til julebryllup"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/G-MnDrSXTduQ791cEgLcVw/960px!AUJxZP60HmzzC6-YzTxKbSs8UNtEx0CsU59Xun9UM-0UXw",
+    "creators": [
+     "Laurie Gilmore"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141395629",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "HarperCollins Nordic",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Dream Harbor"
+     }
+    ],
+    "title": "Juletræsplantagen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-sKlL6vaQBmDS694w6SYFg/960px!AUKaC_bwiiX6ij2UDqUlnxrzk-DuNjRkbWNn11muQel3kQ",
+    "creators": [
+     "Sarah Morgan (f. 1948)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137282895",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "HarperCollins",
+    "series": [],
+    "title": "Sneet inde"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ewcqk7DiR4KwZcazu6QpXQ/960px!AULKW_u_fjZlBIkBnvLsn4CaYf6A86kYUCewHVk3E_CMgA",
+    "creators": [
+     "Rachael Lucas"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137056186",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 4",
+      "title": "Applemore Bay"
+     }
+    ],
+    "title": "Jul i Applemore"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/GLGIqK5nTNiAUbrhi1IqIg/960px!AULkpp75AeKs8QISurNg7HEF8k-Hz4nS2N_KeionIvjwNA",
+    "creators": [
+     "Katrine Wessel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:136204785",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio",
+    "series": [
+     {
+      "numberInSeries": "Del 7",
+      "title": "Kristiania-serien"
+     }
+    ],
+    "title": "Jul i byen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/RqzjeejHTaWrJ9qfaZvTew/960px!AUKobujjT8wlNOgK7Q1JTBlqru5Fq9eqcj_Rdz1NEthXhQ",
+    "creators": [
+     "Sarah Morgan (f. 1948)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143915204",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "HarperCollins",
+    "series": [],
+    "title": "En glædelig lille løgn"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Z1APH8mETD2c9a_rqlHsUA/960px!AUIQWkoXGH3QIbBimDjUxUvvK3AiJqdXyOdtFMhDgjcXHg",
+    "creators": [
+     "Ella Andrup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143910679",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Gårdhavedrømme"
+     }
+    ],
+    "title": "Hemmeligheder i Gårdhaven",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/EQKoshjxRkCDwLH_C3dSSA/960px!AUKrBAYB2yR4VNJzW50AYzB-NkAZ7icwvrmxn0jkOzDw0g",
+    "creators": [
+     "Susan Mallery"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139674804",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Sweetheart Ink",
+    "series": [],
+    "title": "Julebal i Wishing Tree"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/AXSHfM3CQjuOsjeYmVnyZQ/960px!AUJhEjzRvnr8HZvRvPJZxPWvYYz7JTZrRR9ZEFuUScnfBA",
+    "creators": [
+     "Sarah Morgan (f. 1948)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141422049",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "HarperCollins Nordic",
+    "series": [],
+    "title": "Huset i Cotswolds"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0mkk7KLPQ-e5eeHCDOD1Ig/960px!AUKNY0Fms2k_w6dboJUUMfISCgdOwqAksYyR4UDHOspd1w",
+    "creators": [
+     "Jenny Fagerlund"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137228041",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Cicero",
+    "series": [],
+    "title": "Julekalenderens hemmeligheder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/VrEBY5LaQzqyXN_idKFBJg/960px!AUKr0cqILK6NNwR9CUdZ74GRKrkpKTmKeDsf6X8jyhhumw",
+    "creators": [
+     "Katrine Wessel"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139750659",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio",
+    "series": [
+     {
+      "title": "Wintherdynastiet"
+     }
+    ],
+    "title": "Hvad hjertet er fuldt af"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5ZPrBvwTSxuerm4P3Q8GtQ/960px!AUK_Oi8UWzH0OgAXPco5-OoRwtwE4sICqCwF1tGk6WpuOg",
+    "creators": [
+     "Frida Elisabeth Vitved Jeppesen (f. 1998)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142346109",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Kronstork",
+    "series": [],
+    "title": "Man nejer",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/tdNqJklJRTuBuBqv2Bg5OA/960px!AUIr9u7xoTwG8qReHryfoCGtssw6XISleMGe-WToEvkPLg",
+    "creators": [
+     "Kjersti Herland Johnsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:137173565",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Turbine",
+    "series": [],
+    "title": "Jul på Himmelfjeld Hotel",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Y1afuU_zT2SLc83edtR63Q/960px!AUL3gb0Mp9xw_rMLKHdSpYYXD02uOdf8nvWBYGyCAlfphQ",
+    "creators": [
+     "Shari Low"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:142260344",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindbak + Lindbak",
+    "series": [],
+    "title": "En juledag med dig",
+    "workYear": "2023"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eiMDn_6hQIqoyUppSefXUA/960px!AUIFWV9RAkTo93NyX7AuhqxGar0v8XH-pSflcIp7AZZFcA",
+    "creators": [
+     "Klara Witt"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141578677",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Palatium",
+    "series": [],
+    "title": "Historien om Lunas jul",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/i-86g3enS_uXLL6EBSE_vA/960px!AUJrU534Kv6LRPCLDaCi3Bk7Hj6GFcF0vkCrOg6vSHPUGA",
+    "creators": [
+     "Siri Østli"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141664255",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Turbine",
+    "series": [],
+    "title": "Et lys i december",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lg0YvsjcSde5z4mWfT0oFQ/960px!AUJ9Lzr5p28zRfjvAZTJA5Ok54AE2qFEmY_tbXqcGpvoeQ",
+    "creators": [
+     "Alison Sherlock"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141413791",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Forlaget Zara",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Riverside Lane-serien"
+     }
+    ],
+    "title": "Den lille pub for ensomme hjerter"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7KMUmT75RBeiu0CpMoJLpQ/960px!AUId-lNVgrP00EmiFHnbXwUaps1fPoQunLSmgQD2xOEE7A",
+    "creators": [
+     "Trine V. Ipsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:140013021",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lind & Co",
+    "series": [],
+    "title": "Blåbærgløgg",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ax2euQgvQtiysPgeqyqxpg/960px!AUKIeNoPFTPjvuBV5f7NsypBmVf9qDmF3qxuctGJ1dkx8A",
+    "creators": [
+     "Phillipa Ashley"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141399225",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Forlaget Zara",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Porthmellow Harbour-serien"
+     }
+    ],
+    "title": "Familiehemmeligheder i Porthmellow"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ugopBoW8S969VZrmccUGpA/960px!AULE-UBHvp-QUhpcPh5CFOJ93ID0WvqgLKFROY-v-t6A3g",
+    "creators": [
+     "Anne-Lie Högberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:141620177",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Øernes ø"
+     }
+    ],
+    "title": "Stjerneskud over Åstol",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/vDghze8xREuB_FiiFoGCHA/960px!AUJwnaaNtua7I7jKjAGBqUdYdWCCJlgNeUN7Xdnnjw9ncw",
+    "creators": [
+     "Jenny Hale"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144190017",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Jentas",
+    "series": [],
+    "title": "Håbets bro"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/P9ig64QUS-u97IA_aK7hTQ/960px!AUJ_CuQUzjWlsg1z1TGpJzfe3jLkPMXGvNhz-4kB5vjDYA",
+    "creators": [
+     "Elisabeth Hammer"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144219856",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Straarup & Co",
+    "series": [
+     {
+      "title": "Løfter i sand"
+     }
+    ],
+    "title": "Juleløftet",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/T2v-sXdJRUe9Fl-rI2lI-Q/960px!AUJJt2PrM-BB10cDntFe5sHk9TpbvKpKusKYedTGsLXaGg",
+    "creators": [
+     "Victoria Walters"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144071042",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Glendale Hall"
+     }
+    ],
+    "title": "Hjem til jul på Glendale Hall"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PLsrD6pnRt2qL0CEWUMZsg/960px!AULnoLUx883Fe9YlyULVc413OSyss75v5UIu-oy2MEPmcA",
+    "creators": [
+     "Anna Keiler"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144026322",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lind & Co",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Storforsen"
+     }
+    ],
+    "title": "Juletid i Storforsen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/wJOpgg75SP2wzqAIHpjTCg/960px!AUKdSEWJL3__soUXCIeSPfvM_8_nksOdUNenaYjb6zPIKQ",
+    "creators": [
+     "Donna Ashcroft"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144155076",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Astra",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Min skotske jul"
+     }
+    ],
+    "title": "Jul i det skotske højland"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/MtAuEDbzRayDwuZJFM_U4Q/960px!AULQbfu1LzZ3OkjUaf6hGLk2XREgP3FSqwRU051aRw1gvQ",
+    "creators": [
+     "Kate Hewitt"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144114418",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "North Audio Publishing",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Starr's Fall"
+     }
+    ],
+    "title": "Snefnug over Starr's Fall"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZQ_mn_xWTCqrf2JSfSTYrA/960px!AUJJNdUfHOrzVNXRYzrYz5y0yLhp2v3rUseVWd_uK6tcgg",
+    "creators": [
+     "Donna Ashcroft"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144232623",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal Astra",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Min skotske jul"
+     }
+    ],
+    "title": "Snefnug og hemmeligheder"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/I-ExK1C4R8exYb1asRIW-A/960px!AUL8lceTXWH4wn8shDKNaZeWDfkY_1053tvSDgtpV_YKRQ",
+    "creators": [
+     "Helene Hjortlund (f. 1967)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:144041828",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lind & Co",
+    "series": [],
+    "title": "En glasengel til jul",
+    "workYear": "2026"
+   }
+  ]
+ }
+}

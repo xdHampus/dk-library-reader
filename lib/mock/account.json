@@ -1,0 +1,132 @@
+{
+ "favorites": [
+  "work-of:870970-basis:62591943",
+  "work-of:870970-basis:143466965"
+ ],
+ "loanDays": 30,
+ "loans": [
+  {
+   "dueDate": "2026-11-24T09:00:00Z",
+   "id": "mock-loan-1",
+   "isRenewable": false,
+   "loanDate": "2026-10-25T09:00:00Z",
+   "record": {
+    "author": "George Orwell",
+    "blueTitle": false,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/iRDKnwUOQz-yPQGSs27Ulg/960px!AUJ_qRdp7BqK5YTjtadkqMX_5Ke_gpYNx7uz_6yHKYMVOg",
+    "isbn": "9788702191271",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2017",
+    "recordId": "870970-basis:46633881",
+    "series": false,
+    "title": "1984",
+    "workId": "work-of:870970-basis:07813414"
+   }
+  },
+  {
+   "dueDate": "2026-12-07T09:00:00Z",
+   "id": "mock-loan-2",
+   "isRenewable": false,
+   "loanDate": "2026-11-07T09:00:00Z",
+   "record": {
+    "author": "Tove Ditlevsen",
+    "blueTitle": false,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/u7vrDZH3RTmDkdAKUfUHqw/960px!AUJMLdVLdZUqcJdPw4oVKjxHPbRwAakvhOiQo530FY63XA",
+    "isbn": "9788702440744",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2025",
+    "recordId": "870970-basis:140486191",
+    "series": false,
+    "title": "Barndommens gade",
+    "workId": "work-of:870970-basis:08093962"
+   }
+  },
+  {
+   "dueDate": "2026-12-12T09:00:00Z",
+   "id": "mock-loan-3",
+   "isRenewable": false,
+   "loanDate": "2026-11-12T09:00:00Z",
+   "record": {
+    "author": "Niels Krause-Kjær",
+    "blueTitle": true,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/GG_1hefiTuqJNGsXO1rn8Q/960px!AUKVuBGUzCQ7g2roXrfSuFEzamL95WMCA6FjhLcQSZpeQQ",
+    "isbn": "9788711910290",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2019",
+    "recordId": "870970-basis:46545737",
+    "series": false,
+    "title": "Mørkeland",
+    "workId": "work-of:870970-basis:46536827"
+   }
+  },
+  {
+   "dueDate": "2026-12-15T09:00:00Z",
+   "id": "mock-loan-4",
+   "isRenewable": false,
+   "loanDate": "2026-11-15T09:00:00Z",
+   "record": {
+    "author": "Kristian Leth (f. 1980)",
+    "blueTitle": true,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/XZzO95qgSLquPCGaHWXwpQ/960px!AUIziYc4cg6UGYbKIJaDjZ42WscYAwKSyXt0Vy2-AN-fAg",
+    "isbn": "9788727205571",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2024",
+    "recordId": "870970-basis:138829901",
+    "series": false,
+    "title": "Verdens vigtigste bog",
+    "workId": "work-of:870970-basis:138829928"
+   }
+  }
+ ],
+ "name": "Anne Jensen",
+ "quotas": {
+  "totalLoanQuotas": {
+   "audiobook": 4,
+   "ebook": 4
+  },
+  "totalReservationQuotas": {
+   "audiobook": 3,
+   "ebook": 3
+  }
+ },
+ "reservations": [
+  {
+   "details": {
+    "author": "Åsne Seierstad",
+    "blueTitle": false,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xq2iKxy6Qy6uUjVQDabiUg/960px!AUJpMRvO_yrwl1XjYCHKrzLJ6Qn-eftMSGaPbZr_ct74ow",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2025",
+    "recordId": "870970-basis:142226081",
+    "title": "Ufred",
+    "workId": "work-of:870970-basis:142130998"
+   },
+   "digital": {
+    "loanDate": "2026-11-30T09:00:00Z"
+   },
+   "id": "mock-reservation-1",
+   "reservationDate": "2026-11-09T09:00:00Z",
+   "state": "RESERVED"
+  }
+ ]
+}

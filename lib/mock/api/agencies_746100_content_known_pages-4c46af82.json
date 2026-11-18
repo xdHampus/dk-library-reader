@@ -1,0 +1,19 @@
+{
+ "data": {
+  "alwaysLoanable": {
+   "title": "Bøger, du altid kan låne",
+   "type": "CONTENT_PAGE",
+   "url": "/v1/agencies/746100/content/pages/068ec435-48e7-457a-8c83-d174463f7eaa"
+  },
+  "explore": {
+   "title": "Opdag",
+   "type": "CONTENT_PAGE",
+   "url": "/v1/agencies/746100/content/pages/2cc7760a-33ff-4268-b07a-d0d283dc88f4"
+  },
+  "search": {
+   "title": "Søg",
+   "type": "CONTENT_CATEGORIES_OVERVIEW",
+   "url": "/v1/agencies/746100/content/categories"
+  }
+ }
+}

@@ -1,0 +1,1105 @@
+{
+ "data": {
+  "description": null,
+  "id": "97bce153-e1fa-48e2-8539-395d1eba9717",
+  "priorityMaterialType": null,
+  "title": "Efterårslæsning, du altid kan låne",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/kR2i93EAT5ivPRJmQQBIqQ/960px!AULAGHQ75Gc79o_tg8Zk9zbZZb1pvupKcQgvZlWLrPTcwg",
+    "creators": [
+     "Steffen Jacobsen (f. 1956)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27185789",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "SAGA Egmont",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Krimiserien med Robin Hansen"
+     }
+    ],
+    "title": "Passageren",
+    "workYear": "2008"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/19-3jeeSRq63eAlHej2L4A/960px!AUKX4aflVoMmhB7qs7-GZ7ibIDFL6z7PN9D5u70jxtxzmQ",
+    "creators": [
+     "Leif Davidsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54871422",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Tag ikke imod en pølse i Moskva og andre historier",
+    "workYear": "2018"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/nOStiAJ4QkS6MH7DQXIaGg/960px!AULbBIsjhPruiJWPLGxbNdRSyyPuz5tDolTy3vItsuWj1w",
+    "creators": [
+     "Vilma Sandnes Johansson"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:61904174",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Tænk ikke på mig",
+    "workYear": "2022"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Ox2uNTfoQya4L_0Feu815Q/960px!AUIyIh06vawJjEMymyO7A_eXs5h920DQtGokQcmek6ZPqQ",
+    "creators": [
+     "Anna Grue"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137938596",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [
+     {
+      "title": "Anne-Maj Mortensen-serien"
+     }
+    ],
+    "title": "Blodigt bryllup",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-wSdjVKDSk6WOPmEP_eaxQ/960px!AULc0sg_ArW90gFvAE5uYuJkq1QWBn9u59v_VgamTiotdg",
+    "creators": [
+     "Rakel Haslund-Gjerrild (f. 1988)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:52371503",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Kronstork",
+    "series": [],
+    "title": "Øer",
+    "workYear": "2016"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/CRvfjW8nQyKX1hrixjNR0w/960px!AUIu4SNTotraWHqLsoe3f7TxOHKbRCpl-915szSmiaMOTw",
+    "creators": [
+     "Knud Romer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:135758906",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Den svenske konges hemmelige marmeladeopskrift - og andre fortællinger",
+    "workYear": "2023"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KXykVH4MRa2M2ZkQX_2W9w/960px!AULKQfMkQzYoeO4d9GZldeD_7JaEEw5zGKbHENVsi8_HEw",
+    "creators": [
+     "Maria Hyttel Meyer Schrøder"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138049132",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Bedst før",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/u8IgRdCETNWzl1meQoeiBw/960px!AUKNPyTzJ5ShmZIQNsepTDlxQ0IgZzeBAA_8iN7cUjSmRw",
+    "creators": [
+     "Bret Easton Ellis"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122547280905763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "American psycho",
+    "workYear": "1991"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZMP_b-wPQQC2b6zlqi8KHw/960px!AULu5G21jQmt7whr4yJkiPlGIdj6L02NnKfr7fV2GDYMpg",
+    "creators": [
+     "Camilla Grebe",
+     "Carl-David Pärson (f. 1993)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137872102",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "title": "Låneren"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/uqzX85AERyuvmq3QWHpBJw/960px!AUIYNilVFwFybX_KJVzeXpmJD_apd4kmwRwC1HtzLe4xlg",
+    "creators": [
+     "Leigh Bardugo"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:54216653",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "CarlsenPuls",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Six of crows"
+     },
+     {
+      "title": "Grishaverse"
+     }
+    ],
+    "title": "Det korrupte rige"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/uEwQoRzVTgaJVgYbKneF5Q/960px!AULiNnyUHSmJKcOQOarcWdFPK4BAjF4UZN7T5usfP9610Q",
+    "creators": [
+     "Peter Høilund"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:52931061",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Haase",
+    "series": [],
+    "title": "Men de måtte jo dø",
+    "workYear": "2017"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/jXPPUtpVS6q9caQ1U4w6RQ/960px!AUJFhRIagdwH_Fq8WpcJ-lT-vEUpMdJQCwlu0PFDWS7B-w",
+    "creators": [
+     "Emi Yagi (f. 1988)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137717824",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Dagbog fra et tomrum"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/jFz34eFTTq2bH3On0Q5QTA/960px!AUJHWZxfHzlCPwXfLoe922hzrjOGdCEJtj30HYEXHLJrcg",
+    "creators": [
+     "Bret Easton Ellis"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:20223308",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Under nul"
+     }
+    ],
+    "title": "Under nul",
+    "workYear": "1985"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/p3u2ci_7QY67nzFXt4A1Ug/960px!AUKQGGVaK6dQz5dIKtP96yS4bEd8oZg2Oqo8PIPwrXZHwQ",
+    "creators": [
+     "Jay Crownover"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138393003",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Marked men-serien"
+     }
+    ],
+    "title": "Rule"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/pK0wONLBSKGhiUjrMxE_0w/960px!AUKdWp5ocdv3OSUkePqLFWXQpIIpWGx6q1lUGbV3uuheHg",
+    "creators": [
+     "Inger Gammelgaard Madsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139770528",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [],
+    "title": "Englemageren",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/aoIQs9AyTtuzJSlW5l8KOQ/960px!AUIspelx6fbWf91lRShNsvG4yuMubE8us6qLGlPl6sbQAw",
+    "creators": [
+     "Michael Kamp (f. 1974)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138142876",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Kokainer",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/t1RPBP3FSBijxD6YibEHdA/960px!AULUD7uP31KDIY6iq6WTb_xOctlE5Y8bxE7Z-9watvqftQ",
+    "creators": [
+     "Jeffrey Archer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138152286",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Falske spor"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PLa2w2P7QpylPt6lrpyy0A/960px!AUJ050AYfmcbH33H2P9wO355bpUhODCSVFSkv3i-wRHzRw",
+    "creators": [
+     "Pip Williams (f. 1969)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138299376",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "title": "Bogbinderen fra Jericho"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/LV6TAD9JSKmuT0rs9QrWEw/960px!AUI8X2qyfPvjIsiOR6uyk1jQl20CU91EXIOclwS5lEpwjw",
+    "creators": [
+     "Sidsel Katrine Slej"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:139215648",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [
+     {
+      "numberInSeries": "Del 4",
+      "title": "Asgårds døtre"
+     }
+    ],
+    "title": "Njálas fortælling",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/FszF8Dp5QSurBgqnDvJfJA/960px!AUIfFRuqTxCcm-mWdml-0nFQ3py_aOtSkAomtZUsgD4oiQ",
+    "creators": [
+     "Anne Cathrine Bomann"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137842335",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Akvariet",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/oDzUrf4VQVi_R_1ZYca70Q/960px!AUIuILYIbAN7bb1VKt3lAATu-G9UJ9USBLAoqBfil7usUQ",
+    "creators": [
+     "Anne-Marie Vedsø Olesen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:23913550",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Gudestorm"
+     }
+    ],
+    "title": "Djævelens kvint",
+    "workYear": "2002"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/lBPVm-0fRsKTjBT7MnEYwA/960px!AULZ-x9iM_AFetSvcAxyv_LFs3x17j2voWIOdKpNretixA",
+    "creators": [
+     "Ernest Hemingway"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:40068481",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Farvel til våbnene",
+    "workYear": "1929"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/AkNuLNMMS1qC-SF90kPFqg/960px!AULDjJ_l6qC_lAOQELiECOX0HzlsIOkeI3WL_t4KeyKVjQ",
+    "creators": [
+     "Jesper Wung-Sung"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140264555",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [],
+    "title": "Mens vi er",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/1gU_w2THQ2mW3nn7t6EeBg/960px!AUKV3T6uOo2ixGAmJU2J-XyVa1PpJzdq9xGTaAHsqmAFPw",
+    "creators": [
+     "Christina Bonde (f. 1978)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140873624",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Hvor hjertet gror",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/R5iFdZWAR367UWEj1M3Zdw/960px!AULSluNLSosTzVFAlcDQz7HI8zBCvqK7nx_gYI2mRv4-3A",
+    "creators": [
+     "Stephanie Perkins"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:141396749",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Overdue - sidste frist"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/t6LJxMWtSGS_V4UuNtjL7Q/960px!AULVSo1Ht3MhZSYqlf1PkvJlFsJQBqhGt_v680054WBaLw",
+    "creators": [
+     "Signe Pildal"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137986701",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "title": "Francine og Katrine",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/IaLZxeI2RASWG_1dhFZ7Uw/960px!AUK7vRw4CTaGCp7IFSXTWjnTql3RtEwPith7W3oxjWMiwg",
+    "creators": [
+     "Hallgrímur Helgason"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138203565",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Tres kilo solskin"
+     }
+    ],
+    "title": "Tres kilo kæberaslere"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/sQvMX0w9Qo6L1Kba1w3VIw/960px!AUKOxJsJv5K0VFBH7OTrzYD5Rn4d7u4G3lcXOhgEAvhw5Q",
+    "creators": [
+     "Anders Christian Meidahl"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137646706",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "title": "Intethvid",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/unsJOyh-TsyJpW-hUl83mw/960px!AUKrRUDmn3URT7TUW2Tq0cCnIjr5q1NS5wZsy2Hd-9B4Aw",
+    "creators": [
+     "Benn Q. Holm (f. 1962)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:27913393",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Den gamle verden",
+    "workYear": "2009"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/dhGEyluERVar5uBCkRAdKQ/960px!AUJr2nko_6jNYCRez6uwmTRPBOpB2BIw-PhDHvy8r4Btlw",
+    "creators": [
+     "Lotte Dalgaard (f. 1967)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:141285645",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "Forelsket i Danmark"
+     }
+    ],
+    "title": "Omvej til lykken",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/t8GNXwu6R0Oia9dUZpocjw/960px!AUI0nPlIlfumwhkx9qSR-d_TUDatAbr1I6H_ZKsnB6ioQA",
+    "creators": [
+     "Tenna Vagner"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140873705",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Af støv og dråber",
+    "workYear": "2025"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PpQYflBeQ2eh3HMyBaaMNA/960px!AUJqdWl6P1_NAa5FL-Wj9kmKRrQMWXIatVL3FxCzIhzvow",
+    "creators": [
+     "Zakiya Ajmi (f. 1992-08-04)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:137762919",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "title": "Shakespeare genfortalt"
+     }
+    ],
+    "title": "Hamlet & Ofelia",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ROBrNh0dQ36DH0KiUSxD9w/960px!AUIShWCCb1Fljo01w0uLkhs833L6QH4V6zgF2UIaU6hKDg",
+    "creators": [
+     "Karen M. McManus"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138799166",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "CarlsenPuls",
+    "series": [],
+    "title": "Farlige løgne"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/xZPVMKpLTVClvNJ7djkoIg/960px!AUIY4vJwSYD1kknrOO3BHjDdr2pgDdkVpoljuebiAs8d5w",
+    "creators": [
+     "Lotta Elstad"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138049108",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Xiania"
+     }
+    ],
+    "title": "Xiania - Klara",
+    "workYear": "2023"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/QVnMcYorQdSa7gFg7UxwTA/960px!AUKS5S-SIah_Jq4U6kqgGNE9I41-rC0oQ5IIJhXbyixTPw",
+    "creators": [
+     "Danielle Steel"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:140992488",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Bare et tal"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/1YlsjewmS8muU-pK_LMF8Q/960px!AUKZ5CAXwf_YLkJYcT45qL3D5pGkzjDynxJfLBZeGtaY8A",
+    "creators": [
+     "Georgette Heyer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:142518287",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Saga Egmont",
+    "series": [],
+    "title": "Kotillon"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/BEYpql1pQKugB_cglEC2hA/960px!AUK3aWPjMm3ohYl8_X6H40QwFyjm8W69aQfyVlv3Rh7mEA",
+    "creators": [
+     "Martin Schmidt (f. 1961-05-10)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:142969505",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Urfugle",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ukM1_cMvTCyA9rQiFxBmNw/960px!AUKlEvHBj-42qcVkJC_Un66WaCEOX0JDAxHSg9wNv8YueQ",
+    "creators": [
+     "Georgette Heyer"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:142518473",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Saga",
+    "series": [],
+    "title": "Talismanen"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Uap3BdSNQ2y8gZkFip1tpQ/960px!AUIlZ7l-6oAqcN5kbxIdpliqRH8D8i8uUFOWwX3D9y8e0A",
+    "creators": [
+     "Helene Tursten"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:142597268",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Ældre dame"
+     }
+    ],
+    "title": "Ældre dame med skumle hensigter"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/AcZ8dfM8SkmazYTngnEvUA/960px!AUJVGfwUPETV1HYgo0FzXS4cBa7nkvOaOjzB3COEMMDrkQ",
+    "creators": [
+     "Felix Salten"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:04055020",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Dansk Litteratur Forlag",
+    "series": [],
+    "title": "Bambi",
+    "workYear": "1923"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Wz-z1kMoSIuH1bj2TSVQBw/960px!AULbrK42q04qjALqqtjqv4DtdVWoas5QvHAwFbcDwDjXTA",
+    "creators": [
+     "Juliane Preisler"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:22106473",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Glas",
+    "workYear": "1998"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/X78u8TjHTBakIRgEq4mYhw/960px!AUKK8v5_4GY84PU6Th_afqpKJVb3JJf2PfVGIjrzgPTKTg",
+    "creators": [
+     "James Clavell"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122273653105763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Shōgun",
+    "workYear": "1975"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/6yu3gY1IQLmdfv9vso3JpQ/960px!AUKa4O8FZx4uPk_7P02sqAtnHcSqnn5jhyjC6MFw_zQ_uA",
+    "creators": [
+     "Karl Eidem"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:138061434",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "David Karlén-serien"
+     }
+    ],
+    "title": "Skærsilden"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/otrap4KKQFe-LTMuYW1Byg/960px!AUJtoi-BEuYMcjPpUpzyVg0uekku9unb-abAQpXmTIfSMg",
+    "creators": [
+     "John Jakes"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:800010-katalog:99122266885905763",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Nord og syd"
+     }
+    ],
+    "title": "Nord og syd",
+    "workYear": "1982"
+   }
+  ]
+ }
+}

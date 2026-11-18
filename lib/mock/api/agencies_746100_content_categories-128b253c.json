@@ -1,0 +1,5469 @@
+{
+ "data": [
+  {
+   "elements": [
+    {
+     "id": "22792142-ec36-4349-8d75-7477bdd465f6",
+     "linkedPages": [
+      "990dcd4a-dd17-4274-aa9b-6b1765eed316"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "cfbb2985-5542-4697-afcf-616751402abd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/cfbb2985-5542-4697-afcf-616751402abd"
+     },
+     "priorityMaterialType": null,
+     "title": "Børnenes kalenderbøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f4a47422-3b16-4a23-8025-98c6a414f40b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/f4a47422-3b16-4a23-8025-98c6a414f40b"
+     },
+     "priorityMaterialType": null,
+     "title": "Nye og gamle juleklassikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "69a751a9-4437-48ed-9305-b47c5eb93139",
+     "linkedPages": [
+      "e6f9c27f-f923-4ec6-a6c8-564cac8f39fb"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "97f320b1-b588-43f8-8c68-6622f6e83300",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/97f320b1-b588-43f8-8c68-6622f6e83300"
+     },
+     "priorityMaterialType": null,
+     "title": "Juleklip og pynt",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ef380168-3c90-4f51-8631-2f2ac142b28f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/ef380168-3c90-4f51-8631-2f2ac142b28f"
+     },
+     "priorityMaterialType": null,
+     "title": "Julekonfekt, knas og kager",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f476bd50-b057-44a5-af56-082b21216eec",
+     "linkedPages": [
+      "5156c3da-9055-40ed-9fa2-9077cd8fbe3f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "8b11274b-145d-4177-a052-57fa81e98242",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/8b11274b-145d-4177-a052-57fa81e98242"
+     },
+     "priorityMaterialType": null,
+     "title": "Juleromancer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f4f63640-e9f3-4283-8d11-2cfbb11f754e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/f4f63640-e9f3-4283-8d11-2cfbb11f754e"
+     },
+     "priorityMaterialType": null,
+     "title": "Spicy julefortællinger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6b810447-2cd2-478a-9487-6ce4e3002d84",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/6b810447-2cd2-478a-9487-6ce4e3002d84"
+     },
+     "priorityMaterialType": null,
+     "title": "Julekrimi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "616902ef-5fb4-45d6-8166-d6e0a3387c3f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/616902ef-5fb4-45d6-8166-d6e0a3387c3f"
+     },
+     "priorityMaterialType": null,
+     "title": "Cozy crimes",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "01f28d4c-f625-4e53-aa55-5855fe6ade8b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/01f28d4c-f625-4e53-aa55-5855fe6ade8b"
+     },
+     "priorityMaterialType": null,
+     "title": "Julefilm",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "55d08813-d281-44a4-be97-152ded89f0b9",
+     "linkedPages": [
+      "9ff8241c-94c0-4dc4-809d-22ed0cc30389"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "4cea79ec-6086-4be2-b980-110c1a40690b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/4cea79ec-6086-4be2-b980-110c1a40690b"
+     },
+     "priorityMaterialType": null,
+     "title": "Gode venner fra TV",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b315e5e7-ca31-4045-9b0f-97140f17a7fa",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/facf02d3-5a65-4739-bad1-a8ad5130ec1e/elements/b315e5e7-ca31-4045-9b0f-97140f17a7fa"
+     },
+     "priorityMaterialType": null,
+     "title": "Jul, jul, jul for hele familien",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Fagb%C3%B8ger.jpg",
+   "id": "facf02d3-5a65-4739-bad1-a8ad5130ec1e",
+   "title": "Jul"
+  },
+  {
+   "elements": [
+    {
+     "id": "17033eb1-bf03-4737-b0e0-3f7b00a590a1",
+     "linkedPages": [
+      "a6421c87-874e-4778-892c-9d4e7d7c56fe"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "55af6dd6-bc8e-4636-b086-a02227170450",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/55af6dd6-bc8e-4636-b086-a02227170450"
+     },
+     "priorityMaterialType": null,
+     "title": "Efterårslæsning, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f916d54b-7489-4a97-9183-ab9165d15c9f",
+     "linkedPages": [
+      "2561a1b3-ed34-4565-affd-ccc6acd66448"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5ae23e4f-6b8e-44d0-9ff3-652c7b335934",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/5ae23e4f-6b8e-44d0-9ff3-652c7b335934"
+     },
+     "priorityMaterialType": null,
+     "title": "Begynd på serien",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "b4715481-e2e8-4fc9-b43e-611dc9ef8af5",
+     "linkedPages": [
+      "b7e5f97c-472a-425c-ab80-317ac9d4f8cc"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "f37e3c14-ed47-4c9b-bfa0-885c30e92689",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/f37e3c14-ed47-4c9b-bfa0-885c30e92689"
+     },
+     "priorityMaterialType": null,
+     "title": "Brug naturen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "687e818a-c4a9-4a83-9d91-3db3480325c2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/687e818a-c4a9-4a83-9d91-3db3480325c2"
+     },
+     "priorityMaterialType": null,
+     "title": "Efteråret kalder på dark academia",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "cc211ef8-b68c-45ff-a6d5-7d1cee7e5a09",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/cc211ef8-b68c-45ff-a6d5-7d1cee7e5a09"
+     },
+     "priorityMaterialType": null,
+     "title": "Tid til eftertanke",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "65ef42b5-623f-41c2-bc0d-48dd9309c8be",
+     "linkedPages": [
+      "aafbd5db-0c12-489d-b314-2bab2a1b927d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "aef0578a-6f5e-41fc-b4bd-0cd48b953f07",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/aef0578a-6f5e-41fc-b4bd-0cd48b953f07"
+     },
+     "priorityMaterialType": null,
+     "title": "Tør humor til våde dage",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "04239f40-323c-4e93-9cbb-207e8c79c205",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/04239f40-323c-4e93-9cbb-207e8c79c205"
+     },
+     "priorityMaterialType": null,
+     "title": "Efterårsstemning",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "15bce732-bc83-4b70-85df-c06a10acfba6",
+     "linkedPages": [
+      "5e0b503d-9dd6-4c1f-8a60-260e8eb0e57c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "0328c233-87f8-406c-8653-e3b57a2f695a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/0328c233-87f8-406c-8653-e3b57a2f695a"
+     },
+     "priorityMaterialType": null,
+     "title": "Sylte-, sanke-, simretid",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "799bd5db-4c02-4129-937d-d362c8617897",
+     "linkedPages": [
+      "b588ac4c-f870-47a5-9d6b-c903641c16cd"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "f6321974-d4d9-4480-895a-54806ad990f7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/f6321974-d4d9-4480-895a-54806ad990f7"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighed i efterårsfarver",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ed1cc428-d00f-4bf0-a2f3-ceeab2927ee5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/ed1cc428-d00f-4bf0-a2f3-ceeab2927ee5"
+     },
+     "priorityMaterialType": null,
+     "title": "Timevis af lytning",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "11031def-f808-4d20-8036-6fa363103557",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/11031def-f808-4d20-8036-6fa363103557"
+     },
+     "priorityMaterialType": null,
+     "title": "Lyrik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "9bc0a754-7363-4a56-9b74-5773ad5c3bbd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/9bc0a754-7363-4a56-9b74-5773ad5c3bbd"
+     },
+     "priorityMaterialType": null,
+     "title": "Historier, der koster nattesøvn",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "ab2a1f92-e823-4ac4-ba70-c8495cc147c4",
+     "linkedPages": [
+      "ea2cab7f-4f38-48e2-bcc1-c8ed2c463de3"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ff838a20-e03e-4121-8f16-c5ca73593db1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/373ca901-699b-463d-a187-de289cc7a021/elements/ff838a20-e03e-4121-8f16-c5ca73593db1"
+     },
+     "priorityMaterialType": null,
+     "title": "Efterårshistorier til børnene",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/S%C3%A6son.jpg",
+   "id": "373ca901-699b-463d-a187-de289cc7a021",
+   "title": "Bøger til efteråret"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "c2f60179-13bb-4699-a3b7-f7831145140c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/c2f60179-13bb-4699-a3b7-f7831145140c"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ed2cbbfc-9481-4615-a418-a664b7449a47",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/ed2cbbfc-9481-4615-a418-a664b7449a47"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lytterne anbefaler",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4c6484d6-670d-4cd1-bea9-33273adbad87",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/4c6484d6-670d-4cd1-bea9-33273adbad87"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Nye lydbøger, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "16f845e2-19f8-46bc-a0b7-3324182705b1",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/16f845e2-19f8-46bc-a0b7-3324182705b1"
+     },
+     "title": "Se på DR: Fri fra druk",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "eacebe5d-b436-4892-a268-47565cf87fd9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/eacebe5d-b436-4892-a268-47565cf87fd9"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lydbøger, der er blevet til film og TV-serier ",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7eace844-ee86-4f12-9cd2-93e08e7420e3",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/7eace844-ee86-4f12-9cd2-93e08e7420e3"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lydbøger på over 5 timer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6440280a-b241-4673-8e3a-c5779fa40d38",
+     "linkedPages": [
+      "c7ba6cdc-2c28-4e76-8085-ce3debbe7c66"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "418e08d4-9786-4213-9ce1-59a9c6ad1679",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/418e08d4-9786-4213-9ce1-59a9c6ad1679"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lydbøger på under 2 timer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "54316c07-4b9f-4cd8-9652-e757949e117c",
+     "linkedPages": [
+      "2263e52c-ad02-4909-adca-a62bcbeb3852"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "50ea34bc-c171-401d-998b-d2bf0b8a5bae",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/50ea34bc-c171-401d-998b-d2bf0b8a5bae"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Kom i gang med en serie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b4836acf-514a-4503-bff6-5aad750f3133",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/b4836acf-514a-4503-bff6-5aad750f3133"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lyt til en slægtsroman",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "de7eeddc-1386-44dd-8be7-1682a4fa094a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/de7eeddc-1386-44dd-8be7-1682a4fa094a"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Kærlighed i ørerne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1fc8eb5b-a150-42a4-91f6-ba6dee686d2f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/1fc8eb5b-a150-42a4-91f6-ba6dee686d2f"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Digte indlæst af forfatteren",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "0d2286a6-6fb7-4bf6-969a-da89d196b992",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/0d2286a6-6fb7-4bf6-969a-da89d196b992"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Indlæst af forfatteren",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a3ac3e83-82d1-4929-9437-838a44241e19",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/a3ac3e83-82d1-4929-9437-838a44241e19"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lyt til en tænkepause",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "625c5fa8-159b-423d-88c8-d1bb0965199c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/625c5fa8-159b-423d-88c8-d1bb0965199c"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "True crime i ørerne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "9f2e080d-869c-4fce-930f-6f393c8b7815",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/9f2e080d-869c-4fce-930f-6f393c8b7815"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lyt til en krimi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5231f6b1-212a-41c1-bee7-757834331305",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/5231f6b1-212a-41c1-bee7-757834331305"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lyt dig klogere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8aa33389-9b6c-4d35-ba99-12b07699b0d0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/8aa33389-9b6c-4d35-ba99-12b07699b0d0"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lydbøger på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a2fd2b64-81fa-4f9c-9e73-bcb0007d19b8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/36782a3a-27b7-450d-a806-0e9007f737d8/elements/a2fd2b64-81fa-4f9c-9e73-bcb0007d19b8"
+     },
+     "priorityMaterialType": "lydbog (online)",
+     "title": "Lydbøger på færøsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Lydb%C3%B8ger.jpg",
+   "id": "36782a3a-27b7-450d-a806-0e9007f737d8",
+   "title": "Lydbøger"
+  },
+  {
+   "elements": [
+    {
+     "body": "<p>Vær opmærksom på, at det ikke altid er både e-bogen og lydbogen, der kan lånes uden for din normale kvote, selvom bøgerne på denne side præsenteres som hele værker frem for enkeltmaterialer.</p>",
+     "id": "a29bf98d-2c48-45c7-a5ec-614512fe43a6",
+     "type": "AppContentElementText"
+    },
+    {
+     "description": null,
+     "id": "0cad23a3-09ee-4b01-af03-1d797409187d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0cad23a3-09ee-4b01-af03-1d797409187d"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "97bce153-e1fa-48e2-8539-395d1eba9717",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/97bce153-e1fa-48e2-8539-395d1eba9717"
+     },
+     "priorityMaterialType": null,
+     "title": "Efterårslæsning, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c01c3861-6e5a-44f1-92a6-16342dac5184",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/c01c3861-6e5a-44f1-92a6-16342dac5184"
+     },
+     "title": "Bogen bag Netflix-serien",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "f2d132cb-d79b-470b-ae9d-f3d47c7e1be6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/f2d132cb-d79b-470b-ae9d-f3d47c7e1be6"
+     },
+     "priorityMaterialType": null,
+     "title": "Psykologiske thrillers",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "751a0be4-50e7-4470-9b46-d7d4ae610311",
+     "linkedPages": [
+      "8fef2bbe-94da-465c-a510-8ae4517445af"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "545f8685-4765-4d8a-b41b-af9050937e88",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/545f8685-4765-4d8a-b41b-af9050937e88"
+     },
+     "priorityMaterialType": null,
+     "title": "Lydbøger, du altid kan høre",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "8bb33f3b-fb53-44d6-b37f-0501551f8875",
+     "linkedPages": [
+      "61730981-cab6-4945-bbca-aa4e10f1e314"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "08e99b37-7b98-46e7-9bef-cff152338883",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/08e99b37-7b98-46e7-9bef-cff152338883"
+     },
+     "priorityMaterialType": null,
+     "title": "Nye podcastepisoder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6dce0bd7-54d1-44c8-b29c-9e77c38d011a",
+     "linkedPages": [
+      "5f6ee6d3-3abd-440a-bf96-13aa660924f9"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "83dc6d78-97ab-46e4-9aad-cc7d1295a573",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/83dc6d78-97ab-46e4-9aad-cc7d1295a573"
+     },
+     "priorityMaterialType": null,
+     "title": "Faglitteratur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5e31765e-beb3-4f32-a7f3-b35144016a71",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5e31765e-beb3-4f32-a7f3-b35144016a71"
+     },
+     "priorityMaterialType": null,
+     "title": "Klassikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e74f6425-820b-4f91-b55d-ad57b56c25e6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/e74f6425-820b-4f91-b55d-ad57b56c25e6"
+     },
+     "priorityMaterialType": null,
+     "title": "Ebøger, du altid kan læse",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "10754304-6fde-491f-b673-ad93fcc74c16",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/10754304-6fde-491f-b673-ad93fcc74c16"
+     },
+     "priorityMaterialType": null,
+     "title": "Slægtsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "0c29a31c-c53c-441c-a6c0-773caa1107b3",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0c29a31c-c53c-441c-a6c0-773caa1107b3"
+     },
+     "priorityMaterialType": null,
+     "title": "Feel good",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "0eb46c2d-8be9-4d6a-ad86-28e50ae6f6c9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/0eb46c2d-8be9-4d6a-ad86-28e50ae6f6c9"
+     },
+     "priorityMaterialType": null,
+     "title": "Krimier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3355da5a-da59-4b37-a295-11b8068fce1c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/3355da5a-da59-4b37-a295-11b8068fce1c"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "52c6e97a-1744-4189-84ed-af9c3a6868c9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/52c6e97a-1744-4189-84ed-af9c3a6868c9"
+     },
+     "priorityMaterialType": null,
+     "title": "Gys og horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a9769072-68b0-44fb-b385-da88c168bb06",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/a9769072-68b0-44fb-b385-da88c168bb06"
+     },
+     "priorityMaterialType": null,
+     "title": "Romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "38862a65-70ca-4ccf-8cad-e5788d20b48f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/38862a65-70ca-4ccf-8cad-e5788d20b48f"
+     },
+     "priorityMaterialType": null,
+     "title": "Noveller",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3c6bb489-6545-4f4f-a942-907a015c0581",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/3c6bb489-6545-4f4f-a942-907a015c0581"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c4a66fa9-f388-4238-b5cb-baeca3f0001d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/c4a66fa9-f388-4238-b5cb-baeca3f0001d"
+     },
+     "priorityMaterialType": null,
+     "title": "Young adult",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a494ffb1-1702-442d-8b48-61048a3b9efe",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/a494ffb1-1702-442d-8b48-61048a3b9efe"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5ef4c370-ac3b-4aee-b130-53611ff4431e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5ef4c370-ac3b-4aee-b130-53611ff4431e"
+     },
+     "priorityMaterialType": null,
+     "title": "Sci-fi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d3ec77fa-638b-44a3-a81c-33398adad812",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/d3ec77fa-638b-44a3-a81c-33398adad812"
+     },
+     "priorityMaterialType": null,
+     "title": "Essays",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5aa33d10-f124-4f7a-94c8-62a4d10c02d7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/5aa33d10-f124-4f7a-94c8-62a4d10c02d7"
+     },
+     "priorityMaterialType": null,
+     "title": "Digte",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "55b9a2b0-c828-49c7-9a1c-eb11b34ac7b2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/068ec435-48e7-457a-8c83-d174463f7eaa/elements/55b9a2b0-c828-49c7-9a1c-eb11b34ac7b2"
+     },
+     "priorityMaterialType": null,
+     "title": "Engelske bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/B%C3%B8ger%2C%20du%20altid%20kan%20l%C3%A5ne.jpg",
+   "id": "068ec435-48e7-457a-8c83-d174463f7eaa",
+   "title": "Bøger, du altid kan låne"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "17105318-5fd8-41f1-aa07-3d18fbc0d0c5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/17105318-5fd8-41f1-aa07-3d18fbc0d0c5"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "8b9a07a0-76fd-4ebc-b273-5c1fe112cfa0",
+     "linkedPages": [
+      "22578f20-ee57-4b9a-a383-7175bd7f3542"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "8672b123-2d62-4d54-9031-ad0d54cafd85",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/8672b123-2d62-4d54-9031-ad0d54cafd85"
+     },
+     "priorityMaterialType": null,
+     "title": "Populære titler og klassikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a8351555-b942-4450-bcd5-0affaeca79af",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/a8351555-b942-4450-bcd5-0affaeca79af"
+     },
+     "orientation": "HORIZONTAL",
+     "thumbnailUrl": "https://delingstjenesten.dk/sites/default/files/videotool_thumbnails/557_2026081914482934792547168780.jpg",
+     "title": null,
+     "type": "AppContentElementVideo"
+    },
+    {
+     "description": null,
+     "id": "e952429e-0ba8-4813-90d2-11ccc507afef",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/e952429e-0ba8-4813-90d2-11ccc507afef"
+     },
+     "priorityMaterialType": null,
+     "title": "Godnathistorier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7a6307ae-b0c6-429e-ab44-44e714b172fb",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/7a6307ae-b0c6-429e-ab44-44e714b172fb"
+     },
+     "priorityMaterialType": null,
+     "title": "Fagbøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "2a30323a-ad5c-4244-8edb-ea7bbadad09a",
+     "linkedPages": [
+      "4f09a0c1-e381-4a0e-b21c-7c16e73861df"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "e61ec74a-38a5-485c-ae28-6e931967f86c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/e61ec74a-38a5-485c-ae28-6e931967f86c"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger om at blive storesøster eller storebror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "491bd60c-9f99-420a-921b-bc2b05b3cf09",
+     "linkedPages": [
+      "03cf9fca-febf-4645-978a-9508764f087d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "fe2f552f-6f14-423b-aab5-c8ab5b9340f4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/fe2f552f-6f14-423b-aab5-c8ab5b9340f4"
+     },
+     "priorityMaterialType": null,
+     "title": "Læsestart",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a86360ac-3264-4cf7-b58b-ab9b6946f576",
+     "linkedPages": [
+      "90ded384-8444-4ad9-8efb-349f5a22ea82"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "706dfc2b-ddc4-46f2-beb5-60fcf7c95986",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/706dfc2b-ddc4-46f2-beb5-60fcf7c95986"
+     },
+     "priorityMaterialType": null,
+     "title": "Lær om bogstaverne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "137b14bc-d510-4cd7-aac2-60e6852fdef6",
+     "linkedPages": [
+      "dd2b5ba8-6ad4-44b5-994b-32c8ebfa3a5d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "9a809b37-b00c-4077-bed4-b8a0550524bf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/9a809b37-b00c-4077-bed4-b8a0550524bf"
+     },
+     "priorityMaterialType": null,
+     "title": "Lær om tallene",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b7116076-a157-4220-96d0-148a729b7b3a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/b7116076-a157-4220-96d0-148a729b7b3a"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "82e66d10-4d3c-42d9-ac49-458cdfbb1c96",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/82e66d10-4d3c-42d9-ac49-458cdfbb1c96"
+     },
+     "priorityMaterialType": null,
+     "title": "Tegneserier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "9ab24ed9-2fb5-4701-8e13-bc3e598101b5",
+     "linkedPages": [
+      "2bad2365-334a-4503-9748-8819bd15fd08"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "d5d1b3da-c318-446b-8c0d-61b153ed0b79",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/d5d1b3da-c318-446b-8c0d-61b153ed0b79"
+     },
+     "priorityMaterialType": null,
+     "title": "Lette bøger på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "48cb9e35-f04a-464a-b0cd-c2bfb29b2a61",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/48cb9e35-f04a-464a-b0cd-c2bfb29b2a61"
+     },
+     "priorityMaterialType": null,
+     "title": "Lette bøger på tysk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "84046eb1-6d12-4932-ad9e-0b61eb34666a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/dc905070-8bd7-4bfb-80b5-d15c02fe73bb/elements/84046eb1-6d12-4932-ad9e-0b61eb34666a"
+     },
+     "priorityMaterialType": null,
+     "title": "Børnebøger på andre sprog",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/B%C3%B8rn.jpg",
+   "id": "dc905070-8bd7-4bfb-80b5-d15c02fe73bb",
+   "title": "Børn"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "ea5c0acd-acdc-45eb-9f7d-761ee66c93d1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/ea5c0acd-acdc-45eb-9f7d-761ee66c93d1"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "cdf3a93a-1c23-4445-9f8f-ffd3b3f71970",
+     "linkedPages": [
+      "eb3cca07-d06b-4fc8-b99f-385bb672ee64"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "64ab82a0-253c-43b4-b07d-fe0583a2b684",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/64ab82a0-253c-43b4-b07d-fe0583a2b684"
+     },
+     "priorityMaterialType": null,
+     "title": "Vindere af Romanprisen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "c88cde5b-092e-4b59-8b59-399f35a204ec",
+     "linkedPages": [
+      "a6421c87-874e-4778-892c-9d4e7d7c56fe"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "4010c334-9f6e-46f9-b066-05baca7f475d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/4010c334-9f6e-46f9-b066-05baca7f475d"
+     },
+     "priorityMaterialType": null,
+     "title": "Egnet til læseklubber",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "92a266ae-06c7-4d6a-8cf0-47c3edf5a156",
+     "linkedPages": [
+      "645039f0-c9de-4928-9014-5949c03dfd7f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "d6b68422-5875-4e43-8c89-d3412e9d495c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/d6b68422-5875-4e43-8c89-d3412e9d495c"
+     },
+     "priorityMaterialType": null,
+     "title": "Populære romaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "32db8d56-4e09-44b6-af32-2fed12c1b0fd",
+     "linkedPages": [
+      "b81baa30-5523-465f-8d2b-9c418f8d968d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "4d670e8b-26b0-44de-a18d-e4b967868479",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/4d670e8b-26b0-44de-a18d-e4b967868479"
+     },
+     "priorityMaterialType": null,
+     "title": "Vindere af De Gyldne Laurbær",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "72f193f3-e08b-4596-887d-73511f5ca4d3",
+     "linkedPages": [
+      "d109e544-da77-4ea3-a5a1-faad32c8d5e6"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "9bd41e9c-b07d-4f59-877c-428f03705c01",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/9bd41e9c-b07d-4f59-877c-428f03705c01"
+     },
+     "priorityMaterialType": null,
+     "title": "Vindere af Politikens litteraturpris",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e83d96b2-6205-494c-a5b7-ee506b45eae5",
+     "linkedPages": [
+      "6436e639-4133-4e4b-b35a-51a1d7ee346a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "bbbfb47f-eb1a-4bdd-8d39-1b9a350652dd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/bbbfb47f-eb1a-4bdd-8d39-1b9a350652dd"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om antikken",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "4cb07d28-aa3d-41ce-81b0-0bf2a949faac",
+     "linkedPages": [
+      "69cee0fe-53f0-462f-a3c8-b9b8c61381c2"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5d14d48d-5be4-4ae6-9d1b-f4937d649ee1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/5d14d48d-5be4-4ae6-9d1b-f4937d649ee1"
+     },
+     "priorityMaterialType": null,
+     "title": "Murstensromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "08ee3d73-23f4-46ff-869d-ce90a2db1402",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/08ee3d73-23f4-46ff-869d-ce90a2db1402"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighedsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "554f3c63-453f-4fb6-9db7-9d5cd2b2a79a",
+     "linkedPages": [
+      "edbeca95-3880-46c5-bf55-cd81dc241b2d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "0a926b4b-350f-41f9-905d-27b2862dc013",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/0a926b4b-350f-41f9-905d-27b2862dc013"
+     },
+     "priorityMaterialType": null,
+     "title": "Rejseromaner med tyngde",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7a4fb646-3007-43dc-9790-21cded04b419",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/7a4fb646-3007-43dc-9790-21cded04b419"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om alkoholisme",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6a453229-1c02-495b-97e0-600588231f51",
+     "linkedPages": [
+      "50b34b35-4357-41d3-b914-4b8a1d1f04cc"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ec798d71-5578-462a-af8f-5e7def32772b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/ec798d71-5578-462a-af8f-5e7def32772b"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om alderdom",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "21562fcd-47ef-49ee-b5b9-c05be7febe32",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9/elements/21562fcd-47ef-49ee-b5b9-c05be7febe32"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om overgangsalderen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Romaner.jpg",
+   "id": "4c1f33e0-a3d9-40a2-8732-9ea2b29fa3b9",
+   "title": "Romaner"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "96f5d056-c86b-460d-a309-e1edb1d4ddb5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/96f5d056-c86b-460d-a309-e1edb1d4ddb5"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "738d1e01-6758-4c1f-ac6f-f2459f75792d",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/738d1e01-6758-4c1f-ac6f-f2459f75792d"
+     },
+     "title": "Kvinde kend din overgangalder",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "84063f07-7ea6-4f19-af60-8f538d4ab6a0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/84063f07-7ea6-4f19-af60-8f538d4ab6a0"
+     },
+     "priorityMaterialType": null,
+     "title": "Populære fagbøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "5743c47e-c433-4a83-a44e-dee869908d9a",
+     "linkedPages": [
+      "04623a1d-ae53-48e9-b1a4-1dd6a70ce27e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "950511de-abe7-4aa2-a74f-e72df77ae111",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/950511de-abe7-4aa2-a74f-e72df77ae111"
+     },
+     "priorityMaterialType": null,
+     "title": "Arbejdsglæde",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "48eb786d-b074-4e96-a13b-2c8133b361e0",
+     "linkedPages": [
+      "8cdca359-39c6-41ed-9f18-4fcd8cc40d55"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "a62978e1-c4d9-4683-8b33-41b12961fc80",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/a62978e1-c4d9-4683-8b33-41b12961fc80"
+     },
+     "priorityMaterialType": null,
+     "title": "Mad og sundhed",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a809748a-2ffe-452e-a602-05c469acf6b2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/a809748a-2ffe-452e-a602-05c469acf6b2"
+     },
+     "priorityMaterialType": null,
+     "title": "Kogebøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "24e8274d-1001-4110-af22-542c07d2573e",
+     "linkedPages": [
+      "5d2ab822-8598-4fc5-9588-926a24c7a4b6"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5542fafa-5fd8-4720-85e6-88f43cd1851f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/5542fafa-5fd8-4720-85e6-88f43cd1851f"
+     },
+     "priorityMaterialType": null,
+     "title": "Klimakrise og grøn omstilling",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "329bbb70-2594-4192-8fa4-0cfc292ba880",
+     "linkedPages": [
+      "81571292-d437-4bfa-aa3f-45cd9f47192c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "25f7b9cc-d17c-438e-9542-8d8a85769362",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/25f7b9cc-d17c-438e-9542-8d8a85769362"
+     },
+     "priorityMaterialType": null,
+     "title": "Astronomi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "00083bd9-4e7f-46ad-8862-ff18901e9bb4",
+     "linkedPages": [
+      "63e7d257-3754-44a0-9054-b49d2e587435"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "09748cb7-37e8-4041-84a1-2f705e07cb2d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/09748cb7-37e8-4041-84a1-2f705e07cb2d"
+     },
+     "priorityMaterialType": null,
+     "title": "Politik og samfund ",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "bd9a21f8-1fae-4931-a32d-790e05d8b4d6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/bd9a21f8-1fae-4931-a32d-790e05d8b4d6"
+     },
+     "priorityMaterialType": null,
+     "title": "Historie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "02702ee3-fce3-4220-9afc-a6bca3f1a2fe",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/02702ee3-fce3-4220-9afc-a6bca3f1a2fe"
+     },
+     "priorityMaterialType": null,
+     "title": "Europas historie og politik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1606e2a4-3b8d-4b4f-ae92-1e927b63d192",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/1606e2a4-3b8d-4b4f-ae92-1e927b63d192"
+     },
+     "priorityMaterialType": null,
+     "title": "Kulturhistorie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "806f558c-ac38-432d-9be1-4c246a0a6141",
+     "linkedPages": [
+      "d8371d0a-379a-44bc-9015-8b598807186a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "1d710056-3a67-494c-9de9-c0bf65bd0bef",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/1d710056-3a67-494c-9de9-c0bf65bd0bef"
+     },
+     "priorityMaterialType": null,
+     "title": "Filosofi og religion",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b9910291-dfb5-4649-866b-f4bc8d1e637e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/b9910291-dfb5-4649-866b-f4bc8d1e637e"
+     },
+     "priorityMaterialType": null,
+     "title": "Snup en tænkepause",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "447b5293-cae6-45a7-b256-ae292b6c4f5f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/1dde96e5-e075-405b-a078-86a4280d877c/elements/447b5293-cae6-45a7-b256-ae292b6c4f5f"
+     },
+     "priorityMaterialType": null,
+     "title": "Fagbøger på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Fagb%C3%B8ger.jpg",
+   "id": "1dde96e5-e075-405b-a078-86a4280d877c",
+   "title": "Fagbøger"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "dbb6de5f-4c1f-42a0-80d4-1d77af569505",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/dbb6de5f-4c1f-42a0-80d4-1d77af569505"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6be78c51-69b3-4f22-b698-36d0393545a6",
+     "linkedPages": [
+      "61730981-cab6-4945-bbca-aa4e10f1e314"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "526c471c-39b1-441c-9858-c1caa4882a5d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/526c471c-39b1-441c-9858-c1caa4882a5d"
+     },
+     "priorityMaterialType": null,
+     "title": "Guidede meditationer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "311b3296-37a7-49a6-9c05-b9b193ae88ea",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/311b3296-37a7-49a6-9c05-b9b193ae88ea"
+     },
+     "priorityMaterialType": null,
+     "title": "Sundhed og velvære",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "38c03e61-dce4-4cc0-bad9-2f70ac59ec33",
+     "linkedPages": [
+      "c037b184-4ee4-4aa6-9eb1-457fb91d6f56"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "4163baf9-ce37-4fcc-825a-15e9bbf0756a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/4163baf9-ce37-4fcc-825a-15e9bbf0756a"
+     },
+     "priorityMaterialType": null,
+     "title": "Gode samtaler om stort og småt",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "724ad31f-b469-4cc7-818a-97553b04a2ef",
+     "linkedPages": [
+      "116a1403-9ad4-4df8-970b-b8aaa6e0698a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "40ea0dfd-91d8-46b7-aac0-eb39844dc388",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/40ea0dfd-91d8-46b7-aac0-eb39844dc388"
+     },
+     "priorityMaterialType": null,
+     "title": "Historie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "5853ebc5-7038-4d39-9e7c-63b3b9adcc45",
+     "linkedPages": [
+      "16417186-aa93-4401-b44a-230136db27c0"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "3724df38-1cab-49f3-8e15-c3a8598db875",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/3724df38-1cab-49f3-8e15-c3a8598db875"
+     },
+     "priorityMaterialType": null,
+     "title": "Humor og satire",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "432cd73c-1d7f-4af8-b97c-79d56fbe4405",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/432cd73c-1d7f-4af8-b97c-79d56fbe4405"
+     },
+     "priorityMaterialType": null,
+     "title": "Politik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f3bbc943-8318-4f62-9e8d-32c7094a0f7a",
+     "linkedPages": [
+      "21e940d4-7fac-4346-ab55-8fede38e05cc"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "dac56a96-6583-456b-b68b-7a287d2fcfd4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/dac56a96-6583-456b-b68b-7a287d2fcfd4"
+     },
+     "priorityMaterialType": null,
+     "title": "Børn og forældreskab",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d1972ffc-e438-4366-8149-68cee716183e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/d1972ffc-e438-4366-8149-68cee716183e"
+     },
+     "priorityMaterialType": null,
+     "title": "Videnskab",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3946cb7a-f4f2-4373-8e56-cdd4971ceeaf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/3946cb7a-f4f2-4373-8e56-cdd4971ceeaf"
+     },
+     "priorityMaterialType": null,
+     "title": "Psykologi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "02c82613-405a-447e-b086-7e282935e56e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/02c82613-405a-447e-b086-7e282935e56e"
+     },
+     "priorityMaterialType": null,
+     "title": "Sex og parforhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "ee9675f7-b809-494b-8049-ff7d47ebb6ca",
+     "linkedPages": [
+      "93a51d9e-14d5-4a9c-b8e7-8612c95300ed"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "488d1b60-7c6b-4217-82fd-8f6a2779dbe6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/488d1b60-7c6b-4217-82fd-8f6a2779dbe6"
+     },
+     "priorityMaterialType": null,
+     "title": "True crime",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "823469fe-3cdd-461c-8994-f6d8c25c0a63",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/823469fe-3cdd-461c-8994-f6d8c25c0a63"
+     },
+     "priorityMaterialType": null,
+     "title": "Musikere og deres musik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "040d3d6e-aff9-4284-8e8c-8d059a2bf01c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/040d3d6e-aff9-4284-8e8c-8d059a2bf01c"
+     },
+     "priorityMaterialType": null,
+     "title": "Mad og gastronomi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "60ab2bb8-4d20-4276-ab6e-464346916006",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/60ab2bb8-4d20-4276-ab6e-464346916006"
+     },
+     "priorityMaterialType": null,
+     "title": "Sport",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5eef6e08-7510-4d66-8d80-323817a12148",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/5eef6e08-7510-4d66-8d80-323817a12148"
+     },
+     "priorityMaterialType": null,
+     "title": "Mindfulness",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "142c2c8f-af69-46b9-8f53-82c22ba628bf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/142c2c8f-af69-46b9-8f53-82c22ba628bf"
+     },
+     "priorityMaterialType": null,
+     "title": "Tro og spiritualitet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ebc9a259-6133-4ec0-b0c0-8b583d3d89f8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/ebc9a259-6133-4ec0-b0c0-8b583d3d89f8"
+     },
+     "priorityMaterialType": null,
+     "title": "Design og arkitektur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "9f6d6c0f-1c74-4a74-8ba7-fb94ccfebc62",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/9f6d6c0f-1c74-4a74-8ba7-fb94ccfebc62"
+     },
+     "priorityMaterialType": null,
+     "title": "Særligt om og for kvinder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c5746f6b-7a4b-4f86-9cb6-dd3939f3401a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/046604a5-18c3-47c6-9cab-e90dba475c24/elements/c5746f6b-7a4b-4f86-9cb6-dd3939f3401a"
+     },
+     "priorityMaterialType": null,
+     "title": "Radio24syv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Podcasts.jpg",
+   "id": "046604a5-18c3-47c6-9cab-e90dba475c24",
+   "title": "Podcasts"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "a6b0da26-339a-49f4-88cf-af89fd98c1f7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/a6b0da26-339a-49f4-88cf-af89fd98c1f7"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "3c0b445d-2b31-425a-999a-7783f312f0f1",
+     "linkedPages": [
+      "2561a1b3-ed34-4565-affd-ccc6acd66448"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5f954c7a-94d7-447d-97a2-a5c654aab6a8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/5f954c7a-94d7-447d-97a2-a5c654aab6a8"
+     },
+     "priorityMaterialType": null,
+     "title": "Noget, der ligner Slow Horses",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "13ce7420-9c55-4cad-938c-bef7b43ffd9c",
+     "linkedPages": [
+      "2bb098b3-d43d-4ed8-823e-327d961283c7"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "3f6de041-f308-4f2a-8a84-40be88ab1c91",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/3f6de041-f308-4f2a-8a84-40be88ab1c91"
+     },
+     "priorityMaterialType": null,
+     "title": "Brugerne anbefaler",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "bf895581-d9d6-4d56-b16a-7846d12d9202",
+     "linkedPages": [
+      "645039f0-c9de-4928-9014-5949c03dfd7f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "241266c7-6698-4244-9b71-04d82530257e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/241266c7-6698-4244-9b71-04d82530257e"
+     },
+     "priorityMaterialType": null,
+     "title": "Domestic noir",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f4388969-d88e-4578-bfc3-590fad333274",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/f4388969-d88e-4578-bfc3-590fad333274"
+     },
+     "priorityMaterialType": null,
+     "title": "Psykologiske thrillers",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "7f4a2bee-4f13-4f58-b5d5-002f91dd8a11",
+     "linkedPages": [
+      "dd5faa1c-2d50-48ce-a8b9-2455a6df32e0"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "81e2a399-83eb-44e0-a681-9c251a45d09c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/81e2a399-83eb-44e0-a681-9c251a45d09c"
+     },
+     "priorityMaterialType": null,
+     "title": "Krimier, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "387ca553-7065-4372-aa47-c174dac0eca2",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/387ca553-7065-4372-aa47-c174dac0eca2"
+     },
+     "title": "Med retsmedicineren på arbejde",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "87887811-0d55-4452-a8d4-90c2a5c4c36d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/87887811-0d55-4452-a8d4-90c2a5c4c36d"
+     },
+     "priorityMaterialType": null,
+     "title": "Pensionerede politifolk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3c884585-6d15-483b-b319-2cce7b8e159b",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/3c884585-6d15-483b-b319-2cce7b8e159b"
+     },
+     "title": "Vinder af Glasnøglen 2026",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "d7635dd5-1016-47d3-8e6f-060f619cdbb2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/d7635dd5-1016-47d3-8e6f-060f619cdbb2"
+     },
+     "priorityMaterialType": null,
+     "title": "True crime podcasts",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f2b2c5fd-56fc-480a-b843-888b5ee232fd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/f2b2c5fd-56fc-480a-b843-888b5ee232fd"
+     },
+     "priorityMaterialType": null,
+     "title": "Seriemordere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d7a37c3f-d58c-409b-b242-b644b515bd3b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/d7a37c3f-d58c-409b-b242-b644b515bd3b"
+     },
+     "priorityMaterialType": null,
+     "title": "Privatdetektiver",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "8af45bef-4662-42c7-b19b-65b7b86e5f70",
+     "linkedPages": [
+      "f39d4dc6-603d-45a4-85fb-425b4f9dc03d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "cb360ccd-327f-4699-aa13-e69ad4418fee",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/cb360ccd-327f-4699-aa13-e69ad4418fee"
+     },
+     "priorityMaterialType": null,
+     "title": "Mord og familiehemmeligheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e5cc9d70-29ce-4f88-a321-58d9fab4d24e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/e5cc9d70-29ce-4f88-a321-58d9fab4d24e"
+     },
+     "priorityMaterialType": null,
+     "title": "Hyggekrimier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "25364f0a-d033-49d1-a9bc-23527a5b55d0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/25364f0a-d033-49d1-a9bc-23527a5b55d0"
+     },
+     "priorityMaterialType": null,
+     "title": "Spændings- og kriminoveller",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "cd31293f-b605-44be-ba5d-7cdf39cbdc1a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f28cb660-73c9-451e-9fdf-e3c88cbd50c7/elements/cd31293f-b605-44be-ba5d-7cdf39cbdc1a"
+     },
+     "priorityMaterialType": null,
+     "title": "Krimi og spænding på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Krimi%20og%20sp%C3%A6nding.jpg",
+   "id": "f28cb660-73c9-451e-9fdf-e3c88cbd50c7",
+   "title": "Krimi og spænding"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "de2e61f7-6e1d-4720-bfcf-f9ced04b9050",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/de2e61f7-6e1d-4720-bfcf-f9ced04b9050"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f4b137e2-2fc6-4116-b09a-eedb1e3d3b65",
+     "linkedPages": [
+      "7a4c4c53-b2ba-4bee-aaed-16badaeeb568"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "b7669bcc-17bb-4e24-9ea5-1415c5b09bbc",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/b7669bcc-17bb-4e24-9ea5-1415c5b09bbc"
+     },
+     "priorityMaterialType": null,
+     "title": "Romance, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "dcad8234-ad30-4e74-b0fa-16f7fb1044bb",
+     "linkedPages": [
+      "8ff89714-d2aa-432b-964e-67a66a3d62b8"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "0fe644fb-5d0a-48b2-9f8a-ee460979bff9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/0fe644fb-5d0a-48b2-9f8a-ee460979bff9"
+     },
+     "priorityMaterialType": null,
+     "title": "Romantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6e0c7b47-04a3-4b18-9809-6296ed716ec0",
+     "linkedPages": [
+      "cf4cf786-983b-4c21-9d3b-3d89a792333d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5013da66-e856-4052-86a5-c64fdef9185b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/5013da66-e856-4052-86a5-c64fdef9185b"
+     },
+     "priorityMaterialType": null,
+     "title": "Spicy romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7a54ff08-8ed0-4c4f-9708-cdb7ca642407",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/7a54ff08-8ed0-4c4f-9708-cdb7ca642407"
+     },
+     "priorityMaterialType": null,
+     "title": "Lad en cowboy stjæle dit hjerte",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e1e47e3f-4c20-44a4-9400-7b9674989c6e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/e1e47e3f-4c20-44a4-9400-7b9674989c6e"
+     },
+     "priorityMaterialType": null,
+     "title": "Dark romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "9fae2c71-686e-4a3a-9f97-be1f2e5079f0",
+     "linkedPages": [
+      "19faadea-83e3-4c32-9e7f-c675886b0c6f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "286feee6-cf13-4c76-8cf0-3ea39c1c354e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/286feee6-cf13-4c76-8cf0-3ea39c1c354e"
+     },
+     "priorityMaterialType": null,
+     "title": "Second chance romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c0a38066-72ff-426d-b99e-19d7035c182b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/c0a38066-72ff-426d-b99e-19d7035c182b"
+     },
+     "priorityMaterialType": null,
+     "title": "Filmatiserede kærlighedsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "3ace5afa-4f68-4db8-a2a0-b70c37ab6b76",
+     "linkedPages": [
+      "dbb42f4e-531f-46bd-8abf-02d7250200fa"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "43bfe7ea-7cdd-420a-bdf7-fd4978158eae",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/43bfe7ea-7cdd-420a-bdf7-fd4978158eae"
+     },
+     "priorityMaterialType": null,
+     "title": "Enemies to lovers",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "176e6d45-81ce-4875-bf9a-a029c23d4b56",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/176e6d45-81ce-4875-bf9a-a029c23d4b56"
+     },
+     "priorityMaterialType": null,
+     "title": "Friends-to-lovers",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ff988b2c-4fd3-41ae-8692-371097412a5e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/ff988b2c-4fd3-41ae-8692-371097412a5e"
+     },
+     "priorityMaterialType": null,
+     "title": "Humoristisk romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "17deb6db-07b2-4cab-8417-23c0c546c869",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/17deb6db-07b2-4cab-8417-23c0c546c869"
+     },
+     "priorityMaterialType": null,
+     "title": "Workplace romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7da1d2f3-5422-4867-bf0c-e8a89503eef4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/7da1d2f3-5422-4867-bf0c-e8a89503eef4"
+     },
+     "priorityMaterialType": null,
+     "title": "YA romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "bbc6d198-c08f-4429-8077-ba338fa02365",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/bbc6d198-c08f-4429-8077-ba338fa02365"
+     },
+     "priorityMaterialType": null,
+     "title": "Romance af danske forfattere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "96322fbe-37a2-471d-9881-048f08d083ce",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e7a6bee3-2b53-4c8b-92b4-305ec36ea473/elements/96322fbe-37a2-471d-9881-048f08d083ce"
+     },
+     "priorityMaterialType": null,
+     "title": "Romance på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-09/Romance.jpg",
+   "id": "e7a6bee3-2b53-4c8b-92b4-305ec36ea473",
+   "title": "Romance"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "afddfa58-d161-4314-8a64-3c7fef6a0e1e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/afddfa58-d161-4314-8a64-3c7fef6a0e1e"
+     },
+     "priorityMaterialType": null,
+     "title": "Lette bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "aed4b7ad-0dd8-4827-aa2f-5de59309bd68",
+     "linkedPages": [
+      "1eb7049b-563f-4f93-9f6f-6d1ddfb18dc6"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ffef1d45-b344-418b-a691-ad7abbc85e49",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/ffef1d45-b344-418b-a691-ad7abbc85e49"
+     },
+     "priorityMaterialType": null,
+     "title": "QR-bøger: scan og lyt",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6f91ed62-86a0-4be8-b1b6-597dfc2efe74",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/6f91ed62-86a0-4be8-b1b6-597dfc2efe74"
+     },
+     "priorityMaterialType": null,
+     "title": "Lydbøger i roligt tempo",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "64e04fc6-30ef-4e46-8cde-06a32bd29c5c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/64e04fc6-30ef-4e46-8cde-06a32bd29c5c"
+     },
+     "priorityMaterialType": null,
+     "title": "Læseværkstedet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "d11a0fe1-73a3-4774-9556-a8c88d7d9062",
+     "linkedPages": [
+      "a68634f5-a282-4cc3-9276-fbae429bbbec"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5cd34682-8b28-4837-8730-84f60207651a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/5cd34682-8b28-4837-8730-84f60207651a"
+     },
+     "priorityMaterialType": null,
+     "title": null,
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4114af4f-f311-414d-9c46-b310120d39d7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/4114af4f-f311-414d-9c46-b310120d39d7"
+     },
+     "priorityMaterialType": null,
+     "title": "Spot-serien til unge",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3cd1582c-002f-4e0b-8099-988afc149951",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/3cd1582c-002f-4e0b-8099-988afc149951"
+     },
+     "priorityMaterialType": null,
+     "title": "HIP-serien til unge",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "7c1e5464-46b3-4272-8b30-153a47660db1",
+     "linkedPages": [
+      "70e8d7e9-b6ce-4b67-ac20-c35d0e233bb2"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "73ab606b-34f2-4077-9d04-9ad8aa05bcec",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/73ab606b-34f2-4077-9d04-9ad8aa05bcec"
+     },
+     "priorityMaterialType": null,
+     "title": "Røde bøger – lix 7-10",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3e23ea0c-3073-4b43-8663-424a0ae54db3",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/3e23ea0c-3073-4b43-8663-424a0ae54db3"
+     },
+     "priorityMaterialType": null,
+     "title": "Grønne bøger – lix 11-15",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "605440a2-294e-4a32-b55e-e58778632a10",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/605440a2-294e-4a32-b55e-e58778632a10"
+     },
+     "priorityMaterialType": null,
+     "title": "Gule bøger – lix 20",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "23f22682-b28b-4e16-afb3-92ce0bc509e8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b/elements/23f22682-b28b-4e16-afb3-92ce0bc509e8"
+     },
+     "priorityMaterialType": null,
+     "title": "Blå bøger – lix 25-30",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Lette%20b%C3%B8ger%20for%20voksne.jpg",
+   "id": "f0ff5002-e4c2-47fe-b5c4-0ecfaf7ab40b",
+   "title": "Lette bøger for voksne"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "6fd687f9-b0fd-48a3-a55c-0f829a006438",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/6fd687f9-b0fd-48a3-a55c-0f829a006438"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6ee3112f-c9da-41cf-9441-ac9559bed0e1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/6ee3112f-c9da-41cf-9441-ac9559bed0e1"
+     },
+     "priorityMaterialType": null,
+     "title": "Populære biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5e8907d0-ff87-4fa6-ab01-d3745de69026",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/5e8907d0-ff87-4fa6-ab01-d3745de69026"
+     },
+     "priorityMaterialType": null,
+     "title": "Sportsbiografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f8fdcbc5-1d47-4a04-bfb5-c8896916c3d8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/f8fdcbc5-1d47-4a04-bfb5-c8896916c3d8"
+     },
+     "priorityMaterialType": null,
+     "title": "Politiske biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "870c9752-2636-4b29-b264-33300247c8ca",
+     "linkedPages": [
+      "e8258afb-82ad-4ee5-be8b-6ee56c974f2f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "2c3c7102-6d8e-467c-a0f1-a0e074d36ded",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/2c3c7102-6d8e-467c-a0f1-a0e074d36ded"
+     },
+     "priorityMaterialType": null,
+     "title": "Det danske kongehus",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a8b2c3fe-537e-4518-8d3e-875be4079561",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/a8b2c3fe-537e-4518-8d3e-875be4079561"
+     },
+     "priorityMaterialType": null,
+     "title": "Forfatterportrætter",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8d0a052c-417e-4ff8-a920-c6fb3e5f31b6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/8d0a052c-417e-4ff8-a920-c6fb3e5f31b6"
+     },
+     "priorityMaterialType": null,
+     "title": "Filosoffernes liv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "af35756b-a986-4f1f-b37b-138a09922886",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/af35756b-a986-4f1f-b37b-138a09922886"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografier om kvinder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "92a7dda7-f075-48a7-af53-19e036d03920",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/92a7dda7-f075-48a7-af53-19e036d03920"
+     },
+     "priorityMaterialType": null,
+     "title": "Historiske biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a718ef3e-406e-49e3-88a9-95585c52d07c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/a718ef3e-406e-49e3-88a9-95585c52d07c"
+     },
+     "priorityMaterialType": null,
+     "title": "Breve",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "65fc436a-027d-47a2-9b79-112244a40f06",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ee99de16-225b-42d2-96b5-12baa86328bb/elements/65fc436a-027d-47a2-9b79-112244a40f06"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografier på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Biografier%20og%20sande%20beretninger.jpg",
+   "id": "ee99de16-225b-42d2-96b5-12baa86328bb",
+   "title": "Biografier og sande beretninger"
+  },
+  {
+   "elements": [
+    {
+     "id": "52a67a29-1181-442c-a82f-fff2bc2753d6",
+     "linkedPages": [
+      "9c15ee80-5b02-4d7c-bf22-ed975eb2818e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "be2b6814-3bd8-423c-bfae-3bcfe6ad4d46",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/be2b6814-3bd8-423c-bfae-3bcfe6ad4d46"
+     },
+     "priorityMaterialType": null,
+     "title": "#BookTok ved, hvad du skal læse i efteråret",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "606b450c-5c08-40ee-b25b-dd3c3009efb7",
+     "linkedPages": [
+      "b8e69470-c92c-4198-9e13-4fa7d64dab2f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "2770fbd7-7c55-4c3a-b0e7-3a04410a7aa2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/2770fbd7-7c55-4c3a-b0e7-3a04410a7aa2"
+     },
+     "priorityMaterialType": null,
+     "title": "Dark academia",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6f8c99c4-a9e1-4771-a728-bcd50d2e9aec",
+     "linkedPages": [
+      "de208dad-5025-4baa-8d20-804627adad61"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "7c4425b5-8695-4fd5-ad9b-52464d1e1578",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/7c4425b5-8695-4fd5-ad9b-52464d1e1578"
+     },
+     "priorityMaterialType": null,
+     "title": "Romantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a6cf4e1c-757a-4200-a2d7-f5e8c77d488f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/a6cf4e1c-757a-4200-a2d7-f5e8c77d488f"
+     },
+     "priorityMaterialType": null,
+     "title": "Episk fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "7770b14e-2271-4d5c-bf31-ee0009ac9c82",
+     "linkedPages": [
+      "25013a36-6a1a-4d8f-8154-0f7f5ea9330e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "93c7fe4c-53b1-4ba7-8542-90ef1ac8a5dc",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/93c7fe4c-53b1-4ba7-8542-90ef1ac8a5dc"
+     },
+     "priorityMaterialType": null,
+     "title": "Filmatiseringer i 2026",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "28cb9208-2c73-4a61-b69d-ccdcb51f92f8",
+     "linkedPages": [
+      "7f3821c1-e1e1-46a7-9ff0-7bdb7d0e7917"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "16424f6e-6634-4255-b95b-c5931a4f6fd1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/16424f6e-6634-4255-b95b-c5931a4f6fd1"
+     },
+     "priorityMaterialType": null,
+     "title": "Klassikerne til dit efterår",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e71242b0-efa7-4ad6-95e6-865d21e166d5",
+     "linkedPages": [
+      "ad7ba55c-3b0b-4365-8a9c-13ee81a9c98c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "a8d1b095-902d-41f2-96d5-6cb709d29470",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/a8d1b095-902d-41f2-96d5-6cb709d29470"
+     },
+     "priorityMaterialType": null,
+     "title": "Hyggelige bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "1a7eba2b-5dab-43a2-9f00-3f18314cb7fe",
+     "linkedPages": [
+      "cd490dde-dfcb-483f-9a71-331895925fa1"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": "Graham Gore, en historisk tidsrejsende, ankommer til nutiden som et eksperiment. Hans kontaktperson, en såkaldt bro, er en ung kvinde og det, der starter som et forsøg ender som en kærlighedshistorie på tværs af tiden. ",
+     "id": "4245ff68-ec60-449f-a137-0202d7b83f14",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/4245ff68-ec60-449f-a137-0202d7b83f14"
+     },
+     "title": "TV-serie på vej",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "id": "0057e03f-9e54-40ac-9fe9-b55eb4d00a6d",
+     "linkedPages": [
+      "980753a6-df77-477b-979b-79eb22178766"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "8ea45eab-53b1-46a9-bed1-58a16ba8ed34",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/8f0af907-2f64-4684-b36f-9c350e915719/elements/8ea45eab-53b1-46a9-bed1-58a16ba8ed34"
+     },
+     "priorityMaterialType": null,
+     "title": "Aktivistiske bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a4a568e5-02e8-4b1b-a12f-15100311127c",
+     "linkedPages": [
+      "842b52a5-1bb3-4314-b648-a2f5e482b833"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "id": "6ca74c80-6b5c-4081-8ca4-09a3a2cc192a",
+     "linkedPages": [
+      "580b3808-e1a6-4b2d-b74b-0ae7b777187c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Unge.jpg",
+   "id": "8f0af907-2f64-4684-b36f-9c350e915719",
+   "title": "Unge"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "ce4d12b7-95cd-448b-918b-e20fb2dab6c7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/ce4d12b7-95cd-448b-918b-e20fb2dab6c7"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "c84586a1-9d5f-460d-bcbf-129a2179a1b9",
+     "linkedPages": [
+      "a723c7a6-fc9a-463f-82e1-d61ccf87b8ab"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "b65191ac-505f-4c56-8fad-1adf3eb40e26",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/b65191ac-505f-4c56-8fad-1adf3eb40e26"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyeste tegneserier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "1892fa31-174d-42af-844e-277e3e1f6c1a",
+     "linkedPages": [
+      "77288750-5783-45ad-9c7e-6021ad35ccf3"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "1d335b04-1238-479a-9167-32720d92b04e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/1d335b04-1238-479a-9167-32720d92b04e"
+     },
+     "priorityMaterialType": null,
+     "title": "Faglitteratur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "4ee2bb5b-b61d-4a79-9da1-a62ac7be088b",
+     "linkedPages": [
+      "fec3926a-d996-4f7d-9270-0c6707883e55"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "1d127e28-bcfe-48a5-83fa-646b157d6885",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/1d127e28-bcfe-48a5-83fa-646b157d6885"
+     },
+     "priorityMaterialType": null,
+     "title": "Manga",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a614e9c3-0ce5-42c7-b0db-fe87ef4d0af3",
+     "linkedPages": [
+      "fafea015-15a3-45c5-9440-f061d184d57d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "63072b28-977d-41d0-8d5d-7ff3c5c1384c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/63072b28-977d-41d0-8d5d-7ff3c5c1384c"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasy og science fiction",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "ff9472a7-c9b2-4413-b119-9f2d5834829c",
+     "linkedPages": [
+      "6c172e4f-953d-4c73-9369-47f2206731f9"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "20a14251-a689-429a-b11b-52f60b8867b7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d552dd3d-9728-4e59-bae5-ba52e40e94f6/elements/20a14251-a689-429a-b11b-52f60b8867b7"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcasts om tegneserier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Graphic%20novels.jpg",
+   "id": "d552dd3d-9728-4e59-bae5-ba52e40e94f6",
+   "title": "Tegneserier og grafiske romaner"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "6f1232d4-4367-4913-933f-da52be74d7bf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/6f1232d4-4367-4913-933f-da52be74d7bf"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "1c15b154-a222-4e61-b5ec-21d40fd21316",
+     "linkedPages": [
+      "d465f48b-ba81-42a5-872b-4328c51c9b5e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "35cd5f08-f51b-46ae-8ddc-db325ecfba46",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/35cd5f08-f51b-46ae-8ddc-db325ecfba46"
+     },
+     "priorityMaterialType": null,
+     "title": "Klogere på klimaet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "5bd53003-b18e-4529-a7a4-845a04381310",
+     "linkedPages": [
+      "5b9266bc-6d2e-4a5c-b3d9-08c383a35cf1"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "e2e56a95-363a-4cac-b047-5b37e7df412e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/e2e56a95-363a-4cac-b047-5b37e7df412e"
+     },
+     "priorityMaterialType": null,
+     "title": null,
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f3e61743-401b-4a27-81f8-834aa65563ab",
+     "linkedPages": [
+      "e975f1ce-8866-4c78-8a56-a38f8c2d6474"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ded11efe-4d30-4427-a48a-484affd2f9a4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/ded11efe-4d30-4427-a48a-484affd2f9a4"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyere historisk faglitteratur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6df02a20-ea48-4652-bbc3-3ba25f7a7631",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/6df02a20-ea48-4652-bbc3-3ba25f7a7631"
+     },
+     "priorityMaterialType": null,
+     "title": "Politiske biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "8933b159-7560-4c72-b0ca-c529a46d1893",
+     "linkedPages": [
+      "63e7d257-3754-44a0-9054-b49d2e587435"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "3f56c7bf-0594-4395-a7ac-5c0a9c1dd504",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/3f56c7bf-0594-4395-a7ac-5c0a9c1dd504"
+     },
+     "priorityMaterialType": null,
+     "title": "Europæisk historie og politik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "4704ec8f-ddf9-4403-9dc8-e8857d248594",
+     "linkedPages": [
+      "20562923-d687-4a64-b81d-41e1686eba12"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "82fcb975-d3b4-4bf4-b3b8-7283a416e3e4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/82fcb975-d3b4-4bf4-b3b8-7283a416e3e4"
+     },
+     "priorityMaterialType": null,
+     "title": "Krigen i Ukraine",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "84b8e453-9a32-4c1a-b703-b4a7a64b363f",
+     "linkedPages": [
+      "ca16b4d9-4f7e-4e35-9978-0ff022dd4844"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "76debe9f-3b62-4443-a566-8393cebbd451",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/76debe9f-3b62-4443-a566-8393cebbd451"
+     },
+     "priorityMaterialType": null,
+     "title": "2. Verdenskrig",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "1216c6df-9bb7-4c16-89cb-6a6d0320a84e",
+     "linkedPages": [
+      "c2eb955e-811d-41fc-8bd7-17e13a134f3d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "cd5750b8-822c-4eae-96f1-bfb3dc2481ee",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/cd5750b8-822c-4eae-96f1-bfb3dc2481ee"
+     },
+     "priorityMaterialType": null,
+     "title": "Engelske fagbøger om historie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a0fe0d1b-3961-43ac-8506-4df363e90ffe",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/a0fe0d1b-3961-43ac-8506-4df363e90ffe"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografier om historiske personer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8861715f-d97d-457b-9abc-48df999af0e7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/8861715f-d97d-457b-9abc-48df999af0e7"
+     },
+     "priorityMaterialType": null,
+     "title": "100 Danmarkshistorier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8e6e087d-3af8-4840-963c-66325918d4e0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/8e6e087d-3af8-4840-963c-66325918d4e0"
+     },
+     "priorityMaterialType": null,
+     "title": "Alt om historie",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ac21c4f4-f84d-4654-bbd1-3f21ccb8b9a9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/ac21c4f4-f84d-4654-bbd1-3f21ccb8b9a9"
+     },
+     "priorityMaterialType": null,
+     "title": "Økonomi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "955c6a35-db47-48e3-977a-ec8124d9d4cb",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/ce08310c-2ac5-4c6c-be33-8df1c4046d37/elements/955c6a35-db47-48e3-977a-ec8124d9d4cb"
+     },
+     "priorityMaterialType": null,
+     "title": "Ledelse",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Historie%2C%20politik%20og%20samfund.jpg",
+   "id": "ce08310c-2ac5-4c6c-be33-8df1c4046d37",
+   "title": "Historie, politik og samfund"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "4dd7751e-4b6e-4c8e-a540-cc3f23c0b5f2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/4dd7751e-4b6e-4c8e-a540-cc3f23c0b5f2"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "7d8ae25d-e227-4dfe-8b3b-a520ffb3b843",
+     "linkedPages": [
+      "e6c3350e-437f-43a3-8995-90095815241e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ca5456d3-b3bd-45c7-9032-d00f43dd98ab",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/ca5456d3-b3bd-45c7-9032-d00f43dd98ab"
+     },
+     "priorityMaterialType": null,
+     "title": "Arven efter Jane Austen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "c9849d65-de88-4ea9-a611-dc7ae0ffd57b",
+     "linkedPages": [
+      "8ffe2254-237c-48fa-be19-c66e0d256e3d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "d59c8649-86b3-409a-aeb8-bf6cb9e46e9e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/d59c8649-86b3-409a-aeb8-bf6cb9e46e9e"
+     },
+     "priorityMaterialType": null,
+     "title": "Noget, der ligner Lucinda Riley",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f52175bb-4108-4edb-9e4a-b9c59621e88e",
+     "linkedPages": [
+      "b81baa30-5523-465f-8d2b-9c418f8d968d"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "874f80cd-4ae6-4f9e-9502-40195f4ec7a6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/874f80cd-4ae6-4f9e-9502-40195f4ec7a6"
+     },
+     "priorityMaterialType": null,
+     "title": "Slægtsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "586e7030-dd3d-448d-ba0c-5442f5ba8d5e",
+     "linkedPages": [
+      "d109e544-da77-4ea3-a5a1-faad32c8d5e6"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "af96c704-a24c-419b-b64b-b7da22e067da",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/af96c704-a24c-419b-b64b-b7da22e067da"
+     },
+     "priorityMaterialType": null,
+     "title": "Historiske romaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "caaed404-24da-43ff-aefa-88a781c11342",
+     "linkedPages": [
+      "6436e639-4133-4e4b-b35a-51a1d7ee346a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "001d78a1-1d67-4217-956f-c066d8c34cb1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/001d78a1-1d67-4217-956f-c066d8c34cb1"
+     },
+     "priorityMaterialType": null,
+     "title": "Historisk romantik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3a26f9b2-7ee5-4e8d-a96f-92bd2621f751",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/3a26f9b2-7ee5-4e8d-a96f-92bd2621f751"
+     },
+     "priorityMaterialType": null,
+     "title": "Historisk fiktion på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "beaa7c7e-d9ee-4dfb-ae4e-3733c58bbd2d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/beaa7c7e-d9ee-4dfb-ae4e-3733c58bbd2d"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografiske romaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e82eea1b-c70d-47fc-9305-f345039c3f65",
+     "linkedPages": [
+      "81bbe9a0-81ba-41e3-a6e4-af458511579b"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "55f38520-f5ea-4f1f-9e74-62d7baa296a6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/55f38520-f5ea-4f1f-9e74-62d7baa296a6"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om Vikingetiden",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1a9798a5-e083-4b10-a39b-f3d16f3f9edc",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/1a9798a5-e083-4b10-a39b-f3d16f3f9edc"
+     },
+     "title": "Frænde-serien #1",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "9951f8cc-cd8f-4ed7-b044-2035efe01bf1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/9951f8cc-cd8f-4ed7-b044-2035efe01bf1"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om Middelalderen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "c1959b3b-63a5-476d-a1a3-ef4889f9551f",
+     "linkedPages": [
+      "d0269369-037d-4d89-beae-d8ac4008c508"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5ca14152-9cb3-494a-a57a-cd4486f421c3",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/5ca14152-9cb3-494a-a57a-cd4486f421c3"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om Anden Verdenskrig",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7070156c-cc4b-4440-9635-1c3df704d9fb",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/e642b58f-1e87-4e0c-883d-b8596d700ab1/elements/7070156c-cc4b-4440-9635-1c3df704d9fb"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om danske kolonier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-09/Group%2018320.png",
+   "id": "e642b58f-1e87-4e0c-883d-b8596d700ab1",
+   "title": "Historiske romaner og slægtsfortællinger"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "1e0c78a3-8b31-418a-a7d7-7ac2e786f709",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/1e0c78a3-8b31-418a-a7d7-7ac2e786f709"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "fb3d244f-9d36-4043-b86c-72725eb75ced",
+     "linkedPages": [
+      "b588ac4c-f870-47a5-9d6b-c903641c16cd"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "4badeb56-16e3-4ef9-8b92-3098f860d702",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/4badeb56-16e3-4ef9-8b92-3098f860d702"
+     },
+     "priorityMaterialType": null,
+     "title": "Til dig, der aldrig har læst feel good før",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e5f3a500-cc51-40c4-9897-270eee6f926e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/e5f3a500-cc51-40c4-9897-270eee6f926e"
+     },
+     "priorityMaterialType": null,
+     "title": "Til dig, der normalt kun læser krimier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e26c6324-c62c-4f3a-8c57-af19c8a52e14",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/e26c6324-c62c-4f3a-8c57-af19c8a52e14"
+     },
+     "priorityMaterialType": null,
+     "title": "Til dig, der elsker det ekstra sukkersøde",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "aff5ca78-0544-49c3-9e5b-bde3ac8e2f1f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/aff5ca78-0544-49c3-9e5b-bde3ac8e2f1f"
+     },
+     "priorityMaterialType": null,
+     "title": "Til dig, der har mod på røde kinder på stranden",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ccaa7aa2-dab8-4e31-877f-a34491a736d2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/ccaa7aa2-dab8-4e31-877f-a34491a736d2"
+     },
+     "priorityMaterialType": null,
+     "title": "Til dig, der elsker bøger om bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "4bf585cb-d376-4ced-9ced-1dc14f41eec8",
+     "linkedPages": [
+      "36467835-8600-4da8-a4f8-6407cfc55a00"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "49656136-7810-4af4-86a4-719fa90d4f2e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/49656136-7810-4af4-86a4-719fa90d4f2e"
+     },
+     "priorityMaterialType": null,
+     "title": "Healing fiction",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ec9476ef-86ee-441b-ab69-748225871bb0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/ec9476ef-86ee-441b-ab69-748225871bb0"
+     },
+     "priorityMaterialType": null,
+     "title": "Feel good, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": "Olive tror mere på videnskaben end på kærligheden. Men alt går galt, da hun skal bevise overfor sin veninde, at hun ikke har følelser for sin seneste affære. Olive kaster sig nemlig over den strengeste professor på universitetet og så er han endda ret dejlig.",
+     "id": "4a6f6750-922a-4fc2-93bb-d6db883013f5",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/4a6f6750-922a-4fc2-93bb-d6db883013f5"
+     },
+     "title": "Aktuel som film",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "fef19dd9-2e23-4345-9c79-fa76860a6a33",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/fef19dd9-2e23-4345-9c79-fa76860a6a33"
+     },
+     "priorityMaterialType": null,
+     "title": "Chick lit",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "9587b00e-d06a-4e14-81bb-e7c47e45d113",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/52c03d54-4e0c-49c7-a638-88cbe8f17e55/elements/9587b00e-d06a-4e14-81bb-e7c47e45d113"
+     },
+     "priorityMaterialType": null,
+     "title": "Feel good på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Feelgood.jpg",
+   "id": "52c03d54-4e0c-49c7-a638-88cbe8f17e55",
+   "title": "Feel good"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "5ba23bf5-fb3c-43ea-9d7b-bb17f640f6b0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/5ba23bf5-fb3c-43ea-9d7b-bb17f640f6b0"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8c4596c0-01f2-4e35-af3b-c987ffd7cb65",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/8c4596c0-01f2-4e35-af3b-c987ffd7cb65"
+     },
+     "priorityMaterialType": null,
+     "title": "Svampesæson",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "71b51669-1a63-49b4-8760-9f5e0d0768c0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/71b51669-1a63-49b4-8760-9f5e0d0768c0"
+     },
+     "priorityMaterialType": null,
+     "title": "Skotland i litteraturen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3d49f79b-e91a-4554-b8ca-6d3ae3c5ca4a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/3d49f79b-e91a-4554-b8ca-6d3ae3c5ca4a"
+     },
+     "priorityMaterialType": null,
+     "title": "Inspireret af Jane Austen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "47b65951-16b4-4918-af28-02c9c27fa7b4",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/47b65951-16b4-4918-af28-02c9c27fa7b4"
+     },
+     "title": "I biograferne nu",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "5b2c92dc-b1a1-4197-8c42-f25697553928",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/5b2c92dc-b1a1-4197-8c42-f25697553928"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3647df92-9c53-4ee8-9056-ea2dbc683132",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/3647df92-9c53-4ee8-9056-ea2dbc683132"
+     },
+     "priorityMaterialType": null,
+     "title": "Faglitteratur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "db6280e6-b61f-49d1-aba9-cbe00b268076",
+     "linkedPages": [
+      "ad7ba55c-3b0b-4365-8a9c-13ee81a9c98c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "9b151506-e9f1-4a39-b82f-252b66317e07",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/9b151506-e9f1-4a39-b82f-252b66317e07"
+     },
+     "priorityMaterialType": null,
+     "title": "Young Adult",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "950e57e1-fd2c-44c6-81f9-cfc856ecc420",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/950e57e1-fd2c-44c6-81f9-cfc856ecc420"
+     },
+     "priorityMaterialType": null,
+     "title": "Biografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "46744ede-f82b-46ba-ab1f-e3a7dfbc12d0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/46744ede-f82b-46ba-ab1f-e3a7dfbc12d0"
+     },
+     "priorityMaterialType": null,
+     "title": "Thriller og spænding",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "90014b2d-d258-42b2-8764-8030466b7735",
+     "linkedPages": [
+      "455de3c4-b086-4d20-922e-2619dbf99e4c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "45001ac3-3adf-48ea-b090-b42dfe64e2a8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/45001ac3-3adf-48ea-b090-b42dfe64e2a8"
+     },
+     "priorityMaterialType": null,
+     "title": "Historiske romaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "0d22f9e6-1a71-4af2-85af-f509a0e44e6d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/0d22f9e6-1a71-4af2-85af-f509a0e44e6d"
+     },
+     "priorityMaterialType": null,
+     "title": "Romance",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "dd4feafd-398a-4ea1-a64c-52e29bf7a7a5",
+     "linkedPages": [
+      "413d69e3-b3d1-4ec4-a2d8-dcbeff4e497f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "81f12a71-80e1-4fcb-8c61-52a8bdf90158",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/81f12a71-80e1-4fcb-8c61-52a8bdf90158"
+     },
+     "priorityMaterialType": null,
+     "title": "Klassikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3b76deea-5f2f-42c1-8fa2-e2d1d2a09d5a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/3b76deea-5f2f-42c1-8fa2-e2d1d2a09d5a"
+     },
+     "priorityMaterialType": null,
+     "title": "LGBT+",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1cd8f573-73d0-4df2-b880-8d890df52dc3",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/1cd8f573-73d0-4df2-b880-8d890df52dc3"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "c24595a6-7373-4b0d-9d6b-f0b535ded2a9",
+     "linkedPages": [
+      "ad281551-c672-44f8-a329-9c0c01f7dc49"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "a904281b-c206-4086-9e20-ff732a183365",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/a904281b-c206-4086-9e20-ff732a183365"
+     },
+     "priorityMaterialType": null,
+     "title": "Humor",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "bf33955f-0d44-49a5-98e5-b9483bf65b25",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/bf33955f-0d44-49a5-98e5-b9483bf65b25"
+     },
+     "priorityMaterialType": null,
+     "title": "Science fiction",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "511e24be-11cc-405e-b439-c718efd50cc6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/511e24be-11cc-405e-b439-c718efd50cc6"
+     },
+     "priorityMaterialType": null,
+     "title": "Horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4d9231b5-b065-4441-bf67-3898339293c6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/7446c81b-3cde-462b-9395-236232895d38/elements/4d9231b5-b065-4441-bf67-3898339293c6"
+     },
+     "priorityMaterialType": null,
+     "title": "Noveller",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-09/B%C3%B8ger%20p%C3%A5%20engelsk.jpg",
+   "id": "7446c81b-3cde-462b-9395-236232895d38",
+   "title": "Bøger på engelsk"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "90aee72e-e7d1-448e-9bb9-1b11b7cf61da",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/90aee72e-e7d1-448e-9bb9-1b11b7cf61da"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a871e93a-21c7-4684-aa94-f97386f28162",
+     "linkedPages": [
+      "07ad8985-b07c-4028-982a-641fa5a734fd"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "f3d401c3-b32e-487f-893f-7c304d479ac0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/f3d401c3-b32e-487f-893f-7c304d479ac0"
+     },
+     "priorityMaterialType": null,
+     "title": "Dit digitale barn",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "218ab3bf-f485-4433-9397-9e629fa7825e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/218ab3bf-f485-4433-9397-9e629fa7825e"
+     },
+     "orientation": "HORIZONTAL",
+     "thumbnailUrl": "https://delingstjenesten.dk/sites/default/files/videotool_thumbnails/557_2026081914482552592076413339.jpg",
+     "title": null,
+     "type": "AppContentElementVideo"
+    },
+    {
+     "description": null,
+     "id": "d96e7504-8a06-4f3f-b6bb-7d2c48c39fe2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/d96e7504-8a06-4f3f-b6bb-7d2c48c39fe2"
+     },
+     "priorityMaterialType": null,
+     "title": "Opdragelse og familieliv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "362def4f-4f87-4c89-b75e-8712838fe890",
+     "linkedPages": [
+      "cdb1edba-9871-4b22-90d2-98185c9c4d3a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "8120404b-7c45-480a-ac44-f4e85e9dcb4b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/8120404b-7c45-480a-ac44-f4e85e9dcb4b"
+     },
+     "priorityMaterialType": null,
+     "title": "Moderskab",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "3ad77252-651c-42b8-9c19-bec364240fff",
+     "linkedPages": [
+      "5cc9b995-6ca9-4801-810d-227895421665"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5e33cd6f-67c0-4a7a-b3a6-6b84adc72404",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/5e33cd6f-67c0-4a7a-b3a6-6b84adc72404"
+     },
+     "priorityMaterialType": null,
+     "title": "Far på færde",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6f481dfd-4e58-4286-93e8-ba0195342c07",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/6f481dfd-4e58-4286-93e8-ba0195342c07"
+     },
+     "priorityMaterialType": null,
+     "title": "Teenagere i hjemmet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "7148398e-0d8d-428d-8af8-7854d8243749",
+     "linkedPages": [
+      "218ee28f-d761-4e05-ba31-2bbf466a07cf"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "44364d7c-fddd-4337-8a3d-90a679a47295",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/44364d7c-fddd-4337-8a3d-90a679a47295"
+     },
+     "priorityMaterialType": null,
+     "title": "Ud af hamsterhjulet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e7f68b1e-9f95-451b-8a52-b91209575c51",
+     "linkedPages": [
+      "69cee0fe-53f0-462f-a3c8-b9b8c61381c2"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "6ff15bff-16b1-43cd-943d-ac7d03c9c02c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/6ff15bff-16b1-43cd-943d-ac7d03c9c02c"
+     },
+     "priorityMaterialType": null,
+     "title": "Skilsmisser i litteraturen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "73db70bc-6436-4ce3-ab98-043ecea1d7d3",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/73db70bc-6436-4ce3-ab98-043ecea1d7d3"
+     },
+     "title": "Beretninger fra unge voksne med skilte forældre",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "b302f7ed-1f9f-4cd3-b599-43a8ac44ce47",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/b302f7ed-1f9f-4cd3-b599-43a8ac44ce47"
+     },
+     "priorityMaterialType": null,
+     "title": "Pas på dit parforhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "aa252b84-a9ca-460e-88e2-67c94a970654",
+     "linkedPages": [
+      "0fd818da-ef50-4428-92e8-b7a7fdd4e6cf"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "7a1c1189-8658-4cff-bf4a-3525a09d2657",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/24ffb05b-2aa9-4ada-9e89-6631925a76e1/elements/7a1c1189-8658-4cff-bf4a-3525a09d2657"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger om voksenliv og forældreskab",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/For%C3%A6ldre.jpg",
+   "id": "24ffb05b-2aa9-4ada-9e89-6631925a76e1",
+   "title": "Forældre"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "f877569f-9bf3-471c-98d7-0946e1c09633",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/f877569f-9bf3-471c-98d7-0946e1c09633"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "16bd6018-351b-4a1a-85af-08c32927ba7b",
+     "linkedPages": [
+      "84bb35e0-df10-479b-abf3-1bf00b8424ea",
+      "179a25eb-b452-4aa7-8a37-5dd4c3ae5316"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "id": "02e8f465-e0cb-45d4-89c6-2346a9c4eb53",
+     "linkedPages": [
+      "5e0b503d-9dd6-4c1f-8a60-260e8eb0e57c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "067e2f0b-78ad-4cd5-b556-89e2ab93f6df",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/067e2f0b-78ad-4cd5-b556-89e2ab93f6df"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcasts om musik og musikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d80498f9-d79e-4a94-9ea9-65454e4b252a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/d80498f9-d79e-4a94-9ea9-65454e4b252a"
+     },
+     "priorityMaterialType": null,
+     "title": "Musikbiografier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a8003dbb-5ac0-4dae-92a6-e5558a909a00",
+     "linkedPages": [
+      "63b7a696-be19-4526-a21b-b5ac53a12981",
+      "0d35f5fb-6784-4955-af39-597eefb5d019"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "110f03a6-1355-4f48-8251-73a18bcd1d48",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/110f03a6-1355-4f48-8251-73a18bcd1d48"
+     },
+     "priorityMaterialType": null,
+     "title": "Få styr på dit rod",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ac71a6a5-c9cf-4af3-8af6-e56fc3caf1e5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/ac71a6a5-c9cf-4af3-8af6-e56fc3caf1e5"
+     },
+     "priorityMaterialType": null,
+     "title": "Boligindretning",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "778f275b-7ba7-4cd0-b9db-48047d65e03f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/31ac8c32-2ad3-4225-a923-53efdfa2560f/elements/778f275b-7ba7-4cd0-b9db-48047d65e03f"
+     },
+     "priorityMaterialType": null,
+     "title": "Dyrk din have",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e383bc4f-79d2-49eb-b1ac-0c85f2347b11",
+     "linkedPages": [
+      "e4e94729-bde8-4eed-adc1-34ad336b69fa"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Fritid%2C%20hobby%20og%20madlavning.jpg",
+   "id": "31ac8c32-2ad3-4225-a923-53efdfa2560f",
+   "title": "Fritid, hobby og madlavning"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "4eeb8bba-87ec-4cd6-9470-8dfb523a33cd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/4eeb8bba-87ec-4cd6-9470-8dfb523a33cd"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "5218c292-0d79-4ca6-b150-2e6a9b8950c5",
+     "linkedPages": [
+      "04623a1d-ae53-48e9-b1a4-1dd6a70ce27e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "6de95006-2cd9-424e-be48-9c3d7b7c171e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/6de95006-2cd9-424e-be48-9c3d7b7c171e"
+     },
+     "priorityMaterialType": null,
+     "title": "Populære titler",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "77b399b0-2d9b-4224-a015-e8e8d2df62de",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/77b399b0-2d9b-4224-a015-e8e8d2df62de"
+     },
+     "priorityMaterialType": null,
+     "title": "Arbejdsglæde",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "68e54cf5-7b59-4501-a682-732dd534a391",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/68e54cf5-7b59-4501-a682-732dd534a391"
+     },
+     "priorityMaterialType": null,
+     "title": "Guidet meditationer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "64cfe11a-9fad-4055-be05-f6be5da02375",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/64cfe11a-9fad-4055-be05-f6be5da02375"
+     },
+     "priorityMaterialType": null,
+     "title": "Sundhed",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "168e64d6-4d16-44de-a284-2443965a0238",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/168e64d6-4d16-44de-a284-2443965a0238"
+     },
+     "priorityMaterialType": null,
+     "title": "Gode kostvaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6a311c9b-163f-470f-ab39-8acd277c17dd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/6a311c9b-163f-470f-ab39-8acd277c17dd"
+     },
+     "priorityMaterialType": null,
+     "title": "Personlig udvikling",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "36a03a94-3974-4d10-826a-bfd78c1397f5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/36a03a94-3974-4d10-826a-bfd78c1397f5"
+     },
+     "priorityMaterialType": null,
+     "title": "Opdragelse og børns udvikling",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "94eeb36e-72e8-47fc-846a-9bc6dd1e272a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/94eeb36e-72e8-47fc-846a-9bc6dd1e272a"
+     },
+     "priorityMaterialType": null,
+     "title": "Viden om kroppen i overgangsalderen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5b3695f3-f1ab-449f-9988-96ebffc108dc",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/5b3695f3-f1ab-449f-9988-96ebffc108dc"
+     },
+     "priorityMaterialType": null,
+     "title": "Omfavn alderdommen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "50ea6bf6-ec46-4596-80d4-299fdfefadef",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/50ea6bf6-ec46-4596-80d4-299fdfefadef"
+     },
+     "priorityMaterialType": null,
+     "title": "Spot på demens",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "9216fb05-40c6-4f4f-ba39-4a06138c102a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/9216fb05-40c6-4f4f-ba39-4a06138c102a"
+     },
+     "priorityMaterialType": null,
+     "title": "At leve med en kronisk sygdom",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f613dc88-1cb6-4ca0-a8d4-3076b2b05a12",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/f613dc88-1cb6-4ca0-a8d4-3076b2b05a12"
+     },
+     "priorityMaterialType": null,
+     "title": "Sund fordøjelse",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c25dc78b-58c6-4d8c-9f51-79f3b1f6b7b2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/c25dc78b-58c6-4d8c-9f51-79f3b1f6b7b2"
+     },
+     "priorityMaterialType": null,
+     "title": "Kroppen indefra",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8b8f46a5-814d-4f42-9d20-4cf7400bd584",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/8b8f46a5-814d-4f42-9d20-4cf7400bd584"
+     },
+     "title": "Podcast om at slippe sin stress",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "c795b956-2076-4bcd-a589-8b2ba80446a6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/c795b956-2076-4bcd-a589-8b2ba80446a6"
+     },
+     "priorityMaterialType": null,
+     "title": "Spiritualitet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f8f0b48a-835a-47c9-9457-09953df17eaf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/f8f0b48a-835a-47c9-9457-09953df17eaf"
+     },
+     "priorityMaterialType": null,
+     "title": "Fysisk træning",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "ca4ee236-484d-4a2c-bf51-33190b84b421",
+     "linkedPages": [
+      "e4e94729-bde8-4eed-adc1-34ad336b69fa"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "052e3b5b-2229-4e0a-8488-34394b0f4f76",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/052e3b5b-2229-4e0a-8488-34394b0f4f76"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger om graviditet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4a0dc827-ed74-4fb6-a40c-98b1901ee37b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/4a0dc827-ed74-4fb6-a40c-98b1901ee37b"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcast om sex og parforhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "59b5d0bb-e729-4d67-87d7-fb445246eb17",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7/elements/59b5d0bb-e729-4d67-87d7-fb445246eb17"
+     },
+     "priorityMaterialType": null,
+     "title": "Udvikl dit parforhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Sundhed%2C%20livsstil%20og%20personlig%20udvikling.jpg",
+   "id": "d8045e4d-5d51-4a7c-a8b5-a2d6612e06a7",
+   "title": "Livsstil og personlig udvikling"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "ab7221d2-140a-4a29-82c6-117a801324f7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/ab7221d2-140a-4a29-82c6-117a801324f7"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e2ce7776-ac32-41f7-b2ba-9e07a3e4b57c",
+     "linkedPages": [
+      "7f3f79ba-0bc1-4910-b6b9-4df13100e17c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "fa229203-e7f7-4066-a830-1cc9119f0d66",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/fa229203-e7f7-4066-a830-1cc9119f0d66"
+     },
+     "priorityMaterialType": null,
+     "title": "Gysernoveller",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4b7c5c8e-4f4d-42c3-ad74-643cbc590569",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/4b7c5c8e-4f4d-42c3-ad74-643cbc590569"
+     },
+     "priorityMaterialType": null,
+     "title": "Noveller om at finde sig selv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "d0186a6a-c755-47e8-96ea-259bf4751363",
+     "linkedPages": [
+      "5ccc8b61-156b-483c-b124-7b3c5bb826f8"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "65b0044c-ecb9-4a25-b161-c77a569e2a57",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/65b0044c-ecb9-4a25-b161-c77a569e2a57"
+     },
+     "priorityMaterialType": null,
+     "title": "Efterårsdigte",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c68bb717-5d31-48dc-a534-36c31a3a6e68",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/c68bb717-5d31-48dc-a534-36c31a3a6e68"
+     },
+     "priorityMaterialType": null,
+     "title": "Digte, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "551ff3f5-fcaf-4b2e-9632-3894356e1ca2",
+     "linkedPages": [
+      "aff95498-0a90-4512-a820-01a4888db3ae"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "306afbe3-764f-4baf-a36b-14fdb6236cfd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/306afbe3-764f-4baf-a36b-14fdb6236cfd"
+     },
+     "priorityMaterialType": null,
+     "title": "Danske novellesamlinger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "811eedaf-a66a-4d3d-9816-ceac2a74a252",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/811eedaf-a66a-4d3d-9816-ceac2a74a252"
+     },
+     "priorityMaterialType": null,
+     "title": "Digte indlæst af forfatteren",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "eb60d1a5-bcbc-4606-9173-5bd3929ba9f6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/eb60d1a5-bcbc-4606-9173-5bd3929ba9f6"
+     },
+     "priorityMaterialType": null,
+     "title": "Essays om natur og klima",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4e326384-f255-49f5-86f7-980c8704d23b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/4e326384-f255-49f5-86f7-980c8704d23b"
+     },
+     "priorityMaterialType": null,
+     "title": "Essays om litteratur",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "94db5563-7334-4f73-a5c0-503212ecc1ef",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/f94af9a7-7885-4469-a7a5-7e068ca99c5f/elements/94db5563-7334-4f73-a5c0-503212ecc1ef"
+     },
+     "priorityMaterialType": null,
+     "title": "Essays du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Digte%2C%20noveller%20og%20essays.jpg",
+   "id": "f94af9a7-7885-4469-a7a5-7e068ca99c5f",
+   "title": "Digte, noveller og essays"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "b1552ca3-2546-4ca8-9693-9f561deda145",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/b1552ca3-2546-4ca8-9693-9f561deda145"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "e982978a-0eff-4abd-a780-88c03c6bdb75",
+     "linkedPages": [
+      "0fd818da-ef50-4428-92e8-b7a7fdd4e6cf"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "917bbf27-6e92-480f-8bcb-ac40e238942f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/917bbf27-6e92-480f-8bcb-ac40e238942f"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger om voksenlivet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b317e293-b95d-4cd7-b65a-2976e1188b8b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/b317e293-b95d-4cd7-b65a-2976e1188b8b"
+     },
+     "priorityMaterialType": null,
+     "title": "Fjollede, pjattede eller skøre bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "b148bb4f-bda4-4241-8037-e2ac79e57a21",
+     "linkedPages": [
+      "1eb7049b-563f-4f93-9f6f-6d1ddfb18dc6"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "7495b7db-fe83-497c-a821-e74d1136a75c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/7495b7db-fe83-497c-a821-e74d1136a75c"
+     },
+     "priorityMaterialType": null,
+     "title": "Tør humor",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "9b3615c1-c69a-4c1f-8732-66457add75b3",
+     "linkedPages": [
+      "64971d21-d214-4f57-b0bf-b34804edfa7f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "491d9fb1-2884-4d70-968a-e9db92e5b460",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/491d9fb1-2884-4d70-968a-e9db92e5b460"
+     },
+     "priorityMaterialType": null,
+     "title": "Lun humor",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "77f4fe05-6e7c-47c1-b27e-b4629ef5527d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/77f4fe05-6e7c-47c1-b27e-b4629ef5527d"
+     },
+     "priorityMaterialType": null,
+     "title": "Sarkasme",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "cacea6b9-348d-4fc5-b5d9-d6041b5e643d",
+     "linkedPages": [
+      "77a9de73-b78d-4057-8a7e-3559649eb647"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "5473eb2e-3f86-4c66-a62a-e25359fa1b60",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/5473eb2e-3f86-4c66-a62a-e25359fa1b60"
+     },
+     "priorityMaterialType": null,
+     "title": "Satire",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "167be83f-6d11-4835-9311-ee36f1f6ba23",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/167be83f-6d11-4835-9311-ee36f1f6ba23"
+     },
+     "priorityMaterialType": null,
+     "title": "Sort humor",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "11e56b58-a70b-42ba-83c8-3fe6951b3fe1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/11e56b58-a70b-42ba-83c8-3fe6951b3fe1"
+     },
+     "priorityMaterialType": null,
+     "title": "Skælmske bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3e0c8723-42e3-4443-b699-0445be31335e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/3e0c8723-42e3-4443-b699-0445be31335e"
+     },
+     "priorityMaterialType": null,
+     "title": "Sørgmuntre bøger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "cc27cabc-ca56-4b3e-a528-3b87153e8dfe",
+     "linkedPages": [
+      "66839835-0e9c-4616-a183-c8e13cdf9452"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "61d83649-e50a-419e-aaf4-d046f915ebf2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/61d83649-e50a-419e-aaf4-d046f915ebf2"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger for hele familien",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "6635de99-5968-45da-8c5b-63741c6fa473",
+     "linkedPages": [
+      "2f3d7b58-94da-488f-a36d-593acf663d8e"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "e7bde9af-7d0d-4fa7-9ea2-10ac90a38f52",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f/elements/e7bde9af-7d0d-4fa7-9ea2-10ac90a38f52"
+     },
+     "priorityMaterialType": null,
+     "title": "Sjove bøger for store børn",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-09/Humor%20og%20satire.jpg",
+   "id": "d15fdc10-0e70-4eb7-ad3a-3dc7909e1a5f",
+   "title": "Humor og satire"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "f2e5fc24-68b3-40cc-8f73-351c44d2861e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/f2e5fc24-68b3-40cc-8f73-351c44d2861e"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "f9e9923d-7634-428d-a23f-a9f5548161c4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/f9e9923d-7634-428d-a23f-a9f5548161c4"
+     },
+     "priorityMaterialType": null,
+     "title": "Kvinder set fra ryggen",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "2585aa83-efae-49ae-aecd-e26914ba5f9f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/2585aa83-efae-49ae-aecd-e26914ba5f9f"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighedsromaner, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8e6eaecc-b6a5-4dda-9eaf-449ede7dcba2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/8e6eaecc-b6a5-4dda-9eaf-449ede7dcba2"
+     },
+     "priorityMaterialType": null,
+     "title": "Parforhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "32ea750b-57a8-4d1f-bb8f-08c26aa58136",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/32ea750b-57a8-4d1f-bb8f-08c26aa58136"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighedsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ba46469f-ce2f-4b82-abc4-8a66a0e9170c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/ba46469f-ce2f-4b82-abc4-8a66a0e9170c"
+     },
+     "priorityMaterialType": null,
+     "title": "Sex, lyst og intimitet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "164fd2b8-60e9-4656-8310-4753917388bd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/164fd2b8-60e9-4656-8310-4753917388bd"
+     },
+     "priorityMaterialType": null,
+     "title": "Erotiske fortællinger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "fa51978a-a96f-4354-85b4-86290b027468",
+     "linkedPages": [
+      "97f7bc7d-ddc2-4dd9-ba69-eb3d922e6e38"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "7eb0307d-502d-42fa-b4f0-ac19d19f1705",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/7eb0307d-502d-42fa-b4f0-ac19d19f1705"
+     },
+     "priorityMaterialType": null,
+     "title": "Filmatiserede kærlighedsromaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8de35e9b-81dc-4587-b6fa-8b0e12c89fd1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/8de35e9b-81dc-4587-b6fa-8b0e12c89fd1"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcast om sex og samliv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5c909611-1fc5-432e-9117-97a0e581844a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/5c909611-1fc5-432e-9117-97a0e581844a"
+     },
+     "priorityMaterialType": null,
+     "title": "Brud, hjertesorg og nye begyndelser",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e3b1cc31-600b-4133-aa0b-5c6731d704c6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/e3b1cc31-600b-4133-aa0b-5c6731d704c6"
+     },
+     "priorityMaterialType": null,
+     "title": "Utroskab under lup",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6ebfd5ff-c8d0-4766-9199-aa916e4527a2",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/6ebfd5ff-c8d0-4766-9199-aa916e4527a2"
+     },
+     "priorityMaterialType": null,
+     "title": "Parforhold med sygdom eller handicap",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ce219d1a-91c1-4dd0-b450-f5fc3436d71a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/ce219d1a-91c1-4dd0-b450-f5fc3436d71a"
+     },
+     "priorityMaterialType": null,
+     "title": "Dating i en digital tid",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "14a3baaa-cb98-4b94-b920-af18b5baf166",
+     "linkedPages": [
+      "b5a0fad0-e398-4128-adcd-836d1d4af7bb"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "35771fb2-8c91-4340-8499-d924c7775ea7",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/35771fb2-8c91-4340-8499-d924c7775ea7"
+     },
+     "priorityMaterialType": null,
+     "title": "Når kærligheden gør ondt",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ca5bdefb-d25e-457c-acee-b2d1120c1bd4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/ca5bdefb-d25e-457c-acee-b2d1120c1bd4"
+     },
+     "priorityMaterialType": null,
+     "title": "Grænser, samtykke og psykisk vold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "d000745e-2198-4551-945b-635ee8fa57db",
+     "linkedPages": [
+      "cfa64b47-3890-44bb-8841-4de1ce534633"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "cad1f486-24f0-4b6c-946e-78ac964bd609",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/cad1f486-24f0-4b6c-946e-78ac964bd609"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighed på mange måder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7f23a722-b66c-4267-9bf5-4fde9d412d56",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/7f23a722-b66c-4267-9bf5-4fde9d412d56"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighed til kunstig intelligens",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "79654dc2-c8da-4f86-b938-e29d4b1f2c03",
+     "linkedPages": [
+      "a0a4ef9a-805a-4e73-a958-ac018e2cbff5"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "e3c63217-3783-4e0e-ab47-b38ca3b66fcf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/e3c63217-3783-4e0e-ab47-b38ca3b66fcf"
+     },
+     "priorityMaterialType": null,
+     "title": "Forelskelse, dating og singleliv",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ad6ae31d-8210-4452-9edc-362de3ede453",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/ad6ae31d-8210-4452-9edc-362de3ede453"
+     },
+     "priorityMaterialType": null,
+     "title": "Historiske kærlighedshistorier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "2559bf4b-ad19-4226-9353-67f4878071be",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/403b78e8-89ea-470f-88ae-895be7957e89/elements/2559bf4b-ad19-4226-9353-67f4878071be"
+     },
+     "priorityMaterialType": null,
+     "title": "Ung kærlighed",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/K%C3%A6rlighed%20og%20parforhold.jpg",
+   "id": "403b78e8-89ea-470f-88ae-895be7957e89",
+   "title": "Kærlighed og parforhold"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "3f0ce2bd-2b46-413e-978c-c07175d6153e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/3f0ce2bd-2b46-413e-978c-c07175d6153e"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "0852fa13-e3f9-4995-a156-b105f92f2a72",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/0852fa13-e3f9-4995-a156-b105f92f2a72"
+     },
+     "priorityMaterialType": null,
+     "title": "Kønsidentitet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "b4d6125d-2d9b-4e78-82bc-8440132bc66e",
+     "linkedPages": [
+      "a74329ad-b35d-4aa1-923f-ecf78c17df0f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "3bd092e3-d93b-4184-bbbd-24a025bc3984",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/3bd092e3-d93b-4184-bbbd-24a025bc3984"
+     },
+     "priorityMaterialType": null,
+     "title": "Fagbøger om at vente på ønskebarnet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "a8b179ac-1f31-430f-8ae2-4e51f56a0e5e",
+     "linkedPages": [
+      "cdb1edba-9871-4b22-90d2-98185c9c4d3a"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "d1ac509d-f7db-473f-a2fb-a17e17b56b94",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/d1ac509d-f7db-473f-a2fb-a17e17b56b94"
+     },
+     "priorityMaterialType": null,
+     "title": "Feminisme",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "0ab0f9d4-8ed9-4e34-b610-1ad4d6663d9d",
+     "linkedPages": [
+      "1bb52934-dd5e-4e95-b2d9-c10c55047fb3"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "724c9b39-28e0-42f2-a9d1-16640a697fc8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/724c9b39-28e0-42f2-a9d1-16640a697fc8"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcasts særligt om og for kvinder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "a0c3c92c-383d-42af-a0d0-f3d488a8d169",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/a0c3c92c-383d-42af-a0d0-f3d488a8d169"
+     },
+     "priorityMaterialType": null,
+     "title": "Dating",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "1e715d67-9344-4052-b066-3535eaa961e6",
+     "linkedPages": [
+      "43dc28aa-4b0a-450b-998b-470cc2b12617"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "dd90fdc3-f076-40dc-b674-379dffbb9c21",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/dd90fdc3-f076-40dc-b674-379dffbb9c21"
+     },
+     "priorityMaterialType": null,
+     "title": "LGBTQ+ klassikere du bør kende",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "5d745fc2-9746-49cb-91e0-374d81ebab50",
+     "linkedPages": [
+      "bed92f2c-39a5-4e77-8ccc-bda97963275b"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "274502fb-5ab8-4ab0-8ac2-18d1c4cfaba6",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/274502fb-5ab8-4ab0-8ac2-18d1c4cfaba6"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighed på mange måder: Aseksualitet og aromantik",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7001b4a1-5eae-402f-95f1-23f0587e5c18",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/7001b4a1-5eae-402f-95f1-23f0587e5c18"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcasts om sex og forhold",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "bee3929f-22fe-47e4-9e22-8d4e681df148",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/bee3929f-22fe-47e4-9e22-8d4e681df148"
+     },
+     "priorityMaterialType": null,
+     "title": "Seksualitet",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "8a4dbc96-6a13-4e56-89dd-069761e6eccc",
+     "linkedPages": [
+      "4dbe7f18-3626-413a-8991-26731c755a50"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "9868b577-f46d-4329-9a91-1d24cd0e8b69",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/c3249892-1e17-4c4f-a8e4-5a398173804a/elements/9868b577-f46d-4329-9a91-1d24cd0e8b69"
+     },
+     "priorityMaterialType": null,
+     "title": "Overgangsalderen i romaner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/K%C3%B8n%2C%20krop%20og%20seksualitet.jpg",
+   "id": "c3249892-1e17-4c4f-a8e4-5a398173804a",
+   "title": "Køn, krop og seksualitet"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "19e5b460-88ab-4ad4-8051-cd44d3520837",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/19e5b460-88ab-4ad4-8051-cd44d3520837"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "3ed94cc7-ceb6-495e-a1ee-823309aa75f5",
+     "linkedPages": [
+      "e5904975-5b87-4259-a53a-90afd2ecbbce"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "ccb25abd-e45d-4f6f-8fae-3640ec3a3458",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/ccb25abd-e45d-4f6f-8fae-3640ec3a3458"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasy, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": "Da aliens har destrueret Jorden for at høste dens ressourcer, bliver de overlevende tvunget til at deltage i et intergalaktisk gameshow. Carl og hans kat Donut forsøger desperat at overleve, men alt handler om seertal, og tilskuerne skal have noget for pengene!",
+     "id": "59ae9a33-367a-4559-b07c-d0ff64534a32",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/59ae9a33-367a-4559-b07c-d0ff64534a32"
+     },
+     "title": "International bestseller",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "685142d6-6955-4739-ab06-d301078dea73",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/685142d6-6955-4739-ab06-d301078dea73"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyt fra #BookTok",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "21ca50a3-f682-41ca-8e98-17b7b90fab26",
+     "linkedPages": [
+      "ad7ba55c-3b0b-4365-8a9c-13ee81a9c98c"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "3eb3d915-6621-452d-9be4-432a09d4961e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/3eb3d915-6621-452d-9be4-432a09d4961e"
+     },
+     "priorityMaterialType": null,
+     "title": "Inspireret af mytologi",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "33d9f1ca-3a35-47c8-9c74-871d7677fd3d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/33d9f1ca-3a35-47c8-9c74-871d7677fd3d"
+     },
+     "priorityMaterialType": null,
+     "title": "Populær high fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ca0b646b-ead6-47dc-895c-3c7f132168e1",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/ca0b646b-ead6-47dc-895c-3c7f132168e1"
+     },
+     "priorityMaterialType": null,
+     "title": "Populær low fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "db95aa8f-ba72-4d76-b0db-ddd385f0b058",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/db95aa8f-ba72-4d76-b0db-ddd385f0b058"
+     },
+     "priorityMaterialType": null,
+     "title": "Mest for unge",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "766caab4-bafc-4cea-96bd-54de2ddd841b",
+     "linkedPages": [
+      "de208dad-5025-4baa-8d20-804627adad61"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "e560f54e-5a1f-4f95-a3c7-ba652f88a454",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/e560f54e-5a1f-4f95-a3c7-ba652f88a454"
+     },
+     "priorityMaterialType": null,
+     "title": "Romantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ee036b84-a84d-43d4-b294-3234f9d2bc3b",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/ee036b84-a84d-43d4-b294-3234f9d2bc3b"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasyserier af danske forfattere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "730344e6-9dbc-4676-a751-96037e6fa190",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/730344e6-9dbc-4676-a751-96037e6fa190"
+     },
+     "priorityMaterialType": null,
+     "title": "Vampyrer",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "852a7749-9223-456c-b0c3-970ce5d8694c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/852a7749-9223-456c-b0c3-970ce5d8694c"
+     },
+     "priorityMaterialType": null,
+     "title": "Dark fantasy",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c635e9cc-ddc3-41a1-b1bc-d73480a31a29",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/c635e9cc-ddc3-41a1-b1bc-d73480a31a29"
+     },
+     "priorityMaterialType": null,
+     "title": "Krimimysterier i en fantasyverden",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "b63d6e1e-026a-4f10-bd33-afc074e8c3e5",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/59fea72e-d907-4e11-8797-70f4f85f1b55/elements/b63d6e1e-026a-4f10-bd33-afc074e8c3e5"
+     },
+     "priorityMaterialType": null,
+     "title": "Fantasy på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Fantasy.jpg",
+   "id": "59fea72e-d907-4e11-8797-70f4f85f1b55",
+   "title": "Fantasy"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "f971d8db-fb35-4c48-a1e0-7d7049aa5149",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/f971d8db-fb35-4c48-a1e0-7d7049aa5149"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e80c1b75-161b-4d9f-87a5-2d14194d4b04",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/e80c1b75-161b-4d9f-87a5-2d14194d4b04"
+     },
+     "priorityMaterialType": null,
+     "title": "Dystopier",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "7f966b89-b811-460f-b0fd-31267155b43a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/7f966b89-b811-460f-b0fd-31267155b43a"
+     },
+     "priorityMaterialType": null,
+     "title": "Kærlighed til kunstig intelligens",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1695a762-d5ae-4635-bf7f-fb536147d6af",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/1695a762-d5ae-4635-bf7f-fb536147d6af"
+     },
+     "title": "Lyt til en podcast om AI i litteraturen",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "55d03449-bb48-41a8-83f5-7840841e6da9",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/55d03449-bb48-41a8-83f5-7840841e6da9"
+     },
+     "priorityMaterialType": null,
+     "title": "Romaner om kunstig intelligens",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": "Graham Gore, en historisk tidsrejsende, ankommer til nutiden som et eksperiment. Hans kontaktperson, en såkaldt bro, er en ung kvinde og det, der starter som et forsøg ender som en kærlighedshistorie på tværs af tiden. ",
+     "id": "d46ac61c-3c19-4164-ad40-8c601d3674a5",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/d46ac61c-3c19-4164-ad40-8c601d3674a5"
+     },
+     "title": "TV-serie på vej produceret af A24",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "7d6b2117-6021-4d18-8150-2fd0a3501f0c",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/7d6b2117-6021-4d18-8150-2fd0a3501f0c"
+     },
+     "priorityMaterialType": null,
+     "title": "Filmatiseret science fiction",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "5578c086-6dae-4bd8-9d1d-9b27215450e8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/5578c086-6dae-4bd8-9d1d-9b27215450e8"
+     },
+     "priorityMaterialType": null,
+     "title": "Rumrejser",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "27df6cd7-b121-43d6-9d2e-d104493f124a",
+     "linkedPages": [
+      "e95679ba-84b3-4b46-897b-8f8b84bfce71"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "8c4c620e-ef7f-47d9-9508-95ceded48f5f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/8c4c620e-ef7f-47d9-9508-95ceded48f5f"
+     },
+     "priorityMaterialType": null,
+     "title": "Sci-fi, der altid kan lånes",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "200e2da9-6795-4e73-8d69-5a18551c5ddc",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/200e2da9-6795-4e73-8d69-5a18551c5ddc"
+     },
+     "priorityMaterialType": null,
+     "title": "Klassikere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d96584c3-304c-4321-97fe-687ad0cb7757",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/d96584c3-304c-4321-97fe-687ad0cb7757"
+     },
+     "priorityMaterialType": null,
+     "title": "Sci-fi til UFO-entusiaster",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "2e0b37d0-73e4-459a-8ee1-01b5af743c30",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/2e0b37d0-73e4-459a-8ee1-01b5af743c30"
+     },
+     "priorityMaterialType": null,
+     "title": "Tidsrejser",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "f944c91b-25f8-4d6d-9f51-20d9e16898df",
+     "linkedPages": [
+      "91dc54f5-ba72-413c-81a4-b161200e1b9f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "04c5f828-4692-417f-bfdf-0e9f97cc778f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/04c5f828-4692-417f-bfdf-0e9f97cc778f"
+     },
+     "priorityMaterialType": null,
+     "title": "Teknologisk horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "8c780c0a-07cb-4a24-ade4-a9170aff37cf",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/8c780c0a-07cb-4a24-ade4-a9170aff37cf"
+     },
+     "priorityMaterialType": null,
+     "title": "Kvindelige sci-fi-forfattere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ff554d0a-6767-4509-a8f2-cac1429428c0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/ff554d0a-6767-4509-a8f2-cac1429428c0"
+     },
+     "priorityMaterialType": null,
+     "title": "Sci-fi på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "45eb0fc9-c17c-4965-ab54-1877992afde4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9db19f67-3ad9-4aaf-9996-9afc443b4b8e/elements/45eb0fc9-c17c-4965-ab54-1877992afde4"
+     },
+     "priorityMaterialType": null,
+     "title": "Sci-fi for børn og unge",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Science%20fiction.jpg",
+   "id": "9db19f67-3ad9-4aaf-9996-9afc443b4b8e",
+   "title": "Science fiction"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "da9cc9ef-1588-4e45-b5aa-f137b277970d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/da9cc9ef-1588-4e45-b5aa-f137b277970d"
+     },
+     "priorityMaterialType": null,
+     "title": "Nyheder",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "370f4689-6360-4e89-8c1c-269afa3e5124",
+     "linkedPages": [
+      "a723c7a6-fc9a-463f-82e1-d61ccf87b8ab"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "2c9a2553-8479-4b80-bfb3-b756ff20c8c8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/2c9a2553-8479-4b80-bfb3-b756ff20c8c8"
+     },
+     "priorityMaterialType": null,
+     "title": "Gys og gru, du altid kan låne",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "4c18f76c-1f4b-41b3-a78e-0405096629a8",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/4c18f76c-1f4b-41b3-a78e-0405096629a8"
+     },
+     "priorityMaterialType": null,
+     "title": "Gotiske fortællinger",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "768511ce-547e-4e04-ad7c-7b7cc59ba44d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/768511ce-547e-4e04-ad7c-7b7cc59ba44d"
+     },
+     "priorityMaterialType": null,
+     "title": "Dæmoner",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "id": "686f783e-fd8e-4e3c-bfcf-310e5391b912",
+     "linkedPages": [
+      "b8e69470-c92c-4198-9e13-4fa7d64dab2f"
+     ],
+     "type": "AppContentElementNavSpotsManual"
+    },
+    {
+     "description": null,
+     "id": "052cef99-4bae-40fc-a312-287af016d85f",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/052cef99-4bae-40fc-a312-287af016d85f"
+     },
+     "priorityMaterialType": null,
+     "title": "Body horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6698f5a9-b8db-4a51-b5fe-d2554f0e0f0d",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/6698f5a9-b8db-4a51-b5fe-d2554f0e0f0d"
+     },
+     "priorityMaterialType": null,
+     "title": "Hjemsøgte",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1cdac63c-9f5b-4fb0-870b-07ff04d61634",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/1cdac63c-9f5b-4fb0-870b-07ff04d61634"
+     },
+     "priorityMaterialType": null,
+     "title": "Lyt til horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "076a81ab-da80-43b8-a543-f4b3dcaf3e13",
+     "imagePositionRight": false,
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/076a81ab-da80-43b8-a543-f4b3dcaf3e13"
+     },
+     "title": "Aktuel som tv-serie",
+     "type": "AppContentElementRecommendation"
+    },
+    {
+     "description": null,
+     "id": "6629299c-fb34-4731-8f05-5c8f5be32d1a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/6629299c-fb34-4731-8f05-5c8f5be32d1a"
+     },
+     "priorityMaterialType": null,
+     "title": "Filmatiserede gysere",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "c35755c0-fc60-4b08-9b0f-0f92a68450eb",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/c35755c0-fc60-4b08-9b0f-0f92a68450eb"
+     },
+     "priorityMaterialType": null,
+     "title": "Gysernoveller",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "41bd350d-bfca-4b37-b2a1-f1d1cdc33b53",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/41bd350d-bfca-4b37-b2a1-f1d1cdc33b53"
+     },
+     "priorityMaterialType": null,
+     "title": "Teknologisk horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "e9b7181e-c323-4a99-823b-04084c12ddfd",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/e9b7181e-c323-4a99-823b-04084c12ddfd"
+     },
+     "priorityMaterialType": null,
+     "title": "Podcasts om gys og horror",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "aaa688d3-1258-4f29-b05f-ed1057142f8e",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/aaa688d3-1258-4f29-b05f-ed1057142f8e"
+     },
+     "priorityMaterialType": null,
+     "title": "Horror på engelsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "6b4fa181-12e9-4753-b4a0-da16f3d7f0e4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/322fa702-ecef-4823-a9ea-e433d16bc5b8/elements/6b4fa181-12e9-4753-b4a0-da16f3d7f0e4"
+     },
+     "priorityMaterialType": null,
+     "title": "Gys for børn",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/Gys%20og%20horror.jpg",
+   "id": "322fa702-ecef-4823-a9ea-e433d16bc5b8",
+   "title": "Gys og horror"
+  },
+  {
+   "elements": [
+    {
+     "description": null,
+     "id": "3d8851a0-9e4c-484f-a883-eef6d25b43d4",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/3d8851a0-9e4c-484f-a883-eef6d25b43d4"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på færøsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "526c1a34-8709-4a46-a9a9-30fcdf8ba076",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/526c1a34-8709-4a46-a9a9-30fcdf8ba076"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på kalaallisut",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "1926de8c-6432-4e3a-88e8-572f42afd7ed",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/1926de8c-6432-4e3a-88e8-572f42afd7ed"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på andre nordiske sprog",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "27d6687c-a278-48ef-905d-e3f2de2fb622",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/27d6687c-a278-48ef-905d-e3f2de2fb622"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på tysk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "537f9213-9a1e-49ea-9d6e-54b37e49e834",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/537f9213-9a1e-49ea-9d6e-54b37e49e834"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på fransk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "ad7a4bfd-a6bf-48f6-91dd-2088e855f21a",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/ad7a4bfd-a6bf-48f6-91dd-2088e855f21a"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på ukrainsk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "d99eaf06-861d-4b5e-9d3e-d17160a799f0",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/d99eaf06-861d-4b5e-9d3e-d17160a799f0"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på spansk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    },
+    {
+     "description": null,
+     "id": "3393af91-a4e6-4997-a72b-440b211ae528",
+     "link": {
+      "type": "CONTENT_ELEMENT",
+      "url": "/v1/agencies/746100/content/categories/9ceca53f-1e8d-4faa-9ff3-e67990a82399/elements/3393af91-a4e6-4997-a72b-440b211ae528"
+     },
+     "priorityMaterialType": null,
+     "title": "Bøger på arabisk",
+     "type": "AppContentElementMaterialGridAutomatic"
+    }
+   ],
+   "icon": "https://delingstjenesten.dk/sites/default/files/2026-08/B%C3%B8ger%20p%C3%A5%20andre%20sprog.jpg",
+   "id": "9ceca53f-1e8d-4faa-9ff3-e67990a82399",
+   "title": "Bøger på andre sprog"
+  }
+ ]
+}

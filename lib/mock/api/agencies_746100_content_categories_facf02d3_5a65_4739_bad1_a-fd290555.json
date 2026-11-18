@@ -1,0 +1,682 @@
+{
+ "data": {
+  "description": null,
+  "id": "6b810447-2cd2-478a-9487-6ce4e3002d84",
+  "priorityMaterialType": null,
+  "title": "Julekrimi",
+  "type": "AppContentElementMaterialGridAutomatic",
+  "workResult": [
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/1Zp7bi0eRyutBo4H7JzQSg/960px!AUKKZcVW5TBo3rHkAQ-_DT5PlggAgXrkG4oNjliePVey1w",
+    "creators": [
+     "Kim Faber",
+     "Janni Pedersen (f. 1968)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:46282736",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Politiken",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Krimiserien med Martin Juncker og Signe Kristiansen"
+     }
+    ],
+    "title": "Vinterland",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/LCnYbEa3Rt-VmhHPcUN04w/960px!AUL17uD63eY8fHw8fEMuC6zom_4rMs4Y4r8GTppjSrAlfw",
+    "creators": [
+     "Elly Griffiths"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:53817823",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gad",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "En Ruth Galloway-krimi"
+     }
+    ],
+    "title": "Pigen under jorden"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/zZxmWfD8R8eXQRG5EArYwA/960px!AUI_Jlu-daHlbsM6OiCky1pB5krE0ufBDyQjxtD4fTgj4g",
+    "creators": [
+     "Louise Penny"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:47993962",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Hr. Ferdinand",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Armand Gamache serien"
+     }
+    ],
+    "title": "Mørkt motiv"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Fd6TRGEhS4q0LQXES0cU7A/960px!AUJ4tBwj0WzL9pSg5LsyHEubUwJPbZp3VZyxw-NrR-9-bQ",
+    "creators": [
+     "Louise Penny"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:47993946",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Hr. Ferdinand",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Armand Gamache serien"
+     }
+    ],
+    "title": "Nådestødet"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/PqBUWuvAT8a6jC-ffSdkmA/960px!AUJxkD9p2qu2xM7IcQEJyXWik6u6L9dPNyZEuIxf12bCmQ",
+    "creators": [
+     "Inger Gammelgaard Madsen"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139165098",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Farfalla",
+    "series": [
+     {
+      "numberInSeries": "Del 18",
+      "title": "Krimiserien med Roland Benito og Anne Larsen"
+     }
+    ],
+    "title": "Jesusbarnet",
+    "workYear": "2024"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/YlnxIA-pT3alYp5ubNmsRA/960px!AUKOYFWLAXF41_DSnV9gaI90zSC8rEKSkXBB1GhJpHQKLQ",
+    "creators": [
+     "Camilla Läckberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:29660603",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "People'sPress",
+    "series": [],
+    "title": "Mord og mandelduft med mere"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/7EMOLHu8Sl6CgFXDCRJyEQ/960px!AUIJYAeM-pF8mB7JyjMTa86UCaFz3g6_GTdLMv42cxw4rA",
+    "creators": [
+     "Steen Langstrup"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:46046404",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "2Feet Entertainment",
+    "series": [],
+    "title": "I lygternes skær",
+    "workYear": "2019"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/UnbK2ejCSKSbIG3pUTIJ5Q/960px!AUIHW0kznP6jEWRys5vYmnddcW5bEtdxpRRyxlOiJGqB6A",
+    "creators": [
+     "Christoffer Holst (f. 1990)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:61634525",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Flamingo",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "En Cilla Storm-krimi"
+     }
+    ],
+    "title": "Kolde, hvide vinternætter"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/_EdQ6rO-SHKL-eW67ONKdg/960px!AUKEupRofVoefAIZTxa_xAI-3Kt5L9qD2LrqoVLmbXTLWg",
+    "creators": [
+     "Camilla Läckberg"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:27521789",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "People's Press",
+    "series": [],
+    "title": "Mord og mandelduft"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/0HCxWtRJRySIYvfXkPFrPw/960px!AULDBHa2tI5aoCYsjlkOrSvCECqvJRWQxIrDWZMt6AipUQ",
+    "creators": [
+     "Agatha Christie"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:23273217",
+    "materialTypes": [
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [
+     {
+      "title": "Hercule Poirot"
+     }
+    ],
+    "title": "Hercule Poirots jul",
+    "workYear": "1938"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/cJR-ytqvS2WREowHtMTXVw/960px!AUJBUXQqwJsN93jvodEqdnSmM8JNdDvdkJjqaYXcxb8W6g",
+    "creators": [
+     "Håkan Nesser"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:27146201",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Modtryk",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Barbarotti-serien"
+     }
+    ],
+    "title": "Menneske uden hund",
+    "workYear": "2007"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/hEXsi-fsRWSRhdKsMBn2jg/960px!AULyFXvkPYyc1lifemoanSP6h52evBI52ssb7uq8t6e2Eg",
+    "creators": [
+     "Marianne Cedervall"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139227352",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Karlsson & Fridman"
+     }
+    ],
+    "title": "En dødbringende arv"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/z36zsYBuTjCr1V7NxW9e5g/960px!AUK41bGaU5_IzAHypYWLU3g0oA8rP-KiSFG_gAyvBkTnmw",
+    "creators": [
+     "Johan Theorin"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:27592678",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Modtryk",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Ølandsserien"
+     }
+    ],
+    "title": "Natstorm",
+    "workYear": "2008"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/Bd0RrKMrQKSqJH3zrkSHcg/960px!AUI1VV8EV6qBa29pCe-3qsqRUNagdQoe1nhfQmfq65PfZw",
+    "creators": [
+     "Søren Ellemose",
+     "Morten Ellemose"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:45990125",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Sort sne",
+    "workYear": "2018"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/eydsq6EOTze36vb17dyLyA/960px!AUKiWKF6rzY_5U-zTgEJ3KJ2O2fsB-L1FU3YgmEpmdec4w",
+    "creators": [
+     "Michael Kamp (f. 1974)"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:28714319",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Tellerup",
+    "series": [],
+    "title": "Moln - jorden husker",
+    "workYear": "2011"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/5bgLC3eNQLWC18Cvc0WBtw/960px!AUKvAt2dbkbUOMQUbWAcrCjFq4XJ1HNBOzNqLcu8oAzFhQ",
+    "creators": [
+     "Christoffer Holst (f. 1990)"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139693981",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Collins & Helldén"
+     }
+    ],
+    "title": "Et delikat mørke"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/qXmgKZ9SSzOHIJpExxr5DQ/960px!AUIC85SkT-TCBY66ECYTiWo_D9aG1Pups82bxcCghb9xHg",
+    "creators": [
+     "Stine Haynes"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:38299301",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Byens",
+    "series": [],
+    "title": "Der er 31 dage i december",
+    "workYear": "2020"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/HjSwXE5fTmyC0HNjtfnHPA/960px!AUKStBl2MMQuV2Vgk9IO5wn4KrKSgHzTRqEwlXcObU6qwg",
+    "creators": [
+     "Henrik Nordbrandt"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:28488173",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "People'sPress",
+    "series": [],
+    "title": "Keldby slagteren",
+    "workYear": "2010"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KGK2YB_CQ-q2gfyNWj98LQ/960px!AUIU4z9Yi8MJIjQqnlaIyL6TzCQn9w9xFepOuxIVmuPlRg",
+    "creators": [
+     "Mikkel Birkegaard"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:28560427",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Bitre mandler"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/wH7ZL_sMStuUnktG0y0YMg/960px!AULUEMpGzlGQBpSD_muLEEZc-d5Mjau0mwRU_vUca0MjAQ",
+    "creators": [
+     "S.J. Bennett"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:139271351",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Cicero",
+    "series": [
+     {
+      "numberInSeries": "Del 3",
+      "title": "De royale mordmysterier"
+     }
+    ],
+    "title": "Mordet ved Sandringham House"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/g-hSLhvdR_-pdupwQeaEdw/960px!AUK2KkKrCkq5SdnGThxIPQDqdZcLHYhRB-kIkvuGjRCVCw",
+    "creators": [
+     "Anna Ihrén"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:62993065",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 5",
+      "title": "Mordene på Smögen"
+     }
+    ],
+    "title": "Julemord i skærgården"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/ee3giP6GRLaLggmk4pe6Aw/960px!AUJFgrTS4INyTqE377fBBkaG06MscIxEuemgleryFofsjw",
+    "creators": [
+     "Mary Higgins Clark"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:53167012",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Bortført",
+    "workYear": "2000"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/t7K_aaXORNq-ZOKv07Z9jQ/960px!AUIVrQNOoNpv3yqC2KKCHXWgnDZkNkmFU1yCgw_Na1R9HA",
+    "creators": [
+     "Sofia Rutbäck Eriksson"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:135317519",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Lind & Co",
+    "series": [
+     {
+      "numberInSeries": "Del 1",
+      "title": "Gransjö-serien"
+     }
+    ],
+    "title": "Mordgåder i julenatten"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/KNwx-R0VR0aneR5ASSu6bg/960px!AULSX1zwNGblLmtZ75r6-oxLQYxrYgDcYQkMKy051KmthA",
+    "creators": [
+     "Leif Davidsen"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:29341443",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     }
+    ],
+    "publisher": "Lindhardt og Ringhof",
+    "series": [],
+    "title": "Flere bitre mandler"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/efna9pvYRJ60tyEPfTxtsA/960px!AUKWQscIjZpIbbJVWUTuimUwip1hg7IffZVO6PBlEmB86g",
+    "creators": [
+     "P.C. Roscoe"
+    ],
+    "hasRecordWithBlueTitle": false,
+    "id": "work-of:870970-basis:143910733",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Gyldendal",
+    "series": [
+     {
+      "numberInSeries": "Del 2",
+      "title": "Hvordan de andre dør"
+     }
+    ],
+    "title": "Hvordan de andre dræber",
+    "workYear": "2026"
+   },
+   {
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/-fRUeIL0SRO6vaxHm1dV3A/960px!AUIo7ftf1975Ha0iZ0JiI8QyBiV0eiMqjiYRpfAXMBkJSw",
+    "creators": [
+     "Agatha Christie"
+    ],
+    "hasRecordWithBlueTitle": true,
+    "id": "work-of:870970-basis:40068104",
+    "materialTypes": [
+     {
+      "category": "EBOOKS",
+      "display": "e-bog",
+      "displayWithPronoun": "Denne e-bog"
+     },
+     {
+      "category": "AUDIO_BOOKS_ONLINE",
+      "display": "lydbog (online)",
+      "displayWithPronoun": "Denne lydbog (online)"
+     }
+    ],
+    "publisher": "Rosenkilde & Bahnhof",
+    "series": [
+     {
+      "title": "Miss Marple"
+     }
+    ],
+    "title": "Mordet i præstegården",
+    "workYear": "1930"
+   }
+  ]
+ }
+}
