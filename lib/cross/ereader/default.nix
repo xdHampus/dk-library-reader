@@ -119,7 +119,7 @@ let
 in
 stdenvNoCC.mkDerivation {
   pname = "libbiblo-lua-${target}";
-  version = "0.2.0";
+  version = lib.fileContents ../../VERSION;
 
   src = source;
 
@@ -242,7 +242,7 @@ stdenvNoCC.mkDerivation {
 
   meta = with lib; {
     description = "libbiblo_lua.so cross-built for ${target} e-readers (KOReader Lua C module)";
-    license = licenses.lgpl3Plus;
+    license = licenses.mit;
     platforms = [ "x86_64-linux" ];
   };
 }

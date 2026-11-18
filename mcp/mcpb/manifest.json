@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "biblo",
   "display_name": "Biblo",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Search and borrow e-books and audiobooks from Danish public libraries (Biblo).",
   "long_description": "Search the catalogue, browse the front page and categories, see loans, reservations and the want-to-read list for everyone signed in, borrow and reserve, renew, and download free samples. Sign in once in a terminal with `biblo-mcp login`; the PIN never goes through the model.",
   "author": { "name": "biblo-ereader contributors" },

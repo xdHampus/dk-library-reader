@@ -4,7 +4,8 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
     message(FATAL_ERROR "Build out of source: cmake -S mcp -B build/mcp")
 endif()
 
-project(biblo-mcp VERSION 0.1.0 LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../lib/VERSION" BIBLO_VERSION_FILE LIMIT_COUNT 1)
+project(biblo-mcp VERSION ${BIBLO_VERSION_FILE} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,19 +18,17 @@ find_package(nlohmann_json 3.2.0 REQUIRED)
 find_package(cpr REQUIRED)
 find_package(CURL REQUIRED)
 
-# One self-contained program: libbiblo's sources are compiled in, so there is
-# no shared library to install next to it.
+option(BIBLO_MCP_TESTS "Build and register the MCP tests" ON)
+
+# libbiblo's own build, for its object library: the objects are linked into
+# one self-contained program, so there is no shared library to install.
 set(LIBBIBLO ${PROJECT_SOURCE_DIR}/../lib)
-add_executable(biblo-mcp
-    src/main.cpp
-    ${LIBBIBLO}/src/client.cpp
-    ${LIBBIBLO}/src/http.cpp
-    ${LIBBIBLO}/src/mock.cpp
-    ${LIBBIBLO}/src/normalize.cpp
-    ${LIBBIBLO}/src/sha256.cpp
-    ${LIBBIBLO}/src/weblogin.cpp)
+set(BIBLO_TESTS OFF CACHE BOOL "" FORCE)
+set(BIBLO_LUA OFF CACHE BOOL "" FORCE)
+add_subdirectory(${LIBBIBLO} libbiblo EXCLUDE_FROM_ALL)
+
+add_executable(biblo-mcp src/main.cpp $<TARGET_OBJECTS:biblo_core>)
 target_include_directories(biblo-mcp PRIVATE ${LIBBIBLO}/include)
-target_compile_definitions(biblo-mcp PRIVATE BIBLO_VERSION="0.2.0")
 target_compile_options(biblo-mcp PRIVATE -Wall -Wextra)
 target_link_libraries(biblo-mcp PRIVATE nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
 

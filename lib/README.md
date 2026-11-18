@@ -36,19 +36,22 @@ auto r = c.search("orwell");
 for (auto& w : r.data["items"]) std::cout << w["title"] << "\n";
 ```
 
-Operations: `session`, `accounts`, `switch_account`, `set_agency`, `login`,
-`login_url`, `login_code`, `logout`, `agencies`, `agency`, `front_page`,
-`always_loanable`, `page`, `categories`, `category`, `search`, `suggest`,
-`facets`, `recent_searches`, `work`, `related`, `sample`, `account`, `loans`,
-`reservations`, `favorites`, `borrow`, `return`, `reserve`,
-`cancel_reservation`, `convert_reservation`, `renew`, `favorite`,
-`update_contact`, `change_pin`, `messages`, `message_seen`, `delete_messages`,
-`fees`, `help`, `mock_reset`. `biblo-cli --list` prints them; `src/client.cpp`
-(`registerOps`) is the reference for their arguments.
+Every operation, with its arguments, result shape and error codes, is in
+[`docs/operations.md`](docs/operations.md). That file is generated from
+`src/operations.cpp` and the shapes in `biblo.h` (`biblo-cli --markdown
+include/biblo/biblo.h > docs/operations.md`); a test fails when it is out of
+date. `biblo-cli --list` prints the operation names.
 
 Several people can be signed in at once (one device, one household): patron
 operations take an optional `account`, and `loans` / `reservations` without
-one return everyone's, each tagged with `account: {id, name}`.
+one return everyone's, each tagged with `account: {id, name}`. If some
+accounts cannot be loaded, the others' items still come back, with
+`ok = true`, `code = "partial"` and `error` naming who is missing.
+
+A `Client` is single-threaded and blocking: one per thread. Clients in
+several processes can share a `stateDir` (the KOReader plugin and
+`biblo-mcp`, say): `accounts.json` is reloaded when it changes and written
+under a lock.
 
 `borrow`, `reserve` and `sample` act on the e-book edition; pass
 `format: "audiobook"` for the audiobook. A title can be on loan as both.
@@ -87,7 +90,7 @@ From the repo root:
 nix develop
 cmake -S lib -B build/lib -DBIBLO_LUA=ON -DBIBLO_LUA_LINK=OFF -DLUA_INCLUDE_DIR=$LUA_INCLUDE_DIR
 cmake --build build/lib -j8
-build/lib/biblo-test                       # offline, against mock/
+(cd build/lib && ctest)                     # offline: unit tests, mock and fake-API tests, docs check
 build/lib/biblo-cli --agency 746100 search '{"query":"orwell"}'
 ```
 
@@ -103,3 +106,7 @@ Kobo build script and QEMU smoke test.
 
 The reverse-engineered reference (endpoints, DTOs, auth flow, what works
 signed out) is [`docs/api.md`](../docs/api.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The version is kept in [VERSION](VERSION).

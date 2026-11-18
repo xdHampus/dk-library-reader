@@ -4,7 +4,9 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
     message(FATAL_ERROR "Build out of source: cmake -S lib -B build")
 endif()
 
-project(biblo VERSION 0.2.0 LANGUAGES CXX)
+# The one place the version is set: lib/VERSION (read by the Nix packages too).
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/VERSION" BIBLO_VERSION_FILE LIMIT_COUNT 1)
+project(biblo VERSION ${BIBLO_VERSION_FILE} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -36,6 +38,7 @@ add_library(biblo_core OBJECT
     src/http.cpp
     src/mock.cpp
     src/normalize.cpp
+    src/operations.cpp
     src/sha256.cpp
     src/weblogin.cpp
 )
@@ -83,16 +86,26 @@ if(BIBLO_TESTS)
 
     add_executable(biblo-cli test/cli.cpp)
     target_link_libraries(biblo-cli PRIVATE biblo)
+
+    # docs/operations.md must match what the code says; regenerate with
+    #   biblo-cli --markdown include/biblo/biblo.h > docs/operations.md
+    add_test(NAME operations-doc
+        COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:biblo-cli> -DSRC=${PROJECT_SOURCE_DIR}
+                -DOUT=${CMAKE_CURRENT_BINARY_DIR}/operations.md -P ${PROJECT_SOURCE_DIR}/test/docs-check.cmake)
 endif()
 
-if(BIBLO_LUA)
-    install(TARGETS biblo_lua LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
-endif()
-install(TARGETS biblo
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(DIRECTORY include/biblo DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(DIRECTORY mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)
-if(BIBLO_TESTS)
-    install(TARGETS biblo-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# Only when libbiblo is the project being built, not when another one (mcp/)
+# pulls it in with add_subdirectory for its objects.
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    if(BIBLO_LUA)
+        install(TARGETS biblo_lua LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+    endif()
+    install(TARGETS biblo
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(DIRECTORY include/biblo DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(DIRECTORY mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)
+    if(BIBLO_TESTS)
+        install(TARGETS biblo-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif()
 endif()

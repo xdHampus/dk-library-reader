@@ -143,7 +143,7 @@ struct Client::Impl {
         : cfg(std::move(c)), mock(cfg.mockDir, cfg.stateDir) {
         http.baseUrl = cfg.baseUrl;
         http.caBundle = cfg.caBundle;
-        http.userAgent = cfg.userAgent;
+        http.userAgent = cfg.userAgent.empty() ? std::string("biblo-ereader/") + version() : cfg.userAgent;
         transport = [this](const HttpRequest& req) { return send(http, req); };
         installationId = stateSecret("installation-id", 32);
         cardKey = stateSecret("card-key", 64);
@@ -379,10 +379,7 @@ struct Client::Impl {
         if (r.status >= 200 && r.status < 300) {
             if (j.is_discarded()) return Result::fail("server", "The library sent an unreadable answer", r.status);
             if (raw) *raw = std::move(j);
-            Result ok;
-            ok.ok = true;
-            ok.status = r.status;
-            return ok;
+            return Result::success(json::object(), r.status);  // operations fill in data
         }
         std::string msg = j.is_object() ? str(j, "message") : "";
         std::string code = r.status == 401 ? "unauthorized"
@@ -1196,8 +1193,6 @@ struct Client::Impl {
             return Result::success(out);
         };
 
-        // Borrowing is mocked: a real checkout returns the book's key wrapped
-        // to a key pair the client generates, which this library does not do.
         ops["borrow"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in to borrow");
             if (mockAccount()) return mockBorrow(a);
@@ -1458,8 +1453,7 @@ struct Client::Impl {
             return Result::success(out);
         };
 
-        // A reservation that is ready becomes a loan. Like borrow, real
-        // checkout is not implemented, so only the demo patrons can.
+        // A reservation that is ready becomes a loan.
         ops["convert_reservation"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
             std::string rid = strArg(a, "reservationId");
@@ -1575,6 +1569,8 @@ struct Client::Impl {
             req.contentType = "application/json";
             req.body = json{{"pincode", newPin}, {"oldPincode", oldPin}}.dump();
             Result r = api(req, nullptr, true);
+            // Best effort only: other copies of the PINs (the caller's, the
+            // HTTP stack's, freed heap) are not cleared.
             for (auto& c : req.body) c = 0;
             return r;
         };
@@ -1694,8 +1690,8 @@ struct Client::Impl {
     }
 };
 
-Client::Client(Config cfg) : impl_(new Impl(std::move(cfg))) {}
-Client::~Client() { delete impl_; }
+Client::Client(Config cfg) : impl_(std::make_unique<Impl>(std::move(cfg))) {}
+Client::~Client() = default;
 
 Result Client::call(const std::string& name, const json& args) {
     auto it = impl_->ops.find(name);
@@ -1710,12 +1706,19 @@ Result Client::call(const std::string& name, const json& args) {
 
 std::vector<std::string> Client::operations() const {
     std::vector<std::string> out;
-    for (const auto& [k, v] : impl_->ops) out.push_back(k);
+    for (const auto& info : operationInfo())
+        if (impl_->ops.count(info.name)) out.push_back(info.name);
     return out;
 }
 
 bool Client::signedIn() const { return impl_->signedIn(); }
 
 void detail::ClientAccess::setTransport(Client& c, Transport t) { c.impl_->transport = std::move(t); }
+
+std::vector<std::string> detail::ClientAccess::registered(const Client& c) {
+    std::vector<std::string> out;
+    for (const auto& [name, fn] : c.impl_->ops) out.push_back(name);
+    return out;
+}
 
 }  // namespace biblo

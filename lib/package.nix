@@ -2,7 +2,7 @@
 
 stdenv.mkDerivation {
   pname = "libbiblo";
-  version = "0.2.0";
+  version = lib.fileContents ./VERSION;
   src = lib.cleanSource ./.;
 
   nativeBuildInputs = [ cmake pkg-config ];
@@ -19,7 +19,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Client library for the Biblo (Danish public libraries) e-book API";
-    license = lib.licenses.lgpl3Plus;
+    license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };
 }

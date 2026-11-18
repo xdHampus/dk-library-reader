@@ -36,7 +36,8 @@ namespace fs = std::filesystem;
 
 namespace {
 
-const char* kVersion = "0.1.0";
+// biblo-mcp is versioned with the library it is built from (lib/VERSION).
+const char* const kVersion = biblo::version();
 const char* kProtocols[] = {"2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"};
 
 std::string env(const char* name) {

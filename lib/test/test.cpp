@@ -269,6 +269,20 @@ static void testMemoryMockSwitch() {
     CHECK(c.call("messages", json::object()).data.size() == msgs.size() - 1);
 }
 
+// Every registered operation is documented, and every documented one exists.
+static void testOperationTable() {
+    biblo::Client c(mockConfig(""));
+    auto registered = biblo::detail::ClientAccess::registered(c);
+    CHECK(registered.size() == biblo::operationInfo().size());
+    CHECK(c.operations().size() == biblo::operationInfo().size());
+    for (const auto& op : biblo::operationInfo())
+        for (const auto& e : op.errors) {
+            bool known = false;
+            for (const auto& k : biblo::errorCodes()) known |= k.code == e;
+            CHECK(known);
+        }
+}
+
 static void testFiles() {
     fake::TempDir dir;
     std::string p = dir.path + "/sub/secret.json";
@@ -402,6 +416,7 @@ int main() {
     testRenewAllOrNothing();
     testMemoryMockSwitch();
     testFiles();
+    testOperationTable();
     if (failures) { std::fprintf(stderr, "%d failure(s)\n", failures); return 1; }
     std::puts("all tests passed");
     return 0;

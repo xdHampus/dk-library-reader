@@ -176,7 +176,8 @@ WebLoginResult webLogin(const std::string& authorizeUrl, const std::string& card
     std::string postUrl = absolute(url, action);
     url = postUrl;
     page = walk(request(curl, postUrl, &body), url, code);
-    // Scrub the form copy holding the PIN.
+    // Best effort: clears this copy of the PIN only; libcurl's and the
+    // caller's copies, and freed memory, are out of reach.
     for (auto& c : body) c = 0;
     if (!code.empty()) {
         out.ok = true;
