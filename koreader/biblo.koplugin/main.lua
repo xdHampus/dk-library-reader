@@ -17,32 +17,33 @@ end
 function Biblo:init()
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
-    -- BIBLO_DEMO opens a screen at startup, for screenshots; see BibloCatalog:runDemo.
+    -- BIBLO_DEMO opens a screen at startup, for screenshots; see App:runDemo.
     local demo = os.getenv("BIBLO_DEMO")
     if demo and demo ~= "" and not Biblo.demo_started and not self.ui.view then
         Biblo.demo_started = true
         UIManager:scheduleIn(1, function()
-            local catalog = self:showCatalog()
+            local app = self:showCatalog()
             if demo ~= "frontpage" then
-                UIManager:scheduleIn(1, function() catalog:runDemo(demo) end)
+                UIManager:scheduleIn(1, function() app:runDemo(demo) end)
             end
         end)
     end
 end
 
+--- Opens Biblo over the file manager; closing it refreshes the file list.
 function Biblo:showCatalog()
-    local BibloCatalog = require("biblocatalog")
-    local filemanagerRefresh = function() self.ui:onRefresh() end
-    function BibloCatalog:onClose()
-        UIManager:close(self)
+    local App = require("bibloapp")
+    local ui = self.ui
+    local app = App.new(function()
         local FileManager = require("apps/filemanager/filemanager")
         if FileManager.instance then
-            filemanagerRefresh()
+            ui:onRefresh()
         else
             FileManager:showFiles(G_reader_settings:readSetting("download_dir"))
         end
-    end
-    return BibloCatalog:showCatalog()
+    end)
+    app:open()
+    return app
 end
 
 function Biblo:onShowBibloCatalog()

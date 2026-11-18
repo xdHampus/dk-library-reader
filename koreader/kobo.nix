@@ -29,6 +29,7 @@ stdenvNoCC.mkDerivation {
     dir="$out/biblo.koplugin"
     mkdir -p "$dir/lib"
     cp *.lua "$dir/"
+    cp -r icons "$dir/icons"
     cp ${libbibloKobo}/lib/libbiblo_lua.so "$dir/lib/"
     cp -r "$mock" "$dir/mock"
     chmod -R u+w "$dir/mock"
