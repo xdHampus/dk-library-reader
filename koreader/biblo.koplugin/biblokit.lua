@@ -203,7 +203,7 @@ local wanted, loading = {}, false
 -- After a failed connection, no fetches until then (os.time()): offline, every
 -- repaint would otherwise queue the same covers and wait out their timeouts.
 local retry_after = 0
-local RETRY_DELAY = 60
+local RETRY_DELAY = 30
 
 --- The decoded cover if it is on disk already; nil means "draw a
 --- placeholder and fetch it".

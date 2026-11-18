@@ -31,7 +31,7 @@ local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
 local CACHE_MAX_FILES = 400
 local THUMB_LRU_MAX = 24
 -- Seconds. A cover is small; a connection this slow will not draw a grid anyway.
-local QUICK_BLOCK_TIMEOUT, QUICK_TOTAL_TIMEOUT = 5, 10
+local QUICK_BLOCK_TIMEOUT, QUICK_TOTAL_TIMEOUT = 8, 15
 
 local BibloCovers = {
     -- "<url>@<w>x<h>" -> BlitBuffer, most recently used last in `thumb_order`.
