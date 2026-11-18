@@ -16,10 +16,14 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 
 ![Front page](docs/compare/front-page.png)
 ![Search](docs/compare/search-results.png)
+![Search filters](docs/compare/filters.png)
 ![Title on loan](docs/compare/title.png)
 ![Loans](docs/compare/loans.png)
-![Account](docs/compare/account.png)
+![Reservations](docs/compare/reservations.png)
 ![Borrowing on a shared device](docs/compare/household.png)
+![Messages](docs/compare/messages.png)
+![Account](docs/compare/account.png)
+![Settings](docs/compare/settings.png)
 
 ## Status
 
@@ -35,7 +39,15 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 - **Shared devices**: several people can sign in on one e-reader. Lists show
   everyone's loans with whose they are, borrowing asks whose card, and
   switching person needs no PIN. One person signed in looks as before.
-- **Reading a loan is not implemented.**
+- **What Biblo's own app has, for e-books:** free samples (a plain EPUB, which
+  KOReader opens and reads; the Kindle app converts it when a converter is
+  installed), reservations split into ready and in queue, the loan quota with
+  "How loans work", an e-books-only search filter plus Biblo's other filters
+  and recent searches, messages from the library, editions with full details,
+  renewing loans, unpaid fees, and settings (contact details and reminders,
+  change PIN, change library, help). The physical-library parts of DDF's apps
+  (pickup branches, events, opening hours) are left out.
+- **Reading a loan is not implemented** (samples are the exception).
 - **Devices**: the Kobo plugin builds (`nix build .#kobo`). The Kindle app runs
   as a desktop preview; its device build is still to do.
 
