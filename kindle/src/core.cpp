@@ -8,6 +8,7 @@
 #include <filesystem>
 
 #include "biblo/biblo.h"
+#include "i18n.h"
 
 namespace fs = std::filesystem;
 using biblo::json;
@@ -107,6 +108,9 @@ std::vector<Book> toBooks(const json& arr) {
     return out;
 }
 
+// The library's error, in the app's language.
+std::string errOf(const biblo::Result& r) { return trError(r.code, r.error); }
+
 }  // namespace
 
 Core::Core(std::string dataDir, std::string mock, std::string mockDir, std::string agency)
@@ -135,7 +139,7 @@ std::string Core::agencyId() const {
 bool Core::login(const std::string& card, const std::string& pin, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("login", {{"card", card}, {"pin", pin}});
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
@@ -158,14 +162,14 @@ std::vector<Person> Core::people() {
 bool Core::switchTo(const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("switch_account", {{"id", accountId}});
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
 bool Core::setLibrary(const std::string& id, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("set_agency", {{"agency", id}});
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
@@ -173,7 +177,7 @@ std::vector<Library> Core::libraries(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->agencies();
     std::vector<Library> out;
-    if (!r.ok) { err = r.error; return out; }
+    if (!r.ok) { err = errOf(r); return out; }
     for (const auto& a : r.data) out.push_back({s(a, "id"), s(a, "name"), s(a, "city")});
     return out;
 }
@@ -182,7 +186,7 @@ std::vector<Shelf> Core::frontPage(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("front_page", {{"max", 8}});
     std::vector<Shelf> out;
-    if (!r.ok) { err = r.error; return out; }
+    if (!r.ok) { err = errOf(r); return out; }
     for (const auto& sh : r.data.value("shelves", json::array())) {
         Shelf shelf{s(sh, "title"), toBooks(sh.value("items", json::array()))};
         // An e-reader front page: ebooks first, audio-only titles dropped.
@@ -200,7 +204,7 @@ std::vector<Book> Core::search(const std::string& query, int offset, int& total,
     json args{{"query", query}, {"offset", offset}, {"limit", 20}};
     if (filters.is_object() && !filters.empty()) args["filters"] = filters;
     auto r = client_->call("search", args);
-    if (!r.ok) { err = r.error; return {}; }
+    if (!r.ok) { err = errOf(r); return {}; }
     total = static_cast<int>(n(r.data, "total"));
     return toBooks(r.data.value("items", json::array()));
 }
@@ -208,28 +212,28 @@ std::vector<Book> Core::search(const std::string& query, int offset, int& total,
 std::optional<Book> Core::work(const std::string& id, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->work(id);
-    if (!r.ok) { err = r.error; return std::nullopt; }
+    if (!r.ok) { err = errOf(r); return std::nullopt; }
     return toBook(r.data);
 }
 
 std::vector<Book> Core::related(const std::string& url, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("related", {{"url", url}});
-    if (!r.ok) { err = r.error; return {}; }
+    if (!r.ok) { err = errOf(r); return {}; }
     return toBooks(r.data);
 }
 
 std::vector<Book> Core::loans(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->loans();
-    if (!r.ok) { err = r.error; return {}; }
+    if (!r.ok) { err = errOf(r); return {}; }
     return toBooks(r.data);
 }
 
 std::vector<Book> Core::reservations(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->reservations();
-    if (!r.ok) { err = r.error; return {}; }
+    if (!r.ok) { err = errOf(r); return {}; }
     return toBooks(r.data);
 }
 
@@ -239,7 +243,7 @@ AccountInfo Core::account(std::string& err, const std::string& accountId) {
     json args = json::object();
     if (!accountId.empty()) args["account"] = accountId;
     auto r = client_->call("account", args);
-    if (!r.ok) { err = r.error; return a; }
+    if (!r.ok) { err = errOf(r); return a; }
     const json& d = r.data;
     a.id = s(d, "id");
     a.name = s(d, "name");
@@ -280,28 +284,28 @@ static json withAccount(json args, const std::string& accountId) {
 bool Core::borrow(const std::string& id, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("borrow", withAccount({{"id", id}}, accountId));
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
 bool Core::reserve(const std::string& id, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("reserve", withAccount({{"id", id}}, accountId));
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
 bool Core::returnLoan(const std::string& loanId, const std::string& accountId, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("return", withAccount({{"loanId", loanId}}, accountId));
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
 bool Core::setFavorite(const std::string& id, bool on, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("favorite", {{"id", id}, {"on", on}});
-    if (!r.ok) err = r.error;
+    if (!r.ok) err = errOf(r);
     return r.ok;
 }
 
@@ -309,15 +313,15 @@ std::vector<Message> Core::messages(std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     std::vector<Message> out;
     auto r = client_->call("messages", json::object());
-    if (!r.ok) { err = r.error; return out; }
+    if (!r.ok) { err = errOf(r); return out; }
     for (const auto& m : r.data) out.push_back({s(m, "id"), s(m, "title"), s(m, "body"), n(m, "created"), b(m, "seen")});
     return out;
 }
 
-json Core::call(const std::string& op, const json& args, std::string& err) {
+json Core::call(const std::string& op, const json& args, std::string& err, std::string* code) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call(op, args);
-    if (!r.ok) { err = r.error; return nullptr; }
+    if (!r.ok) { err = errOf(r); if (code) *code = r.code; return nullptr; }
     return r.data.is_null() ? json::object() : r.data;
 }
 
@@ -354,12 +358,15 @@ std::string Core::coverPath(const Book& bk) {
     return fetchFile(bk.coverUrl, path) ? path : "";
 }
 
+// "24 Nov 2026", or in Danish "24. nov. 2026".
 std::string formatDate(int64_t t) {
-    if (t <= 0) return "unknown";
+    if (t <= 0) return tr("unknown");
+    static const char* months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
     time_t tt = static_cast<time_t>(t);
-    char buf[32];
-    strftime(buf, sizeof buf, "%-d %b %Y", localtime(&tt));
-    return buf;
+    struct tm tmv;
+    localtime_r(&tt, &tmv);
+    std::string month = tr(months[tmv.tm_mon]);
+    return std::to_string(tmv.tm_mday) + (i18n::danish() ? ". " : " ") + month + " " + std::to_string(1900 + tmv.tm_year);
 }
 
 int daysLeft(int64_t t) {

@@ -125,8 +125,9 @@ public:
 
     std::vector<Message> messages(std::string& err);
 
-    // Any other libbiblo operation; returns its data, or null with err set.
-    biblo::json call(const std::string& op, const biblo::json& args, std::string& err);
+    // Any other libbiblo operation; returns its data, or null with err set
+    // (translated) and, if asked, the library's error code.
+    biblo::json call(const std::string& op, const biblo::json& args, std::string& err, std::string* code = nullptr);
 
     // Local file path of a cover, downloading it on first use. "" on failure.
     std::string coverPath(const Book& b);
@@ -142,5 +143,5 @@ private:
     bool fetchFile(const std::string& url, const std::string& path);
 };
 
-std::string formatDate(int64_t unixSeconds);   // "24 Aug 2026"
+std::string formatDate(int64_t unixSeconds);   // "24 Aug 2026" / "24. aug. 2026"
 int daysLeft(int64_t unixSeconds);

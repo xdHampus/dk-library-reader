@@ -22,6 +22,22 @@ white pages, black type, paged lists and a bottom tab bar.
 greyscale like the device. The catalogue is live Biblo data recorded for
 offline use; the patrons are demo accounts, two of them sharing the Kindle.</sub>
 
+## Languages
+
+Danish and English. Settings → Language cycles Automatic / Dansk / English;
+Automatic follows the Kindle's own language (its `LANG` / `LC_ALL` /
+`LC_MESSAGES`). `BIBLO_LANG=da|en` overrides both. The Danish wording follows
+Biblo's own app (Lån, Reservér, Huskeliste, Udgaver, Emnetal, "Sådan fungerer
+lån"), dates read "24. nov. 2026", and the library's error codes are shown as
+Danish sentences.
+
+| | |
+|---|---|
+| ![Forside](docs/screenshots/da/home.png) | ![Lån](docs/screenshots/da/loans.png) |
+| Forsiden på dansk. | Lån, med lånekvoten og en udestående betaling. |
+
+Also in `docs/screenshots/da/`: the title page and the account.
+
 ## Status
 
 - **Browsing is real.** Front page, search, titles and related lists come from
@@ -30,10 +46,12 @@ offline use; the patrons are demo accounts, two of them sharing the Kindle.</sub
 - **Signing in is real.** The card number and PIN go to login.bib.dk's
   library form, as in the Biblo app; the PIN is not stored, only the
   session. Loans, reservations, want-to-read and quotas are your real ones.
-- **Borrowing and returning are not built yet.** Biblo gives a book's key only
-  to its own app, so Borrow and Return are greyed out with a note to use the
-  Biblo app; loans made there show up here. `BIBLO_MOCK=account` swaps in demo
-  patrons that can borrow and return.
+- **Borrowing is not built yet.** Biblo gives a book's key only to its own
+  app, so Borrow is greyed out with a note to use the Biblo app; loans made
+  there show up here. There is no Return: Biblo has no early return for
+  e-books or audiobooks (not even in its own app), so a loan simply ends on
+  its due date. `BIBLO_MOCK=account` swaps in demo patrons that can borrow
+  (and, in the demo only, return).
 - **Several people can share the Kindle.** Each signs in with their own card.
   Loans and reservations show everyone's, marked with whose; Borrow and
   Reserve ask whose card to use, with each card's free loans; the Account
@@ -70,6 +88,7 @@ Environment:
 | `BIBLO_AGENCY` | (none) | Library id, e.g. `746100` for Odense. Otherwise chosen on the sign-in screen. |
 | `BIBLO_DATA` | `~/.local/share/biblo-kindle` | Session, demo-patron state and cover cache. |
 | `BIBLO_MOCK_DIR` | found next to the binary | The recorded data in `lib/mock`. |
+| `BIBLO_LANG` | (Settings, then the Kindle's locale) | `da` or `en`. |
 | `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |
 | `BIBLO_DOCUMENTS` | `<BIBLO_DATA>/documents` | Where samples go; on a Kindle, `/mnt/us/documents`. |
 

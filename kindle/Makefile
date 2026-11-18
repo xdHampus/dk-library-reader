@@ -6,9 +6,9 @@ LIBDIR = ../build/lib
 CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations $(shell pkg-config --cflags $(PKGS)) -I../lib/include
 LDLIBS += $(shell pkg-config --libs $(PKGS)) -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR)) -lpthread
 
-build/biblo: src/main.cpp src/core.cpp src/core.h $(LIBDIR)/libbiblo.so
+build/biblo: src/main.cpp src/core.cpp src/core.h src/i18n.cpp src/i18n.h $(LIBDIR)/libbiblo.so
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/core.cpp $(LDLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/core.cpp src/i18n.cpp $(LDLIBS)
 
 $(LIBDIR)/libbiblo.so: $(wildcard ../lib/src/*) ../lib/include/biblo/biblo.h ../lib/CMakeLists.txt
 	cmake -S ../lib -B $(LIBDIR) -DBIBLO_TESTS=ON >/dev/null
