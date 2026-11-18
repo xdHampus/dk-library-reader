@@ -8,13 +8,13 @@ white pages, black type, paged lists and a bottom tab bar.
 |  |  |  |
 |---|---|---|
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Filters](docs/screenshots/filters.png) |
-| The library's own front page: covers at one height, their own width. | Search, e-books only by default. | Narrow a search by the library's filters. |
+| The library's own front page: covers at one height, their own width. | Search, e-books only by default. | Narrow a search: the library's filters as chips, with Clear and Show results. |
 | ![Title](docs/screenshots/title.png) | ![Details](docs/screenshots/title-details.png) | ![Editions](docs/screenshots/editions.png) |
-| A title: borrow, want to read, and a free sample. | Its second page: the whole blurb, details, related lists. | Every edition, with ISBN, pages and contributors. |
+| A title, like the Biblo app's: cover, formats, where you stand, the actions, the facts. The heart is Want to read. | More about it: the whole blurb, details, editions, related lists. | Every edition, with ISBN, pages and contributors. |
 | ![Loans](docs/screenshots/loans.png) | ![How loans work](docs/screenshots/how-loans-work.png) | ![Reservations](docs/screenshots/reservations.png) |
 | Loans with what's left of the quota, renew, unpaid fees. | How loans work, from Biblo's own explanation. | Ready to borrow, and the queue. |
 | ![On loan](docs/screenshots/title-on-loan.png) | ![Whose card](docs/screenshots/whose-card.png) | ![Account](docs/screenshots/account.png) |
-| A loan: renew or return it. | Borrowing on a shared Kindle: whose card? | The people on the Kindle, the card, the quotas. |
+| A loan: when it expires, renew or return it. | Borrowing on a shared Kindle: whose card? A sheet from the bottom. | The people on the Kindle, the card, the quotas. |
 | ![Messages](docs/screenshots/messages.png) | ![Settings](docs/screenshots/settings.png) | ![Sign in](docs/screenshots/sign-in.png) |
 | Messages from the library. | Contact details, reminders, PIN, library, help. | Sign in with any of the 101 Biblo libraries. |
 | ![Suggestions](docs/screenshots/search-suggestions.png) | | |

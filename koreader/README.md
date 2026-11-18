@@ -6,21 +6,23 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 |  |  |
 |---|---|
 | ![Front page](docs/screenshots/front-page.png) | ![Categories](docs/screenshots/categories.png) |
-| The front page: the Biblo app's shelves, covers at one height and their own width. | A curated category, shelf by shelf. |
+| The front page: the Biblo app's shelves, covers at one height and their own width. | The curated categories as tiles, like the app. |
 | ![Search results](docs/screenshots/search-results.png) | ![Filters](docs/screenshots/filters.png) |
-| Search results, cover-first, e-books only by default. | Narrow a search with Biblo's own filters. |
+| Search results, cover-first, e-books only by default. | Biblo's own filters as chips, with Clear and Show results. |
 | ![Title](docs/screenshots/title.png) | ![Sample](docs/screenshots/sample.png) |
-| A title: where you stand with it, the actions, the blurb, editions and related lists. | A free sample opens as a real book in KOReader's reader. |
+| A title: cover, formats, where you stand, the actions and the key facts; the rest is one page on. | A free sample opens as a real book in KOReader's reader. |
 | ![Loans](docs/screenshots/loans.png) | ![Reservations](docs/screenshots/reservations.png) |
 | Everyone's loans on a shared device, with expiry, Renew and the fee notice. | Ready to borrow first (with the deadline), then the queue. |
 | ![Account](docs/screenshots/account.png) | ![Messages](docs/screenshots/messages.png) |
 | Card, quota as borrowed / left, your shelf, and who is reading. | Messages from the library. |
 | ![Settings](docs/screenshots/settings.png) | ![Whose card](docs/screenshots/household.png) |
-| Your details and reminders, PIN, library, help. | Borrowing on a shared device: whose card? |
+| Your details and reminders, PIN, library, help. | Borrowing on a shared device: whose card? (a bottom sheet) |
 | ![Editions](docs/screenshots/editions.png) | ![How loans work](docs/screenshots/how-loans-work.png) |
 | Every edition of a title, each with its details. | "How loans work", with your card's numbers. |
 | ![Sign in](docs/screenshots/sign-in.png) | ![Suggestions](docs/screenshots/search-suggestions.png) |
 | Signed out: pick your library and sign in. | Suggestions as you type: authors, subjects, titles. |
+| ![More about a title](docs/screenshots/title-more.png) | |
+| A title's second page: the whole blurb, details, editions and related lists. | |
 
 The screens are the plugin's own, not KOReader's file-browser menus: a small
 UI kit (`biblokit.lua`) paints them with the Kindle app's layout, type scale,

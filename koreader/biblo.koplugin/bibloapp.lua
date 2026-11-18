@@ -217,7 +217,8 @@ function App:draw(c)
         c:tabs(tabs, v.tab, function(id) self:goTab(id) end)
     end
     if self.panel then
-        c:panel(self.panel, function() self.panel = nil self:refresh() end)
+        c:panel(self.panel, function() self.panel = nil self:refresh() end,
+            V[v.name].noTabs and Kit.H or Kit.H - px(Kit.NAV))
     end
 end
 
@@ -336,6 +337,44 @@ local function drawShelves(app, c, v, shelves, top)
     app:pager(c, v)
 end
 
+local TILE_GREYS = { 0.88, 0.80, 0.92, 0.84, 0.76 }
+
+--- The categories as tiles, like the app: rows of two, every third row one
+--- wide tile; shades of grey instead of the app's colours.
+local function drawCategoryTiles(app, c, v, cats, top)
+    local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
+    local gap, th = px(30), px(240)
+    local half = math.floor((bw - gap) / 2)
+    -- Rows: {first index, count}, in the pattern 2, 2, 1.
+    local rows, i, n = {}, 1, 0
+    while i <= #cats do
+        local count = (n % 3 == 2) and 1 or math.min(2, #cats - i + 1)
+        table.insert(rows, { i, count })
+        i, n = i + count, n + 1
+    end
+    local per = math.max(1, math.floor((Kit.contentBottom() - top + gap) / (th + gap)))
+    app:clampPage(v, math.ceil(#rows / per))
+    local y = top
+    for r = (v.page - 1) * per + 1, math.min(#rows, v.page * per) do
+        local first, count = rows[r][1], rows[r][2]
+        for k = 0, count - 1 do
+            local idx = first + k
+            local cat = cats[idx]
+            local tx = x + k * (half + gap)
+            local tw = count == 1 and bw or half
+            c:fillRound(tx, y, tw, th, px(24), TILE_GREYS[(idx - 1) % #TILE_GREYS + 1])
+            -- The label sits at the bottom-left, growing upwards.
+            local lh = math.floor(38 * 1.3 * Kit.s + 0.5)
+            local tb_lines = c:textWidth(cat.title, 38, true) > tw - px(64) and 2 or 1
+            local grey = TILE_GREYS[(idx - 1) % #TILE_GREYS + 1]
+            c:text(tx + px(32), y + th - px(32) - tb_lines * lh, cat.title, 38, true, 0, tw - px(64), 2, nil, grey)
+            c:hit(tx, y, tw, th, function() app:show("category", { id = cat.id, title = cat.title }) end)
+        end
+        y = y + th + gap
+    end
+    app:pager(c, v)
+end
+
 V.home = {
     load = function(app, v)
         v.section = v.section or "discover"
@@ -357,15 +396,7 @@ V.home = {
             app:load(v)
         end)
         if app:pending(c, v) then return end
-        if v.section == "categories" then
-            local rows = {}
-            for _i, cat in ipairs(v.categories or {}) do
-                table.insert(rows, { label = cat.title, fn = function()
-                    app:show("category", { id = cat.id, title = cat.title })
-                end })
-            end
-            return app:rowsPage(c, v, rows, y + px(10))
-        end
+        if v.section == "categories" then return drawCategoryTiles(app, c, v, v.categories or {}, y + px(30)) end
         if not v.shelves or #v.shelves == 0 then return c:centerMessage(_("Nothing on this page right now.")) end
         drawShelves(app, c, v, v.shelves, y + px(30))
     end,
@@ -615,11 +646,92 @@ V.suggest = {
 local FACET_NAMES = {
     canAlwaysBeLoaned = "Always available", childrenOrAdults = "Children or adults",
     creators = "Author", fictionNonfiction = "Fiction or non-fiction", genreAndForm = "Genre",
-    mainLanguages = "Language", subjects = "Subjects", year = "Year published",
+    mainLanguages = "Language", subjects = "Subjects", year = "Year published", age = "Age",
 }
 local FACET_TERMS = { FICTION = "Fiction", NONFICTION = "Non-fiction", ["til voksne"] = "For adults", ["til børn"] = "For children" }
-local FACET_SKIP = { materialTypesGeneral = true, materialTypesSpecific = true, accessTypes = true, lixRange = true,
-                     fictionalCharacters = true, dk5 = true, age = true, generalAudience = true }
+-- The app's order; facets not listed here are left out.
+local FACET_ORDER = { "canAlwaysBeLoaned", "childrenOrAdults", "fictionNonfiction", "age", "genreAndForm",
+                      "mainLanguages", "creators", "subjects", "year" }
+local MAX_CHIPS = 8
+
+--- "george orwell" -> "George Orwell" (UTF-8 aware for the first letters).
+local function titleCase(str)
+    return (str:gsub("(%S+)", function(word)
+        local first, rest = word:match("^([%z\1-\127\194-\244][\128-\191]*)(.*)$")
+        return first and (Kit.upper(first) .. rest) or word
+    end))
+end
+local function sentenceCase(str)
+    local first, rest = str:match("^([%z\1-\127\194-\244][\128-\191]*)(.*)$")
+    return first and (Kit.upper(first) .. rest) or str
+end
+
+--- The filters as sections: a toggle for "always available", chips for the rest.
+local function filterSections(app, facets)
+    local by_id = {}
+    for _i, f in ipairs(facets or {}) do by_id[f.id] = f end
+    local sections = {}
+    for _i, id in ipairs(FACET_ORDER) do
+        local f = by_id[id]
+        if f and #(f.values or {}) > 0 then
+            local name = FACET_NAMES[id] and _(FACET_NAMES[id]) or f.name
+            if id == "canAlwaysBeLoaned" then
+                for _j, val in ipairs(f.values) do
+                    if val.key == "true" then
+                        table.insert(sections, { toggle = true, label = _("Only titles that are always available"),
+                                                 id = id, key = val.key })
+                    end
+                end
+            else
+                local chips, seen = {}, {}
+                local values = f.values
+                if id == "age" then  -- "for 9 år" before "for 10 år"
+                    values = {}
+                    for _j, val in ipairs(f.values) do table.insert(values, val) end
+                    table.sort(values, function(p, q)
+                        return (tonumber((p.key or ""):match("%d+")) or 0) < (tonumber((q.key or ""):match("%d+")) or 0)
+                    end)
+                end
+                for _j, val in ipairs(values) do
+                    local key, term = val.key, (val.term ~= "" and val.term or val.key)
+                    local dup = (term or ""):lower()
+                    if key ~= "NOT_SPECIFIED" and not seen[dup] and #chips < MAX_CHIPS then
+                        seen[dup] = true
+                        if FACET_TERMS[key] then term = _(FACET_TERMS[key])
+                        elseif id == "age" and _("Age") ~= "Alder" then
+                            term = term:gsub("^for (%d+) år$", "Age %1")
+                        elseif id == "creators" then term = titleCase(term)
+                        else term = sentenceCase(term) end
+                        table.insert(chips, { label = term, key = key })
+                    end
+                end
+                if #chips > 0 then table.insert(sections, { label = name, id = id, chips = chips }) end
+            end
+        end
+    end
+    return sections
+end
+
+local CHIP_H, CHIP_GAP, CHIP_PAD, CHIP_FONT = 72, 16, 28, 30
+
+--- Lays out a section's chips from y; returns the chip boxes and the height.
+local function layoutChips(c, chips, y)
+    local x0, maxx = px(Kit.MARGIN), Kit.W - px(Kit.MARGIN)
+    local x, boxes = x0, {}
+    for _i, ch in ipairs(chips) do
+        local w = math.min(maxx - x0, c:textWidth(ch.label, CHIP_FONT, false) + 2 * px(CHIP_PAD))
+        if x > x0 and x + w > maxx then x, y = x0, y + px(CHIP_H + CHIP_GAP) end
+        table.insert(boxes, { x = x, y = y, w = w, chip = ch })
+        x = x + w + px(CHIP_GAP)
+    end
+    return boxes, y + px(CHIP_H)
+end
+
+local function sectionHeight(c, sec)
+    if sec.toggle then return px(120) end
+    local _boxes, bottom = layoutChips(c, sec.chips, 0)
+    return px(70) + bottom + px(34)
+end
 
 V.filters = {
     load = function(app, v)
@@ -629,38 +741,73 @@ V.filters = {
     draw = function(app, c, v)
         app:header(c, _("Filters"))
         if app:pending(c, v) then return end
-        local rows = {}
-        table.insert(rows, { kind = "button", primary = true, label = _("Show results"), fn = function()
-            app:search(v.query, v.type)
-        end })
-        for _i, f in ipairs(v.facets or {}) do
-            if not FACET_SKIP[f.id] and #(f.values or {}) > 0 then
-                local name = FACET_NAMES[f.id] and _(FACET_NAMES[f.id]) or f.name
-                table.insert(rows, { kind = "header", label = name })
-                for _j, val in ipairs(f.values) do
-                    local key, term = val.key, (val.term ~= "" and val.term or val.key)
-                    local skip = key == "NOT_SPECIFIED" or (f.id == "canAlwaysBeLoaned" and key ~= "true")
-                    if not skip then
-                        if f.id == "canAlwaysBeLoaned" then term = _("Only titles that are always available") end
-                        if FACET_TERMS[key] then term = _(FACET_TERMS[key]) end
-                        local chosen = app.filters[f.id] and app.filters[f.id][key]
-                        local id = f.id
-                        table.insert(rows, { label = term, value = chosen and "✓" or " ", fn = function()
-                            app.filters[id] = app.filters[id] or {}
-                            app.filters[id][key] = (not chosen) or nil
-                            app:refresh()
-                        end })
-                    end
+        local sections = filterSections(app, v.facets)
+        local top = Kit.contentTop() + px(10)
+        local barY = Kit.contentBottom() - px(110)
+        -- Whole sections to a page.
+        local starts, y = { 1 }, top
+        for i, sec in ipairs(sections) do
+            local h = sectionHeight(c, sec)
+            if y + h > barY - px(10) and i > starts[#starts] then table.insert(starts, i) y = top end
+            y = y + h
+        end
+        app:clampPage(v, #starts)
+        local from = starts[v.page]
+        local to = starts[v.page + 1] and starts[v.page + 1] - 1 or #sections
+        local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
+        y = top
+        for i = from, to do
+            local sec = sections[i]
+            local id = sec.id
+            if sec.toggle then
+                local on = app.filters[id] and app.filters[id][sec.key]
+                local sw, sh = px(110), px(60)
+                local sx, sy = x + bw - sw, y + px(30)
+                c:text(x, y + px(38), sec.label, 32, false, 0, bw - sw - px(30), 1)
+                if on then
+                    c:fillRound(sx, sy, sw, sh, math.floor(sh / 2), 0)
+                    c:fillRound(sx + sw - sh + px(8), sy + px(8), sh - px(16), sh - px(16), math.floor((sh - px(16)) / 2), 1)
+                else
+                    c:strokeRound(sx, sy, sw, sh, math.floor(sh / 2), px(2), 0)
+                    c:fillRound(sx + px(8), sy + px(8), sh - px(16), sh - px(16), math.floor((sh - px(16)) / 2), 0)
                 end
+                local key = sec.key
+                c:hit(0, y, Kit.W, px(120), function()
+                    app.filters[id] = app.filters[id] or {}
+                    app.filters[id][key] = (not on) or nil
+                    app:refresh()
+                end)
+                y = y + px(120)
+            else
+                c:text(x, y + px(24), sec.label, 28, false, 0.4, bw, 1)
+                local boxes, bottom = layoutChips(c, sec.chips, y + px(70))
+                for _j, b in ipairs(boxes) do
+                    local key = b.chip.key
+                    local chosen = app.filters[id] and app.filters[id][key]
+                    if chosen then c:fillRound(b.x, b.y, b.w, px(CHIP_H), px(14), 0)
+                    else c:strokeRound(b.x, b.y, b.w, px(CHIP_H), px(14), px(2), 0) end
+                    c:text(b.x + px(CHIP_PAD), b.y + px(14), b.chip.label, CHIP_FONT, false, chosen and 1 or 0,
+                        b.w - 2 * px(CHIP_PAD), 1)
+                    c:hit(b.x, b.y - px(6), b.w, px(CHIP_H + 12), function()
+                        app.filters[id] = app.filters[id] or {}
+                        app.filters[id][key] = (not chosen) or nil
+                        app:refresh()
+                    end)
+                end
+                y = bottom + px(34)
             end
+            if i < to then c:rule(x, y - px(2), bw, 0.85) end
         end
-        if app:filterCount() > 0 then
-            table.insert(rows, { kind = "button", label = _("Clear filters"), fn = function()
-                app.filters = {}
-                app:refresh()
-            end })
-        end
-        app:rowsPage(c, v, rows, Kit.contentTop() + px(10))
+        -- Clear and Show results, always in the same place.
+        local half = math.floor((bw - px(20)) / 2)
+        c:button(x, barY, half, px(100), _("Clear"), false, function()
+            app.filters = {}
+            app:refresh()
+        end, true)
+        c:button(x + half + px(20), barY, half, px(100), _("Show results"), true, function()
+            app:search(v.query, v.type)
+        end)
+        app:pager(c, v)
     end,
 }
 
@@ -866,50 +1013,57 @@ local function showCover(work)
     end)
 end
 
---- Where the title stands for this patron: a bold line and a quiet one.
-local function statusOf(w, shared)
-    if w.external and not w.loan then
-        return _("Not offered in your municipality"), _("Your library doesn't lend this title through Biblo.")
-    end
-    if w.loan then
-        local d = BibloApi.daysLeft(w.loan.dueDate)
-        local owner = shared and BibloApi.ownerName(w.loan)
-        local title = owner and T(_("On loan to %1 until %2"), owner, date(w.loan.dueDate))
-            or T(_("On loan until %1"), date(w.loan.dueDate))
-        local sub = ((d and d <= 7) and (BibloApi.urgency(w.loan.dueDate) .. ". ") or "")
-            .. _("The loan ends by itself. Read it in the Biblo app for now.")
-        return title, sub
-    end
-    if w.reservation then
-        local r = w.reservation
-        if r.status == "ready" then
-            return _("Ready to borrow"), (r.readyUntil and r.readyUntil > 0)
-                and T(_("Borrow it by %1, or it goes to the next in the queue."), date(r.readyUntil))
-                or _("Borrow it before the reservation runs out.")
-        end
-        local owner = shared and BibloApi.ownerName(r)
-        local sub = r.queuePosition and T(_("%1 ahead of you in the queue."), r.queuePosition)
-            or (r.expectedDate and r.expectedDate > 0) and T(_("Expected around %1."), date(r.expectedDate))
-            or _("You'll get it when a copy is free.")
-        return owner and T(_("Reserved by %1"), owner) or _("Reserved"), sub
-    end
-    local ebook = ebookAvailability(w)
-    if not ebook then
-        if w.format == "audiobook" then return _("Audiobook only"), _("Biblo has no e-book edition of this title.") end
-        if w.format == "podcast" then return _("Podcast"), nil end
-        return _("Not available as an e-book"), nil
-    end
-    if w.blue then return _("Available to borrow"), _("Always available: doesn't count toward your loans.") end
-    if ebook.available then return _("Available to borrow"), _("Uses one of your e-book loans.") end
-    if ebook.reservable then return _("All copies are out"), _("Reserve it and borrow it when it's your turn.") end
-    return _("Not available right now"), nil
-end
-
 local RELATED = {
     AUTHOR = function(t) return T(_("More by %1"), t) end,
     SERIES = function(t) return T(_("The series: %1"), t) end,
     RECOMMENDATION = function() return _("Readers also borrowed") end,
 }
+
+--- The title page's status line: bold state on the left, a grey detail on
+--- the right, and an optional note under it.
+local function statusLine(w, shared)
+    if w.external and not w.loan then return _("Not offered in your municipality"), nil end
+    if w.loan then
+        local owner = shared and BibloApi.ownerName(w.loan)
+        return owner and T(_("On loan to %1"), owner) or _("On loan"),
+            T(_("Expires %1"), date(w.loan.dueDate)), _("Read it in the Biblo app for now.")
+    end
+    if w.reservation then
+        local r = w.reservation
+        if r.status == "ready" then
+            return _("Ready to borrow"), (r.readyUntil and r.readyUntil > 0) and T(_("Borrow by %1"), date(r.readyUntil)) or nil
+        end
+        local owner = shared and BibloApi.ownerName(r)
+        local sub = r.queuePosition and T(_("%1 ahead of you in the queue"), r.queuePosition)
+            or (r.expectedDate and r.expectedDate > 0) and T(_("Expected around %1"), date(r.expectedDate)) or nil
+        return owner and T(_("Reserved by %1"), owner) or _("Reserved"), sub
+    end
+    local ebook = ebookAvailability(w)
+    if not ebook then
+        if w.format == "audiobook" then return _("Audiobook only"), nil end
+        if w.format == "podcast" then return _("Podcast"), nil end
+        return _("Not available as an e-book"), nil
+    end
+    if w.blue then return _("Available to borrow"), _("Doesn't count toward your loans") end
+    if ebook.available then return _("Available to borrow"), _("Uses one of your e-book loans") end
+    if ebook.reservable then return _("All copies are out"), _("Reserve it and wait your turn") end
+    return _("Not available right now"), nil
+end
+
+--- Year, language, length and audience, for the row of facts with icons.
+local function factsOf(w)
+    local facts = {}
+    if w.year and w.year ~= "" then table.insert(facts, { "calendar", tostring(w.year) }) end
+    if w.language and w.language ~= "" then table.insert(facts, { "globe", w.language }) end
+    local extent = w.extent
+    for _i, r in ipairs(w.records or {}) do
+        if r.format == "ebook" and r.extent and r.extent ~= "" then extent = r.extent break end
+    end
+    if extent and extent ~= "" then table.insert(facts, { "clock", extent }) end
+    if w.audience and w.audience ~= "" then table.insert(facts, { "people", w.audience }) end
+    while #facts > 4 do table.remove(facts) end
+    return facts
+end
 
 V.title = {
     load = function(app, v)
@@ -930,25 +1084,87 @@ V.title = {
         local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
         if v.loading and not v.work then
             -- The seed (from the list) shows straight away.
-            if v.seed then c:cover(v.seed, x, Kit.contentTop() + px(40), px(320), px(480)) end
-            return c:text(x, Kit.contentTop() + px(570), _("Loading…"), 30, false, 0.35)
+            local ch = px(440)
+            if v.seed then c:cover(v.seed, math.floor((Kit.W - px(300)) / 2), Kit.contentTop() + px(30), px(300), ch) end
+            return c:text(x, Kit.contentTop() + px(30) + ch + px(40), _("Loading…"), 30, false, 0.35, bw, 1, "center")
         end
         if v.error then return c:centerMessage(v.error) end
         local w = v.work
-        app:clampPage(v, 2)
+
+        -- Want to read: the heart in the header.
+        if BibloApi:signedIn() then
+            local hx, hy = Kit.W - px(100), math.floor(px(Kit.HEADER) / 2 - px(28))
+            c:icon(w.favorite and "heart-filled" or "heart", hx, hy, px(56))
+            c:hit(Kit.W - px(150), 0, px(150), px(Kit.HEADER), function() app:toggleFavorite(w) end)
+        end
+
+        -- The actions: the main one filled, then one more (usually the sample).
+        local sample = hasEbook(w) and { _("Sample"), function() app:readSample(w) end } or nil
+        local ebook = ebookAvailability(w)
+        local primary, second
+        if w.loan then
+            local ret = v.canReturn and { _("Return"), function() app:returnLoan(w.title, w.loan) end } or nil
+            if w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, ret or sample
+            elseif ret then primary, second = ret, sample
+            else second = sample end
+        elseif w.reservation and w.reservation.status == "ready" then
+            primary = { _("Borrow"), v.canBorrow and function() app:convertReservation(w.reservation, w.title) end or nil }
+            second = { _("Cancel reservation"), function() app:cancelReservation(w.title, w.reservation) end }
+        elseif w.reservation then
+            primary = { _("Cancel reservation"), function() app:cancelReservation(w.title, w.reservation) end }
+            second = sample
+        elseif ebook and ebook.reservable and not ebook.available and not w.blue and not w.external then
+            primary, second = { _("Reserve"), function() app:reserve(w) end }, sample
+        else
+            local can = ebook and (ebook.available or w.blue) and not w.external and v.canBorrow
+            if ebook then primary = { _("Borrow"), can and function() app:borrow(w) end or nil } end
+            second = sample
+        end
+        local sample_shown = second == sample or primary == sample
+
+        -- Page 2 holds the rest: the whole blurb, details and related lists.
+        local links = {}
+        local function link(label, fn) table.insert(links, { label, fn }) end
+        if sample and not sample_shown then link(_("Read a sample"), sample[2]) end
+        if w.records and #w.records > 0 then
+            link(T(_("Editions (%1)"), #w.records), function() app:show("editions", { work = w }) end)
+        end
+        for _i, r in ipairs(w.related or {}) do
+            local label = RELATED[r.type]
+            if label then
+                -- "Kristian Leth (f. 1980)": the catalogue's disambiguation, not a name.
+                local name = (r.title or ""):gsub("%s*%b()%s*$", "")
+                local list_title = r.type == "RECOMMENDATION" and _("Readers also borrowed") or name
+                link(label(name), function() app:show("related", { title = list_title, url = r.url }) end)
+            end
+        end
+        if w.subjects and #w.subjects > 0 then
+            link(T(_("Subjects: %1"), table.concat(w.subjects, ", ")), function()
+                app:openPanel{ title = _("Subjects"), body = table.concat(w.subjects, "\n"), buttons = { { label = _("OK") } } }
+            end)
+        end
+        if w.cover then link(_("View cover full size"), function() showCover(w) end) end
+        local details = {}
+        if w.publisher and w.publisher ~= "" then table.insert(details, { _("Publisher"), w.publisher }) end
+        if w.series and w.series.title then
+            table.insert(details, { _("Series"), w.series.number and T(_("%1, book %2"), w.series.title, w.series.number) or w.series.title })
+        end
+        if w.originalTitle and w.originalTitle ~= "" and w.originalTitle ~= w.title then
+            table.insert(details, { _("Original title"), w.originalTitle })
+        end
+        if w.shelfmark and w.shelfmark ~= "" then table.insert(details, { _("Classification"), w.shelfmark }) end
+        local has_more = #links > 0 or #details > 0
+        app:clampPage(v, has_more and 2 or 1)
 
         if v.page == 2 then
             local y = Kit.contentTop() + px(30)
             y = y + c:text(x, y, w.title, 40, true, 0, bw, 2) + px(24)
             if w.description and w.description ~= "" then
-                y = y + c:text(x, y, w.description, 30, false, 0.1, bw, 9) + px(30)
+                local room = Kit.contentBottom() - y - (#details * px(84)) - math.min(#links, 4) * px(92) - px(40)
+                local lines = math.max(3, math.floor(room / px(39)))
+                y = y + c:text(x, y, w.description, 30, false, 0.1, bw, lines) + px(30)
             end
-            local facts = {}
-            if w.shelfmark and w.shelfmark ~= "" then table.insert(facts, { _("Classification"), w.shelfmark }) end
-            if w.audience and w.audience ~= "" then table.insert(facts, { _("Audience"), w.audience }) end
-            if w.language and w.language ~= "" then table.insert(facts, { _("Language"), w.language }) end
-            if w.extent and w.extent ~= "" then table.insert(facts, { _("Length"), w.extent }) end
-            for _i, f in ipairs(facts) do
+            for _i, f in ipairs(details) do
                 c:text(x, y + px(24), f[1], 30, true, 0, math.floor(bw * 0.4), 1)
                 local vw = math.min(math.floor(bw * 0.58), c:textWidth(f[2], 30, false))
                 c:text(x + bw - vw, y + px(24), f[2], 30, false, 0.25, vw, 1)
@@ -956,100 +1172,107 @@ V.title = {
                 c:rule(x, y - px(2), bw, 0.88)
             end
             y = y + px(20)
-            local function link(label, fn)
-                if y + px(92) > Kit.contentBottom() then return end
-                c:text(x, y + px(24), label, 32, false, 0, bw - px(80), 1)
+            for _i, l in ipairs(links) do
+                if y + px(92) > Kit.contentBottom() then break end
+                c:text(x, y + px(24), l[1], 32, false, 0, bw - px(80), 1)
                 c:icon("next", x + bw - px(48), y + px(22), px(44))
-                c:hit(x, y, bw, px(92), fn)
+                c:hit(x, y, bw, px(92), l[2])
                 y = y + px(92)
                 c:rule(x, y - px(2), bw, 0.88)
             end
-            if w.records and #w.records > 0 then
-                link(T(_("Editions (%1)"), #w.records), function() app:show("editions", { work = w }) end)
-            end
-            for _i, r in ipairs(w.related or {}) do
-                local label = RELATED[r.type]
-                if label then
-                    -- "Kristian Leth (f. 1980)": the catalogue's disambiguation, not a name.
-                    local name = (r.title or ""):gsub("%s*%b()%s*$", "")
-                    local list_title = r.type == "RECOMMENDATION" and _("Readers also borrowed") or name
-                    link(label(name), function() app:show("related", { title = list_title, url = r.url }) end)
-                end
-            end
-            if w.subjects and #w.subjects > 0 then
-                link(T(_("Subjects: %1"), table.concat(w.subjects, ", ")), function()
-                    app:openPanel{ title = _("Subjects"), body = table.concat(w.subjects, "\n"), buttons = { { label = _("OK") } } }
-                end)
-            end
-            if w.cover then link(_("View cover full size"), function() showCover(w) end) end
             return app:pager(c, v)
         end
 
-        local y = Kit.contentTop() + px(40)
-        local cw, ch = px(320), px(480)
-        c:cover(w, x, y, cw, ch)
-        c:hit(x, y, cw, ch, function() if w.cover then showCover(w) end end)
-        local tx = x + cw + px(50)
-        local tw = Kit.W - tx - px(Kit.MARGIN)
-        local ty = y
-        ty = ty + c:text(tx, ty, w.title, 48, true, 0, tw, 4) + px(14)
-        if w.creator and w.creator ~= "" then ty = ty + c:text(tx, ty, w.creator, 34, false, 0.1, tw, 2) + px(24) end
-        local facts = {}
-        local f = formatList(w)
-        if f ~= "" then table.insert(facts, f) end
-        if w.year and w.year ~= "" then table.insert(facts, tostring(w.year)) end
-        if w.publisher and w.publisher ~= "" then table.insert(facts, w.publisher) end
-        if w.series and w.series.title then
-            table.insert(facts, w.series.number and T(_("%1, book %2"), w.series.title, w.series.number) or w.series.title)
-        end
-        for _i, fact in ipairs(facts) do ty = ty + c:text(tx, ty, fact, 30, false, 0.35, tw, 2) + px(6) end
-        if w.blue then c:chip(tx, ty + px(14), _("Always available")) end
+        -- Page 1: the cover, centred at its own shape.
+        local y = Kit.contentTop() + px(30)
+        local ch = px(440)
+        local cw = math.floor(ch * 2 / 3)
+        local thumb = w.cover and Kit.coverSize and Kit.coverSize(w.cover, math.floor(ch * 1.5), ch)
+        if thumb then cw = thumb end
+        local cx = math.floor((Kit.W - cw) / 2)
+        c:cover(w, cx, y, cw, ch)
+        c:hit(cx, y, cw, ch, function() if w.cover then showCover(w) end end)
+        y = y + ch + px(24)
+        y = y + c:text(x, y, w.title, 40, true, 0, bw, 2, "center") + px(4)
+        if w.creator and w.creator ~= "" then y = y + c:text(x, y, w.creator, 30, false, 0.35, bw, 1, "center") end
+        y = y + px(28)
 
-        local by, bh = y + ch + px(50), px(104)
-        local state, sub = statusOf(w, v.shared)
-        c:text(x, by, state, 32, true, 0, bw, 1)
-        if sub and sub ~= "" then
-            c:text(x, by + px(46), sub, 28, false, 0.35, bw, 1)
-            by = by + px(46)
+        -- Formats as chips; the e-book is the one these buttons act on.
+        local chx = x
+        local function chip(label, selected)
+            local cwid = c:textWidth(label, 28, selected) + px(56)
+            if selected then c:strokeRound(chx, y, cwid, px(64), px(32), px(3), 0)
+            else c:strokeRound(chx, y, cwid, px(64), px(32), px(2), 0.6) end
+            c:text(chx + px(28), y + px(13), label, 28, selected, selected and 0 or 0.45)
+            chx = chx + cwid + px(16)
         end
-        by = by + px(70)
-
-        -- Three buttons: the main action, a second one, and the free sample.
-        local third = math.floor((bw - 2 * px(20)) / 3)
-        local x2, x3 = x + third + px(20), x + 2 * (third + px(20))
-        local want = { w.favorite and _("On your list") or _("Want to read"), function() app:toggleFavorite(w) end }
-        local ebook = ebookAvailability(w)
-        local primary, second
-        if w.loan then
-            if w.loan.renewable then primary = { _("Renew"), function() app:renew({ w.loan }) end }
-            else primary = { _("Read"), nil } end
-            if v.canReturn then second = { _("Return"), function() app:returnLoan(w.title, w.loan) end }
-            else second = want end
-        elseif w.reservation and w.reservation.status == "ready" then
-            primary = { _("Borrow"), v.canBorrow and function() app:convertReservation(w.reservation, w.title) end or nil }
-            second = { _("Cancel reservation"), function() app:cancelReservation(w.title, w.reservation) end }
-        elseif w.reservation then
-            primary = { _("Reserved"), nil }
-            second = { _("Cancel reservation"), function() app:cancelReservation(w.title, w.reservation) end }
-        elseif ebook and ebook.reservable and not ebook.available and not w.blue and not w.external then
-            primary = { _("Reserve"), function() app:reserve(w) end }
-            second = want
-        else
-            local can = ebook and (ebook.available or w.blue) and not w.external and v.canBorrow
-            primary = { _("Borrow"), can and function() app:borrow(w) end or nil }
-            second = want
+        for _i, f in ipairs(w.formats or { w.format }) do
+            local l = formatLabel(f)
+            if l then chip(l, f == "ebook") end
         end
-        c:button(x, by, third, bh, primary[1], true, primary[2])
-        c:button(x2, by, third, bh, second[1], false, second[2])
-        c:button(x3, by, third, bh, _("Sample"), false,
-            hasEbook(w) and function() app:readSample(w) end or nil)
-        by = by + bh + px(40)
+        if w.blue then chip(_("Always available"), false) end
+        if chx > x then y = y + px(64) + px(28) end
 
-        if w.description and w.description ~= "" then
-            c:text(x, by, _("About this book"), 34, true)
-            by = by + px(60)
-            local lines = math.max(1, math.floor((Kit.contentBottom() - by - px(10)) / px(42)))
-            c:text(x, by, w.description, 30, false, 0.1, bw, lines)
+        -- Where you stand: bold on the left, the detail on the right.
+        local left, right, note = statusLine(w, v.shared)
+        local lw = math.min(bw, c:textWidth(left, 34, true))
+        c:text(x, y, left, 34, true, 0, bw, 1)
+        if right and bw - lw > px(120) then
+            local rw = math.min(bw - lw - px(40), c:textWidth(right, 30, false))
+            c:text(x + bw - rw, y + px(4), right, 30, false, 0.35, rw, 1)
+        end
+        y = y + px(50)
+        if note then y = y + c:text(x, y, note, 26, false, 0.4, bw, 1) + px(4) end
+        y = y + px(18)
+
+        -- One or two buttons side by side, the main one filled.
+        local bh = px(100)
+        local btns = {}
+        if primary then table.insert(btns, { primary, true }) end
+        if second then table.insert(btns, { second, primary == nil }) end
+        if #btns > 0 then
+            local gap = px(20)
+            local each = math.floor((bw - (#btns - 1) * gap) / #btns)
+            for i, b in ipairs(btns) do
+                c:button(x + (i - 1) * (each + gap), y, each, bh, b[1][1], b[2], b[1][2])
+            end
+            y = y + bh + px(30)
+        end
+
+        -- Year, language, length, audience.
+        local facts = factsOf(w)
+        if #facts > 0 then
+            c:rule(0, y, Kit.W, 0.85)
+            local colw = math.floor(bw / #facts)
+            for i, f in ipairs(facts) do
+                local fx = x + (i - 1) * colw
+                c:icon(f[1], fx + math.floor((colw - px(44)) / 2), y + px(22), px(44))
+                c:text(fx + px(8), y + px(78), f[2], 28, false, 0.2, colw - px(16), 2, "center")
+            end
+            y = y + px(150)
+            c:rule(0, y, Kit.W, 0.85)
+            y = y + px(24)
+        end
+
+        -- The blurb in what is left, and the way to the rest.
+        local bottom = Kit.contentBottom() - (has_more and px(80) or 0)
+        -- With room for a few lines the heading comes too; otherwise just the
+        -- opening lines of the blurb, cut with an ellipsis.
+        if w.description and w.description ~= "" and bottom - y >= px(37 * 2) then
+            if bottom - y >= px(50 + 37 * 3) then
+                c:text(x, y, _("About this book"), 30, true, 0, bw, 1)
+                y = y + px(50)
+            end
+            local lines = math.floor((bottom - y) / px(37))
+            y = y + c:text(x, y, w.description, 28, false, 0.1, bw, lines)
+        end
+        if has_more then
+            local ly = Kit.contentBottom() - px(70)
+            local label = _("More about this book")
+            local tw = c:textWidth(label, 30, true)
+            c:text(x, ly + px(12), label, 30, true, 0, bw - px(60), 1)
+            c:icon("next", x + math.min(tw, bw - px(60)) + px(10), ly + px(12), px(40))
+            c:hit(x, ly, bw, px(70), function() app:turnPage(1) end)
         end
         app:pager(c, v)
     end,

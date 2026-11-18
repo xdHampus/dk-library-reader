@@ -112,7 +112,8 @@ end
 --- Text with its top-left at (x, y); returns the height used.
 -- `width` truncates (one line) or wraps (`lines` > 1) with an ellipsis.
 -- `align`: "left" (default), "center" or "right" within `width`.
-function Canvas:text(x, y, str, size, bold, g, width, lines, align)
+-- `bg`: the grey under wrapped text when it is not white (tiles).
+function Canvas:text(x, y, str, size, bold, g, width, lines, align, bg)
     if str == nil or str == "" then return 0 end
     str = tostring(str)
     local f = face(size, bold)
@@ -137,6 +138,7 @@ function Canvas:text(x, y, str, size, bold, g, width, lines, align)
         height = lines and lines * line_h or nil,
         height_adjust = true,
         height_overflow_show_ellipsis = true,
+        bgcolor = bg and color(bg) or nil,
     }
     local h = tb:getSize().h
     tb:paintTo(self.bb, self.ox + x, self.oy + y)
@@ -285,6 +287,13 @@ function Canvas:coverStrip(books, x, y, h, gap, onTap)
         if onTap then self:hit(cx, y, vw, h + px(Kit.CAPTION), function() onTap(book) end) end
         cx = cx + w + gap
     end
+end
+
+--- The width a cover takes at height h (cap w), when it is on disk; nil
+--- before that, so the caller can use a placeholder width.
+function Kit.coverSize(url, w, h)
+    local thumb = coverReady(url, w, h)
+    return thumb and thumb:getWidth() or nil
 end
 
 function Kit.forgetWantedCovers() wanted = {} end
@@ -449,51 +458,67 @@ end
 
 ------------------------------------------------------------------- panels
 
---[[ A panel over the current screen (only the panel takes taps):
-  { title, body, options = { {label, sub, fn}, ... }, buttons = { {label, fn}, ... } }
-  The first button is filled. Every tap closes the panel before acting.
+--[[ A bottom sheet over the current screen (only the sheet takes taps):
+  { title, body, options = { {label, sub, fn, check}, ... }, buttons = { {label, fn}, ... } }
+  The page between the header and `bottom` (the top of the tab bar) is
+  blanked, so the sheet never sits on top of half-visible text. The first
+  of several buttons is filled. Every tap closes the sheet before acting; a
+  tap in the blank space above it just closes it.
 ]]
-function Canvas:panel(p, close)
+function Canvas:panel(p, close, bottom)
     self.screen.hits = {}
+    bottom = bottom or Kit.H
+    local top = px(Kit.HEADER)
     local x, w = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
-    local inner = w - px(80)
-    -- Measure first: draw into nothing is not possible, so estimate with widgets.
+    local opts = p.options or {}
+    local btns = p.buttons or {}
     local body_h = 0
     if p.body and p.body ~= "" then
-        local f = face(30, false)
-        local tb = TextBoxWidget:new{ text = p.body, face = f, width = inner }
+        local tb = TextBoxWidget:new{ text = p.body, face = face(30, false), width = w }
         body_h = tb:getSize().h + px(30)
         tb:free()
     end
-    local title_h = px(110)
-    local opts = p.options or {}
-    local btns = p.buttons or {}
-    local h = px(40) + title_h + body_h + #opts * px(120) + #btns * px(124) + px(30)
-    local y = math.max(px(40), math.floor((Kit.H - h) / 2))
-    -- White box with a heavy border; a frame of white around it keeps the
-    -- page underneath from crowding the edge.
-    self:fillRound(x - px(6), y - px(6), w + px(12), h + px(12), px(22), 1)
-    self:fillRound(x, y, w, h, px(18), 1)
-    self:strokeRound(x, y, w, h, px(18), px(4), 0)
-    self:text(x + px(40), y + px(40), p.title, 38, true, 0, inner, 2)
-    y = y + px(40) + title_h
+    local title_h = 0
+    if p.title and p.title ~= "" then
+        local tb = TextBoxWidget:new{ text = p.title, face = face(36, true), width = w, alignment = "center" }
+        title_h = tb:getSize().h + px(30)
+        tb:free()
+    end
+    local h = px(64) + title_h + body_h + #opts * px(120) + (#opts > 0 and px(20) or 0) + #btns * px(124) + px(30)
+    local y = math.max(top + px(20), bottom - h)
+    -- Blank the page and let a tap there close the sheet.
+    self:rect(0, top, Kit.W, bottom - top, 1)
+    self:hit(0, top, Kit.W, y - top, close)
+    -- The sheet: a heavy top edge with rounded corners.
+    -- Only the top edge is drawn: the sheet spans the screen's width.
+    local r = px(28)
+    self:strokeRound(0, y, Kit.W, 2 * r, r, px(3), 0)
+    self:rect(0, y + r, Kit.W, r + px(4), 1)
+    self:hit(0, y, Kit.W, bottom - y, function() end)  -- taps on the sheet itself stay
+    self:fillRound(math.floor((Kit.W - px(80)) / 2), y + px(20), px(80), px(8), px(4), 0.6)
+    y = y + px(64)
+    if title_h > 0 then
+        self:text(x, y, p.title, 36, true, 0, w, 3, "center")
+        y = y + title_h
+    end
     if body_h > 0 then
-        self:text(x + px(40), y, p.body, 30, false, 0.15, inner, 30)
+        self:text(x, y, p.body, 30, false, 0.15, w, 30)
         y = y + body_h
     end
     for _i, o in ipairs(opts) do
-        self:rule(x, y, w, 0.8)
-        self:text(x + px(40), y + px(20), o.label, 36, true, 0, inner, 1)
-        if o.sub and o.sub ~= "" then self:text(x + px(40), y + px(70), o.sub, 28, false, 0.35, inner, 1) end
-        if o.check then self:icon("check", x + w - px(90), y + px(34), px(48), true) end
+        self:rule(x, y, w, 0.85)
+        local inner = w - (o.check and px(70) or 0)
+        self:text(x, y + px(20), o.label, 36, true, 0, inner, 1)
+        if o.sub and o.sub ~= "" then self:text(x, y + px(70), o.sub, 28, false, 0.35, inner, 1) end
+        if o.check then self:icon("check", x + w - px(50), y + px(34), px(48), true) end
         local fn = o.fn
         self:hit(x, y, w, px(120), function() close() if fn then fn() end end)
         y = y + px(120)
     end
-    if #opts > 0 then self:rule(x, y, w, 0.8) y = y + px(20) end
+    if #opts > 0 then self:rule(x, y, w, 0.85) y = y + px(20) end
     for i, b in ipairs(btns) do
         local fn = b.fn
-        self:button(x + px(40), y, inner, px(100), b.label, i == 1 and #btns > 1, function()
+        self:button(x, y, w, px(100), b.label, i == 1 and #btns > 1, function()
             close()
             if fn then fn() end
         end, true)
