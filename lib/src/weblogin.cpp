@@ -67,6 +67,10 @@ Page request(CURL* curl, const std::string& url, const std::string* form) {
     return page;
 }
 
+}  // namespace
+
+namespace weblogin {
+
 std::string absolute(const std::string& base, const std::string& loc) {
     if (loc.rfind("http://", 0) == 0 || loc.rfind("https://", 0) == 0 || loc.find("://") != std::string::npos)
         return loc;
@@ -90,13 +94,12 @@ std::string htmlDecode(std::string s) {
 }
 
 std::string attr(const std::string& tag, const std::string& name) {
-    std::regex re("\\b" + name + "\\s*=\\s*\"([^\"]*)\"", std::regex::icase);
+    std::regex re("(?:^|\\s)" + name + "\\s*=\\s*\"([^\"]*)\"", std::regex::icase);
     std::smatch m;
     if (std::regex_search(tag, m, re)) return htmlDecode(m[1].str());
     return "";
 }
 
-// The library form: its action and the hidden fields it carries.
 bool findForm(const std::string& html, std::string& action, std::vector<std::pair<std::string, std::string>>& hidden) {
     auto at = html.find("borchk-login-form");
     if (at == std::string::npos) return false;
@@ -115,7 +118,6 @@ bool findForm(const std::string& html, std::string& action, std::vector<std::pai
     return !action.empty();
 }
 
-// login.bib.dk explains a failed sign-in in the page; take the first message.
 std::string pageError(const std::string& html) {
     std::regex re("class=\"[^\"]*(error|inValid|alert)[^\"]*\"[^>]*>\\s*([^<]{4,200})<", std::regex::icase);
     std::smatch m;
@@ -127,7 +129,9 @@ std::string pageError(const std::string& html) {
     return "";
 }
 
-}  // namespace
+}  // namespace weblogin
+
+using namespace weblogin;
 
 WebLoginResult webLogin(const std::string& authorizeUrl, const std::string& card, const std::string& pin,
                         const std::string& caBundle, const std::string& userAgent) {

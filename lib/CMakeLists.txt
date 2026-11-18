@@ -77,12 +77,37 @@ endif()
 
 if(BIBLO_TESTS)
     enable_testing()
-    # Linked from the objects, not libbiblo.so, so the tests reach internals.
-    add_executable(biblo-test test/test.cpp $<TARGET_OBJECTS:biblo_core>)
-    target_include_directories(biblo-test PRIVATE ${PROJECT_SOURCE_DIR}/include)
-    target_link_libraries(biblo-test PRIVATE nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
-    target_compile_definitions(biblo-test PRIVATE BIBLO_MOCK_DIR="${PROJECT_SOURCE_DIR}/mock")
-    add_test(NAME biblo-test COMMAND biblo-test)
+    # doctest from the system (nixpkgs' doctest in the dev shell and the Nix
+    # build). Without it only biblo-cli and the docs check are built.
+    find_package(doctest QUIET)
+    if(doctest_FOUND)
+        # Linked from the objects, not libbiblo.so, so the tests reach internals.
+        add_executable(biblo-test
+            test/main.cpp
+            test/normalize_test.cpp
+            test/weblogin_test.cpp
+            test/session_test.cpp
+            test/mock_ops_test.cpp
+            test/live_ops_test.cpp
+            test/files_test.cpp
+            $<TARGET_OBJECTS:biblo_core>)
+        target_include_directories(biblo-test PRIVATE ${PROJECT_SOURCE_DIR}/include)
+        target_link_libraries(biblo-test PRIVATE doctest::doctest nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
+        target_compile_options(biblo-test PRIVATE -Wall -Wextra)
+        target_compile_definitions(biblo-test PRIVATE
+            BIBLO_MOCK_DIR="${PROJECT_SOURCE_DIR}/mock"
+            BIBLO_TEST_FIXTURES="${PROJECT_SOURCE_DIR}/test/fixtures")
+        add_test(NAME biblo-test COMMAND biblo-test)
+    else()
+        message(WARNING "doctest not found: the unit tests are not built")
+    endif()
+
+    # The Lua module from LuaJIT, the way KOReader loads it.
+    find_program(LUAJIT luajit)
+    if(BIBLO_LUA AND LUAJIT)
+        add_test(NAME lua-binding
+            COMMAND ${LUAJIT} ${PROJECT_SOURCE_DIR}/test/lua_test.lua $<TARGET_FILE_DIR:biblo_lua> ${PROJECT_SOURCE_DIR}/mock)
+    endif()
 
     add_executable(biblo-cli test/cli.cpp)
     target_link_libraries(biblo-cli PRIVATE biblo)

@@ -73,20 +73,6 @@ std::string strArg(const json& args, const char* key) {
     return it->get<std::string>();
 }
 
-// A server-supplied identifier as a file name: only [A-Za-z0-9._-], no
-// leading dot, at most 100 characters. "" when nothing usable remains.
-std::string safeFileName(const std::string& s) {
-    std::string out;
-    for (unsigned char c : s) {
-        if (out.size() >= 100) break;
-        bool ok = std::isalnum(c) || c == '.' || c == '_' || c == '-';
-        out.push_back(ok ? static_cast<char>(c) : '_');
-    }
-    while (!out.empty() && out[0] == '.') out.erase(0, 1);
-    if (out.find_first_not_of("_") == std::string::npos) return "";
-    return out;
-}
-
 // "/v1/agencies/746100/series/abc?x=1" -> path "v1/agencies/746100/series/abc", query x=1.
 void splitUrl(const std::string& url, std::string& path,
               std::vector<std::pair<std::string, std::string>>& query) {
@@ -138,6 +124,7 @@ struct Client::Impl {
     static constexpr size_t kCacheMax = 200;
     std::map<std::string, std::function<Result(const json&)>> ops;
     Transport transport;            // the network; tests substitute a fake
+    std::function<std::string(const std::string&, std::string&)> downloader;  // sample files, likewise
 
     explicit Impl(Config c)
         : cfg(std::move(c)), mock(cfg.mockDir, cfg.stateDir) {
@@ -145,6 +132,7 @@ struct Client::Impl {
         http.caBundle = cfg.caBundle;
         http.userAgent = cfg.userAgent.empty() ? std::string("biblo-ereader/") + version() : cfg.userAgent;
         transport = [this](const HttpRequest& req) { return send(http, req); };
+        downloader = [this](const std::string& url, std::string& body) { return download(http, url, body); };
         installationId = stateSecret("installation-id", 32);
         cardKey = stateSecret("card-key", 64);
         loadSession();
@@ -1310,7 +1298,7 @@ struct Client::Impl {
             if (!fileExists(path)) {
                 if (mockAll()) return Result::fail("offline", "Samples are not part of the offline data");
                 std::string body;
-                std::string err = download(http, url, body);
+                std::string err = downloader(url, body);
                 if (!err.empty()) return Result::fail("network", "Could not download the sample: " + err);
                 if (!writeFileAtomic(path, body)) return Result::fail("internal", "Could not save the sample");
             }
@@ -1714,6 +1702,11 @@ std::vector<std::string> Client::operations() const {
 bool Client::signedIn() const { return impl_->signedIn(); }
 
 void detail::ClientAccess::setTransport(Client& c, Transport t) { c.impl_->transport = std::move(t); }
+
+void detail::ClientAccess::setDownloader(Client& c,
+                                         std::function<std::string(const std::string&, std::string&)> d) {
+    c.impl_->downloader = std::move(d);
+}
 
 std::vector<std::string> detail::ClientAccess::registered(const Client& c) {
     std::vector<std::string> out;

@@ -47,7 +47,10 @@ private:
 };
 
 std::string readFile(const std::string& path);   // "" when missing or unreadable
-bool fileExists(const std::string& path);         // a non-empty regular file
+bool fileExists(const std::string& path);
+// A server-supplied identifier as a file name: only [A-Za-z0-9._-], no
+// leading dot, at most 100 characters; "" when nothing usable remains.
+std::string safeFileName(const std::string& s);         // a non-empty regular file
 // Creates the directory (and parents, 0700) and checks that it is a real
 // directory owned by this user, not a symlink planted by someone else.
 bool ensurePrivateDir(const std::string& path);

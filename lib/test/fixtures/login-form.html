@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><meta charset="utf-8"><title>Log ind - Adgangsplatformen</title></head>
+<body>
+  <!-- A hand-written stand-in for login.bib.dk's library sign-in page. -->
+  <form id="search-form" action="/search" method="get"><input type="hidden" name="decoy" value="1"></form>
+  <div class="login-wrapper">
+    <h1>Log ind med dit bibliotekskort</h1>
+    <form ACTION="/login/identityProviderCallback/borchk?state=a&amp;b=c" method="post"
+          class="login-form" id="borchk-login-form">
+      <input type="hidden" name="agency" value="746100">
+      <input name="csrf_token"   type="HIDDEN" value="t0k&quot;en">
+      <label for="user">Kortnummer eller CPR</label>
+      <input type="text" id="user" name="userId" autocomplete="off">
+      <input type="password" name="pin">
+      <input type="hidden" value="no-name">
+      <button type="submit">Log ind</button>
+    </form>
+  </div>
+</body>
+</html>

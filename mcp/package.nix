@@ -7,12 +7,15 @@ stdenv.mkDerivation {
   # The server's sources and the library's, nothing else.
   src = lib.fileset.toSource {
     root = ./..;
-    fileset = lib.fileset.unions [ ./CMakeLists.txt ./src ../lib/CMakeLists.txt ../lib/VERSION ../lib/src ../lib/include ../lib/mock ];
+    fileset = lib.fileset.unions [ ./CMakeLists.txt ./src ./test ../lib/CMakeLists.txt ../lib/VERSION ../lib/src ../lib/include ../lib/mock ];
   };
   sourceRoot = "source/mcp";
 
   nativeBuildInputs = [ cmake pkg-config ];
   buildInputs = [ nlohmann_json libcpr curl ];
+
+  # ctest mcp-golden: the server on the offline demo data.
+  doCheck = true;
 
   meta = {
     description = "Biblo (Danish public libraries' e-books and audiobooks) as an MCP server";

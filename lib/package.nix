@@ -1,4 +1,4 @@
-{ lib, stdenv, cmake, pkg-config, nlohmann_json, libcpr, curl, lua ? null }:
+{ lib, stdenv, cmake, pkg-config, nlohmann_json, libcpr, curl, doctest, lua ? null }:
 
 stdenv.mkDerivation {
   pname = "libbiblo";
@@ -7,6 +7,9 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ cmake pkg-config ];
   buildInputs = [ nlohmann_json libcpr curl ] ++ lib.optional (lua != null) lua;
+  # The unit tests (doctest) and, with a Lua, the binding test run under LuaJIT.
+  checkInputs = [ doctest ];
+  nativeCheckInputs = lib.optional (lua != null) lua;
 
   cmakeFlags = [ "-DBIBLO_TESTS=ON" ]
     ++ lib.optionals (lua != null) [

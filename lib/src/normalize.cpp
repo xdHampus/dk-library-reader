@@ -1,5 +1,6 @@
 #include "normalize.h"
 
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
@@ -136,8 +137,13 @@ int64_t parseTime(const std::string& s) {
         // Offset: trailing Z, or +HH:MM / -HH:MM after the time.
         auto z = s.find_first_of("Z+-", t + 1);
         if (z != std::string::npos && s[z] != 'Z') {
-            int oh = 0, om = 0;
-            std::sscanf(s.c_str() + z + 1, "%d:%d", &oh, &om);
+            // +HH:MM, +HHMM or +HH
+            std::string digits;
+            for (size_t i = z + 1; i < s.size() && digits.size() < 4; ++i)
+                if (std::isdigit(static_cast<unsigned char>(s[i]))) digits.push_back(s[i]);
+                else if (s[i] != ':') break;
+            int oh = digits.size() >= 2 ? std::stoi(digits.substr(0, 2)) : 0;
+            int om = digits.size() == 4 ? std::stoi(digits.substr(2, 2)) : 0;
             offset = (oh * 3600 + om * 60) * (s[z] == '-' ? -1 : 1);
         }
     }

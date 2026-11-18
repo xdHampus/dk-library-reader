@@ -32,6 +32,11 @@ target_include_directories(biblo-mcp PRIVATE ${LIBBIBLO}/include)
 target_compile_options(biblo-mcp PRIVATE -Wall -Wextra)
 target_link_libraries(biblo-mcp PRIVATE nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl)
 
+if(BIBLO_MCP_TESTS)
+    enable_testing()
+    add_test(NAME mcp-golden COMMAND bash ${PROJECT_SOURCE_DIR}/test/golden.sh $<TARGET_FILE:biblo-mcp> ${LIBBIBLO}/mock)
+endif()
+
 install(TARGETS biblo-mcp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 # The demo data (BIBLO_MOCK=all), found next to the binary.
 install(DIRECTORY ${LIBBIBLO}/mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)

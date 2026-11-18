@@ -1,0 +1,20 @@
+# One line per response, in order: substrings that response must contain
+# (separated by " && "). Lines starting with # are comments.
+"id":1 && "protocolVersion":"2025-06-18" && "serverInfo":{"name":"biblo"
+"id":2 && "name":"biblo_search" && "name":"biblo_set_want_to_read" && "inputSchema"
+"id":3 && "isError":false && "structuredContent":{"items":[ && "title":"1984"
+"id":4 && "isError":true && Invalid arguments: ebooks_only must be a boolean
+"id":5 && "isError":true && Invalid arguments: section must be a string
+"id":6 && "isError":true && Invalid arguments: missing required argument id
+"id":7 && "isError":true && Invalid arguments: unknown argument bogus
+"id":8 && "code":-32602 && name must be a string
+"id":9 && "code":-32600 && method must be a string
+"id":10 && "code":-32602 && params must be an object
+"id":11 && "code":-32602 && Unknown tool: biblo_nope
+"id":12 && "code":-32601
+"id":null && "code":-32700
+[{ && "id":13 && "id":14 && "isError":true && biblo-mcp login && [unauthorized]
+"id":15 && "isError":false && Odense
+"id":16 && "isError":true && limit is too large
+"id":17 && "Anne Jensen" && 123456-••••
+"id":18 && "isError":false && "account":{ && "loanId"

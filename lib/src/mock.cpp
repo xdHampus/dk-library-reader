@@ -5,6 +5,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <cctype>
 #include <cerrno>
 #include <vector>
 
@@ -21,6 +22,18 @@ std::string readFile(const std::string& path) {
     std::ostringstream ss;
     ss << f.rdbuf();
     return ss.str();
+}
+
+std::string safeFileName(const std::string& s) {
+    std::string out;
+    for (unsigned char c : s) {
+        if (out.size() >= 100) break;
+        bool ok = std::isalnum(c) || c == '.' || c == '_' || c == '-';
+        out.push_back(ok ? static_cast<char>(c) : '_');
+    }
+    while (!out.empty() && out[0] == '.') out.erase(0, 1);
+    if (out.find_first_not_of("_.") == std::string::npos) return "";
+    return out;
 }
 
 bool fileExists(const std::string& path) {

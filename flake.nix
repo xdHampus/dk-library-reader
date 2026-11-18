@@ -35,7 +35,21 @@
         target = "kindlehf";
       };
       mcp = pkgs.callPackage ./mcp/package.nix { };
+
+      # ---- checks for lib/ and mcp/ (each package runs its ctest suite in
+      # its check phase). Other parts add their own attrset and merge it
+      # into checks below.
+      libChecks = {
+        # biblo-test (doctest), lua-binding (LuaJIT), operations-doc
+        libbiblo = libbiblo;
+        # mcp-golden
+        mcp = mcp;
+        # The plain C++ build without Lua, as the Kindle app links it.
+        libbiblo-nolua = pkgs.callPackage ./lib/package.nix { lua = null; };
+      };
     in {
+      checks.${system} = libChecks;
+
       packages.${system} = {
         default = koplugin;
         inherit libbiblo koplugin mcp;
@@ -52,7 +66,7 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           cmake gnumake pkg-config gdb
-          libcpr nlohmann_json curl luajit
+          libcpr nlohmann_json curl luajit doctest
           gtk2                                   # Kindle app (desktop preview)
           xvfb-run xdotool imagemagick           # screenshots
         ];
