@@ -2,7 +2,7 @@
 The plugin's own UI kit.
 
 KOReader's stock screens (Menu, TitleBar, its page footer and tabs) are built
-for file browsing; the plugin used to inherit their chrome and looked like it.
+for file browsing, and a catalogue built from them looks like a file browser.
 Instead, every Biblo screen is painted here, the way the Kindle app draws its
 pages with cairo: a full-screen widget asks the app to draw, and the app does
 so through a small canvas -- text at chosen sizes, hairline rules, rounded
@@ -544,6 +544,7 @@ end
 --- The one full-screen widget. `app` draws it and handles turns and back.
 local BibloScreen = InputContainer:extend{
     app = nil,
+    -- UIManager then neither paints nor refreshes the widgets underneath.
     covers_fullscreen = true,
 }
 
@@ -587,6 +588,8 @@ end
 function BibloScreen:onCloseWidget()
     self.shown = false
     Kit.forgetWantedCovers()
+    -- UIManager:close repaints what was underneath but, without a refresh
+    -- type, refreshes nothing on the panel.
     UIManager:setDirty(nil, "ui")
 end
 

@@ -142,6 +142,7 @@ function App:load(v)
     if not spec.load then return self:refresh() end
     v.loading, v.error = true, nil
     self:refresh()
+    -- The load blocks; a moment's delay lets "Loading…" reach the screen first.
     UIManager:scheduleIn(0.05, function()
         local ok, err = pcall(spec.load, self, v)
         if not ok then
@@ -525,7 +526,6 @@ function App:askSearch(prefill)
         if #text < 2 then items = {} box:repaint() return end
         local list, err = BibloApi:call("suggest", { query = text })
         logger.dbg("Biblo: suggest", text, type(list) == "table" and #list or err)
-        if dialog:getInputText() ~= text then return end  -- typed on meanwhile
         items = type(list) == "table" and list or {}
         box:repaint()
     end
@@ -547,6 +547,7 @@ function App:askSearch(prefill)
             end },
         } },
     }
+    -- Its repaints go through the dialog, the widget UIManager knows about.
     box.show_parent = dialog
     dialog:addWidget(box)
     UIManager:show(dialog)

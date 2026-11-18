@@ -8,7 +8,8 @@ Two caches:
 
   * the encoded bytes, on disk, keyed by URL. A cover is 20-60 KB and never
     changes, so re-fetching one over Wi-Fi to draw a grid the user has already
-    seen is pure latency. The directory is capped and pruned oldest-first.
+    seen is pure latency. pruneCache keeps it to CACHE_MAX_FILES, oldest
+    out first; it runs when Biblo closes.
   * decoded thumbnails, in memory, keyed by URL and target size. Decoding is
     fast but not free, and a grid redraws on every page turn.
 ]]
@@ -195,9 +196,8 @@ function BibloCovers:thumbnail(url, w, h)
         logger.dbg("Biblo: cover fetch failed", url, err)
         return nil
     end
-    -- Decode straight to roughly the target: MuPDF and turbojpeg both take the
-    -- box, and a smaller decode is a faster decode. fitTo then corrects the
-    -- aspect ratio, since the decoders stretch to the box they are given.
+    -- Decoded at full size, then scaled: the decoders would stretch the image
+    -- to whatever box they are given, and covers differ in shape.
     local bb = RenderImage:renderImageData(data, #data, false)
     if not bb then return nil end
     bb = fitTo(bb, w, h, "height")

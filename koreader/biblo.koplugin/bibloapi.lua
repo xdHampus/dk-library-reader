@@ -8,11 +8,11 @@ normalized data (see lib/include/biblo/biblo.h) or nil plus a message.
 
 Mock mode
 ---------
-Live is the default: sign-in goes through login.bib.dk and the account is the
-patron's real one. Borrowing and returning are not implemented for real yet
-(Biblo hands books only to its own app), so those say so. "account" swaps in
-local demo patrons whose loans behave like real ones; "all" also answers the
-catalogue from the bundled snapshot, fully offline.
+Live is the default: sign-in goes through login.bib.dk, and the account,
+borrowing, reservations and the rest are the patron's real ones. Biblo has no
+early return for e-books, so returning works only for the demo patrons.
+"account" swaps in local demo patrons whose loans behave like real ones;
+"all" also answers the catalogue from the bundled snapshot, fully offline.
 The setting is `biblo_mock`; the BIBLO_MOCK environment variable overrides it.
 ]]
 
