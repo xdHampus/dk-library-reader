@@ -958,7 +958,9 @@ int main(int argc, char** argv) {
 
     // Restore the saved session; else sign in from the environment if given
     // (preview runs inject EREOL_CARD/EREOL_PIN), else show the login screen.
-    if (!core.restoreSession()) {
+    // Credentials in the environment always mean a fresh sign-in (preview runs).
+    bool haveCreds = getenv("EREOL_CARD") && (getenv("EREOL_PIN") || getenv("EREOL_PIN_FILE"));
+    if (haveCreds || !core.restoreSession()) {
         const char* c = getenv("EREOL_CARD");
         const char* p = getenv("EREOL_PIN");
         // EREOL_PIN_FILE: read the PIN from a pipe, so it never sits in a file or argv.
