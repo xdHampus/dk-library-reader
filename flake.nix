@@ -35,7 +35,24 @@
         target = "kindlehf";
       };
       mcp = pkgs.callPackage ./mcp/package.nix { };
+
+      # The KOReader plugin's checks, under plain LuaJIT: unit tests, the draw
+      # smoke test against the packaged plugin (real libbiblo, offline mock
+      # data) and the Danish strings.
+      koreaderChecks = {
+        koreader-tests = pkgs.runCommand "biblo-koreader-tests" {
+          nativeBuildInputs = [ pkgs.luajit ];
+        } ''
+          cp -r ${./koreader/test} test
+          cp -r ${./koreader/tools} tools
+          BIBLO_REQUIRE_LIB=1 luajit test/run.lua ${koplugin}/biblo.koplugin
+          luajit tools/check-i18n.lua ${koplugin}/biblo.koplugin
+          touch $out
+        '';
+      };
     in {
+      checks.${system} = koreaderChecks;
+
       packages.${system} = {
         default = koplugin;
         inherit libbiblo koplugin mcp;
