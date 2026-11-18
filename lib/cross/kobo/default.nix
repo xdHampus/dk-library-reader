@@ -1,15 +1,15 @@
-# libereolenwrapper.so for Kobo e-readers, as a Nix output.
+# libbiblo_lua.so for Kobo e-readers, as a Nix output.
 #
 # Same recipe as build.sh, with the downloads turned into fixed-output
 # derivations so the build itself runs offline and reproducibly. Everything is
 # pinned in the files beside this one; see README.md for why each choice is
 # what it is.
 #
-#   nix build .#kobo
+#   nix build .#kobo-lib      (the plugin with it: nix build .#kobo)
 #
-# What comes out is one stripped ARM shared library, to be dropped next to the
-# plugin's Lua at:
-#   /mnt/onboard/.adds/koreader/plugins/ereolen.koplugin/libereolenwrapper.so
+# What comes out is one stripped ARM shared library, the Lua C module KOReader
+# loads from the plugin's lib/ directory:
+#   /mnt/onboard/.adds/koreader/plugins/biblo.koplugin/lib/libbiblo_lua.so
 { lib
 , stdenvNoCC
 , callPackage
@@ -17,9 +17,8 @@
 , symlinkJoin
 , lua5_1
 , nlohmann_json
-, luabridge
-, src ? lib.cleanSourceWith {
-    name = "ereolenWrapper-source";
+, source ? lib.cleanSourceWith {
+    name = "libbiblo-source";
     src = ../..;
     # Keep build.sh's scratch directory out of the store: it holds ~300 MB of
     # downloads and an extracted toolchain.
@@ -40,11 +39,11 @@ let
 
   # kobo.cmake points CMAKE_FIND_ROOT_PATH at exactly one prefix, and
   # FIND_ROOT_PATH_MODE_PACKAGE is ONLY, so everything findable has to live
-  # under a single root. The three header-only dependencies are architecture
+  # under a single root. The two header-only dependencies are architecture
   # independent, so the ordinary native nixpkgs outputs are correct here.
   koboPrefix = symlinkJoin {
     name = "kobo-prefix";
-    paths = [ koboCurl koboCpr nlohmann_json lua5_1 luabridge ];
+    paths = [ koboCurl koboCpr nlohmann_json lua5_1 ];
   };
 
   # What the device can actually resolve. The Libra H2O runs glibc 2.19; the
@@ -58,10 +57,10 @@ let
   };
 in
 stdenvNoCC.mkDerivation {
-  pname = "ereolenwrapper-kobo";
-  version = "0.1.0";
+  pname = "libbiblo-lua-kobo";
+  version = "0.2.0";
 
-  inherit src;
+  src = source;
 
   nativeBuildInputs = [ cmake koboToolchain koboCurl ];
 
@@ -69,23 +68,20 @@ stdenvNoCC.mkDerivation {
   KOBO_PREFIX = koboPrefix;
 
   # Release, which is the setup hook's default and is left alone deliberately.
-  # The top-level CMakeLists defines CMAKE_CXX_FLAGS_RELEASE as "-O2" and falls
-  # back to Release when no build type is given, so this reproduces exactly
-  # what build.sh compiles the wrapper with: -Wall -Wextra -O2 -std=gnu++20
-  # -fPIC. Setting "None" instead looks tidier and silently gets -O0, because
-  # the project only sets flags for the Release and Debug configurations.
+  # lib/CMakeLists.txt defines CMAKE_CXX_FLAGS_RELEASE as "-O2" and falls back
+  # to Release when no build type is given, so this reproduces exactly what
+  # build.sh compiles with. Setting "None" instead looks tidier and silently
+  # gets -O0, because the project only sets flags for Release and Debug.
 
   cmakeFlags = [
     "-DCMAKE_TOOLCHAIN_FILE=${toolchainFile}"
-    "-DENABLE_LUA=ON"
+    "-DBIBLO_LUA=ON"
     # KOReader's LuaJIT provides the Lua symbols in-process; linking a second
     # Lua into the module would give it two of everything.
-    "-DENABLE_LUA_LINK=OFF"
-    "-DENABLE_TESTING=OFF"
-    "-DENABLE_INSTALL=OFF"
+    "-DBIBLO_LUA_LINK=OFF"
+    "-DBIBLO_TESTS=OFF"
     "-DCMAKE_PREFIX_PATH=${koboPrefix}"
     "-DLUA_INCLUDE_DIR=${koboPrefix}/include"
-    "-DLUABRIDGE_INCLUDE_DIRS=${koboPrefix}/include"
   ];
 
   # Anything with a space in it has to go through cmakeFlagsArray: entries of
@@ -98,6 +94,9 @@ stdenvNoCC.mkDerivation {
       # --as-needed the linker has not yet seen the SSL references and drops
       # both from DT_NEEDED; the module then fails to load on the device.
       "-DCMAKE_SHARED_LINKER_FLAGS=-L${libresslSdk}/lib -Wl,--no-as-needed -lssl -lcrypto"
+      # libbiblo_lua is a CMake MODULE, which takes the module flags, not the
+      # shared-library ones; without this the SSL libraries vanish again.
+      "-DCMAKE_MODULE_LINKER_FLAGS=-L${libresslSdk}/lib -Wl,--no-as-needed -lssl -lcrypto"
     )
   '';
 
@@ -105,14 +104,17 @@ stdenvNoCC.mkDerivation {
   # setup hook and the project's own CMakeLists, and the answer is not obvious
   # from any one of them.
   postConfigure = ''
-    grep '^CXX_FLAGS' src/main/CMakeFiles/ereolenwrapper.dir/flags.make
+    grep '^CXX_FLAGS' CMakeFiles/biblo_core.dir/flags.make
   '';
+
+  # Only the Lua module: the plain C++ libbiblo.so is for the Kindle app.
+  buildFlags = [ "biblo_lua" ];
 
   installPhase = ''
     runHook preInstall
     mkdir -p "$out/lib"
-    cp src/main/libereolenwrapper.so "$out/lib/"
-    ${koboToolchain}/bin/${triple}-strip "$out/lib/libereolenwrapper.so"
+    cp libbiblo_lua.so "$out/lib/"
+    ${koboToolchain}/bin/${triple}-strip "$out/lib/libbiblo_lua.so"
     runHook postInstall
   '';
 
@@ -123,7 +125,7 @@ stdenvNoCC.mkDerivation {
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
-    so="$out/lib/libereolenwrapper.so"
+    so="$out/lib/libbiblo_lua.so"
     readelf="${koboToolchain}/bin/${triple}-readelf"
 
     # Everything below reads readelf's output from a file rather than a pipe:
@@ -166,16 +168,15 @@ stdenvNoCC.mkDerivation {
 
     # The Lua entry point KOReader's require() will look for.
     $readelf --dyn-syms -W "$so" > dynsyms.txt
-    grep -q 'luaopen_libereolenwrapper' dynsyms.txt \
-      || { echo "luaopen_libereolenwrapper not exported"; exit 1; }
+    grep -q 'luaopen_libbiblo_lua' dynsyms.txt \
+      || { echo "luaopen_libbiblo_lua not exported"; exit 1; }
     runHook postInstallCheck
   '';
 
   passthru = { inherit koboToolchain libresslSdk koboCurl koboCpr koboPrefix; };
 
   meta = with lib; {
-    description = "libereolenwrapper.so cross-built for Kobo e-readers (KOReader Lua C module)";
-    homepage = "https://github.com/xdHampus/ereolenWrapper";
+    description = "libbiblo_lua.so cross-built for Kobo e-readers (KOReader Lua C module)";
     license = licenses.lgpl3Plus;
     platforms = [ "x86_64-linux" ];
   };

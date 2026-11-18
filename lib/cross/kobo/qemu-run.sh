@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Run a Lua script against the cross-built libereolenwrapper.so on the build
+# Run a Lua script against the cross-built libbiblo_lua.so on the build
 # machine, using qemu-arm and the ARM LuaJIT from the KOReader release that
 # build.sh already downloaded. Enough to catch load failures and to exercise
 # live HTTPS without touching a device.
@@ -18,7 +18,7 @@ shift || true
 
 KOREL="$WORKDIR/koreader/koreader"
 QROOT="$WORKDIR/qroot"
-SO="$WORKDIR/libereolenwrapper.so"
+SO="$WORKDIR/libbiblo_lua.so"
 
 [ -e "$SO" ] || { echo "no $SO -- run build.sh first" >&2; exit 1; }
 
@@ -38,10 +38,12 @@ if ! [ -e "$QROOT/lib/ld-linux-armhf.so.3" ]; then
     chmod -R u+w "$QROOT"
 fi
 
-# EREOL_CA_BUNDLE is for the script to pass to ereol.ApiEnv.setCaBundle():
-# curl's compiled-in path only exists on the device.
+# BIBLO_CA_BUNDLE is for the script to pass to biblo.configure{ca_bundle=}:
+# curl's compiled-in path only exists on the device. BIBLO_MOCK_DIR points the
+# offline half of the smoke test at the recorded fixtures.
 exec nix shell nixpkgs#qemu --command env \
-    EREOL_CA_BUNDLE="$KOREL/data/ca-bundle.crt" \
+    BIBLO_CA_BUNDLE="$KOREL/data/ca-bundle.crt" \
+    BIBLO_MOCK_DIR="$HERE/../../mock" \
     LD_LIBRARY_PATH="$QROOT/lib" \
     LUA_CPATH="$WORKDIR/?.so" \
     qemu-arm -L "$QROOT" "$KOREL/luajit" "$SCRIPT" "$@"

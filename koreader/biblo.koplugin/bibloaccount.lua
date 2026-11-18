@@ -1,315 +1,223 @@
 --[[--
-Account tab: active loans, reservations, want-to-read list, loan history and
-the library's loan quota, all from the eReolen Profile API.
+Account tab: your library and card, how much of your loan quota is used, and
+your loans, reservations and want-to-read list.
+
+Signed out it is where you pick a library and sign in. Real Biblo sign-in goes
+through login.bib.dk, which libbiblo does not drive yet, so in the default mock
+mode any card number and PIN sign in to a local sample account.
 ]]
 
+local ConfirmBox = require("ui/widget/confirmbox")
 local InfoMessage = require("ui/widget/infomessage")
-local EReolenView = require("ereolenview")
+local MultiInputDialog = require("ui/widget/multiinputdialog")
+local NetworkMgr = require("ui/network/manager")
 local Screen = require("device").screen
 local UIManager = require("ui/uimanager")
 local _ = require("gettext")
 local T = require("ffi/util").template
 
-local EReolenDownload = require("ereolendownload")
-local EReolenItem = require("ereolenitem")
-local EReolenWrapper = require("ereolenwrapper")
+local BibloApi = require("bibloapi")
+local BibloItem = require("bibloitem")
+local BibloView = require("bibloview")
 
-local EReolenAccount = EReolenView:extend{
+local BibloAccount = BibloView:extend{
+    -- Loans and reservations read best as rows with their dates; the grid
+    -- toggle in the title bar is still there.
+    view_mode = "list",
     width = Screen:getWidth(),
     height = Screen:getHeight() * 0.9,
     no_title = false,
     parent = nil,
 }
 
-local function formatDate(timestamp)
-    if not timestamp or timestamp <= 0 then return _("unknown") end
-    return os.date("%Y-%m-%d", timestamp)
+local function row(text, callback)
+    return { text = text, deletable = false, editable = false, callback = callback }
 end
 
---- Title for a loan/reservation/checklist entry, falling back to the ISBN.
-local function describe(record, loan_identifier)
-    if record and record.title and record.title ~= "" then
-        local creators = record.creators
-        if creators and creators[1] then
-            return T("%1 — %2", record.title, creators[1])
-        end
-        return record.title
-    end
-    return T(_("ISBN %1"), loan_identifier.isbn)
+local function notice(text, timeout)
+    UIManager:show(InfoMessage:new{ text = text, timeout = timeout })
 end
 
---- Collect identifiers from a list of entries that all carry a loanIdentifier.
-local function identifiersOf(entries)
-    local identifiers = {}
-    for i = 1, #entries do
-        table.insert(identifiers, entries[i].loanIdentifier.identifier)
-    end
-    return identifiers
-end
-
-function EReolenAccount:init()
+function BibloAccount:init()
     self.title = _("Account")
     self.title_bar_left_icon = nil
-    self.item_table = self:genStartStateItemTable()
+    self.item_table = { row(_("Loading…")) }
     self:setupViewToggle()
-    EReolenView.init(self) -- call parent's init()
+    BibloView.init(self)
 end
 
-function EReolenAccount:genStartStateItemTable()
-    local item_table = {}
-
-    if not EReolenWrapper:hasAccount() then
-        table.insert(item_table, {
-            text = _("Not signed in — add your library card on the front page"),
-            deletable = false, editable = false,
-        })
-        return item_table
-    end
-
-    table.insert(item_table, {
-        text = _("Loans"), deletable = false, editable = false,
-        callback = function() self:showLoans() end,
-    })
-    table.insert(item_table, {
-        text = _("Reservations"), deletable = false, editable = false,
-        callback = function() self:showReservations() end,
-    })
-    table.insert(item_table, {
-        text = _("Checklist"), deletable = false, editable = false,
-        callback = function() self:showChecklist() end,
-    })
-    table.insert(item_table, {
-        text = _("Loan history"), deletable = false, editable = false,
-        callback = function() self:showLoanHistory() end,
-    })
-    table.insert(item_table, {
-        text = _("Library profile"), deletable = false, editable = false,
-        callback = function() self:showLibraryProfile() end,
-    })
-    return item_table
-end
-
---- Replace the menu contents with `item_table` under `title`, plus a Back row.
---- Back to the account root without re-running Menu.init on a live widget.
-function EReolenAccount:showStart()
-    self:switchItemTable(_("Account"), self:genStartStateItemTable())
-end
-
-function EReolenAccount:showPage(title, item_table, on_back)
+function BibloAccount:showPage(title, item_table, on_back)
     self:showRecords(title, item_table, on_back or function() self:showStart() end)
 end
 
---- Open an account-list entry in the item view.
--- The batch getRecords lookup can miss, so fall back to getProduct for the one
--- record rather than leaving the row dead.
-function EReolenAccount:openEntry(entry, record, label, on_back, fallback)
-    local single = record
-    if not single then
-        single = EReolenWrapper:call(function(token)
-            return ereol.Item.getProduct(entry.loanIdentifier.identifier, token)
-        end)
-    end
-    if single then
-        EReolenItem.show(self, single, on_back)
-    elseif fallback then
-        fallback()
-    else
-        UIManager:show(InfoMessage:new{
-            text = T(_("No details available for ISBN %1."), entry.loanIdentifier.isbn),
-        })
-    end
+function BibloAccount:libraryName()
+    local agency = BibloApi:call("agency")
+    return agency and agency.name or BibloApi:agency()
 end
 
---- Fetch through EReolenWrapper:call and show the error page on failure.
--- Returns the data, or nil when the page has already been rendered.
-function EReolenAccount:fetch(title, fn)
-    local data, err = EReolenWrapper:call(fn)
-    if not data then
-        UIManager:show(InfoMessage:new{ text = err })
-        self:showPage(title, {})
-        return nil
-    end
-    return data
-end
-
-function EReolenAccount:showLoans()
-    local title = _("Loans")
-    local loans = self:fetch(title, function(token)
-        return ereol.Profile.getLoans(token)
-    end)
-    if not loans then return end
-
-    local item_table = {}
-    if #loans == 0 then
-        table.insert(item_table, {
-            text = _("No active loans"),
-            deletable = false, editable = false,
-        })
-    else
-        local records = EReolenWrapper:getRecordsByIdentifier(identifiersOf(loans))
-        for i = 1, #loans do
-            local loan = loans[i]
-            local record = records[loan.loanIdentifier.identifier]
-            local label = describe(record, loan.loanIdentifier)
-            local open = function()
-                self:openEntry(loan, record, label,
-                    function() self:showLoans() end,
-                    -- Still no metadata; the download is the point anyway.
-                    function() EReolenDownload.loan(loan, label) end)
-            end
-            local status = T(_("expires %1"), formatDate(loan.expireDate))
-            if record then
-                table.insert(item_table, EReolenView.recordRow(record, open, status))
-            else
-                table.insert(item_table, {
-                    text = T(_("%1 (%2)"), label, status),
-                    deletable = false, editable = false, callback = open,
-                })
-            end
-        end
-    end
-    self:showPage(title, item_table)
-end
-
-function EReolenAccount:showReservations()
-    local title = _("Reservations")
-    local reservations = self:fetch(title, function(token)
-        return ereol.Profile.getReservations(token)
-    end)
-    if not reservations then return end
-
-    local item_table = {}
-    if #reservations == 0 then
-        table.insert(item_table, {
-            text = _("No reservations"),
-            deletable = false, editable = false,
-        })
-    else
-        local records = EReolenWrapper:getRecordsByIdentifier(identifiersOf(reservations))
-        for i = 1, #reservations do
-            local reservation = reservations[i]
-            local record = records[reservation.loanIdentifier.identifier]
-            local open = function()
-                self:openEntry(reservation, record, nil, function() self:showReservations() end)
-            end
-            if record then
-                table.insert(item_table,
-                    EReolenView.recordRow(record, open, reservation.status))
-            else
-                table.insert(item_table, {
-                    text = T(_("%1 (%2)"),
-                        describe(record, reservation.loanIdentifier), reservation.status),
-                    deletable = false, editable = false, callback = open,
-                })
-            end
-        end
-    end
-    self:showPage(title, item_table)
-end
-
-function EReolenAccount:showChecklist()
-    local title = _("Checklist")
-    local checklist = self:fetch(title, function(token)
-        return ereol.Profile.getCheckList(token)
-    end)
-    if not checklist then return end
-
-    local item_table = {}
-    if #checklist == 0 then
-        table.insert(item_table, {
-            text = _("Nothing on your want-to-read list"),
-            deletable = false, editable = false,
-        })
-    else
-        local records = EReolenWrapper:getRecordsByIdentifier(identifiersOf(checklist))
-        for i = 1, #checklist do
-            local entry = checklist[i]
-            local record = records[entry.loanIdentifier.identifier]
-            local open = function()
-                self:openEntry(entry, record, nil, function() self:showChecklist() end)
-            end
-            if record then
-                table.insert(item_table, EReolenView.recordRow(record, open))
-            else
-                table.insert(item_table, {
-                    text = describe(record, entry.loanIdentifier),
-                    deletable = false, editable = false, callback = open,
-                })
-            end
-        end
-    end
-    self:showPage(title, item_table)
-end
-
-function EReolenAccount:showLoanHistory()
-    local title = _("Loan history")
-    local history = self:fetch(title, function(token)
-        return ereol.Profile.getLoanHistory(token)
-    end)
-    if not history then return end
-
-    local item_table = {}
-    if #history == 0 then
-        table.insert(item_table, {
-            text = _("No loan history"),
-            deletable = false, editable = false,
-        })
-    else
-        -- getLoanHistory already carries title and creator, so no extra lookup.
-        for i = 1, #history do
-            local entry = history[i]
-            local label = entry.title
-            if entry.creator and entry.creator ~= "" then
-                label = T("%1 — %2", entry.title, entry.creator)
-            end
-            table.insert(item_table, {
-                text = T(_("%1 (borrowed %2)"), label, formatDate(entry.loanDate)),
-                deletable = false, editable = false,
-            })
-        end
-    end
-    self:showPage(title, item_table)
-end
-
-function EReolenAccount:showLibraryProfile()
-    local title = _("Library profile")
-    local library = EReolenWrapper:getLibrary()
-    if not library then
-        UIManager:show(InfoMessage:new{
-            text = _("No library configured for this account."),
-        })
-        self:showPage(title, {})
-        return
-    end
-
-    -- getLibraryProfile takes a library value, not a token.
-    local vc = ereol.Profile.getLibraryProfile(library)
-    if not vc.success then
-        UIManager:show(InfoMessage:new{ text = EReolenWrapper:errorMessage(vc) })
-        self:showPage(title, {})
-        return
-    end
-
-    local profile = vc.data
-    local item_table = {
-        {
-            text = T(_("Concurrent loans: %1"), profile.maxConcurrentLoansPerBorrower),
-            deletable = false, editable = false,
-        },
-        {
-            text = T(_("Concurrent audiobook loans: %1"), profile.maxConcurrentAudioLoansPerBorrower),
-            deletable = false, editable = false,
-        },
-        {
-            text = T(_("Concurrent reservations: %1"), profile.maxConcurrentReservationsPerBorrower),
-            deletable = false, editable = false,
-        },
-        {
-            text = T(_("Concurrent audiobook reservations: %1"), profile.maxConcurrentAudioReservationsPerBorrower),
-            deletable = false, editable = false,
-        },
+function BibloAccount:signedOutRows()
+    local mock = BibloApi:mockMode()
+    local rows = {
+        row(T(_("Library: %1"), self:libraryName()), function() self:showLibraries() end),
+        row(_("Sign in with your library card"), function() self:signInDialog() end),
     }
-    self:showPage(title, item_table)
+    if mock ~= "" then
+        table.insert(rows, row(_("Test mode: any card and PIN opens a sample account.")))
+    end
+    return rows
 end
 
-return EReolenAccount
+function BibloAccount:showStart()
+    NetworkMgr:runWhenOnline(function()
+        if not BibloApi:signedIn() then
+            self:showRecords(_("Account"), self:signedOutRows())
+            return
+        end
+        local account, err = BibloApi:call("account")
+        if not account then
+            self:showRecords(_("Account"), { row(err) })
+            return
+        end
+        local rows = {}
+        local who = account.name and account.name ~= "" and account.name or _("Signed in")
+        table.insert(rows, row(T(_("%1 · card %2"), who, account.card or "")))
+        table.insert(rows, row(T(_("Library: %1"), account.agencyName or account.agencyId)))
+        for _i, q in ipairs(account.quotas or {}) do
+            local label = q.kind == "ebook" and _("E-book loans") or _("Audiobook loans")
+            table.insert(rows, row(T(_("%1: %2 of %3 used"), label, q.used, q.max)))
+        end
+        table.insert(rows, row(T(_("Loans (%1)"), account.loans or 0), function() self:showLoans() end))
+        table.insert(rows, row(T(_("Reservations (%1)"), account.reservations or 0), function() self:showReservations() end))
+        table.insert(rows, row(T(_("Want to read (%1)"), account.favorites or 0), function() self:showFavorites() end))
+        table.insert(rows, row(_("Sign out"), function() self:signOut() end))
+        if BibloApi:mockMode() ~= "" then
+            table.insert(rows, row(_("Test mode: a sample account. Borrowing is simulated.")))
+        end
+        self:showRecords(_("Account"), rows)
+    end)
+end
+
+function BibloAccount:showLibraries()
+    NetworkMgr:runWhenOnline(function()
+        local agencies, err = BibloApi:call("agencies")
+        if not agencies then return notice(err) end
+        local current = BibloApi:agency()
+        local rows = {}
+        for _i, a in ipairs(agencies) do
+            local text = a.id == current and T(_("%1 ✓"), a.name) or a.name
+            table.insert(rows, row(text, function()
+                local ok, e = BibloApi:setAgency(a.id)
+                if not ok then return notice(e) end
+                self:showStart()
+            end))
+        end
+        self:showPage(_("Choose your library"), rows)
+    end)
+end
+
+function BibloAccount:signInDialog()
+    local dialog
+    dialog = MultiInputDialog:new{
+        title = T(_("Sign in to %1"), self:libraryName()),
+        fields = {
+            { text = "", hint = _("Card number or CPR") },
+            { text = "", hint = _("PIN"), text_type = "password" },
+        },
+        buttons = { {
+            {
+                text = _("Cancel"),
+                id = "close",
+                callback = function() UIManager:close(dialog) end,
+            },
+            {
+                text = _("Sign in"),
+                is_enter_default = true,
+                callback = function()
+                    local fields = dialog:getFields()
+                    UIManager:close(dialog)
+                    self:signIn(fields[1], fields[2])
+                end,
+            },
+        } },
+    }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+
+function BibloAccount:signIn(card, pin)
+    NetworkMgr:runWhenOnline(function()
+        local session, err = BibloApi:call("login", { card = card, pin = pin })
+        if not session then return notice(err) end
+        notice(_("Signed in."), 2)
+        self:showStart()
+    end)
+end
+
+function BibloAccount:signOut()
+    UIManager:show(ConfirmBox:new{
+        text = _("Sign out of Biblo on this device?"),
+        ok_text = _("Sign out"),
+        ok_callback = function()
+            BibloApi:call("logout")
+            self:showStart()
+        end,
+    })
+end
+
+function BibloAccount:needSignIn(title)
+    self:showPage(title, { row(_("Sign in on the Account tab to see this."), function() self:showStart() end) })
+end
+
+--- `as_tab`: opened from the Loans tab, so there is nothing to go back to.
+function BibloAccount:showLoans(as_tab)
+    local title = _("Loans")
+    NetworkMgr:runWhenOnline(function()
+        if not BibloApi:signedIn() then return self:needSignIn(title) end
+        local loans, err = BibloApi:call("loans")
+        if not loans then return self:showPage(title, { row(err) }) end
+        local rows = {}
+        if #loans == 0 then table.insert(rows, row(_("No loans right now"))) end
+        for _i, loan in ipairs(loans) do
+            local days = BibloApi.daysLeft(loan.dueDate)
+            local status = T(_("until %1"), BibloApi.formatDate(loan.dueDate))
+            if days and days >= 0 and days <= 7 then status = T(_("%1 days left"), days) end
+            table.insert(rows, BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status))
+        end
+        if as_tab then self:showRecords(title, rows) else self:showPage(title, rows) end
+    end)
+end
+
+function BibloAccount:showReservations()
+    local title = _("Reservations")
+    NetworkMgr:runWhenOnline(function()
+        if not BibloApi:signedIn() then return self:needSignIn(title) end
+        local list, err = BibloApi:call("reservations")
+        if not list then return self:showPage(title, { row(err) }) end
+        local rows = {}
+        if #list == 0 then table.insert(rows, row(_("No reservations"))) end
+        for _i, r in ipairs(list) do
+            local status = r.status == "ready" and _("ready for you")
+                or (r.expectedDate and r.expectedDate > 0
+                    and T(_("expected %1"), BibloApi.formatDate(r.expectedDate)) or _("waiting"))
+            table.insert(rows, BibloView.recordRow(r, function() BibloItem.show(self, r) end, status))
+        end
+        self:showPage(title, rows)
+    end)
+end
+
+function BibloAccount:showFavorites()
+    local title = _("Want to read")
+    NetworkMgr:runWhenOnline(function()
+        if not BibloApi:signedIn() then return self:needSignIn(title) end
+        local works, err = BibloApi:call("favorites")
+        if not works then return self:showPage(title, { row(err) }) end
+        local rows = {}
+        if #works == 0 then table.insert(rows, row(_("Nothing on your want-to-read list"))) end
+        for _i, w in ipairs(works) do
+            table.insert(rows, BibloView.recordRow(w, function() BibloItem.show(self, w) end))
+        end
+        self:showPage(title, rows)
+    end)
+end
+
+return BibloAccount

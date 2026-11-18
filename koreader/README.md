@@ -1,88 +1,111 @@
-# ereolen.koplugin
+# biblo.koplugin
 
-Borrow and read books from [eReolen](https://ereolen.dk) — the Danish public
-libraries' e-book service — without leaving KOReader.
+Browse and borrow from [Biblo](https://biblo.dk), the Danish public libraries'
+e-book and audiobook service (formerly eReolen), without leaving KOReader.
 
 |  |  |
 |---|---|
 | ![Front page](docs/screenshots/front-page.png) | ![Categories](docs/screenshots/categories.png) |
-| The front page, with the same editorial shelves the eReolen app shows. | The curated categories, with what each one holds. |
+| The front page, with the same editorial shelves the Biblo app shows. | A curated category, shelf by shelf. |
 | ![Search results](docs/screenshots/search-results.png) | ![Title](docs/screenshots/title.png) |
-| Search results, cover-first. | A title: blurb, availability, and the ways into related books. |
+| Search results, cover-first. | A title: blurb, formats, where you stand with it, and related lists. |
 | ![Loans](docs/screenshots/loans.png) | ![Account](docs/screenshots/account.png) |
-| Your loans, with return dates. | And the rest of the account. |
+| Your loans, with return dates. | Your card, library and loan quota. |
 
-<sub>Screenshots from the KOReader desktop emulator at Kobo Libra geometry. On a
-greyscale e-reader the covers are, of course, grey.</sub>
+<sub>Screenshots from the KOReader 2026.07.1 desktop emulator at Kobo Libra 2
+geometry, offline against the recorded sample data (`BIBLO_MOCK=all`), signed
+in to the sample patron. On a greyscale e-reader the covers are, of course,
+grey.</sub>
+
+## Status: what is real and what is simulated
+
+eReolen stopped lending in November 2026 and its API went with it; this is the
+port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
+
+- **Real:** the catalogue. The front page, the "always available" page, the
+  categories, search, suggestions, title pages and related lists (more by the
+  author, the series, recommendations) all come live from Biblo, signed out.
+- **Simulated, for now:**
+  - **Signing in.** Biblo signs in through a login.bib.dk web page, which the
+    library does not drive yet. By default the plugin runs in *test mode*: any
+    card number and PIN open a local sample account.
+  - **Borrowing, returning and reserving.** These act on that sample account and
+    behave like the real thing (quotas, due dates, already-on-loan, always
+    available titles not counting), but nothing reaches the library.
+  - **Reading.** There is no download. Biblo delivers books encrypted for its
+    own reader, which this plugin does not open, so a loan's **Read** button
+    says so and points you to the Biblo app.
+
+The mode is the `biblo_mock` setting: `"account"` (the default: live catalogue,
+sample account), `"all"` (everything from the bundled snapshot, fully offline)
+or `""` (live throughout, which today means browse only). The `BIBLO_MOCK`
+environment variable overrides it.
 
 ## What it does
 
-- **Browse** the app's own front page — 13 editorial shelves — and its 25
-  curated categories.
-- **Search** the catalogue, with suggestions and facets.
-- **Titles** show the blurb, format, availability and series, plus more by the
-  same author, more in the series, other formats and reviews.
-- **Borrow** a title, reserve one that is out, or add it to your want-to-read
-  list.
-- **Account**: loans, reservations, checklist, loan history, library profile.
-- **Download** a loan and hand it straight to the reader.
-
-## What you need
-
-- A library card and PIN from a Danish public library.
-- **An ACSM handler for ebooks.** eReolen never serves the book itself — an
-  ebook loan yields an Adobe ACSM ticket that has to be redeemed and decrypted.
-  [acsm.koplugin](https://github.com/kaikozlov/acsm.koplugin) does both; any
-  plugin that registers a provider for `.acsm` will do. Audiobooks are a direct
-  download and need nothing extra.
-
-The Kobo build targets KOReader 2026.03; the screenshots above are 2026.07 on
-the desktop.
+- **Browse** the library's front page and the page of titles that are always
+  available (they never count toward your loans), switched with the star in
+  the title bar.
+- **Search** the catalogue, with suggestions, and browse the curated categories.
+- **Titles** show the blurb, formats, year, language, publisher and series,
+  whether you can borrow or reserve it, and links to more by the author, the
+  rest of the series and what other readers borrowed.
+- **Borrow**, **return early**, **reserve** and keep a **want-to-read** list.
+- **Account**: loans with due dates, reservations, want-to-read, your loan
+  quota, and the library you belong to (any of the 101 Danish public libraries).
+- Every list switches between a cover grid and a denser list from the title bar.
 
 ## Install
 
-The plugin ships a compiled Lua C module, so grab the build for the machine that
-will run it.
+The plugin ships a compiled Lua C module, so take the build for the machine that
+will run it. From the repository root:
 
 **Kobo**
 
 ```sh
 nix build .#kobo
-scp -r result/ereolen.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
+scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
 ```
 
 **Desktop**
 
 ```sh
-nix build
-cp -rL result/ereolen.koplugin ~/.config/koreader/plugins/
+nix build .#koplugin
+cp -rL result/biblo.koplugin ~/.config/koreader/plugins/
 ```
 
-Then restart KOReader and open the main menu → the search tab → **eReolen
-catalog**. The first run asks for your library, card number and PIN; they are
-stored in KOReader's settings.
+Then restart KOReader and open the main menu → the search tab → **Biblo**.
 
 ## How it is put together
 
-The Lua here is the interface. Everything that talks to eReolen's JSON-RPC API
-lives in [ereolenWrapper](https://github.com/xdHampus/ereolenWrapper), a C++
-library that this plugin loads as `lib/libereolenwrapper.so` — the only place
-KOReader's plugin loader looks for a C module.
+The Lua here is the interface. Everything that talks to Biblo lives in
+[libbiblo](../lib), the C++ library shared with the Kindle app, loaded here as
+`lib/libbiblo_lua.so` (the only place KOReader's plugin loader looks for a C
+module). The binding is one generic call: `biblo.call("search", {query = …})`
+returns the library's normalized JSON as Lua tables, so a new operation in the
+library needs no binding work. `bibloapi.lua` is the only file that touches it.
 
-The browse layer is the exception: front page and categories come from a public
-JSON blob on Firebase, the same one the official app reads, cached locally and
-refreshed only when its generation changes.
+The plugin also carries `mock/`, the recorded catalogue snapshot and the sample
+patron, which test mode and the screenshots run on.
+
+## Screenshots
+
+```sh
+nix build .#koplugin
+koreader/tools/screenshots.sh shots/ result front-page=frontpage search-results=search:orwell
+```
+
+Each `name=demo` pair is one emulator run with `BIBLO_DEMO=demo`, which opens a
+screen at startup: `frontpage`, `always`, `categories`, `category:<n>`,
+`search:<query>`, `title:<workId>`, `mytitle:<workId>` (signed in),
+`loans`, `reservations`, `favorites`, `account` or `signin`.
 
 ## Known gaps
 
-- **The front page is empty on a fresh install.** Search → Browse categories is
-  the only thing that populates the shared-content cache, and the Front tab only
-  picks it up the next time the catalog is opened. There is no way to force a
-  refresh.
-- Reservations and loan history are plain lists, not the cover grid the rest of
-  the app uses.
-- Removing a title from loan history is not wired up.
+- Real sign-in, real borrowing and reading, as above.
+- Cover images come from the network even in fully offline mode.
+- Reservations can't change pickup or expiry; there is no loan history.
 
 ## License
 
-GPL-3.0 — see [LICENSE](LICENSE).
+GPL-3.0. See [LICENSE](LICENSE).

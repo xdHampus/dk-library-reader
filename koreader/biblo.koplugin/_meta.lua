@@ -1,6 +1,6 @@
 local _ = require("gettext")
 return {
-    name = "ereolen",
-    fullname = _("eReolen"),
-    description = _([[eReolen is the Danish public libraries' online portal that allows users to borrow e-books, audiobooks and podcasts.]]),
+    name = "biblo",
+    fullname = _("Biblo"),
+    description = _([[Borrow e-books and audiobooks from Danish public libraries through Biblo, the libraries' digital lending service (formerly eReolen).]]),
 }

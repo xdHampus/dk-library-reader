@@ -38,7 +38,7 @@ local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local _ = require("gettext")
 
-local EReolenItemPage = InputContainer:extend{
+local BibloItemPage = InputContainer:extend{
     -- Filled in by the caller.
     record = nil,
     cover_bb = nil,
@@ -52,7 +52,7 @@ local EReolenItemPage = InputContainer:extend{
     on_close = nil,
 }
 
-function EReolenItemPage:init()
+function BibloItemPage:init()
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
     self.covers_fullscreen = true
     if Device:isTouchDevice() then
@@ -227,29 +227,29 @@ function EReolenItemPage:init()
     }
 end
 
-function EReolenItemPage:onShow()
+function BibloItemPage:onShow()
     UIManager:setDirty(self, function() return "ui", self.dimen end)
     return true
 end
 
-function EReolenItemPage:onCloseWidget()
+function BibloItemPage:onCloseWidget()
     UIManager:setDirty(nil, function() return "ui", self.dimen end)
 end
 
-function EReolenItemPage:onClose()
+function BibloItemPage:onClose()
     UIManager:close(self)
     if self.on_close then self.on_close() end
     return true
 end
 
 --- A swipe in any direction closes, matching ImageViewer and TextViewer.
-function EReolenItemPage:onSwipe(_, ges)
+function BibloItemPage:onSwipe(_, ges)
     if ges.direction == "south" or ges.direction == "east" then
         return self:onClose()
     end
     return false
 end
 
-EReolenItemPage.onCloseGesture = EReolenItemPage.onClose
+BibloItemPage.onCloseGesture = BibloItemPage.onClose
 
-return EReolenItemPage
+return BibloItemPage

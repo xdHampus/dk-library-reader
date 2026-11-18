@@ -9,20 +9,25 @@ local UIManager = require("ui/uimanager")
 local logger = require("logger")
 local _ = require("gettext")
 local Screen = require("device").screen
-local EReolenNavBar = require("ereolennavbar")
+local BibloNavBar = require("biblonavbar")
 
-local EReolenBrowser = require("ereolenbrowser")
-local EReolenSearch =require("ereolensearch")
-local EReolenAccount =require("ereolenaccount")
+local BibloBrowser = require("biblobrowser")
+local BibloSearch =require("biblosearch")
+local BibloAccount =require("bibloaccount")
 
-local EReolenCatalog = InputContainer:extend{
-    title = _("EReolen Catalog"),
+local BibloCatalog = InputContainer:extend{
+    title = _("Biblo"),
 }
 
-function EReolenCatalog:init()
-    local ereolen_browser = EReolenBrowser:new{
+function BibloCatalog:init()
+    -- Every tab fills exactly the space above the nav bar. A shorter page left
+    -- a strip of whatever was underneath (the file manager's footer) showing.
+    local nav_h = math.floor(Screen:getHeight() * 0.085)
+    local page_h = Screen:getHeight() - nav_h
+    local biblo_browser = BibloBrowser:new{
         title = "Frontpage",
         show_parent = self,
+        height = page_h,
         is_popout = false,
         is_borderless = true,
         has_close_button = false,
@@ -31,16 +36,18 @@ function EReolenCatalog:init()
         -- row tore the whole catalog down -- the list loaded and the window
         -- vanished with no error. The CLOSE tab below is the way out.
     }
-    local ereolen_search = EReolenSearch:new{
+    local biblo_search = BibloSearch:new{
         title = "Search",
         show_parent = self,
+        height = page_h,
         is_popout = false,
         is_borderless = true,
         has_close_button = false,
     }
-    local ereolen_account = EReolenAccount:new{
+    local biblo_account = BibloAccount:new{
         title = "Account",
         show_parent = self,
+        height = page_h,
         is_popout = false,
         is_borderless = true,
         has_close_button = false,
@@ -48,7 +55,7 @@ function EReolenCatalog:init()
     self.active_page = FrameContainer:new{
         padding = 0,
         bordersize = 0,
-        height = Screen:getHeight() - math.floor(Screen:getHeight() * 0.085),
+        height = page_h,
         width = Screen:getWidth(),
         background = Blitbuffer.COLOR_WHITE,
     }
@@ -61,39 +68,39 @@ function EReolenCatalog:init()
         end)
     end
 
-    self.nav_bar = EReolenNavBar:new{
+    self.nav_bar = BibloNavBar:new{
         show_parent = self,
+        height = nav_h,
         tabs = {
             {
                 id = "front", label = _("Front"), icon = "home",
-                callback = function() switchTo("front", ereolen_browser) end,
+                callback = function() switchTo("front", biblo_browser) end,
             },
             {
                 id = "search", label = _("Search"), icon = "appbar.search",
                 callback = function()
                     -- Tapping Search while already on it means "search for
                     -- something else", which is why results carry no edit row.
-                    if self.active_page[1] == ereolen_search then
-                        ereolen_search:displayNewSearch(ereolen_search.last_query)
+                    if self.active_page[1] == biblo_search then
+                        biblo_search:displayNewSearch(biblo_search.last_query)
                         return
                     end
-                    switchTo("search", ereolen_search)
+                    switchTo("search", biblo_search)
                 end,
             },
             {
-                id = "read", label = _("Read"), icon = "book.opened",
+                id = "loans", label = _("Loans"), icon = "book.opened",
                 callback = function()
-                    -- "Read" is the loans list: those are the books you can open.
-                    switchTo("read", ereolen_account, function()
-                        ereolen_account:showLoans()
+                    switchTo("loans", biblo_account, function()
+                        biblo_account:showLoans(true)
                     end)
                 end,
             },
             {
                 id = "account", label = _("Account"), icon = "appbar.settings",
                 callback = function()
-                    switchTo("account", ereolen_account, function()
-                        ereolen_account:showStart()
+                    switchTo("account", biblo_account, function()
+                        biblo_account:showStart()
                     end)
                 end,
             },
@@ -104,7 +111,9 @@ function EReolenCatalog:init()
         },
     }
 
-    self.active_page[1] = ereolen_browser
+    self.switchTo = switchTo
+    self.browser, self.search, self.account = biblo_browser, biblo_search, biblo_account
+    self.active_page[1] = biblo_browser
     self[1] = FrameContainer:new{
         padding = 0,
         bordersize = 0,
@@ -117,37 +126,76 @@ function EReolenCatalog:init()
     
 end
 
-function EReolenCatalog:onShow()
+function BibloCatalog:onShow()
     UIManager:setDirty(self, function()
         return "ui", self[1].dimen
     end)
 end
 
-function EReolenCatalog:onCloseWidget()
+function BibloCatalog:onCloseWidget()
     UIManager:setDirty(nil, function()
         return "ui", self[1].dimen
     end)
 end
 
-function EReolenCatalog:showCatalog()
-    logger.dbg("show eReolen catalog")
-    local catalog = EReolenCatalog:new{
+--- Open one screen straight away. Used by BIBLO_DEMO for screenshots:
+--   frontpage | always | categories | category:<n> | search:<query> |
+--   title:<workId> | mytitle:<workId> | loans | reservations | favorites |
+--   account | signin
+function BibloCatalog:runDemo(spec)
+    local BibloApi = require("bibloapi")
+    local BibloItem = require("bibloitem")
+    local what, arg = spec:match("^([^:]+):?(.*)$")
+    -- "mytitle" is "title" as the signed-in sample patron, so loans show.
+    local account_screens = { loans = true, reservations = true, favorites = true, account = true, mytitle = true }
+    if account_screens[what] and not BibloApi:signedIn() then
+        BibloApi:call("login", { card = "0101231234", pin = "1234" })
+    end
+    if what == "always" then
+        self.browser:showAlwaysAvailable()
+    elseif what == "search" then
+        self.switchTo("search", self.search)
+        self.search:runSearch(arg, 0)
+    elseif what == "categories" then
+        self.switchTo("search", self.search)
+        self.search:showCategories()
+    elseif what == "category" then
+        self.switchTo("search", self.search)
+        local cats = BibloApi:call("categories") or {}
+        local cat = cats[tonumber(arg) or 1]
+        if cat then self.search:showCategory(cat) end
+    elseif what == "title" or what == "mytitle" then
+        BibloItem.show(self.browser, { id = arg })
+    elseif what == "loans" then
+        self.switchTo("loans", self.account, function() self.account:showLoans(true) end)
+    elseif what == "reservations" then
+        self.switchTo("account", self.account, function() self.account:showReservations() end)
+    elseif what == "favorites" then
+        self.switchTo("account", self.account, function() self.account:showFavorites() end)
+    elseif what == "account" or what == "signin" then
+        self.switchTo("account", self.account, function() self.account:showStart() end)
+        if what == "signin" then self.account:signInDialog() end
+    end
+end
+
+function BibloCatalog:showCatalog()
+    logger.dbg("show Biblo catalog")
+    local catalog = BibloCatalog:new{
         dimen = Screen:getSize(),
         covers_fullscreen = true, -- hint for UIManager:_repaint()
     }
-    -- ereolendownload needs to get this window out of the way before handing a
-    -- file to the reader or to the ACSM provider.
-    EReolenCatalog.instance = catalog
+    BibloCatalog.instance = catalog
     UIManager:show(catalog)
+    return catalog
 end
 
-function EReolenCatalog:onClose()
-    logger.dbg("close eReolen catalog")
-    if EReolenCatalog.instance == self then
-        EReolenCatalog.instance = nil
+function BibloCatalog:onClose()
+    logger.dbg("close Biblo catalog")
+    if BibloCatalog.instance == self then
+        BibloCatalog.instance = nil
     end
     UIManager:close(self)
     return true
 end
 
-return EReolenCatalog
+return BibloCatalog

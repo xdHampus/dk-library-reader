@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Cross-build libereolenwrapper.so for Kobo e-readers, for use as a Lua C
+# Cross-build libbiblo_lua.so for Kobo e-readers, for use as a Lua C
 # module inside KOReader. See README.md for the reasoning behind each
 # dependency choice.
 #
@@ -35,7 +35,7 @@ SDK="$WORKDIR/libressl-sdk"
 KOREL="$WORKDIR/koreader"
 
 # Where KOReader keeps its CA bundle once installed on a Kobo. Only a fallback:
-# the plugin calls ereol.ApiEnv.setCaBundle() with the path it actually found.
+# the plugin passes ca_bundle to biblo.configure() with the path it actually found.
 CA_BUNDLE="/mnt/onboard/.adds/koreader/data/ca-bundle.crt"
 
 step() { printf '\n\033[1m=== %s\033[0m\n' "$1"; }
@@ -83,7 +83,7 @@ if ! have "$SDK/lib/libssl.so"; then
 fi
 grep -h LIBRESSL_VERSION_TEXT "$SDK/include/openssl/opensslv.h" | head -1
 
-step "header-only deps (Lua 5.1, nlohmann/json, LuaBridge)"
+step "header-only deps (Lua 5.1, nlohmann/json)"
 # Lua headers only -- see README. LuaJIT is Lua 5.1 ABI-compatible.
 if ! have "$KOBO_PREFIX/include/lua.h"; then
     LUA=$(nix build --no-link --print-out-paths 'nixpkgs#lua5_1')
@@ -93,11 +93,6 @@ if ! have "$KOBO_PREFIX/include/nlohmann/json.hpp"; then
     JSON=$(nix build --no-link --print-out-paths 'nixpkgs#nlohmann_json')
     cp -rL "$JSON/include/nlohmann" "$KOBO_PREFIX/include/"
     cp -rL "$JSON/share/cmake/nlohmann_json" "$KOBO_PREFIX/share/cmake/"
-fi
-if ! have "$KOBO_PREFIX/include/LuaBridge/LuaBridge.h"; then
-    LB=$(nix build --no-link --print-out-paths --impure \
-        --expr "with import <nixpkgs> {}; callPackage $SRC/libs/luabridge {}")
-    cp -rL "$LB/include/LuaBridge" "$KOBO_PREFIX/include/"
 fi
 chmod -R u+w "$KOBO_PREFIX/include" "$KOBO_PREFIX/share"
 
@@ -141,21 +136,20 @@ if ! have "$KOBO_PREFIX/lib/libcpr.a"; then
     cmake --install "$WORKDIR/build-cpr"
 fi
 
-step "libereolenwrapper.so"
-rm -rf "$WORKDIR/build-wrapper"
-cmake -S "$SRC" -B "$WORKDIR/build-wrapper" \
+step "libbiblo_lua.so"
+rm -rf "$WORKDIR/build-biblo"
+# libbiblo_lua is a CMake MODULE, so the SSL link goes in the module flags.
+cmake -S "$SRC" -B "$WORKDIR/build-biblo" \
     -DCMAKE_TOOLCHAIN_FILE="$HERE/kobo.cmake" \
-    -DENABLE_LUA=ON -DENABLE_LUA_LINK=OFF \
-    -DENABLE_TESTING=OFF -DENABLE_INSTALL=OFF \
+    -DBIBLO_LUA=ON -DBIBLO_LUA_LINK=OFF -DBIBLO_TESTS=OFF \
     -DCMAKE_PREFIX_PATH="$KOBO_PREFIX" \
     -DLUA_INCLUDE_DIR="$KOBO_PREFIX/include" \
-    -DLUABRIDGE_INCLUDE_DIRS="$KOBO_PREFIX/include" \
     -DCMAKE_CXX_FLAGS="-Wall -Wextra -DCURL_STATICLIB" \
-    -DCMAKE_SHARED_LINKER_FLAGS="-L$SDK/lib -Wl,--no-as-needed -lssl -lcrypto"
-cmake --build "$WORKDIR/build-wrapper" -j"$(nproc)"
+    -DCMAKE_MODULE_LINKER_FLAGS="-L$SDK/lib -Wl,--no-as-needed -lssl -lcrypto"
+cmake --build "$WORKDIR/build-biblo" --target biblo_lua -j"$(nproc)"
 
-OUT="$WORKDIR/libereolenwrapper.so"
-cp "$WORKDIR/build-wrapper/src/main/libereolenwrapper.so" "$OUT"
+OUT="$WORKDIR/libbiblo_lua.so"
+cp "$WORKDIR/build-biblo/libbiblo_lua.so" "$OUT"
 "$KOBO_TC/bin/$TRIPLE-strip" "$OUT"
 
 step "result"
@@ -170,6 +164,6 @@ for family in GLIBC GLIBCXX CXXABI; do
 done
 # Note the lib/ -- pluginloader.lua puts "<plugin_root>/lib/?.so" on
 # package.cpath and nothing else, so the plugin directory itself is not
-# searched and require("libereolenwrapper") would fail from there.
+# searched and require("libbiblo_lua") would fail from there.
 printf '\nCopy to the device as:\n  %s\n' \
-    "/mnt/onboard/.adds/koreader/plugins/ereolen.koplugin/lib/libereolenwrapper.so"
+    "/mnt/onboard/.adds/koreader/plugins/biblo.koplugin/lib/libbiblo_lua.so"

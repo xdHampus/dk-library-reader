@@ -8,7 +8,7 @@
 # The CA bundle path is baked in at configure time. libcurl ignores
 # $CURL_CA_BUNDLE -- that is a feature of the curl command-line tool, not the
 # library -- so this default is the only one a build gets. It is just a
-# fallback: the plugin calls ereol.ApiEnv.setCaBundle() with the path it
+# fallback: the plugin passes ca_bundle to biblo.configure() with the path it
 # actually found at runtime.
 { stdenvNoCC, lib, fetchurl, koboToolchain, libresslSdk
 , caBundle ? "/mnt/onboard/.adds/koreader/data/ca-bundle.crt"

@@ -1,23 +1,16 @@
 --[[--
 Cover art.
 
-Records from search and getProduct come back with `cover` and `thumbnail` unset,
-so cover URLs have to come from the separate getCovers RPC. That call takes an
-array, so a whole result page is resolved in one request and cached here; views
-then have the URL already. getCovers works without a session, so covers still
-render when signed out.
+Every record from libbiblo already carries an absolute cover URL (DBC's image
+service), so there is nothing to resolve: this module only fetches and caches.
 
-Two caches sit under that:
+Two caches:
 
   * the encoded bytes, on disk, keyed by URL. A cover is 20-60 KB and never
     changes, so re-fetching one over Wi-Fi to draw a grid the user has already
     seen is pure latency. The directory is capped and pruned oldest-first.
   * decoded thumbnails, in memory, keyed by URL and target size. Decoding is
     fast but not free, and a grid redraws on every page turn.
-
-Anything drawn at grid size stays small: a 3-across mosaic on a Libra is about
-380x530, which is 200 KB as an 8bpp BlitBuffer, so a page of nine is under
-2 MB and the LRU keeps two pages' worth.
 ]]
 
 local DataStorage = require("datastorage")
@@ -31,70 +24,22 @@ local socketutil = require("socketutil")
 local logger = require("logger")
 local util = require("util")
 
-local EReolenWrapper = require("ereolenwrapper")
-
-local CACHE_DIR = DataStorage:getDataDir() .. "/cache/ereolen-covers"
+local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
 local CACHE_MAX_FILES = 400
 local THUMB_LRU_MAX = 24
 
-local EReolenCovers = {
-    -- identifier -> url, or false when the server has no cover for it.
-    urls = {},
+local BibloCovers = {
     -- "<url>@<w>x<h>" -> BlitBuffer, most recently used last in `thumb_order`.
     thumbs = {},
     thumb_order = {},
 }
 
---- Resolve cover URLs for many identifiers in one call and cache them.
-function EReolenCovers:prefetch(identifiers)
-    local missing = {}
-    for _, id in ipairs(identifiers) do
-        if self.urls[id] == nil then table.insert(missing, id) end
-    end
-    if #missing == 0 then return end
-
-    local covers = EReolenWrapper:call(function(token)
-        return ereol.Item.getCoverUrls(missing, token)
-    end)
-    if not covers then
-        logger.dbg("eReolen: cover lookup failed")
-        return
-    end
-
-    for _, id in ipairs(missing) do
-        -- Remember the misses too, so we do not ask again for every redraw.
-        self.urls[id] = covers[id] or false
-    end
-end
-
---- Seed known URLs without an RPC call.
--- The front page blob already carries a cover URL for every record on it, so
--- the whole front page draws without touching getCovers at all.
-function EReolenCovers:seed(map)
-    if not map then return end
-    for identifier, url in pairs(map) do
-        if self.urls[identifier] == nil and type(url) == "string" and url ~= "" then
-            self.urls[identifier] = url
-        end
-    end
-end
-
---- Cover URL for one identifier, or nil when there is none.
-function EReolenCovers:urlFor(identifier)
-    if self.urls[identifier] == nil then
-        self:prefetch({identifier})
-    end
-    local url = self.urls[identifier]
-    if url == false then return nil end
-    return url
-end
-
 --- True when the URL is already on disk, so drawing it costs no network.
-function EReolenCovers:isCached(url)
+function BibloCovers:isCached(url)
     return url ~= nil and lfs.attributes(self:cachePath(url), "mode") == "file"
 end
 
-function EReolenCovers:cachePath(url)
+function BibloCovers:cachePath(url)
     -- djb2 over the URL. Collisions would only mean a wrong cover, and the
     -- length guard makes them vanishingly unlikely in a 400-file directory.
     local hash = 5381
@@ -110,7 +55,7 @@ local function ensureCacheDir()
 end
 
 --- Keep the cover cache from growing without bound. Cheap: one readdir.
-function EReolenCovers:pruneCache()
+function BibloCovers:pruneCache()
     if lfs.attributes(CACHE_DIR, "mode") ~= "directory" then return end
     local entries = {}
     for name in lfs.dir(CACHE_DIR) do
@@ -127,11 +72,11 @@ function EReolenCovers:pruneCache()
     for i = 1, #entries - CACHE_MAX_FILES do
         os.remove(entries[i].path)
     end
-    logger.dbg("eReolen: pruned", #entries - CACHE_MAX_FILES, "cached covers")
+    logger.dbg("Biblo: pruned", #entries - CACHE_MAX_FILES, "cached covers")
 end
 
 --- Encoded image bytes for `url`, from disk when possible.
-function EReolenCovers:bytes(url)
+function BibloCovers:bytes(url)
     local path = self:cachePath(url)
     local file = io.open(path, "rb")
     if file then
@@ -175,15 +120,16 @@ end
 -- which is right for a full-screen viewer. "height" makes every cover exactly
 -- `h` tall and lets the width fall where it may -- covers are not all the same
 -- shape, and matching on the smaller scale left rows of them visibly ragged
--- along the bottom. Width is still clamped, so an unusually wide cover cannot
--- push its neighbours out of the row.
+-- along the bottom. Width is still clamped to the slot, so a wide cover cannot
+-- push into its neighbours.
 local function fitTo(bb, w, h, fit)
     if not (w and h) then return bb end
     local scale
     if fit == "height" then
         scale = h / bb:getHeight()
-        local max_w = w * 1.25
-        if bb:getWidth() * scale > max_w then scale = max_w / bb:getWidth() end
+        -- Never wider than the slot: a square or landscape cover (audiobooks,
+        -- podcasts) would otherwise spill over its neighbour in a strip.
+        if bb:getWidth() * scale > w then scale = w / bb:getWidth() end
     else
         scale = math.min(w / bb:getWidth(), h / bb:getHeight())
     end
@@ -195,7 +141,7 @@ end
 
 --- GET `url` and decode it at full size, capped to the screen.
 -- Returns a BlitBuffer, or nil plus a message.
-function EReolenCovers:fetch(url)
+function BibloCovers:fetch(url)
     local data, err, headers = self:bytes(url)
     if not data then return nil, err end
 
@@ -222,7 +168,7 @@ end
 --- A cover scaled to fit `w` x `h`, cached. Returns a BlitBuffer or nil.
 -- The buffer belongs to this cache: draw it, do not free it, and do not hand it
 -- to a widget that disposes of its image.
-function EReolenCovers:thumbnail(url, w, h)
+function BibloCovers:thumbnail(url, w, h)
     if not url then return nil end
     local key = string.format("%s@%dx%d", url, w, h)
     local hit = self.thumbs[key]
@@ -233,7 +179,7 @@ function EReolenCovers:thumbnail(url, w, h)
 
     local data, err = self:bytes(url)
     if not data then
-        logger.dbg("eReolen: cover fetch failed", url, err)
+        logger.dbg("Biblo: cover fetch failed", url, err)
         return nil
     end
     -- Decode straight to roughly the target: MuPDF and turbojpeg both take the
@@ -249,7 +195,7 @@ function EReolenCovers:thumbnail(url, w, h)
 end
 
 --- Drop decoded thumbnails. Called when a view that used them goes away.
-function EReolenCovers:releaseThumbnails()
+function BibloCovers:releaseThumbnails()
     for _, bb in pairs(self.thumbs) do
         if bb then bb:free() end
     end
@@ -257,4 +203,4 @@ function EReolenCovers:releaseThumbnails()
     self.thumb_order = {}
 end
 
-return EReolenCovers
+return BibloCovers

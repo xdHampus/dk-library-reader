@@ -1,77 +1,36 @@
---[[--
-Smoke test for a cross-built libereolenwrapper.so: load the module, then walk
-the login -> loans -> record-metadata path against the live API.
+--[[
+Smoke test for a cross-built libbiblo_lua.so: load the module, then exercise
+the live catalogue over TLS (anonymous: no account needed) and the mock
+patron offline.
 
-    EREOL_CARD=... EREOL_PIN=... EREOL_LIBRARY=odensebib \
-        ./cross/kobo/qemu-run.sh cross/kobo/smoke.lua
-
-Without credentials it stops after the unauthenticated version probe, which is
-still enough to prove the module loads and can do HTTPS.
+    ./cross/kobo/qemu-run.sh cross/kobo/smoke.lua
 ]]
 
-require("libereolenwrapper")
+local biblo = require("libbiblo_lua")
+print("libbiblo", biblo.version())
 
--- On a device with no system trust store, point libcurl at the bundle the host
--- application ships. Unset on a desktop, where the system store applies.
-local ca = os.getenv("EREOL_CA_BUNDLE")
-if ca then ereol.ApiEnv.setCaBundle(ca) end
+local state = os.tmpname()
+os.remove(state)
 
-local classes = 0
-for _ in pairs(ereol) do classes = classes + 1 end
-print(("loaded %s, %d classes registered"):format(jit and jit.version or _VERSION, classes))
-
-print("appVersion:", ereol.ApiEnv.getAppVersion())
-local synced = ereol.ApiEnv.syncAppVersion()
-print("syncAppVersion():", synced, "->", ereol.ApiEnv.getAppVersion())
-if not synced then
-    print("FAIL: could not reach getSupportedVersion -- check TLS and the CA bundle")
-    os.exit(1)
+biblo.configure{
+    ca_bundle = os.getenv("BIBLO_CA_BUNDLE"),
+    agency = "746100",  -- Odense
+}
+local agencies = biblo.call("agencies")
+print("agencies:", agencies.ok, agencies.status, agencies.ok and #agencies.data or agencies.error)
+local search = biblo.call("search", { query = "orwell", limit = 5 })
+print("search orwell:", search.ok, search.ok and search.data.total or search.error)
+if search.ok then
+    for i, w in ipairs(search.data.items) do
+        print(("  %d. %s | %s | %s"):format(i, w.title, w.creator, w.format))
+    end
 end
 
-local card, pin = os.getenv("EREOL_CARD"), os.getenv("EREOL_PIN")
-if not (card and pin) then
-    print("no EREOL_CARD/EREOL_PIN set; stopping after the version probe")
-    return
-end
-
-local code = os.getenv("EREOL_LIBRARY") or "odensebib"
-local library = ereol.ApiEnv.getLibraryFromCode(code)
-if not library then
-    print("FAIL: unknown library code " .. code)
-    os.exit(1)
-end
-
-local session = ereol.Auth.authenticate(card, pin, library)
-print("authenticate:", session.success, session.code, session.message)
-if not session.success then os.exit(1) end
-local token = session.data
-
--- 12003 ("no authenticated user") comes back intermittently on a session that
--- is in fact fine, so retry before giving up -- as the plugin's call() does.
-local loans
-for attempt = 1, 3 do
-    loans = ereol.Profile.getLoans(token)
-    if loans.success then break end
-    print("  getLoans attempt " .. attempt .. " -> code " .. tostring(loans.code))
-end
-print("getLoans:", loans.success, loans.code, "n =", loans.data and #loans.data or 0)
-if not loans.success then os.exit(1) end
-
-local identifiers = {}
-for i = 1, #loans.data do
-    local loan = loans.data[i]
-    identifiers[i] = loan.loanIdentifier.identifier
-    print(("  %d. isbn=%s expires=%s"):format(i, loan.loanIdentifier.isbn,
-        os.date("%Y-%m-%d", loan.expireDate)))
-end
-if #identifiers == 0 then return end
-
-local records = ereol.Item.getRecords(identifiers, token)
-print("getRecords:", records.success, records.code)
-if not records.success then os.exit(1) end
-for _, record in pairs(records.data) do
-    -- ISBN lives on the nested loanIdentifier, not on the record itself.
-    print(("   %s | %s | %s"):format(record.title,
-        record.creators and record.creators[1] or "?",
-        record.loanIdentifier.isbn))
-end
+local mock_dir = os.getenv("BIBLO_MOCK_DIR")
+if not mock_dir then return end
+biblo.configure{ mock = "all", mock_dir = mock_dir, state_dir = state, agency = "746100" }
+local login = biblo.call("login", { card = "0101231234", pin = "1234" })
+local loans = biblo.call("loans")
+print("mock login/loans:", login.ok, loans.ok, loans.ok and #loans.data or loans.error)
+os.execute("rm -rf '" .. state .. "'")
+if not (agencies.ok and search.ok and login.ok and loans.ok) then os.exit(1) end

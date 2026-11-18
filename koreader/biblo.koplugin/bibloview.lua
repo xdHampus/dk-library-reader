@@ -43,14 +43,14 @@ local VerticalSpan = require("ui/widget/verticalspan")
 local logger = require("logger")
 local _ = require("gettext")
 
-local EReolenCovers = require("ereolencovers")
+local BibloCovers = require("biblocovers")
 
-local VIEW_MODE_KEY = "ereolen_view_mode"
+local VIEW_MODE_KEY = "biblo_view_mode"
 
--- Covers are portrait, near enough to 1:1.45 across both PubHub and OverDrive.
+-- Covers are portrait, near enough to 1:1.45.
 local COVER_RATIO = 1.45
 
-local EReolenView = Menu:extend{
+local BibloView = Menu:extend{
     -- Set by callers that want the grid; account lists default to the list mode
     -- because "3 loans" does not need nine tiles.
     view_mode = nil,
@@ -58,11 +58,11 @@ local EReolenView = Menu:extend{
     is_popout = false,
 }
 
-function EReolenView.getViewMode()
+function BibloView.getViewMode()
     return G_reader_settings:readSetting(VIEW_MODE_KEY) or "mosaic"
 end
 
-function EReolenView.setViewMode(mode)
+function BibloView.setViewMode(mode)
     G_reader_settings:saveSetting(VIEW_MODE_KEY, mode)
 end
 
@@ -70,7 +70,7 @@ end
 -- A page of pure navigation -- the category list, the account root -- has no
 -- covers to show, so a grid of bordered text boxes would be worse than a plain
 -- list however the setting is set. Scanned once per item table, not per redraw.
-function EReolenView:_effectiveMode()
+function BibloView:_effectiveMode()
     if self._scanned_table ~= self.item_table then
         self._scanned_table = self.item_table
         self._has_records = false
@@ -82,18 +82,18 @@ function EReolenView:_effectiveMode()
     end
     if self._has_shelves then return "shelves" end
     if not self._has_records then return "list" end
-    return self.view_mode or EReolenView.getViewMode()
+    return self.view_mode or BibloView.getViewMode()
 end
 
 --- Build a row for `record`. One place, so every list -- results, shelves,
 --- loans, related titles -- describes a book the same way.
 -- `status` is optional trailing text such as "on loan until 24-08".
-function EReolenView.recordRow(record, callback, status)
-    local creator = record.creators and record.creators[1] or nil
+function BibloView.recordRow(record, callback, status)
+    local creator = record.creator
+    if creator == "" then creator = nil end
     local bits = {}
-    if record.recordType and record.recordType ~= "" then
-        table.insert(bits, record.recordType)
-    end
+    local format = BibloView.formatLabel(record.format)
+    if format then table.insert(bits, format) end
     if record.year and record.year ~= "" then
         table.insert(bits, tostring(record.year))
     end
@@ -104,6 +104,7 @@ function EReolenView.recordRow(record, callback, status)
 
     return {
         record = record,
+        cover_url = record.cover,
         text = record.title or "",
         subtitle = creator,
         detail = table.concat(bits, " · "),
@@ -117,6 +118,15 @@ function EReolenView.recordRow(record, callback, status)
         callback = callback,
         deletable = false, editable = false,
     }
+end
+
+--- "ebook" -> "E-book". The normalized schema's format names, for people.
+function BibloView.formatLabel(format)
+    if format == "ebook" then return _("E-book")
+    elseif format == "audiobook" then return _("Audiobook")
+    elseif format == "podcast" then return _("Podcast")
+    end
+    return nil
 end
 
 --------------------------------------------------------------------------- tiles
@@ -421,7 +431,7 @@ end
 
 --------------------------------------------------------------------- geometry
 
-function EReolenView:_recalculateDimen(no_recalculate_dimen)
+function BibloView:_recalculateDimen(no_recalculate_dimen)
     local mode = self:_effectiveMode()
     local landscape = Screen:getWidth() > Screen:getHeight()
 
@@ -468,7 +478,7 @@ end
 --- Walk the visible tiles fetching one cover per tick.
 -- Sequential on purpose: two covers at once would not be faster on a single
 -- Lua thread, and one at a time lets a page turn cancel the rest.
-function EReolenView:_loadCovers(tiles, generation)
+function BibloView:_loadCovers(tiles, generation)
     local index = 0
     local function step()
         if generation ~= self.cover_generation then return end -- page moved on
@@ -478,7 +488,7 @@ function EReolenView:_loadCovers(tiles, generation)
 
         local url = tile.cover_url
         if url then
-            local bb = EReolenCovers:thumbnail(url, tile.cover_w, tile.cover_h)
+            local bb = BibloCovers:thumbnail(url, tile.cover_w, tile.cover_h)
             if generation ~= self.cover_generation then return end
             if bb then
                 if tile.strip then
@@ -496,25 +506,9 @@ function EReolenView:_loadCovers(tiles, generation)
     UIManager:nextTick(step)
 end
 
---- Resolve cover URLs for a page in one RPC, then let the tiles draw.
-function EReolenView:_resolveCoverUrls(entries)
-    local wanted = {}
-    for _, entry in ipairs(entries) do
-        local id = entry.record and entry.record.loanIdentifier
-            and entry.record.loanIdentifier.identifier
-        -- Skip anything that already brought its own URL along.
-        if id and not entry.cover_url and EReolenCovers.urls[id] == nil then
-            table.insert(wanted, id)
-        end
-    end
-    if #wanted > 0 then
-        EReolenCovers:prefetch(wanted)
-    end
-end
-
 --------------------------------------------------------------------- rendering
 
-function EReolenView:updateItems(select_number, no_recalculate_dimen)
+function BibloView:updateItems(select_number, no_recalculate_dimen)
     local old_dimen = self.dimen and self.dimen:copy()
     self.layout = {}
     self.item_group:clear()
@@ -534,7 +528,6 @@ function EReolenView:updateItems(select_number, no_recalculate_dimen)
 
     local page_entries = {}
     for i = first, last do table.insert(page_entries, self.item_table[i]) end
-    self:_resolveCoverUrls(page_entries)
 
     local tiles = {}
     local row_group
@@ -566,13 +559,7 @@ function EReolenView:updateItems(select_number, no_recalculate_dimen)
             end
         end
 
-        local id = entry.record and entry.record.loanIdentifier
-            and entry.record.loanIdentifier.identifier
-        if entry.cover_url then
-            tile.cover_url = entry.cover_url
-        elseif id then
-            tile.cover_url = EReolenCovers:urlFor(id)
-        end
+        tile.cover_url = entry.cover_url or (entry.record and entry.record.cover)
         if tile.cover_url then
             if mosaic then
                 tile.cover_h = self.item_height - math.floor(self.item_height * 0.30)
@@ -608,7 +595,7 @@ end
 --- Show `item_table` as a sub-page, with the footer's return arrow to go back.
 -- Menu draws that arrow when onReturn is set and enables it while paths is
 -- non-empty, so both have to be maintained.
-function EReolenView:showRecords(title, item_table, on_back)
+function BibloView:showRecords(title, item_table, on_back)
     if on_back then
         self.paths = { title }
         self.onReturn = function()
@@ -625,7 +612,7 @@ end
 
 --- Put a grid/list toggle in the title bar of any page that shows books.
 -- Menu builds the title bar in init(), so callers set these before init runs.
-function EReolenView:setupViewToggle()
+function BibloView:setupViewToggle()
     -- Left, not right: Menu hands close_callback to the title bar
     -- unconditionally, so the right slot is always the close button, and Menu
     -- never forwards a right_icon anyway. The page-view glyph reads as "how
@@ -637,18 +624,18 @@ function EReolenView:setupViewToggle()
 end
 
 --- Swap presentation without refetching anything.
-function EReolenView:toggleViewMode()
-    local mode = (self.view_mode or EReolenView.getViewMode()) == "mosaic"
+function BibloView:toggleViewMode()
+    local mode = (self.view_mode or BibloView.getViewMode()) == "mosaic"
         and "list" or "mosaic"
     self.view_mode = mode
-    EReolenView.setViewMode(mode)
+    BibloView.setViewMode(mode)
     self.page = 1
     self:updateItems(1, false)
 end
 
-function EReolenView:onCloseWidget()
+function BibloView:onCloseWidget()
     self.cover_generation = (self.cover_generation or 0) + 1
     Menu.onCloseWidget(self)
 end
 
-return EReolenView
+return BibloView

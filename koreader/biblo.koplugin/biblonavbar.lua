@@ -89,13 +89,13 @@ function NavTab:onTap()
     return true
 end
 
-local EReolenNavBar = InputContainer:extend{
+local BibloNavBar = InputContainer:extend{
     -- { { id=, label=, icon=, callback= }, ... }
     tabs = nil,
     height = nil,
 }
 
-function EReolenNavBar:init()
+function BibloNavBar:init()
     local width = Screen:getWidth()
     self.height = self.height or math.floor(Screen:getHeight() * 0.085)
     self.dimen = Geom:new{ x = 0, y = 0, w = width, h = self.height }
@@ -139,10 +139,10 @@ function EReolenNavBar:init()
 end
 
 --- Mark one tab as the current one.
-function EReolenNavBar:setActive(id)
+function BibloNavBar:setActive(id)
     for tab_id, cell in pairs(self.cells) do
         cell:setActive(tab_id == id)
     end
 end
 
-return EReolenNavBar
+return BibloNavBar
