@@ -8,7 +8,9 @@
 //     --record              save live catalogue responses into the fixture directory
 //     --list                list the operations
 #include <cstdlib>
+#include <cctype>
 #include <cstring>
+#include <fstream>
 #include <iostream>
 
 #include "biblo/biblo.h"
@@ -39,6 +41,19 @@ int main(int argc, char** argv) {
     }
     auto j = biblo::json::parse(args, nullptr, false);
     if (j.is_discarded()) { std::cerr << "arguments are not JSON\n"; return 2; }
+    // login without card/pin arguments reads BIBLO_CARD and BIBLO_PIN (or a
+    // pipe named by BIBLO_PIN_FILE), so a PIN never lands in argv or history.
+    if (op == "login" && !j.contains("card")) {
+        if (const char* c = std::getenv("BIBLO_CARD")) j["card"] = c;
+        std::string pin;
+        if (const char* p = std::getenv("BIBLO_PIN")) pin = p;
+        else if (const char* f = std::getenv("BIBLO_PIN_FILE")) {
+            std::ifstream in(f);
+            std::getline(in, pin);
+        }
+        while (!pin.empty() && std::isspace(static_cast<unsigned char>(pin.back()))) pin.pop_back();
+        j["pin"] = pin;
+    }
     auto r = client.call(op, j);
     biblo::json out{{"ok", r.ok}, {"status", r.status}};
     if (!r.ok) { out["code"] = r.code; out["error"] = r.error; }

@@ -201,7 +201,7 @@ local function statusOf(work)
         local owner = BibloApi:shared() and BibloApi.ownerName(work.loan)
         return { title = owner and T(_("On loan to %1 until %2"), owner, BibloApi.formatDate(work.loan.dueDate))
                     or T(_("On loan until %1"), BibloApi.formatDate(work.loan.dueDate)),
-                 detail = left .. _("Reading in KOReader isn't available yet.") }
+                 detail = left .. _("Read it in the Biblo app for now.") }
     end
     if work.reservation then
         if work.reservation.status == "ready" then
@@ -220,6 +220,10 @@ local function statusOf(work)
         end
         if work.format == "podcast" then return { title = _("Podcast") } end
         return { title = _("Not available as an e-book") }
+    end
+    if not BibloApi:session().canBorrow and (work.blue or ebook.available) then
+        return { title = _("Available to borrow"),
+                 detail = _("Borrowing from KOReader isn't available yet. Borrow it in the Biblo app.") }
     end
     if work.blue then
         return { title = _("Available to borrow"), detail = _("Always available: doesn't count toward your loans.") }
@@ -292,11 +296,14 @@ function BibloItem.render(host, work, on_back)
         end }
     end
 
+    -- Real borrowing and returning aren't built yet; the demo accounts can.
+    local can_borrow = BibloApi:session().canBorrow
     if work.loan then
         -- Read stays visible but disabled: it is the thing a loan is for, and
         -- the status line above says why it can't be done yet.
         actions.primary = { text = _("Read") }
-        actions.secondary = { text = _("Return"), callback = function() BibloItem.returnLoan(work, work.loan, reopen) end }
+        actions.secondary = { text = _("Return"), callback = can_borrow
+            and function() BibloItem.returnLoan(work, work.loan, reopen) end or nil }
     elseif work.reservation then
         actions.primary = { text = _("Cancel reservation"), callback = function()
             UIManager:show(ConfirmBox:new{
@@ -313,7 +320,8 @@ function BibloItem.render(host, work, on_back)
         end }
         actions.secondary = wantToRead
     elseif ebook and (ebook.available or work.blue) then
-        actions.primary = { text = _("Borrow"), callback = function() BibloItem.borrow(work, reopen) end }
+        actions.primary = { text = _("Borrow"), callback = can_borrow
+            and function() BibloItem.borrow(work, reopen) end or nil }
         actions.secondary = wantToRead
     elseif ebook and ebook.reservable then
         actions.primary = { text = _("Reserve"), callback = function() BibloItem.reserve(work, reopen) end }

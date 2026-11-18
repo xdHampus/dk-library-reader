@@ -233,9 +233,10 @@ function BibloAccount:showLoans(as_tab, account)
             local owner = shared and not account and BibloApi.ownerName(loan)
             if owner then status = T(_("%1 · %2"), owner, status) end
             local entry = BibloView.recordRow(loan, function() BibloItem.show(self, loan) end, status)
-            entry.action = { text = _("Return"), callback = function()
+            -- Real returns aren't built yet; only the demo accounts return here.
+            entry.action = BibloApi:session().canBorrow and { text = _("Return"), callback = function()
                 BibloItem.returnLoan(loan, loan, function() self:showLoans(as_tab, account) end)
-            end }
+            end } or nil
             table.insert(rows, entry)
         end
         if as_tab then self:showRecords(title, rows) else self:showPage(title, rows) end

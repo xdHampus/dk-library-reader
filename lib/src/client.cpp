@@ -13,6 +13,7 @@
 #include "http.h"
 #include "mock.h"
 #include "normalize.h"
+#include "weblogin.h"
 
 namespace biblo {
 
@@ -316,7 +317,14 @@ struct Client::Impl {
         json tok;
         Result res = toResult(r, &tok);
         if (!res.ok) {
-            if (r.status == 400 || r.status == 401) { session = json::object(); saveSession(); }
+            // The library no longer accepts this person's session: sign just
+            // them out; anyone else on the device stays.
+            if (r.status == 400 || r.status == 401) {
+                removeAccount(str(session, "id"));
+                auto rest = visibleAccounts();
+                activate(rest.empty() ? json() : rest.front());
+                saveSession();
+            }
             return false;
         }
         storeTokens(tok);
@@ -620,6 +628,7 @@ struct Client::Impl {
     void registerOps() {
         ops["session"] = [this](const json&) {
             json out{{"signedIn", signedIn()}, {"agencyId", agencyId()}, {"mock", cfg.mock},
+                     {"canBorrow", mockAccount()},
                      {"accounts", visibleAccounts().size()}};
             if (signedIn()) {
                 out["id"] = str(session, "id");
@@ -665,10 +674,18 @@ struct Client::Impl {
             if (agency.empty()) agency = agencyId();
             if (agency.empty()) return needAgency();
             if (card.empty() || pin.empty()) return Result::fail("rejected", "Enter your card number and PIN");
-            if (!mockAccount())
-                return Result::fail("unsupported",
-                                    "Signing in with card and PIN is not supported yet. Biblo signs in through "
-                                    "login.bib.dk; use login_url and login_code.");
+            if (!mockAccount()) {
+                // The real thing: login.bib.dk's library form, then the code.
+                Result url = ops["login_url"]({{"agency", agency}});
+                if (!url.ok) return url;
+                WebLoginResult web = webLogin(url.data["url"], card, pin, cfg.caBundle, "");
+                if (!web.ok) {
+                    std::string code = web.kind == "credentials" ? "wrong_credentials"
+                                     : web.kind == "network" ? "network" : "login_failed";
+                    return Result::fail(code, web.error);
+                }
+                return exchangeCode(web.code, agency, maskCard(card));
+            }
             // The same card again just switches to it.
             for (const auto& acc : visibleAccounts())
                 if (str(acc, "agencyId") == agency && str(acc, "card") == maskCard(card))
@@ -699,24 +716,9 @@ struct Client::Impl {
         ops["login_code"] = [this](const json& a) {
             std::string code = strArg(a, "code");
             if (code.empty()) return Result::fail("rejected", "No authorization code");
-            HttpRequest req;
-            req.method = "POST";
-            req.path = "v1/auth/login";
-            req.contentType = "application/x-www-form-urlencoded";
-            req.body = formEncode({{"code", code}, {"redirect_uri", kRedirectUri}});
-            json tok;
-            Result r = toResult(sendAuth(req), &tok);
-            if (!r.ok) return r;
             std::string agency = strArg(a, "agency");
             if (agency.empty()) agency = agencyId();
-            activate(json{{"id", randomHex(8)}, {"mock", false}, {"agencyId", agency}});
-            storeTokens(tok);
-            json acc;
-            if (get(agencyPath("account"), {}, acc, true).ok) {
-                session["name"] = str(acc["data"], "name");
-                saveSession();
-            }
-            return ops["session"](json::object());
+            return exchangeCode(code, agency, "");
         };
 
         // Signs out one account (default: the active one); the next one left
@@ -860,6 +862,30 @@ struct Client::Impl {
             // The patron's own relationship to the title.
             // Loans and reservations from anyone on the device (each tagged
             // with whose it is); want-to-read is the active account's.
+            if (signedIn() && !mockAccount()) {
+                json favs;
+                if (get("v1/user/favorites", {}, favs, true).ok)
+                    for (const auto& f : favs.value("data", json::array()))
+                        if (str(f, "id") == id) w["favorite"] = true;
+                for (const auto& accEntry : visibleAccounts()) {
+                    asAccount(str(accEntry, "id"), [&]() {
+                        json list;
+                        if (patronGet("account/loans", list).ok)
+                            for (const auto& l : list)
+                                if (str(l["record"], "workId") == id && !w.contains("loan")) {
+                                    w["loan"] = loan(l);
+                                    w["loan"]["account"] = accountTag();
+                                }
+                        if (patronGet("account/reservations", list).ok)
+                            for (const auto& res : list)
+                                if (str(res["details"], "workId") == id && !w.contains("reservation")) {
+                                    w["reservation"] = reservation(res);
+                                    w["reservation"]["account"] = accountTag();
+                                }
+                        return Result::success(nullptr);
+                    });
+                }
+            }
             if (signedIn() && mockAccount()) {
                 for (const auto& f : acct().value("favorites", json::array()))
                     if (f == id) w["favorite"] = true;
@@ -904,7 +930,12 @@ struct Client::Impl {
             if (name.empty()) name = str(session, "name");
             json out{{"id", str(session, "id")}, {"name", name}, {"card", str(session, "card")}, {"agencyId", agencyId()},
                      {"loans", loans.size()}, {"reservations", resv.size()}};
-            if (mockAccount()) out["favorites"] = acct().value("favorites", json::array()).size();
+            if (mockAccount()) {
+                out["favorites"] = acct().value("favorites", json::array()).size();
+            } else {
+                json favs;
+                if (get("v1/user/favorites", {}, favs, true).ok) out["favorites"] = favs.value("data", json::array()).size();
+            }
             json ag;
             if (get("v1/agencies/" + agencyId(), {}, ag).ok) out["agencyName"] = str(ag["data"], "name");
             json qs = json::array();
@@ -963,13 +994,16 @@ struct Client::Impl {
         ops["borrow"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in to borrow");
             if (!mockAccount())
-                return Result::fail("unsupported", "Borrowing is only available in mock mode for now");
+                return Result::fail("unsupported",
+                                    "Borrowing from this app isn't available yet. Borrow in the Biblo app; "
+                                    "the loan then shows up here.");
             return mockBorrow(a);
         };
 
         ops["return"] = [this](const json& a) {
             if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
-            if (!mockAccount()) return Result::fail("unsupported", "Returning is only available in mock mode for now");
+            if (!mockAccount())
+                return Result::fail("unsupported", "Returning from this app isn't available yet. Return it in the Biblo app.");
             return mockReturn(a);
         };
 
@@ -1045,6 +1079,32 @@ struct Client::Impl {
                 return r;
             };
         }
+    }
+
+    // Trade login.bib.dk's authorization code for Biblo tokens, and add (or
+    // refresh) that person on the device.
+    Result exchangeCode(const std::string& code, const std::string& agency, const std::string& card) {
+        HttpRequest req;
+        req.method = "POST";
+        req.path = "v1/auth/login";
+        req.contentType = "application/x-www-form-urlencoded";
+        req.body = formEncode({{"code", code}, {"redirect_uri", kRedirectUri}});
+        json tok;
+        Result r = toResult(sendAuth(req), &tok);
+        if (!r.ok) return r;
+        // The same card at the same library again replaces its old session.
+        std::string id;
+        for (const auto& acc : visibleAccounts())
+            if (!card.empty() && str(acc, "agencyId") == agency && str(acc, "card") == card) id = str(acc, "id");
+        if (id.empty()) id = randomHex(8);
+        activate(json{{"id", id}, {"mock", false}, {"agencyId", agency}, {"card", card}});
+        storeTokens(tok);
+        json acc;
+        if (get(agencyPath("account"), {}, acc, true).ok) {
+            session["name"] = str(acc["data"], "name");
+            saveSession();
+        }
+        return ops["session"](json::object());
     }
 
     Result patronGet(const std::string& rest, json& out) {

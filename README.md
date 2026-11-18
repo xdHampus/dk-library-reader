@@ -25,11 +25,13 @@ KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
 
 - **Browsing is real**: libraries, the front page, categories, search, titles
   and "more by the author" lists come live from Biblo, signed out.
-- **Sign-in and borrowing are simulated** with a demo patron. Biblo signs in
-  through a login.bib.dk web page, and a real loan hands the book's key only
-  to the official app. Borrow, return, reserve and want-to-read all work
-  against the demo patron and persist, but nothing reaches the library. Both
-  front ends say so on screen.
+- **Sign-in is real.** Card number and PIN go through login.bib.dk's library
+  form, as in the Biblo app, and the account is your real one: loans,
+  reservations, want-to-read and loan quotas, live.
+- **Borrowing and returning are not built yet.** A real loan hands the book's
+  key only to the official app; until that's decided, Borrow and Return are
+  greyed out with a note to use the Biblo app. Loans made there show up here.
+  Demo patrons (`BIBLO_MOCK=account`) can borrow and return, for trying it out.
 - **Shared devices**: several people can sign in on one e-reader. Lists show
   everyone's loans with whose they are, borrowing asks whose card, and
   switching person needs no PIN. One person signed in looks as before.

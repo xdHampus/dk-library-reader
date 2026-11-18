@@ -48,8 +48,8 @@ Operations: `session`, `set_agency`, `login`, `login_url`, `login_code`,
 | | Status |
 |---|---|
 | Catalogue: libraries, front page, categories, search, titles, related lists | **Live.** Works signed out with the app's headers and key. |
-| Sign-in | The real flow is login.bib.dk OAuth: `login_url` gives the page, `login_code` exchanges the code the page redirects with. That needs a browser, which e-readers lack, so the front ends use the card+PIN `login`, which **only the mock implements** for now. |
-| Account, loans, reservations, favourites | Live code paths exist (Bearer token, refresh on expiry and on 401). Untested against the server because nobody can sign in yet. |
+| Sign-in | **Live.** `login` (card + PIN) walks login.bib.dk's library form the way a browser would (src/weblogin.cpp): authorize URL, the form, the post, the redirects, until `biblo://?code=`; the code goes to Biblo's `v1/auth/login` for tokens. `login_url` / `login_code` remain for a front end with a browser. The PIN is never stored. |
+| Account, loans, reservations, favourites | **Live, read-tested** against a real Odense account (Bearer token, refresh on expiry and on 401). Writes (reserve, cancel, want-to-read) follow the API reference but have not been run against the server. |
 | Borrow, return | **Mock only.** A real checkout returns the book's content key wrapped to a key pair the client generates; this library does not implement that. |
 
 Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
@@ -58,10 +58,11 @@ Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
   responses recorded from the live API; anything not recorded fails with
   code `offline`.
 - `account`: live catalogue, demo patron.
-- empty: everything live.
+- empty (or `live`): everything live. `session` reports `canBorrow: false`.
 
-The demo patron starts from `mock/account.json` (4 loans, 1 reservation,
-2 favourites) and keeps its state in `<stateDir>/mock-account.json`.
+Demo patrons start from `mock/account.json` (4 loans, 1 reservation,
+2 favourites) and `mock/account-2.json` (a second household member), each
+keeping its state in `<stateDir>/mock-account-<id>.json`.
 Borrowing respects the quota (always-available titles don't count),
 refuses duplicates and consumes a matching reservation.
 

@@ -8,10 +8,11 @@ normalized data (see lib/include/biblo/biblo.h) or nil plus a message.
 
 Mock mode
 ---------
-Real sign-in (login.bib.dk) and borrowing are not implemented in libbiblo yet,
-so the default is "account": the catalogue is live, the patron is a local fake
-whose loans and reservations behave like real ones. "all" also answers the
-catalogue from the bundled snapshot, fully offline. "" is live throughout.
+Live is the default: sign-in goes through login.bib.dk and the account is the
+patron's real one. Borrowing and returning are not implemented for real yet
+(Biblo hands books only to its own app), so those say so. "account" swaps in
+local demo patrons whose loans behave like real ones; "all" also answers the
+catalogue from the bundled snapshot, fully offline.
 The setting is `biblo_mock`; the BIBLO_MOCK environment variable overrides it.
 ]]
 
@@ -40,10 +41,12 @@ local function pluginDir()
     return dir
 end
 
+--- "" (live, the default), "account" (demo patrons, live catalogue) or "all"
+-- (offline). "live" in the environment or setting also means live.
 function BibloApi:mockMode()
-    local env = os.getenv("BIBLO_MOCK")
-    if env then return env end
-    return G_reader_settings:readSetting(SETTING_MOCK) or "account"
+    local mode = os.getenv("BIBLO_MOCK") or G_reader_settings:readSetting(SETTING_MOCK) or ""
+    if mode == "live" then mode = "" end
+    return mode
 end
 
 function BibloApi:setMockMode(mode)

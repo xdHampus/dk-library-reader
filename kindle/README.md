@@ -25,11 +25,13 @@ offline use; the patrons are demo accounts, two of them sharing the Kindle.</sub
 - **Browsing is real.** Front page, search, titles and related lists come from
   Biblo's API (`api.detdigitalefolkebibliotek.dk`) through `libbiblo`, signed
   out, exactly as the Biblo app sees them.
-- **Signing in and borrowing are simulated.** Biblo signs in through
-  login.bib.dk in a browser, and a real loan hands the book's key to the
-  official app only. Until that is worked out, the app runs a demo patron:
-  borrow, return, reserve and want-to-read all work and persist, but nothing
-  reaches the library. The screens say so.
+- **Signing in is real.** The card number and PIN go to login.bib.dk's
+  library form, as in the Biblo app; the PIN is not stored, only the
+  session. Loans, reservations, want-to-read and quotas are your real ones.
+- **Borrowing and returning are not built yet.** Biblo gives a book's key only
+  to its own app, so Borrow and Return are greyed out with a note to use the
+  Biblo app; loans made there show up here. `BIBLO_MOCK=account` swaps in demo
+  patrons that can borrow and return.
 - **Several people can share the Kindle.** Each signs in with their own card.
   Loans and reservations show everyone's, marked with whose; Borrow and
   Reserve ask whose card to use, with each card's free loans; the Account
@@ -55,7 +57,7 @@ Environment:
 
 | Variable | Default | |
 |---|---|---|
-| `BIBLO_MOCK` | `account` (`all` in preview.sh) | `all`: fully offline. `account`: live catalogue, demo patron. Empty: live, which fails at sign-in for now. |
+| `BIBLO_MOCK` | live (`all` in preview.sh) | `all`: fully offline. `account`: live catalogue, demo patrons. Empty or `live`: everything real. |
 | `BIBLO_AGENCY` | (none) | Library id, e.g. `746100` for Odense. Otherwise chosen on the sign-in screen. |
 | `BIBLO_DATA` | `~/.local/share/biblo-kindle` | Session, demo-patron state and cover cache. |
 | `BIBLO_MOCK_DIR` | found next to the binary | The recorded data in `lib/mock`. |

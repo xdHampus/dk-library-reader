@@ -27,21 +27,20 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
 - **Real:** the catalogue. The front page, the "always available" page, the
   categories, search, suggestions, title pages and related lists (more by the
   author, the series, recommendations) all come live from Biblo, signed out.
-- **Simulated, for now:**
-  - **Signing in.** Biblo signs in through a login.bib.dk web page, which the
-    library does not drive yet. By default the plugin runs in *test mode*: any
-    card number and PIN open a local sample account.
-  - **Borrowing, returning and reserving.** These act on that sample account and
-    behave like the real thing (quotas, due dates, already-on-loan, always
-    available titles not counting), but nothing reaches the library.
-  - **Reading.** There is no download. Biblo delivers books encrypted for its
-    own reader, which this plugin does not open, so a loan's **Read** button
-    says so and points you to the Biblo app.
+- **Real:** signing in. Card number and PIN go through login.bib.dk's library
+  form, as in the Biblo app (the PIN is not stored, only the session), and
+  your loans, reservations, want-to-read list and quotas are the real ones.
+- **Not built yet:**
+  - **Borrowing and returning.** Biblo hands a book's key only to its own app,
+    so Borrow and Return are greyed out with a note to use the Biblo app;
+    loans made there show up here.
+  - **Reading.** There is no download, for the same reason; a loan's **Read**
+    button is greyed out.
 
-The mode is the `biblo_mock` setting: `"account"` (the default: live catalogue,
-sample account), `"all"` (everything from the bundled snapshot, fully offline)
-or `""` (live throughout, which today means browse only). The `BIBLO_MOCK`
-environment variable overrides it.
+The mode is the `biblo_mock` setting: `""` (the default: everything real),
+`"account"` (demo patrons over the live catalogue; they can borrow and return)
+or `"all"` (everything from the bundled snapshot, fully offline). The
+`BIBLO_MOCK` environment variable overrides it.
 
 ## What it does
 

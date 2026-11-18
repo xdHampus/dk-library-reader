@@ -557,7 +557,9 @@ static void drawLoans(cairo_t* cr) {
                      (d >= 0 ? " · " + std::to_string(d) + (d == 1 ? " day left" : " days left") : "");
             if (shared() && !b.ownerName.empty()) detail = firstName(b.ownerName) + " · " + detail;
             if (b.blue) detail += "\nAlways available";
-            y += bookRow(cr, b, y, detail, "Return", [b]() { doReturn(b); });
+            // Real returns aren't built yet; only the demo accounts return here.
+            if (A.core->mocked()) y += bookRow(cr, b, y, detail, "Return", [b]() { doReturn(b); });
+            else y += bookRow(cr, b, y, detail, "", nullptr);
         }
     }
     pager(cr, pages);
@@ -734,8 +736,8 @@ static void drawTitle(cairo_t* cr) {
             int d = daysLeft(b.expires);
             state = (shared() && !b.ownerName.empty() ? "On loan to " + firstName(b.ownerName) : std::string("On loan")) +
                     " until " + formatDate(b.expires);
-            sub = d >= 0 ? std::to_string(d) + (d == 1 ? " day left." : " days left.") + " Reading on the Kindle isn't available yet."
-                         : "Reading on the Kindle isn't available yet.";
+            sub = d >= 0 ? std::to_string(d) + (d == 1 ? " day left." : " days left.") + " Read it in the Biblo app for now."
+                         : "Read it in the Biblo app for now.";
         } else if (reserved) {
             state = shared() && !b.ownerName.empty() ? "Reserved by " + firstName(b.ownerName) : "Reserved";
             sub = b.expectedDate > 0 ? "Expected around " + formatDate(b.expectedDate) + "." : "You'll get it when it's your turn.";
@@ -745,6 +747,7 @@ static void drawTitle(cairo_t* cr) {
         } else if (b.availability == "available") {
             state = "Available to borrow";
             sub = b.blue ? "Always available: doesn't count toward your loans." : "Uses one of your ebook loans.";
+            if (!A.core->mocked()) sub = "Borrowing from the Kindle isn't available yet. Borrow it in the Biblo app.";
         } else if (b.availability == "reservable") {
             state = "All copies are out";
             sub = "Reserve it and borrow it when it's your turn.";
@@ -759,12 +762,13 @@ static void drawTitle(cairo_t* cr) {
             button(cr, x, by, half, bh, "Read", true, nullptr, false);
             Book copy = b;
             button(cr, x + half + px(24), by, half, bh, A.busy ? "Returning…" : "Return", false,
-                   [copy]() { doReturn(copy); }, !A.busy);
+                   [copy]() { doReturn(copy); }, !A.busy && A.core->mocked());
         } else if (reserved) {
             button(cr, x, by, half, bh, "Reserved", true, nullptr, false);
             button(cr, x + half + px(24), by, half, bh, b.favorite ? "On your list" : "Want to read", false, doFavorite);
         } else {
-            bool canBorrow = hasEbook && b.availability == "available";
+            // Real borrowing isn't built yet; the demo accounts can borrow.
+            bool canBorrow = hasEbook && b.availability == "available" && A.core->mocked();
             bool canReserve = hasEbook && b.availability == "reservable";
             if (canReserve)
                 button(cr, x, by, half, bh, A.busy ? "Reserving…" : "Reserve", true, doReserve, !A.busy);
@@ -1287,10 +1291,12 @@ int main(int argc, char** argv) {
     const char* dd = getenv("BIBLO_DATA");
     const char* home = getenv("HOME");
     std::string dataDir = dd ? dd : std::string(home ? home : ".") + "/.local/share/biblo-kindle";
-    // Mock by default: real sign-in and borrowing are not implemented yet.
-    const char* mock = getenv("BIBLO_MOCK");
+    // Live by default. BIBLO_MOCK=account gives demo patrons over the live
+    // catalogue, =all is fully offline; "live" or empty means live.
+    std::string mock = getenv("BIBLO_MOCK") ? getenv("BIBLO_MOCK") : "";
+    if (mock == "live") mock.clear();
     const char* agency = getenv("BIBLO_AGENCY");
-    static Core core(dataDir, mock ? mock : "account", defaultMockDir(), agency ? agency : "");
+    static Core core(dataDir, mock, defaultMockDir(), agency ? agency : "");
     A.core = &core;
 
     A.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
