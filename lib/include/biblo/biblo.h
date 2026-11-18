@@ -74,7 +74,10 @@ namespace biblo {
 
 using json = nlohmann::json;
 
-namespace detail { struct ClientAccess; }
+namespace detail {
+struct ClientAccess;
+struct ClientImpl;
+}  // namespace detail
 
 // The library version, e.g. "0.3.0" (lib/VERSION).
 const char* version();
@@ -157,8 +160,7 @@ public:
 
 private:
     friend struct detail::ClientAccess;  // test hooks (src/client_access.h)
-    struct Impl;
-    std::unique_ptr<Impl> impl_;
+    std::unique_ptr<detail::ClientImpl> impl_;
 };
 
 }  // namespace biblo

@@ -56,3 +56,17 @@ TEST_CASE("absolute: redirect targets") {
     CHECK(absolute(base, "biblo://?code=abc") == "biblo://?code=abc");
     CHECK(absolute("https://login.bib.dk", "/x") == "https://login.bib.dk/x");
 }
+
+TEST_CASE("a large page is scanned without deep recursion") {
+    std::string filler(4 << 20, 'x');  // 4 MB of text: std::regex would recurse per character
+    std::string html = "<html><body><p>" + filler + "</p><div class=\"alert\">Forkert pinkode</div>" +
+                       "<form action=\"/post\" id=\"borchk-login-form\"><input type=\"hidden\" name=\"a\" value=\"" +
+                       filler + "\"></form></body></html>";
+    std::string action;
+    std::vector<std::pair<std::string, std::string>> hidden;
+    REQUIRE(findForm(html, action, hidden));
+    CHECK(action == "/post");
+    REQUIRE(hidden.size() == 1);
+    CHECK(hidden[0].second.size() == filler.size());
+    CHECK(pageError(html) == "Forkert pinkode");
+}

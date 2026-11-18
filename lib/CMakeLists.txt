@@ -34,12 +34,18 @@ find_package(CURL REQUIRED)   # the login.bib.dk walk drives libcurl directly
 
 # One set of objects, compiled once, linked into both the C++ library and the Lua module.
 add_library(biblo_core OBJECT
+    src/catalogue.cpp
     src/client.cpp
+    src/demo.cpp
     src/http.cpp
+    src/live.cpp
     src/mock.cpp
     src/normalize.cpp
     src/operations.cpp
+    src/patron.cpp
+    src/session.cpp
     src/sha256.cpp
+    src/transport.cpp
     src/weblogin.cpp
 )
 target_include_directories(biblo_core PUBLIC

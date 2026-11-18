@@ -4,7 +4,6 @@
 
 #include <cctype>
 #include <map>
-#include <regex>
 #include <vector>
 
 #include "http.h"
@@ -93,37 +92,78 @@ std::string htmlDecode(std::string s) {
     return s;
 }
 
+// Plain find-based scanning rather than std::regex: libstdc++'s regex
+// recurses per character and can exhaust the small stacks of e-reader
+// threads on a full page.
+
+namespace {
+
+std::string lower(std::string s) {
+    for (auto& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+bool isSpace(char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; }
+
+}  // namespace
+
 std::string attr(const std::string& tag, const std::string& name) {
-    std::regex re("(?:^|\\s)" + name + "\\s*=\\s*\"([^\"]*)\"", std::regex::icase);
-    std::smatch m;
-    if (std::regex_search(tag, m, re)) return htmlDecode(m[1].str());
+    std::string t = lower(tag), n = lower(name);
+    for (size_t at = t.find(n); at != std::string::npos; at = t.find(n, at + 1)) {
+        if (at > 0 && !isSpace(t[at - 1])) continue;  // part of another name, e.g. data-name
+        size_t p = at + n.size();
+        while (p < t.size() && isSpace(t[p])) ++p;
+        if (p >= t.size() || t[p] != '=') continue;
+        ++p;
+        while (p < t.size() && isSpace(t[p])) ++p;
+        if (p >= t.size() || t[p] != '"') continue;
+        size_t end = t.find('"', p + 1);
+        if (end == std::string::npos) return "";
+        return htmlDecode(tag.substr(p + 1, end - p - 1));
+    }
     return "";
 }
 
 bool findForm(const std::string& html, std::string& action, std::vector<std::pair<std::string, std::string>>& hidden) {
-    auto at = html.find("borchk-login-form");
+    std::string low = lower(html);
+    auto at = low.find("borchk-login-form");
     if (at == std::string::npos) return false;
-    auto start = html.rfind("<form", at);
-    auto end = html.find("</form>", at);
+    auto start = low.rfind("<form", at);
     if (start == std::string::npos) return false;
+    auto end = low.find("</form>", at);
     std::string form = html.substr(start, end == std::string::npos ? std::string::npos : end - start);
+    std::string lowForm = low.substr(start, form.size());
     action = attr(form.substr(0, form.find('>')), "action");
-    std::regex input("<input\\b[^>]*>", std::regex::icase);
-    for (auto it = std::sregex_iterator(form.begin(), form.end(), input); it != std::sregex_iterator(); ++it) {
-        std::string tag = it->str();
-        std::string type = attr(tag, "type");
-        for (auto& c : type) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        if (type == "hidden" && !attr(tag, "name").empty()) hidden.emplace_back(attr(tag, "name"), attr(tag, "value"));
+    for (size_t p = lowForm.find("<input"); p != std::string::npos; p = lowForm.find("<input", p + 1)) {
+        size_t after = p + 6;
+        if (after < lowForm.size() && !isSpace(lowForm[after]) && lowForm[after] != '>' && lowForm[after] != '/')
+            continue;  // <inputs ...> is another tag
+        size_t close = lowForm.find('>', p);
+        std::string tag = form.substr(p, close == std::string::npos ? std::string::npos : close - p + 1);
+        std::string name = attr(tag, "name");
+        if (lower(attr(tag, "type")) == "hidden" && !name.empty()) hidden.emplace_back(name, attr(tag, "value"));
     }
     return !action.empty();
 }
 
 std::string pageError(const std::string& html) {
-    std::regex re("class=\"[^\"]*(error|inValid|alert)[^\"]*\"[^>]*>\\s*([^<]{4,200})<", std::regex::icase);
-    std::smatch m;
-    if (std::regex_search(html, m, re)) {
-        std::string t = htmlDecode(m[2].str());
-        while (!t.empty() && std::isspace(static_cast<unsigned char>(t.back()))) t.pop_back();
+    std::string low = lower(html);
+    for (size_t at = low.find("class=\""); at != std::string::npos; at = low.find("class=\"", at + 1)) {
+        size_t valueStart = at + 7;
+        size_t valueEnd = low.find('"', valueStart);
+        if (valueEnd == std::string::npos) break;
+        std::string cls = low.substr(valueStart, valueEnd - valueStart);
+        if (cls.find("error") == std::string::npos && cls.find("invalid") == std::string::npos &&
+            cls.find("alert") == std::string::npos)
+            continue;
+        size_t gt = low.find('>', valueEnd);
+        if (gt == std::string::npos) break;
+        size_t p = gt + 1;
+        while (p < html.size() && isSpace(html[p])) ++p;
+        size_t lt = html.find('<', p);
+        if (lt == std::string::npos || lt - p < 4 || lt - p > 200) continue;
+        std::string t = htmlDecode(html.substr(p, lt - p));
+        while (!t.empty() && isSpace(t.back())) t.pop_back();
         return t;
     }
     return "";

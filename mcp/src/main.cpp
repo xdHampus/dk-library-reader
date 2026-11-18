@@ -506,6 +506,25 @@ int main(int argc, char** argv) {
         std::cout << list.dump(2) << "\n";
         return 0;
     }
+    if (cmd == "check-tools") {
+        // Every tool maps to an operation the library has (ctest mcp-tools).
+        biblo::Client c(biblo::Config{});
+        auto ops = c.operations();
+        int bad = 0;
+        for (const auto& t : tools()) {
+            for (const std::string& op : {t.op, std::string(t.name == "biblo_browse" ? "always_loanable" : t.op)})
+                if (std::find(ops.begin(), ops.end(), op) == ops.end()) {
+                    std::cerr << t.name << ": no operation " << op << "\n";
+                    ++bad;
+                }
+            if (!t.schema.is_object() || !t.schema.contains("properties")) {
+                std::cerr << t.name << ": no input schema\n";
+                ++bad;
+            }
+        }
+        if (bad == 0) std::cout << tools().size() << " tools, all backed by libbiblo operations\n";
+        return bad == 0 ? 0 : 1;
+    }
     biblo::Client c(config());
     if (cmd == "status") return status(c);
     if (cmd == "libraries") return libraries(c, a.size() > 1 ? a[1] : "");

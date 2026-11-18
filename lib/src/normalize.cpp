@@ -170,6 +170,29 @@ static void setIf(json& out, const char* key, const std::string& v) {
     if (!v.empty()) out[key] = v;
 }
 
+// ShelfmarkDto -> "83 Hansen": its display form, else number and name.
+static std::string shelfmark(const json& sm) {
+    std::string out = str(sm, "display");
+    if (out.empty()) {
+        out = str(sm, "number");
+        std::string name = str(sm, "name");
+        if (!name.empty()) out += " " + name;
+    }
+    while (!out.empty() && out.front() == ' ') out.erase(0, 1);
+    return out;
+}
+
+// The first series a work belongs to, or null.
+static json seriesOf(const json& w, bool withId) {
+    const json list = arr(w, "series");
+    if (list.empty()) return json();
+    const json& s = list[0];
+    json out{{"title", str(s, "title")}};
+    if (withId) out["id"] = str(s, "seriesId");
+    setIf(out, "number", str(s, "numberInSeries"));
+    return out;
+}
+
 json workLight(const json& w) {
     json out;
     out["id"] = str(w, "id");
@@ -182,12 +205,8 @@ json workLight(const json& w) {
     out["formats"] = formatsOf(arr(w, "materialTypes"));
     out["format"] = out["formats"].empty() ? "other" : out["formats"][0];
     out["blue"] = flag(w, "hasRecordWithBlueTitle");
-    if (w.contains("series") && w["series"].is_array() && !w["series"].empty()) {
-        const auto& s = w["series"][0];
-        json series{{"title", str(s, "title")}};
-        setIf(series, "number", str(s, "numberInSeries"));
-        out["series"] = series;
-    }
+    json series = seriesOf(w, false);
+    if (!series.is_null()) out["series"] = series;
     return out;
 }
 
@@ -208,24 +227,15 @@ json workFull(const json& w, const json& statusList) {
     setIf(out, "extent", str(details, "extent"));
     json langs = strings(details, "languages");
     if (!langs.empty()) out["language"] = join(langs, ", ");
-    if (details.contains("shelfmark") && details["shelfmark"].is_object()) {
-        std::string sm = str(details["shelfmark"], "display");
-        if (sm.empty()) sm = str(details["shelfmark"], "number") + (str(details["shelfmark"], "name").empty() ? "" : " " + str(details["shelfmark"], "name"));
-        while (!sm.empty() && sm.front() == ' ') sm.erase(0, 1);
-        if (!sm.empty()) out["shelfmark"] = sm;
-    }
+    setIf(out, "shelfmark", shelfmark(field(details, "shelfmark")));
     json audience = strings(details, "audience");
     if (!audience.empty()) out["audience"] = join(audience, ", ");
     out["subjects"] = strings(w, "subjects");
     out["genre"] = strings(details, "genre");
 
-    // Series: the full DTO has an id and the member list.
-    if (w.contains("series") && w["series"].is_array() && !w["series"].empty()) {
-        const auto& s = w["series"][0];
-        json series{{"id", str(s, "seriesId")}, {"title", str(s, "title")}};
-        setIf(series, "number", str(s, "numberInSeries"));
-        out["series"] = series;
-    }
+    // Series: the full DTO also has the series' id.
+    json series = seriesOf(w, true);
+    if (!series.is_null()) out["series"] = series;
 
     // Manifestations. The ebook edition is the one an e-reader borrows.
     json records = json::array();
@@ -255,12 +265,7 @@ json workFull(const json& w, const json& statusList) {
         if (!audience.empty()) rec["audience"] = join(audience, ", ");
         json notes = strings(r, "notes");
         if (!notes.empty()) rec["notes"] = notes;
-        if (r.contains("shelfmark") && r["shelfmark"].is_object()) {
-            std::string sm = str(r["shelfmark"], "display");
-            if (sm.empty()) sm = str(r["shelfmark"], "number") + (str(r["shelfmark"], "name").empty() ? "" : " " + str(r["shelfmark"], "name"));
-            while (!sm.empty() && sm.front() == ' ') sm.erase(0, 1);
-            if (!sm.empty()) rec["shelfmark"] = sm;
-        }
+        setIf(rec, "shelfmark", shelfmark(field(r, "shelfmark")));
         records.push_back(rec);
     }
     out["records"] = records;

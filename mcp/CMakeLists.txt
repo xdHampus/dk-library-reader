@@ -34,6 +34,7 @@ target_link_libraries(biblo-mcp PRIVATE nlohmann_json::nlohmann_json cpr::cpr CU
 
 if(BIBLO_MCP_TESTS)
     enable_testing()
+    add_test(NAME mcp-tools COMMAND biblo-mcp check-tools)
     add_test(NAME mcp-golden COMMAND bash ${PROJECT_SOURCE_DIR}/test/golden.sh $<TARGET_FILE:biblo-mcp> ${LIBBIBLO}/mock)
 endif()
 
