@@ -43,6 +43,18 @@ int main(int argc, char** argv) {
     if (j.is_discarded()) { std::cerr << "arguments are not JSON\n"; return 2; }
     // login without card/pin arguments reads BIBLO_CARD and BIBLO_PIN (or a
     // pipe named by BIBLO_PIN_FILE), so a PIN never lands in argv or history.
+    // change_pin without arguments reads the PINs from pipes named by
+    // BIBLO_OLD_PIN_FILE and BIBLO_NEW_PIN_FILE, for the same reason.
+    if (op == "change_pin" && !j.contains("old")) {
+        auto readPipe = [](const char* var) {
+            std::string v;
+            if (const char* f = std::getenv(var)) { std::ifstream in(f); std::getline(in, v); }
+            while (!v.empty() && std::isspace(static_cast<unsigned char>(v.back()))) v.pop_back();
+            return v;
+        };
+        j["old"] = readPipe("BIBLO_OLD_PIN_FILE");
+        j["new"] = readPipe("BIBLO_NEW_PIN_FILE");
+    }
     if (op == "login" && !j.contains("card")) {
         if (const char* c = std::getenv("BIBLO_CARD")) j["card"] = c;
         std::string pin;
