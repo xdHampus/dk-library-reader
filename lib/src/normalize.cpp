@@ -153,6 +153,14 @@ json workFull(const json& w, const json& statusList) {
     setIf(out, "extent", str(details, "extent"));
     json langs = strings(details, "languages");
     if (!langs.empty()) out["language"] = join(langs, ", ");
+    if (details.contains("shelfmark") && details["shelfmark"].is_object()) {
+        std::string sm = str(details["shelfmark"], "display");
+        if (sm.empty()) sm = str(details["shelfmark"], "number") + (str(details["shelfmark"], "name").empty() ? "" : " " + str(details["shelfmark"], "name"));
+        while (!sm.empty() && sm.front() == ' ') sm.erase(0, 1);
+        if (!sm.empty()) out["shelfmark"] = sm;
+    }
+    json audience = strings(details, "audience");
+    if (!audience.empty()) out["audience"] = join(audience, ", ");
     out["subjects"] = strings(w, "subjects");
     out["genre"] = strings(details, "genre");
 
@@ -176,8 +184,28 @@ json workFull(const json& w, const json& statusList) {
         setIf(rec, "edition", str(r, "edition"));
         setIf(rec, "extent", str(r, "extent"));
         setIf(rec, "cover", str(r, "coverUrl"));
+        setIf(rec, "originalTitle", str(r, "originalTitle"));
         if (r.contains("publisher") && r["publisher"].is_array() && !r["publisher"].empty())
             rec["publisher"] = join(r["publisher"], ", ");
+        if (r.contains("numberOfPages") && r["numberOfPages"].is_number()) rec["pages"] = r["numberOfPages"];
+        json langs = strings(r, "languages");
+        if (!langs.empty()) rec["language"] = join(langs, ", ");
+        json people = json::array();
+        for (const auto& c : r.value("contributors", json::array())) {
+            std::string roles = join(c.value("roles", json::array()), ", ");
+            people.push_back(cleanName(str(c, "name")) + (roles.empty() ? "" : " (" + roles + ")"));
+        }
+        if (!people.empty()) rec["contributors"] = people;
+        json audience = strings(r, "audience");
+        if (!audience.empty()) rec["audience"] = join(audience, ", ");
+        json notes = strings(r, "notes");
+        if (!notes.empty()) rec["notes"] = notes;
+        if (r.contains("shelfmark") && r["shelfmark"].is_object()) {
+            std::string sm = str(r["shelfmark"], "display");
+            if (sm.empty()) sm = str(r["shelfmark"], "number") + (str(r["shelfmark"], "name").empty() ? "" : " " + str(r["shelfmark"], "name"));
+            while (!sm.empty() && sm.front() == ' ') sm.erase(0, 1);
+            if (!sm.empty()) rec["shelfmark"] = sm;
+        }
         records.push_back(rec);
     }
     out["records"] = records;
@@ -249,9 +277,17 @@ json reservation(const json& r) {
     out["creator"] = cleanName(str(d, "author"));
     setIf(out, "cover", str(d, "coverUrl"));
     out["format"] = formatOf(d.value("materialType", json::object()));
+    // "ready": it can be borrowed now (until readyUntil); "waiting": in the queue.
     out["status"] = str(r, "state") == "READY_FOR_PICKUP" ? "ready" : "waiting";
+    out["blue"] = flag(d, "blueTitle");
     out["reservationDate"] = parseTime(str(r, "reservationDate"));
-    if (r.contains("claim") && r["claim"].is_object()) out["claimId"] = str(r["claim"], "id");
+    if (r.contains("claim") && r["claim"].is_object()) {
+        out["claimId"] = str(r["claim"], "id");
+        out["readyUntil"] = parseTime(str(r["claim"], "availableUntil"));
+    }
+    if (r.contains("physical") && r["physical"].is_object() && r["physical"].contains("numberInQueue") &&
+        r["physical"]["numberInQueue"].is_number())
+        out["queuePosition"] = r["physical"]["numberInQueue"];
     if (r.contains("digital") && r["digital"].is_object())
         out["expectedDate"] = parseTime(str(r["digital"], "loanDate"));
     return out;

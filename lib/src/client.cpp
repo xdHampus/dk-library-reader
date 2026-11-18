@@ -546,6 +546,13 @@ struct Client::Impl {
         if (!r.ok) return r;
         std::string fmt = formatOf(rec.value("materialType", json::object()));
         bool blue = flag(rec, "blueTitle");
+        if (blue) {
+            int blueLoans = 0;
+            for (const auto& l : acct().value("loans", json::array()))
+                if (flag(l["record"], "blueTitle")) ++blueLoans;
+            if (blueLoans >= kBlueMax)
+                return Result::fail("quota", "You can have at most 30 always-available titles at a time");
+        }
         json q = quotaSummary();
         if (!blue && q["remainingLoanQuotas"].value(fmt, 0) <= 0)
             return Result::fail("quota", "You have used all your " + std::string(fmt == "audiobook" ? "audiobook" : "ebook") +
@@ -834,6 +841,7 @@ struct Client::Impl {
             json raw;
             Result r = get(agencyPath("search/works"), query, raw);
             if (!r.ok) return r;
+            if (offset == 0) rememberSearch(q);
             const json d = raw.value("data", json::object());
             return Result::success({{"total", d.value("hitcount", 0)}, {"offset", offset},
                                     {"items", detail::works(d.value("works", json::array()))}});
@@ -859,6 +867,8 @@ struct Client::Impl {
             if (!r.ok) return r;
             get(agencyPath("works/" + id + "/material-type-status"), {}, status);  // optional
             json w = workFull(raw.value("data", json::object()), status.value("data", json::array()));
+            // The title exists, but not for this municipality's patrons.
+            if (raw.value("isExternal", false)) w["external"] = true;
             // The patron's own relationship to the title.
             // Loans and reservations from anyone on the device (each tagged
             // with whose it is); want-to-read is the active account's.
@@ -946,7 +956,32 @@ struct Client::Impl {
             }
             out["quotas"] = qs;
             out["reservationMax"] = quotas["totalReservationQuotas"].value("ebook", 0);
-            out["loanDays"] = acct().value("loanDays", 30);
+            out["loanDays"] = mockAccount() ? acct().value("loanDays", 30) : 30;
+            // Always-available titles have their own cap.
+            int blueUsed = 0;
+            for (const auto& l : loans)
+                if (l.contains("record") && flag(l["record"], "blueTitle")) ++blueUsed;
+            out["blueUsed"] = blueUsed;
+            out["blueMax"] = kBlueMax;
+            // Contact details and whether reminders go to them.
+            const json email = acc.value("email", json());
+            if (email.is_object())
+                out["email"] = {{"address", str(email, "emailAddress")}, {"notify", flag(email, "receiveNotification")}};
+            const json phone = acc.value("phoneNumber", json());
+            if (phone.is_object())
+                out["phone"] = {{"number", str(phone, "phoneNumber")}, {"notify", flag(phone, "receiveNotification")}};
+            // Unpaid fees and unread messages, for banners and badges.
+            Result fees = ops["fees"](json::object());
+            double owed = 0;
+            if (fees.ok) for (const auto& f : fees.data) owed += f.value("amount", 0.0);
+            out["feesOutstanding"] = owed;
+            Result msgs = ops["messages"](json::object());
+            int unread = 0;
+            if (msgs.ok) for (const auto& m : msgs.data) if (!m.value("seen", false)) ++unread;
+            out["unreadMessages"] = unread;
+            json cfgRaw;
+            if (get(agencyPath("configuration"), {}, cfgRaw).ok)
+                out["pinLength"] = cfgRaw["data"]["pincodeRules"].value("pinLength", 4);
             return Result::success(out);
         };
 
@@ -1052,6 +1087,260 @@ struct Client::Impl {
             return api(req, nullptr, true);
         };
 
+        // ---- what Biblo's own app also has
+
+        // A title's free sample, an ordinary EPUB (no DRM), saved locally.
+        ops["sample"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            json work, rec;
+            Result r = rawWork(strArg(a, "id"), work, rec);
+            if (!r.ok) return r;
+            if (formatOf(rec.value("materialType", json::object())) != "ebook")
+                return Result::fail("not_found", "This title has no e-book sample");
+            std::string recordId = str(rec, "recordId");
+            json raw;
+            r = get(agencyPath("records/" + recordId + "/sample"), {{"format", "epub"}}, raw);
+            if (!r.ok) return r;
+            std::string url = str(raw.value("data", json::object()), "sampleUrl");
+            if (url.empty()) return Result::fail("not_found", "This title has no sample");
+            std::string dir = (cfg.stateDir.empty() ? std::string("/tmp") : cfg.stateDir) + "/samples";
+            writeFileAtomic(dir + "/.keep", "");
+            std::string name = str(rec, "isbn");
+            if (name.empty()) { name = recordId; for (auto& c : name) if (c == ':') c = '_'; }
+            std::string path = dir + "/" + name + ".epub";
+            if (readFile(path).empty()) {
+                std::string err = download(http, url, path);
+                if (!err.empty()) return Result::fail("network", "Could not download the sample: " + err);
+            }
+            return Result::success({{"path", path}, {"url", url}, {"title", str(work, "title")},
+                                    {"creator", work.value("creators", json::array()).empty() ? "" :
+                                                work["creators"][0].get<std::string>()}});
+        };
+
+        // Search filters (Biblo's "Tilpas"): [{id, name, values: [{key, term}]}].
+        // The keys go back into search as { filters = { <id> = {<key>, ...} } }.
+        ops["facets"] = [this](const json& a) {
+            if (agencyId().empty()) return needAgency();
+            json raw;
+            Result r = get(agencyPath("search/facets"), {{"q", strArg(a, "query")}, {"valuesLimit", "8"}}, raw);
+            if (!r.ok) return r;
+            json out = json::array();
+            for (const auto& f : raw["data"].value("facets", json::array())) {
+                json values = json::array();
+                for (const auto& v : f.value("values", json::array()))
+                    values.push_back({{"key", str(v, "key")}, {"term", str(v, "term")}});
+                out.push_back({{"id", str(f, "id")}, {"name", str(f, "name")}, {"values", values}});
+            }
+            return Result::success(out);
+        };
+
+        ops["recent_searches"] = [this](const json&) { return Result::success(recentSearches()); };
+
+        // The library's messages to the patron, newest first.
+        ops["messages"] = [this](const json&) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in to see messages from the library");
+            json list;
+            if (mockAccount()) {
+                list = acct().value("messages", json::array());
+            } else {
+                json raw;
+                Result r = get("v1/user/messages", {}, raw, true);
+                if (!r.ok) return r;
+                list = raw["data"].value("messages", json::array());
+            }
+            json out = json::array();
+            for (const auto& m : list)
+                out.push_back({{"id", str(m, "id")}, {"title", str(m, "title")}, {"body", str(m, "body")},
+                               {"created", parseTime(str(m, "created"))}, {"seen", flag(m, "seen")},
+                               {"contentPath", str(m, "contentPath")}});
+            std::sort(out.begin(), out.end(), [](const json& x, const json& y) {
+                return x["created"].get<int64_t>() > y["created"].get<int64_t>();
+            });
+            return Result::success(out);
+        };
+
+        ops["message_seen"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            std::string id = strArg(a, "id");
+            if (mockAccount()) {
+                for (auto& m : acct()["messages"]) if (str(m, "id") == id) m["seen"] = true;
+                mock.save();
+                return Result::success(json::object());
+            }
+            HttpRequest req;
+            req.method = "PUT";
+            req.path = "v1/user/messages/" + id + "/mark-as-seen";
+            return api(req, nullptr, true);
+        };
+
+        ops["delete_messages"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            std::vector<std::string> ids;
+            for (const auto& i : a.value("ids", json::array())) if (i.is_string()) ids.push_back(i);
+            if (mockAccount()) {
+                json keep = json::array();
+                for (const auto& m : acct().value("messages", json::array()))
+                    if (std::find(ids.begin(), ids.end(), str(m, "id")) == ids.end()) keep.push_back(m);
+                acct()["messages"] = keep;
+                mock.save();
+                return Result::success(json::object());
+            }
+            HttpRequest req;
+            req.method = "DELETE";
+            req.path = "v1/user/messages";
+            for (const auto& id : ids) req.query.emplace_back("messageIds", id);
+            return api(req, nullptr, true);
+        };
+
+        // Unpaid fees: [{id, amount (DKK), reason, created, due}].
+        ops["fees"] = [this](const json&) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            json list;
+            if (mockAccount()) {
+                list = acct().value("fees", json::array());
+            } else {
+                json raw;
+                Result r = get(agencyPath("account/fees"), {}, raw, true);
+                if (!r.ok) return r;
+                list = raw.value("data", json::array());
+            }
+            json out = json::array();
+            for (const auto& f : list) {
+                json fee{{"id", str(f, "feeId")}, {"amount", f.value("amountInDKK", 0.0)}, {"reason", str(f, "reason")},
+                         {"created", parseTime(str(f, "createdAt"))}};
+                if (!str(f, "dueDate").empty()) fee["due"] = parseTime(str(f, "dueDate"));
+                out.push_back(fee);
+            }
+            return Result::success(out);
+        };
+
+        // Renew one or more loans: { loanIds = {...} } -> [Loan] with renewed dates.
+        ops["renew"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            std::vector<std::string> ids;
+            for (const auto& i : a.value("loanIds", json::array())) if (i.is_string()) ids.push_back(i);
+            if (!strArg(a, "loanId").empty()) ids.push_back(strArg(a, "loanId"));
+            if (ids.empty()) return Result::fail("rejected", "No loan given");
+            json out = json::array();
+            if (mockAccount()) {
+                for (auto& l : acct()["loans"]) {
+                    if (std::find(ids.begin(), ids.end(), str(l, "id")) == ids.end()) continue;
+                    if (!flag(l, "isRenewable")) return Result::fail("not_renewable", "This loan can't be renewed");
+                    l["dueDate"] = isoTime(parseTime(str(l, "dueDate")) + 30 * 86400);
+                    l["isRenewable"] = false;  // once
+                    out.push_back(loan(l));
+                }
+                mock.save();
+                return Result::success(out);
+            }
+            HttpRequest req;
+            req.method = "POST";
+            req.path = agencyPath("account/loans/renew");
+            for (const auto& id : ids) req.query.emplace_back("loanIds", id);
+            json raw;
+            Result r = api(req, &raw, true);
+            if (!r.ok) return r;
+            for (const auto& x : raw.value("data", json::array())) out.push_back(loan(x.value("loanDetails", json::object())));
+            return Result::success(out);
+        };
+
+        // A reservation that is ready becomes a loan. Like borrow, real
+        // checkout is not implemented, so only the demo patrons can.
+        ops["convert_reservation"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            if (!mockAccount())
+                return Result::fail("unsupported",
+                                    "Borrowing from this app isn't available yet. Borrow it in the Biblo app.");
+            std::string rid = strArg(a, "reservationId");
+            for (const auto& r : acct().value("reservations", json::array()))
+                if (str(r, "id") == rid) {
+                    if (str(r, "state") != "READY_FOR_PICKUP") return Result::fail("rejected", "It isn't your turn yet");
+                    return mockBorrow({{"id", str(r["details"], "workId")}, {"fromReservation", true}});
+                }
+            return Result::fail("not_found", "No such reservation");
+        };
+
+        // Contact details and reminders: { email = "...", emailNotify = true,
+        // phone = "...", phoneNotify = false }. An empty string removes one.
+        ops["update_contact"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            if (mockAccount()) {
+                if (a.contains("email")) {
+                    if (strArg(a, "email").empty()) acct().erase("email");
+                    else acct()["email"] = {{"emailAddress", strArg(a, "email")}, {"receiveNotification", a.value("emailNotify", true)}};
+                } else if (a.contains("emailNotify") && acct().contains("email")) {
+                    acct()["email"]["receiveNotification"] = a.value("emailNotify", true);
+                }
+                if (a.contains("phone")) {
+                    if (strArg(a, "phone").empty()) acct().erase("phoneNumber");
+                    else acct()["phoneNumber"] = {{"phoneNumber", strArg(a, "phone")}, {"receiveNotification", a.value("phoneNotify", true)}};
+                } else if (a.contains("phoneNotify") && acct().contains("phoneNumber")) {
+                    acct()["phoneNumber"]["receiveNotification"] = a.value("phoneNotify", true);
+                }
+                mock.save();
+                return ops["account"](json::object());
+            }
+            json body = json::object();
+            if (a.contains("email") || a.contains("emailNotify")) {
+                if (a.contains("email") && strArg(a, "email").empty()) body["email"] = nullptr;
+                else {
+                    json e = json::object();
+                    if (a.contains("email")) e["address"] = strArg(a, "email");
+                    if (a.contains("emailNotify")) e["receiveNotification"] = a.value("emailNotify", true);
+                    body["email"] = e;
+                }
+            }
+            if (a.contains("phone") || a.contains("phoneNotify")) {
+                if (a.contains("phone") && strArg(a, "phone").empty()) body["phone"] = nullptr;
+                else {
+                    json p = json::object();
+                    if (a.contains("phone")) p["number"] = strArg(a, "phone");
+                    if (a.contains("phoneNotify")) p["receiveNotification"] = a.value("phoneNotify", true);
+                    body["phone"] = p;
+                }
+            }
+            HttpRequest req;
+            req.method = "PATCH";
+            req.path = agencyPath("account");
+            req.contentType = "application/json";
+            req.body = body.dump();
+            Result r = api(req, nullptr, true);
+            if (!r.ok) return r;
+            return ops["account"](json::object());
+        };
+
+        // Change the library PIN: { old = "1234", new = "5678" }.
+        ops["change_pin"] = [this](const json& a) {
+            if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
+            std::string oldPin = strArg(a, "old"), newPin = strArg(a, "new");
+            if (oldPin.empty() || newPin.empty()) return Result::fail("rejected", "Enter your current and new PIN");
+            if (newPin.find_first_not_of("0123456789") != std::string::npos)
+                return Result::fail("rejected", "The PIN can only contain digits");
+            if (mockAccount()) {
+                std::string current = acct().value("pin", "1234");
+                if (oldPin != current) return Result::fail("wrong_credentials", "Wrong current PIN");
+                acct()["pin"] = newPin;
+                mock.save();
+                return Result::success(json::object());
+            }
+            HttpRequest req;
+            req.method = "PUT";
+            req.path = agencyPath("account/pincode");
+            req.contentType = "application/json";
+            req.body = json{{"pincode", newPin}, {"oldPincode", oldPin}}.dump();
+            Result r = api(req, nullptr, true);
+            for (auto& c : req.body) c = 0;
+            return r;
+        };
+
+        // Who to ask for help: Det Digitale Folkebibliotek's support.
+        ops["help"] = [](const json&) {
+            return Result::success({{"title", "Help with Biblo"},
+                                    {"text", "Problems or questions about Biblo? Det Digitale Folkebibliotek's support answers them."},
+                                    {"url", "https://detdigitalefolkebibliotek.atlassian.net/servicedesk/customer/portal/210"},
+                                    {"status", "https://www.was.digst.dk/app-mit-biblo"}});
+        };
+
         ops["mock_reset"] = [this](const json&) {
             mock.reset();
             return Result::success(json::object());
@@ -1062,7 +1351,9 @@ struct Client::Impl {
         // reservations default to everyone's, each item tagged with its
         // account, which is what a shared device shows.
         for (const char* name : {"account", "favorites", "borrow", "return", "reserve",
-                                 "cancel_reservation", "favorite", "mock_reset"}) {
+                                 "cancel_reservation", "favorite", "mock_reset", "messages", "message_seen",
+                                 "delete_messages", "fees", "renew", "convert_reservation", "update_contact",
+                                 "change_pin"}) {
             auto inner = ops[name];
             ops[name] = [this, inner](const json& a) {
                 return asAccount(strArg(a, "account"), [&]() { return inner(a); });
@@ -1107,6 +1398,22 @@ struct Client::Impl {
         return ops["session"](json::object());
     }
 
+    static constexpr int kBlueMax = 30;  // always-available titles at a time (Biblo's own rule)
+
+    json recentSearches() {
+        if (cfg.stateDir.empty()) return json::array();
+        json j = json::parse(readFile(cfg.stateDir + "/recent-searches.json"), nullptr, false);
+        return j.is_array() ? j : json::array();
+    }
+
+    void rememberSearch(const std::string& q) {
+        if (cfg.stateDir.empty()) return;
+        json list = json::array({q});
+        for (const auto& old : recentSearches())
+            if (old != q && list.size() < 8) list.push_back(old);
+        writeFileAtomic(cfg.stateDir + "/recent-searches.json", list.dump() + "\n", true);
+    }
+
     Result patronGet(const std::string& rest, json& out) {
         if (!signedIn()) return Result::fail("unauthorized", "Sign in to see this");
         if (mockAccount()) {
@@ -1122,6 +1429,8 @@ struct Client::Impl {
     Result accountRaw(json& acc, json& quotas, json& loans, json& resv) {
         if (mockAccount()) {
             acc = {{"name", acct().value("name", "Reader")}};
+            if (acct().contains("email")) acc["email"] = acct()["email"];
+            if (acct().contains("phoneNumber")) acc["phoneNumber"] = acct()["phoneNumber"];
             quotas = quotaSummary();
             loans = acct().value("loans", json::array());
             resv = acct().value("reservations", json::array());

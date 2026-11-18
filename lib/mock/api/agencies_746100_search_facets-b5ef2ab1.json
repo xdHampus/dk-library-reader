@@ -1,0 +1,374 @@
+{
+ "data": {
+  "facets": [
+   {
+    "id": "accessTypes",
+    "name": "Fysisk / Digital",
+    "values": [
+     {
+      "key": "ONLINE",
+      "term": "Digital"
+     }
+    ]
+   },
+   {
+    "id": "age",
+    "name": "Alder",
+    "values": [
+     {
+      "key": "for 10 år",
+      "term": "for 10 år"
+     },
+     {
+      "key": "for 11 år",
+      "term": "for 11 år"
+     },
+     {
+      "key": "for 12 år",
+      "term": "for 12 år"
+     },
+     {
+      "key": "for 9 år",
+      "term": "for 9 år"
+     },
+     {
+      "key": "for 8 år",
+      "term": "for 8 år"
+     }
+    ]
+   },
+   {
+    "id": "canAlwaysBeLoaned",
+    "name": "Kan altid lånes",
+    "values": [
+     {
+      "key": "true",
+      "term": "true"
+     }
+    ]
+   },
+   {
+    "id": "childrenOrAdults",
+    "name": "For børn / voksne",
+    "values": [
+     {
+      "key": "til voksne",
+      "term": "til voksne"
+     },
+     {
+      "key": "til børn",
+      "term": "til børn"
+     }
+    ]
+   },
+   {
+    "id": "creators",
+    "name": "Forfatter / ophav",
+    "values": [
+     {
+      "key": "george orwell",
+      "term": "george orwell"
+     },
+     {
+      "key": "eric arthur blair",
+      "term": "eric arthur blair"
+     },
+     {
+      "key": "george orwel",
+      "term": "george orwel"
+     },
+     {
+      "key": "nanna lundgaard arbøl",
+      "term": "nanna lundgaard arbøl"
+     },
+     {
+      "key": "donal ryan",
+      "term": "donal ryan"
+     },
+     {
+      "key": "anna funder",
+      "term": "anna funder"
+     },
+     {
+      "key": "anthony burgess",
+      "term": "anthony burgess"
+     },
+     {
+      "key": "full cast",
+      "term": "full cast"
+     }
+    ]
+   },
+   {
+    "id": "dk5",
+    "name": "Emnetal",
+    "values": [
+     {
+      "key": "sk",
+      "term": "sk"
+     },
+     {
+      "key": "83-26",
+      "term": "83-26"
+     },
+     {
+      "key": "04.3",
+      "term": "04.3"
+     },
+     {
+      "key": "81.3",
+      "term": "81.3"
+     },
+     {
+      "key": "83-296",
+      "term": "83-296"
+     },
+     {
+      "key": "99.4",
+      "term": "99.4"
+     },
+     {
+      "key": "86-01",
+      "term": "86-01"
+     },
+     {
+      "key": "30.1626",
+      "term": "30.1626"
+     }
+    ]
+   },
+   {
+    "id": "fictionalCharacters",
+    "name": "Fiktive personer",
+    "values": [
+     {
+      "key": "Julia (1984)",
+      "term": "Julia (1984)"
+     },
+     {
+      "key": "Winston Smith",
+      "term": "Winston Smith"
+     },
+     {
+      "key": "Julia (George Orwell)",
+      "term": "Julia (George Orwell)"
+     }
+    ]
+   },
+   {
+    "id": "fictionNonfiction",
+    "name": "Fiktion / Nonfiktion",
+    "values": [
+     {
+      "key": "FICTION",
+      "term": "Skønlitteratur"
+     },
+     {
+      "key": "NONFICTION",
+      "term": "Faglitteratur"
+     },
+     {
+      "key": "NOT_SPECIFIED",
+      "term": "Ikke angivet"
+     }
+    ]
+   },
+   {
+    "id": "generalAudience",
+    "name": "Målgruppe",
+    "values": [
+     {
+      "key": "let at læse",
+      "term": "let at læse"
+     },
+     {
+      "key": "1140. Lexile",
+      "term": "1140. Lexile"
+     },
+     {
+      "key": "Text Difficulty 8 - Text Difficulty 9",
+      "term": "Text Difficulty 8 - Text Difficulty 9"
+     }
+    ]
+   },
+   {
+    "id": "genreAndForm",
+    "name": "Genre / form",
+    "values": [
+     {
+      "key": "romaner",
+      "term": "romaner"
+     },
+     {
+      "key": "essays",
+      "term": "essays"
+     },
+     {
+      "key": "samfundssatire",
+      "term": "samfundssatire"
+     },
+     {
+      "key": "allegorier",
+      "term": "allegorier"
+     },
+     {
+      "key": "dyrefortællinger",
+      "term": "dyrefortællinger"
+     },
+     {
+      "key": "fremtidsfortællinger",
+      "term": "fremtidsfortællinger"
+     },
+     {
+      "key": "humor",
+      "term": "humor"
+     },
+     {
+      "key": "samfundskritik",
+      "term": "samfundskritik"
+     }
+    ]
+   },
+   {
+    "id": "lixRange",
+    "name": "Lix",
+    "values": [
+     {
+      "key": "26",
+      "term": "26"
+     }
+    ]
+   },
+   {
+    "id": "mainLanguages",
+    "name": "Sprog",
+    "values": [
+     {
+      "key": "dan",
+      "term": "Dansk"
+     },
+     {
+      "key": "eng",
+      "term": "Engelsk"
+     },
+     {
+      "key": "fao",
+      "term": "Færøsk"
+     }
+    ]
+   },
+   {
+    "id": "materialTypesGeneral",
+    "name": "Materialetype",
+    "values": [
+     {
+      "key": "e-bøger",
+      "term": "e-bøger"
+     },
+     {
+      "key": "lydbøger",
+      "term": "lydbøger"
+     },
+     {
+      "key": "podcasts",
+      "term": "podcasts"
+     }
+    ]
+   },
+   {
+    "id": "materialTypesSpecific",
+    "name": "Format",
+    "values": [
+     {
+      "key": "e-bog",
+      "term": "e-bog"
+     },
+     {
+      "key": "lydbog (online)",
+      "term": "lydbog (online)"
+     },
+     {
+      "key": "podcast",
+      "term": "podcast"
+     }
+    ]
+   },
+   {
+    "id": "subjects",
+    "name": "Emner",
+    "values": [
+     {
+      "key": "england",
+      "term": "england"
+     },
+     {
+      "key": "george orwell",
+      "term": "george orwell"
+     },
+     {
+      "key": "1930'erne",
+      "term": "1930'erne"
+     },
+     {
+      "key": "tankevækkende",
+      "term": "tankevækkende"
+     },
+     {
+      "key": "electronic books",
+      "term": "electronic books"
+     },
+     {
+      "key": "litteratur",
+      "term": "litteratur"
+     },
+     {
+      "key": "1940'erne",
+      "term": "1940'erne"
+     },
+     {
+      "key": "1920'erne",
+      "term": "1920'erne"
+     }
+    ]
+   },
+   {
+    "id": "year",
+    "name": "Udgivelsesår",
+    "values": [
+     {
+      "key": "2013",
+      "term": "2013"
+     },
+     {
+      "key": "2016",
+      "term": "2016"
+     },
+     {
+      "key": "2017",
+      "term": "2017"
+     },
+     {
+      "key": "2018",
+      "term": "2018"
+     },
+     {
+      "key": "2019",
+      "term": "2019"
+     },
+     {
+      "key": "2020",
+      "term": "2020"
+     },
+     {
+      "key": "2021",
+      "term": "2021"
+     },
+     {
+      "key": "2022",
+      "term": "2022"
+     }
+    ]
+   }
+  ]
+ }
+}

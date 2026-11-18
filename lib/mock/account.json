@@ -1,6 +1,5 @@
 {
  "favorites": [
-  "work-of:870970-basis:62591943",
   "work-of:870970-basis:143466965"
  ],
  "loanDays": 30,
@@ -30,7 +29,7 @@
   {
    "dueDate": "2026-12-07T09:00:00Z",
    "id": "mock-loan-2",
-   "isRenewable": false,
+   "isRenewable": true,
    "loanDate": "2026-11-07T09:00:00Z",
    "record": {
     "author": "Tove Ditlevsen",
@@ -127,6 +126,74 @@
    "id": "mock-reservation-1",
    "reservationDate": "2026-11-09T09:00:00Z",
    "state": "RESERVED"
+  },
+  {
+   "details": {
+    "author": "Benjamin Koppel",
+    "blueTitle": false,
+    "coverUrl": "https://fbiinfo-present.dbc.dk/images/XoRP7YX4RIOAQd3JntDsuA/960px!AUI8XH1qD_5r72UBEYQLpZqWjsxRlHj6FdpiGaKPxp2zrw",
+    "materialType": {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    "publishYear": "2022",
+    "recordId": "870970-basis:62619295",
+    "title": "Annas sang",
+    "workId": "work-of:870970-basis:62591943"
+   },
+   "id": "mock-reservation-2",
+   "reservationDate": "2026-10-28T09:00:00Z",
+   "state": "READY_FOR_PICKUP",
+   "claim": {
+    "id": "mock-claim-1",
+    "availableUntil": "2026-11-21T09:00:00Z"
+   }
+  }
+ ],
+ "email": {
+  "emailAddress": "anne.jensen@example.dk",
+  "receiveNotification": true
+ },
+ "phoneNumber": {
+  "phoneNumber": "+45 12 34 56 78",
+  "receiveNotification": false
+ },
+ "pin": "1234",
+ "fees": [
+  {
+   "feeId": "mock-fee-1",
+   "amountInDKK": 30.0,
+   "createdAt": "2026-11-02",
+   "reason": "Overskredet afleveringsfrist",
+   "type": "fee",
+   "materials": []
+  }
+ ],
+ "messages": [
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "title": "Du har stået i kø et stykke tid",
+   "body": "Er du stadig interesseret i Ufred, eller kan den gå videre til den næste i køen?",
+   "contentPath": "",
+   "created": "2026-11-17T09:00:00Z",
+   "seen": false
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "title": "Annas sang er klar til lån",
+   "body": "Din reservering er klar. Lån den inden 21. november.",
+   "contentPath": "",
+   "created": "2026-11-18T04:00:00Z",
+   "seen": false
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "title": "Velkommen til Biblo",
+   "body": "eReolen hedder nu Biblo. Dine lån og din huskeliste er flyttet med.",
+   "contentPath": "",
+   "created": "2026-11-06T09:00:00Z",
+   "seen": true
   }
  ]
 }

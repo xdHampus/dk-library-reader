@@ -3,6 +3,7 @@
 #include <cpr/cpr.h>
 
 #include <cctype>
+#include <cstdio>
 
 namespace biblo::detail {
 
@@ -65,6 +66,23 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
     out.body = std::move(r.text);
     if (r.error) out.error = r.error.message;
     return out;
+}
+
+std::string download(const HttpOptions& opt, const std::string& url, const std::string& path) {
+    cpr::Session session;
+    session.SetUrl(cpr::Url{url});
+    session.SetTimeout(cpr::Timeout{60000});
+    if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
+    cpr::Response r = session.Get();
+    if (r.error) return r.error.message;
+    if (r.status_code != 200) return "HTTP " + std::to_string(r.status_code);
+    std::string tmp = path + ".part";
+    FILE* f = std::fopen(tmp.c_str(), "wb");
+    if (!f) return "cannot write " + tmp;
+    std::fwrite(r.text.data(), 1, r.text.size(), f);
+    std::fclose(f);
+    if (std::rename(tmp.c_str(), path.c_str()) != 0) return "cannot write " + path;
+    return "";
 }
 
 }  // namespace biblo::detail

@@ -82,7 +82,32 @@ int main() {
     CHECK(c.call("logout", {{"account", second.data["id"]}}).ok);
     CHECK(c.call("accounts", biblo::json::object()).data.size() == 1);
 
+    // Messages, fees, renew, a ready reservation, contact details, PIN.
+    auto msgs = c.call("messages", biblo::json::object());
+    CHECK(msgs.ok && msgs.data.size() == 3);
+    CHECK(c.call("message_seen", {{"id", msgs.data[0]["id"]}}).ok);
+    auto fees = c.call("fees", biblo::json::object());
+    CHECK(fees.ok && fees.data.size() == 1);
+    biblo::json renewable;
+    for (auto& l : c.call("loans", {{"account", first["id"]}}).data) if (l["renewable"] == true) renewable = l;
+    CHECK(!renewable.is_null());
+    if (!renewable.is_null()) {
+        auto rn = c.call("renew", {{"loanId", renewable["loanId"]}});
+        CHECK(rn.ok && rn.data.size() == 1 && rn.data[0]["dueDate"].get<int64_t>() > renewable["dueDate"].get<int64_t>());
+        CHECK(!c.call("renew", {{"loanId", renewable["loanId"]}}).ok);  // only once
+    }
+    biblo::json ready;
+    for (auto& r : c.reservations().data) if (r["status"] == "ready") ready = r;
+    CHECK(!ready.is_null() && ready.contains("readyUntil"));
+    if (!ready.is_null()) CHECK(c.call("convert_reservation", {{"reservationId", ready["reservationId"]}}).ok);
+    CHECK(!c.call("change_pin", {{"old", "9999"}, {"new", "5678"}}).ok);
+    CHECK(c.call("change_pin", {{"old", "1234"}, {"new", "5678"}}).ok);
+    auto upd = c.call("update_contact", {{"phone", ""}});
+    CHECK(upd.ok && !upd.data.contains("phone"));
+
     auto acct = c.account();
+    CHECK(acct.data.value("blueMax", 0) == 30);
+    CHECK(acct.data.value("feesOutstanding", 0.0) > 0);
     CHECK(acct.ok);
     CHECK(acct.data["quotas"].size() == 2);
 

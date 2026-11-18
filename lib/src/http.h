@@ -30,6 +30,8 @@ struct HttpOptions {
 };
 
 HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
+// GET an absolute URL into a file (atomically). Empty string on success, else the error.
+std::string download(const HttpOptions& opt, const std::string& url, const std::string& path);
 
 std::string urlEncode(const std::string& s);
 std::string formEncode(const std::vector<std::pair<std::string, std::string>>& fields);
