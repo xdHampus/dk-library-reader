@@ -1,366 +1,249 @@
 #include "core.h"
 
-#include <ereol/ApiEnv.h>
-#include <ereol/Auth.h>
-#include <ereol/Item.h>
-#include <ereol/Profile.h>
-
 #include <curl/curl.h>
-#include <nlohmann/json.hpp>
 
 #include <algorithm>
-#include <cctype>
 #include <cstdio>
 #include <ctime>
 #include <filesystem>
-#include <fstream>
-#include <mutex>
-#include <set>
-#include <sys/stat.h>
+
+#include "biblo/biblo.h"
 
 namespace fs = std::filesystem;
-using json = nlohmann::json;
+using biblo::json;
 
-static const char* SHARED_URL =
-    "https://firebasestorage.googleapis.com/v0/b/ereolen-app/o/production%2Fshared.json?alt=media";
+namespace {
 
-static std::mutex apiMutex;  // the wrapper is not documented as thread-safe
-
-Core::Core(std::string dataDir) : dataDir_(std::move(dataDir)) {
-    fs::create_directories(dataDir_ + "/covers");
-    fs::create_directories(dataDir_ + "/tickets");
-    std::lock_guard<std::mutex> l(apiMutex);
-    ereol::ApiEnv::syncAppVersion();  // required, or every authenticated call is rejected
+std::string s(const json& j, const char* key) {
+    auto it = j.find(key);
+    return it != j.end() && it->is_string() ? it->get<std::string>() : "";
 }
 
-// ---------------------------------------------------------------- session
-
-static ereol::Token toToken(int64_t t, const std::string& s, const std::string& e, int lib) {
-    ereol::Token tk;
-    tk.timeFetched = t;
-    tk.sessid = s;
-    tk.expirationDate = e;
-    tk.library = static_cast<ereol::Library>(lib);
-    return tk;
+int64_t n(const json& j, const char* key) {
+    auto it = j.find(key);
+    return it != j.end() && it->is_number() ? it->get<int64_t>() : 0;
 }
 
-void Core::saveSession() {
-    std::string path = dataDir_ + "/session.json";
-    json j = {{"timeFetched", tok_.timeFetched}, {"sessid", tok_.sessid},
-              {"expirationDate", tok_.expirationDate}, {"library", tok_.library},
-              {"libraryCode", libraryCode_},
-              // Only the last four digits are kept, for the Account screen.
-              {"cardTail", card_.size() > 4 ? card_.substr(card_.size() - 4) : card_}};
-    {
-        std::ofstream f(path, std::ios::trunc);
-        f << j.dump();
+bool b(const json& j, const char* key) {
+    auto it = j.find(key);
+    return it != j.end() && it->is_boolean() && it->get<bool>();
+}
+
+Book toBook(const json& w) {
+    Book out;
+    out.id = s(w, "id");
+    if (out.id.empty()) out.id = s(w, "workId");
+    out.title = s(w, "title");
+    out.author = s(w, "creator");
+    out.year = s(w, "year");
+    out.publisher = s(w, "publisher");
+    out.description = s(w, "description");
+    out.format = s(w, "format");
+    out.coverUrl = s(w, "cover");
+    out.blue = b(w, "blue");
+    out.favorite = b(w, "favorite");
+    if (w.contains("series") && w["series"].is_object()) {
+        out.series = s(w["series"], "title");
+        std::string num = s(w["series"], "number");
+        if (!num.empty()) out.series += ", " + num;
     }
-    chmod(path.c_str(), 0600);
-}
-
-bool Core::restoreSession() {
-    std::ifstream f(dataDir_ + "/session.json");
-    if (!f) return false;
-    json j = json::parse(f, nullptr, false);
-    if (j.is_discarded()) return false;
-    tok_.timeFetched = j.value("timeFetched", int64_t(0));
-    tok_.sessid = j.value("sessid", "");
-    tok_.expirationDate = j.value("expirationDate", "");
-    tok_.library = j.value("library", 0);
-    libraryCode_ = j.value("libraryCode", "");
-    card_ = j.value("cardTail", "");
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto r = ereol::Auth::isAuthenticated(tk);
-    loggedIn_ = r.success() && r.data().value_or(false);
-    return loggedIn_;
-}
-
-bool Core::login(const std::string& card, const std::string& pin,
-                 const std::string& libraryCode, std::string& err) {
-    auto lib = ereol::ApiEnv::getLibraryFromCode(libraryCode);
-    if (!lib) { err = "Unknown library"; return false; }
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto r = ereol::Auth::authenticate(card, pin, *lib);
-    if (!r.success() || !r.data()) {
-        err = r.code() == 11101 ? "Wrong card number or PIN" : ("Sign-in failed: " + r.message());
-        return false;
+    for (const auto& f : w.value("formats", json::array()))
+        if (f.is_string()) out.formats.push_back(f);
+    for (const auto& f : w.value("subjects", json::array()))
+        if (f.is_string()) out.subjects.push_back(f);
+    for (const auto& r : w.value("related", json::array()))
+        out.related.push_back({s(r, "type"), s(r, "title"), s(r, "url")});
+    // Availability of the ebook (the format this app borrows).
+    for (const auto& a : w.value("availability", json::array())) {
+        if (s(a, "format") != "ebook") continue;
+        out.availability = b(a, "available") ? "available" : b(a, "reservable") ? "reservable" : "unavailable";
     }
-    auto tk = *r.data();
-    tok_ = {tk.timeFetched, tk.sessid, tk.expirationDate, static_cast<int>(tk.library)};
-    card_ = card;
-    libraryCode_ = libraryCode;
-    loggedIn_ = true;
-    saveSession();
-    return true;
+    if (w.contains("loan")) {
+        out.loanId = s(w["loan"], "loanId");
+        out.loanDate = n(w["loan"], "loanDate");
+        out.expires = n(w["loan"], "dueDate");
+    }
+    if (w.contains("reservation")) {
+        out.reservationId = s(w["reservation"], "reservationId");
+        out.expectedDate = n(w["reservation"], "expectedDate");
+    }
+    // Loan and reservation documents.
+    if (!s(w, "loanId").empty()) {
+        out.loanId = s(w, "loanId");
+        out.loanDate = n(w, "loanDate");
+        out.expires = n(w, "dueDate");
+    }
+    if (!s(w, "reservationId").empty()) {
+        out.reservationId = s(w, "reservationId");
+        out.expectedDate = n(w, "expectedDate");
+    }
+    return out;
+}
+
+std::vector<Book> toBooks(const json& arr) {
+    std::vector<Book> out;
+    if (arr.is_array())
+        for (const auto& w : arr) out.push_back(toBook(w));
+    return out;
+}
+
+}  // namespace
+
+Core::Core(std::string dataDir, std::string mock, std::string mockDir, std::string agency)
+    : dataDir_(std::move(dataDir)), mock_(std::move(mock)) {
+    fs::create_directories(dataDir_);
+    biblo::Config cfg;
+    cfg.stateDir = dataDir_;
+    cfg.mock = mock_;
+    cfg.mockDir = std::move(mockDir);
+    cfg.agencyId = std::move(agency);
+    client_ = std::make_unique<biblo::Client>(cfg);
+}
+
+Core::~Core() = default;
+
+bool Core::loggedIn() const {
+    std::lock_guard<std::mutex> l(mutex_);
+    return client_->signedIn();
+}
+
+std::string Core::agencyId() const {
+    std::lock_guard<std::mutex> l(mutex_);
+    return s(client_->call("session", json::object()).data, "agencyId");
+}
+
+bool Core::login(const std::string& card, const std::string& pin, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("login", {{"card", card}, {"pin", pin}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
 void Core::logout() {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    {
-        std::lock_guard<std::mutex> l(apiMutex);
-        ereol::Auth::deauthenticate(tk);
-    }
-    fs::remove(dataDir_ + "/session.json");
-    loggedIn_ = false;
+    std::lock_guard<std::mutex> l(mutex_);
+    client_->call("logout", json::object());
 }
 
-// ---------------------------------------------------------------- records
-
-// eReolen identifiers are base64 JSON: {"i":"<isbn>","s":"870970-basis:52237777","c":"ereolen"}.
-// CQL's rec.id wants the "s" part.
-static std::string recId(const std::string& id) {
-    static const std::string tbl = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    std::string out;
-    int val = 0, bits = -8;
-    for (unsigned char c : id) {
-        auto p = tbl.find(c);
-        if (p == std::string::npos) break;
-        val = (val << 6) + (int)p;
-        bits += 6;
-        if (bits >= 0) { out.push_back(char((val >> bits) & 0xFF)); bits -= 8; }
-    }
-    json j = json::parse(out, nullptr, false);
-    if (j.is_object() && j.contains("s") && j["s"].is_string()) return j["s"];
-    return id;  // already a record id
+bool Core::setLibrary(const std::string& id, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("set_agency", {{"agency", id}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
-static std::string firstCreator(const ereol::Record& r) {
-    if (r.creators && !r.creators->empty()) return (*r.creators)[0];
-    if (r.contributors && !r.contributors->empty()) return (*r.contributors)[0].composedName;
-    return "";
+std::vector<Library> Core::libraries(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->agencies();
+    std::vector<Library> out;
+    if (!r.ok) { err = r.error; return out; }
+    for (const auto& a : r.data) out.push_back({s(a, "id"), s(a, "name"), s(a, "city")});
+    return out;
 }
 
-static Book fromRecord(const ereol::Record& r) {
-    Book b;
-    b.id = r.loanIdentifier.identifier;
-    b.title = r.title;
-    b.author = firstCreator(r);
-    b.year = r.year.value_or("");
-    b.publisher = r.publisher;
-    // `description` is often a format note ("Downloades i EPUB-format"); the blurb is `abstract`.
-    b.description = r.abstract.value_or("");
-    if (b.description.empty() && r.description.find("EPUB") == std::string::npos) b.description = r.description;
-    b.recordType = r.recordType.value_or("");
-    b.format = r.format.value_or("");
-    b.coverUrl = r.cover ? *r.cover : r.thumbnail.value_or("");
-    if (r.subjects) b.subjects = *r.subjects;
-    return b;
-}
-
-std::vector<Book> Core::loans(std::string& err) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto r = ereol::Profile::getLoans(tk);
-    // With no loans the server sometimes answers "No result" instead of [].
-    if (!r.success() && r.message().find("No result") != std::string::npos) return {};
-    if (!r.success() || !r.data()) { err = "Could not load loans: " + r.message(); return {}; }
-    const std::vector<ereol::LoanActive> loanList = *r.data();  // data() returns a copy
-    std::vector<std::string> ids;
-    for (auto& loan : loanList) ids.push_back(loan.loanIdentifier.identifier);
-    std::map<std::string, ereol::Record> recs;
-    if (!ids.empty()) {
-        auto rr = ereol::Item::getRecords(ids, tk);
-        if (rr.success() && rr.data()) recs = *rr.data();
+std::vector<Shelf> Core::frontPage(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("front_page", {{"max", 8}});
+    std::vector<Shelf> out;
+    if (!r.ok) { err = r.error; return out; }
+    for (const auto& sh : r.data.value("shelves", json::array())) {
+        Shelf shelf{s(sh, "title"), toBooks(sh.value("items", json::array()))};
+        // An e-reader front page: ebooks first, audio-only titles dropped.
+        shelf.items.erase(std::remove_if(shelf.items.begin(), shelf.items.end(), [](const Book& bk) {
+            return std::find(bk.formats.begin(), bk.formats.end(), "ebook") == bk.formats.end();
+        }), shelf.items.end());
+        if (shelf.items.size() >= 3) out.push_back(std::move(shelf));
     }
-    std::vector<Book> out;
-    for (auto& loan : loanList) {
-        Book b;
-        auto it = recs.find(loan.loanIdentifier.identifier);
-        if (it != recs.end()) b = fromRecord(it->second);
-        b.id = loan.loanIdentifier.identifier;
-        if (b.title.empty()) b.title = loan.loanIdentifier.isbn;
-        b.expires = loan.expireDate;
-        out.push_back(b);
-    }
-    std::sort(out.begin(), out.end(), [](const Book& a, const Book& b) { return a.expires < b.expires; });
-    // Audiobooks are out of scope for v1 (D11), but an existing audio loan is
-    // still the user's loan: it is listed, just never offered for download.
     return out;
 }
 
 std::vector<Book> Core::search(const std::string& query, int offset, int& total, std::string& err) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    ereol::QuerySettings s;
-    s.startIndex = offset;
-    s.endIndex = 20;  // a count, not an end offset (verified live 2026-07-25)
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto r = ereol::Item::search(query, tk, s);
-    if (!r.success() || !r.data()) { err = "Search failed: " + r.message(); return {}; }
-    const ereol::PageResult page = *r.data();
-    total = page.count;
-    std::vector<Book> out;
-    for (auto& collection : page.data) {
-        // One entry per title; prefer the ebook edition, hide audio-only titles (D11).
-        const ereol::Record* pick = nullptr;
-        for (auto& rec : collection)
-            if (rec.recordType.value_or("") == "ebook") { pick = &rec; break; }
-        if (pick) out.push_back(fromRecord(*pick));
-    }
-    std::vector<std::string> missing;
-    for (auto& b : out) if (b.coverUrl.empty()) missing.push_back(b.id);
-    if (!missing.empty()) {
-        auto c = ereol::Item::getCoverUrls(missing, tk);
-        if (c.success() && c.data()) {
-            const auto urls = *c.data();
-            for (auto& b : out) if (b.coverUrl.empty() && urls.count(b.id)) b.coverUrl = urls.at(b.id);
-        }
-    }
-    return out;
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("search", {{"query", query}, {"offset", offset}, {"limit", 20}});
+    if (!r.ok) { err = r.error; return {}; }
+    total = static_cast<int>(n(r.data, "total"));
+    return toBooks(r.data.value("items", json::array()));
 }
 
-std::optional<Book> Core::product(const std::string& id, std::string& err) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto rr = ereol::Item::getRecords({id}, tk);
-    if (!rr.success() || !rr.data() || rr.data()->empty()) { err = "Could not load title: " + rr.message(); return std::nullopt; }
-    const auto recMap = *rr.data();
-    Book b = fromRecord(recMap.begin()->second);
-    b.id = id;
-    if (b.coverUrl.empty()) {
-        auto c = ereol::Item::getCoverUrls({id}, tk);
-        if (c.success() && c.data()) { const auto m = *c.data(); if (m.count(id)) b.coverUrl = m.at(id); }
-    }
-    {
-        // Blue books are the facet.extratitles shelf of shared.json's "Bøger, du altid kan låne".
-        ereol::QuerySettings qs; qs.startIndex = 0; qs.endIndex = 1;
-        auto q = ereol::Item::search("rec.id=" + recId(id) + " AND facet.extratitles=\"ekstra titler\"", tk, qs);
-        b.blue = q.success() && q.data() && q.data()->count > 0;
-    }
-    if (loggedIn_) {
-        auto st = ereol::Item::getLoanStatuses({id}, tk);
-        if (st.success() && st.data()) { const auto m = *st.data(); if (m.count(id)) b.loanStatus = m.at(id); }
-        auto loans = ereol::Profile::getLoans(tk);
-        if (loans.success() && loans.data()) {
-            const auto list = *loans.data();
-            for (auto& l2 : list)
-                if (l2.loanIdentifier.identifier == id) b.expires = l2.expireDate;
-        }
-    }
-    return b;
+std::optional<Book> Core::work(const std::string& id, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->work(id);
+    if (!r.ok) { err = r.error; return std::nullopt; }
+    return toBook(r.data);
+}
+
+std::vector<Book> Core::related(const std::string& url, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("related", {{"url", url}});
+    if (!r.ok) { err = r.error; return {}; }
+    return toBooks(r.data);
+}
+
+std::vector<Book> Core::loans(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->loans();
+    if (!r.ok) { err = r.error; return {}; }
+    return toBooks(r.data);
+}
+
+std::vector<Book> Core::reservations(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->reservations();
+    if (!r.ok) { err = r.error; return {}; }
+    return toBooks(r.data);
 }
 
 AccountInfo Core::account(std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
     AccountInfo a;
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    auto lib = static_cast<ereol::Library>(tok_.library);
-    a.libraryName = ereol::ApiEnv::getLibraryName(lib);
-    a.cardMasked = "•••• " + (card_.size() > 4 ? card_.substr(card_.size() - 4) : card_);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto p = ereol::Profile::getLibraryProfile(lib);
-    if (p.success() && p.data()) {
-        a.maxLoans = p.data()->maxConcurrentLoansPerBorrower;
-        a.maxReservations = p.data()->maxConcurrentReservationsPerBorrower;
+    auto r = client_->account();
+    if (!r.ok) { err = r.error; return a; }
+    const json& d = r.data;
+    a.name = s(d, "name");
+    a.libraryName = s(d, "agencyName");
+    a.cardMasked = s(d, "card");
+    a.loans = static_cast<int>(n(d, "loans"));
+    a.reservations = static_cast<int>(n(d, "reservations"));
+    a.maxReservations = static_cast<int>(n(d, "reservationMax"));
+    a.wantToRead = static_cast<int>(n(d, "favorites"));
+    a.loanDays = static_cast<int>(n(d, "loanDays"));
+    for (const auto& q : d.value("quotas", json::array())) {
+        if (s(q, "kind") == "ebook") { a.ebookLoansUsed = (int)n(q, "used"); a.ebookLoansMax = (int)n(q, "max"); }
+        if (s(q, "kind") == "audiobook") { a.audioLoansUsed = (int)n(q, "used"); a.audioLoansMax = (int)n(q, "max"); }
     }
-    auto loans = ereol::Profile::getLoans(tk);
-    if (loans.success() && loans.data()) a.loans = static_cast<int>(loans.data()->size());
-    else err = loans.message();
-    auto res = ereol::Profile::getReservations(tk);
-    if (res.success() && res.data()) a.reservations = static_cast<int>(res.data()->size());
-    auto cl = ereol::Profile::getCheckList(tk);
-    if (cl.success() && cl.data()) a.wantToRead = static_cast<int>(cl.data()->size());
     return a;
 }
 
-bool Core::isBlue(const std::string& id) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    ereol::QuerySettings qs; qs.startIndex = 0; qs.endIndex = 1;
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto q = ereol::Item::search("rec.id=" + recId(id) + " AND facet.extratitles=\"ekstra titler\"", tk, qs);
-    return q.success() && q.data() && q.data()->count > 0;
-}
-
-std::vector<Book> Core::blueEbooks(const std::string& query, std::string& err) {
-    int total = 0;
-    std::string q = "facet.extratitles=\"ekstra titler\"";
-    if (!query.empty()) q = "(" + query + ") AND " + q;
-    auto out = search(q, 0, total, err);
-    for (auto& b : out) b.blue = true;
-    return out;
-}
-
 bool Core::borrow(const std::string& id, std::string& err) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto r = ereol::Item::createLoan(id, tk);
-    if (!r.success()) {
-        // 11251: eReolen refuses loans for this card right now ("Kan ikke oprette
-        // lånet - prøv igen senere"). The wrapper's own message is generic.
-        err = r.code() == 11251 ? "eReolen won't lend to this card right now. Try again later, or check the card on ereolen.dk."
-                                : "Could not borrow: " + r.message();
-        return false;
-    }
-    return true;
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->borrow(id);
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
-std::string Core::downloadTicket(const std::string& id, std::string& err) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto loans = ereol::Profile::getLoans(tk);
-    if (!loans.success() || !loans.data()) { err = loans.message(); return ""; }
-    const auto list = *loans.data();
-    for (auto& loan : list) {
-        if (loan.loanIdentifier.identifier != id) continue;
-        std::string name = id;
-        std::replace(name.begin(), name.end(), ':', '_');
-        auto r = ereol::Item::download(dataDir_ + "/tickets", name, loan);
-        if (!r.success() || !r.data()) { err = r.message(); return ""; }
-        return *r.data();
-    }
-    err = "Not an active loan";
-    return "";
+bool Core::reserve(const std::string& id, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("reserve", {{"id", id}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
-// ---------------------------------------------------------------- front page
-
-static std::string titleKey(std::string t) {
-    // "Tvunget til tavshed (Ved Susanne Storm)" and "X : subtitle" collapse to one key.
-    auto p = t.find('(');
-    if (p != std::string::npos) t = t.substr(0, p);
-    p = t.find(" :");
-    if (p != std::string::npos) t = t.substr(0, p);
-    while (!t.empty() && isspace((unsigned char)t.back())) t.pop_back();
-    std::transform(t.begin(), t.end(), t.begin(), [](unsigned char c) { return std::tolower(c); });
-    return t;
+bool Core::returnLoan(const std::string& loanId, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("return", {{"loanId", loanId}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
-std::vector<Shelf> Core::frontPage(std::string& err) {
-    std::string path = dataDir_ + "/shared.json";
-    bool stale = !fs::exists(path) ||
-        (fs::file_time_type::clock::now() - fs::last_write_time(path)) > std::chrono::hours(24);
-    if (stale && !fetchFile(SHARED_URL, path) && !fs::exists(path)) {
-        err = "Could not load the front page";
-        return {};
-    }
-    std::ifstream f(path);
-    json raw = json::parse(f, nullptr, false);
-    if (raw.is_discarded()) { err = "Front page data is unreadable"; return {}; }
-    std::vector<Shelf> out;
-    const json& fp = raw.value("front_page", json::object());
-    json covers = fp.value("shelves_cover_urls", json::object());
-    for (auto& shelf : fp.value("shelves", json::array())) {
-        if (shelf.value("type", "") != "carousel" || shelf.value("title", "").empty()) continue;
-        Shelf s;
-        s.title = shelf.value("title", "");
-        std::set<std::string> seen;
-        for (auto& item : shelf.value("items", json::array())) {
-            Book b;
-            b.id = item.value("identifier", "");
-            b.title = item.value("title", "");
-            if (b.id.empty() || b.title.empty() || !seen.insert(titleKey(b.title)).second) continue;
-            auto cr = item.value("creators", json::array());
-            if (!cr.empty() && cr[0].is_string()) b.author = cr[0];
-            if (covers.contains(b.id) && covers[b.id].is_string()) b.coverUrl = covers[b.id];
-            s.items.push_back(b);
-        }
-        if (!s.items.empty()) out.push_back(s);
-    }
-    return out;
+bool Core::setFavorite(const std::string& id, bool on, std::string& err) {
+    std::lock_guard<std::mutex> l(mutex_);
+    auto r = client_->call("favorite", {{"id", id}, {"on", on}});
+    if (!r.ok) err = r.error;
+    return r.ok;
 }
 
-// ---------------------------------------------------------------- covers / http
+// ---------------------------------------------------------------- covers
 
-static size_t writeFile(void* p, size_t sz, size_t n, void* f) { return fwrite(p, sz, n, (FILE*)f); }
+static size_t writeFile(void* p, size_t sz, size_t nmemb, void* f) { return fwrite(p, sz, nmemb, (FILE*)f); }
 
 bool Core::fetchFile(const std::string& url, const std::string& path) {
     std::string tmp = path + ".part";
@@ -373,8 +256,6 @@ bool Core::fetchFile(const std::string& url, const std::string& path) {
     curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(c, CURLOPT_TIMEOUT, 60L);
     curl_easy_setopt(c, CURLOPT_FAILONERROR, 1L);
-    std::string ca = ereol::ApiEnv::getCaBundle();
-    if (!ca.empty()) curl_easy_setopt(c, CURLOPT_CAINFO, ca.c_str());
     CURLcode rc = curl_easy_perform(c);
     curl_easy_cleanup(c);
     fclose(f);
@@ -383,14 +264,23 @@ bool Core::fetchFile(const std::string& url, const std::string& path) {
     return true;
 }
 
-std::string Core::coverPath(const Book& b) {
-    if (b.coverUrl.empty()) return "";
-    std::string name = b.id;
-    std::replace(name.begin(), name.end(), ':', '_');
-    std::replace(name.begin(), name.end(), '/', '_');
+// DBC's image service takes the width in the path ("/960px!..."); a list
+// cover never needs more than about 480 px on a 300 dpi Kindle.
+static std::string smallerCover(std::string url) {
+    auto p = url.find("/960px!");
+    if (p != std::string::npos) url.replace(p, 7, "/480px!");
+    return url;
+}
+
+std::string Core::coverPath(const Book& bk) {
+    if (bk.coverUrl.empty()) return "";
+    std::string name = bk.id;
+    for (auto& c : name) if (c == ':' || c == '/') c = '_';
+    fs::create_directories(dataDir_ + "/covers");
     std::string path = dataDir_ + "/covers/" + name;
     if (fs::exists(path)) return path;
-    return fetchFile(b.coverUrl, path) ? path : "";
+    if (fetchFile(smallerCover(bk.coverUrl), path)) return path;
+    return fetchFile(bk.coverUrl, path) ? path : "";
 }
 
 std::string formatDate(int64_t t) {
@@ -403,17 +293,4 @@ std::string formatDate(int64_t t) {
 
 int daysLeft(int64_t t) {
     return static_cast<int>((t - static_cast<int64_t>(time(nullptr))) / 86400);
-}
-
-std::string libraryDisplayName(const std::string& code) {
-    auto lib = ereol::ApiEnv::getLibraryFromCode(code);
-    return lib ? ereol::ApiEnv::getLibraryName(*lib) : code;
-}
-
-std::map<std::string, std::string> Core::loanStatuses(const std::vector<std::string>& ids) {
-    ereol::Token tk = toToken(tok_.timeFetched, tok_.sessid, tok_.expirationDate, tok_.library);
-    std::lock_guard<std::mutex> l(apiMutex);
-    auto st = ereol::Item::getLoanStatuses(ids, tk);
-    if (!st.success() || !st.data()) return {};
-    return *st.data();
 }

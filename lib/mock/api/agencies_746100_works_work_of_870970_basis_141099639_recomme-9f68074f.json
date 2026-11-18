@@ -1,0 +1,256 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/joEj_31tQySrsUOMnxsAWQ/960px!AUKeJAwiZwEIRj6z7nd97zEhRTaNy-JY6S0pc_wh504mRA",
+   "creators": [
+    "Jesper Wung-Sung"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:142769239",
+   "materialTypes": [
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Politikens Forlag",
+   "series": [],
+   "title": "Sandøs rose",
+   "workYear": "2026"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/w4_jEpMlSGS5yk7wy8bf7g/960px!AUKKNym3iQbTxHK19sA7E0Zzi0jRKeHlRg9rQQ0LZrrsEw",
+   "creators": [
+    "Eva Tind"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:139165489",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Min Kim",
+   "workYear": "2024"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/scFWILBQR-STiuc3VF7ngw/960px!AUJ2G7GrFNyegsyAm2vn9IpQScgtaYn6gYlLVLFMnjPuMg",
+   "creators": [
+    "Sarah Lark"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:137906767",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "North Audio Publishing",
+   "series": [
+    {
+     "numberInSeries": "Del 1",
+     "title": "New Zealand-sagaen"
+    }
+   ],
+   "title": "De lange, hvide skyers land. Del 1"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/d1akyboeTX6dG7VE5iBCPQ/960px!AUKXqdoVlOlEe2tlpC32mgN_4PWWyG3m77EbATD8fnh0HQ",
+   "creators": [
+    "Kim Fupz Aakeson"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:140550663",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Skyggen foran mig",
+   "workYear": "2025"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/PpeKw6IoQ0GArRY9AR-mIQ/960px!AUIXLmJCcXSBAMBUXIxoavc8_IjDzcx02UCoT_g3dgfVIg",
+   "creators": [
+    "Jesper Bugge Kold"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:141231359",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "People's",
+   "series": [
+    {
+     "numberInSeries": "Del 2",
+     "title": "Hvor vinden vender"
+    }
+   ],
+   "title": "Hvor ilden brænder",
+   "workYear": "2025"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/GjGIEzlZQJuE59xsI9Keww/960px!AULmdrZq5xsZvdYEd3E4xBeyhkTbXRnvgfpYYxXSU3T2rg",
+   "creators": [
+    "Niels Krause-Kjær"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:25420810",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [
+    {
+     "numberInSeries": "Del 1",
+     "title": "Ulrik Torp-serien"
+    }
+   ],
+   "title": "Kongekabale",
+   "workYear": "2000"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/0TTEmV8MTNuzOzAxK1rJdw/960px!AUI_iAgeWv11J-v7uuTfD8_VzLE4_cSW3jTEKso44V4O_g",
+   "creators": [
+    "Kristan Higgins"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:141198726",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Jentas",
+   "series": [],
+   "title": "Som et lyn fra en klar himmel"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/da_jFGliSW2RepaRU7o1Pg/960px!AUIxT3pXYqo-PTIASbAkK9iJYZv_I41sXmTokOrimiIFzw",
+   "creators": [
+    "Harper Lee"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:141396676",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Lyksalighedens land"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/D_R7zc00Q1e3CEWnthmq8g/960px!AUIxvvGIYxZhSAcwOuMgZbLf9a7Zvcj6kEMpCiSxJGLA2g",
+   "creators": [
+    "Inger Smærup Sørensen"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:143505812",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Fru S",
+   "workYear": "2026"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/UfW2L73fT126UukDqTI3OA/960px!AUIEZecbUI5pJqYniMNA-bi8GW2_SUJEGV1W2eP-KRAP2g",
+   "creators": [
+    "Niels Krause-Kjær"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:46536827",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [
+    {
+     "numberInSeries": "Del 2",
+     "title": "Ulrik Torp-serien"
+    }
+   ],
+   "title": "Mørkeland",
+   "workYear": "2019"
+  }
+ ]
+}

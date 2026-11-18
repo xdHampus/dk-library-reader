@@ -1,0 +1,107 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/W-fawK2TRjmidXGOceOypw/960px!AUIjiAvw5W3MYqINeyKyWy97YbYZQyh-X6a5K6KLRPUunw",
+   "creators": [
+    "Benjamin Koppel"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:62591943",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [
+    {
+     "numberInSeries": "Del 1",
+     "title": "Annas sang"
+    }
+   ],
+   "title": "Annas sang",
+   "workYear": "2022"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/mWfgcZ7MR8-JFcSuwkzNxA/960px!AULqHMnLIsgH0dyR5dZdrEr-SQx7Q-Joubgo6ynLr7N2HA",
+   "creators": [
+    "Benjamin Koppel"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:139028384",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Politiken",
+   "series": [
+    {
+     "numberInSeries": "Del 2",
+     "title": "Annas sang"
+    }
+   ],
+   "title": "Sommerfuglens stemme",
+   "workYear": "2024"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/TEk2BWKLRTqqlIEhBmuA4g/960px!AUIulhEVNq0j_O5jJL4LE5-nFrYUVW6RHF5YuL1Ph52aAg",
+   "creators": [
+    "Lars Hjortshøj",
+    "Benjamin Koppel"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:136138464",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Politiken",
+   "series": [],
+   "shelfmark": "99.4 Hjortshøj, Lars",
+   "title": "Halvt fuldendt"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/PwJVbZPzSvaOrf0w-g2Q7Q/960px!AUK5adNvsr-Ix42sv3gSMWhMGEWC_g2twzfr9RoVnaDk9Q",
+   "creators": [
+    "Benjamin Koppel",
+    "Casper Rongsted"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:29396450",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    }
+   ],
+   "publisher": "Gyldendal Business",
+   "series": [],
+   "shelfmark": "78.01",
+   "title": "Ud af musikken"
+  }
+ ]
+}

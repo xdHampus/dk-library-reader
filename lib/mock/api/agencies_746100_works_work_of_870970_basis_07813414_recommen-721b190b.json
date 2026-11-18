@@ -1,0 +1,243 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/cefD1ZAlQP68oobr5IQ-kw/960px!AULxJhfK8prkB5Mt2Orpgmu5lRlW0Nb8foqEMMLiOub5Cw",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:01572571",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Kammerat Napoleon",
+   "workYear": "1945"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/EPrjBru6S8OvyxnbJ9djTg/960px!AUIEcT-t5zcivOxk0VP6ipoGrHEzHblb3NsaPvgYxVKCVQ",
+   "creators": [],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:134156066",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Politiken",
+   "series": [],
+   "title": "Klimahistorier"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/Tl3O44UmTty1OPNGepOCYg/960px!AUJADLS6g_mvXvmdb1lDodLiiUortr5jJRqsNR_TkVLcug",
+   "creators": [
+    "Anthony Doerr"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:51642899",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Politiken",
+   "series": [],
+   "title": "Alt det lys vi ikke ser",
+   "workYear": "2014"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/W_uKKbhzTgmX3NMegL-AeA/960px!AULnjRjQN-XJFvitvG-9EzEFt5Ioj-VvJL_bV6kZJveNDg",
+   "creators": [
+    "F. Scott Fitzgerald"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:01568574",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Den store Gatsby",
+   "workYear": "1925"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/OUtqZ5JfQt2FoyF7XDvpWA/960px!AUKzvQxpAeoPUAEzmZT627d73WmJwFnnh5jOyZm2O4szmQ",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:62916079",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Animal farm",
+   "workYear": "1945"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/9isCtMj7T8-JZOUV_VcKMA/960px!AUJ6_XM_MA0dVYefxIbv7wGNRLGrROnxHQYxqwMXi2FO0Q",
+   "creators": [
+    "Kate Atkinson"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:52002664",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gad",
+   "series": [],
+   "title": "En gud i ruiner"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/O1UVV7t3Ta2Cl5Fk0QQ0Jg/960px!AULP45OdwDDVLjOFhfDK-8DuqCfQygqYK7ObmEwNJbqqTg",
+   "creators": [
+    "Harper Lee"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:41747943",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Dræb ikke en sangfugl",
+   "workYear": "1960"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/9sLrh13DQ0q_H6qAiHYMOw/960px!AUKEf9cuKZkKAni8nGJoDCZudmtwK2-AH7-_nshcwIA2YQ",
+   "creators": [
+    "William Golding"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:05047617",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Fluernes herre",
+   "workYear": "1954"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/ER_bCB-DSbidMcs2XAAK9A/960px!AULofWfZQ_rQM4JwPN2fdEY5bb_0a-dGpfF9zc0bMPqcPQ",
+   "creators": [
+    "Larry Niven"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:139040104",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "DreamLitt",
+   "series": [
+    {
+     "numberInSeries": "Del 2",
+     "title": "Ringverden"
+    }
+   ],
+   "title": "Ringverden - ringbyggerne"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/nf7jgiQVT56RiH63-RfQ_A/960px!AUILoP3WWl8odK64V_MSyxu7UU65_PFhsxE6ZarIWgD9bw",
+   "creators": [
+    "Ursula K. Le Guin"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:138170772",
+   "materialTypes": [
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "A Mock Book",
+   "series": [
+    {
+     "title": "Gaia-serien"
+    }
+   ],
+   "title": "Ordet for verden er skov",
+   "workYear": "1972"
+  }
+ ]
+}

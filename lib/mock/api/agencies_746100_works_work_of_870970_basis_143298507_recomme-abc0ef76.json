@@ -1,0 +1,124 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/u7vrDZH3RTmDkdAKUfUHqw/960px!AUJMLdVLdZUqcJdPw4oVKjxHPbRwAakvhOiQo530FY63XA",
+   "creators": [
+    "Tove Ditlevsen"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:08093962",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Barndommens gade",
+   "workYear": "1943"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/3AqQT16ZSn6rB4iVdozE1A/960px!AUKLQKItLMValK9v0glY6V55DvZ_SkwYe7OLKROaTC3Lhg",
+   "creators": [
+    "Janus Kodal"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:142593831",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Alhambra",
+   "series": [],
+   "title": "Fiasko",
+   "workYear": "2026"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/grFIyJJ0RVe4aaZWvN7V0g/960px!AUKfgQoNU2VrkZgdw05cCWDykxT7Ix221TNSthKX_lvQyg",
+   "creators": [
+    "Torben Bille"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:27915108",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "shelfmark": "99.4 Sebastian",
+   "title": "Sebastian"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/kwfL7MwYTHmv10MrwyAp2g/960px!AUJdHGUOylU7nnx2YUJ6qINNoycAteLTzfuwG3rimSicew",
+   "creators": [
+    "Tove Ditlevsen"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:05312965",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Til en lille pige",
+   "workYear": "1978"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/bMsxEQ9PT96mwxVIhC9dMw/960px!AULc-8Ciui6oAfjP85G81FkODGtQ56yY6UDWJnOflQvPeA",
+   "creators": [
+    "Ina Jensen"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:142310775",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Forlaget Platform",
+   "series": [],
+   "title": "Single kvinde søger",
+   "workYear": "2025"
+  }
+ ]
+}

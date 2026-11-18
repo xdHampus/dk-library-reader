@@ -1,0 +1,89 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/q8xWUzcpS0mlDkEvVxy9Ww/960px!AUJntxAZEbFvvRYJQQsWTIGq4hppP9zx3m1EeHS8b-N5tQ",
+   "creators": [
+    "Virginia Woolf"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:04145704",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Bech",
+   "series": [
+    {
+     "title": "Gyldendals klassikerkasse"
+    }
+   ],
+   "title": "Mrs. Dalloway",
+   "workYear": "1925"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/-5iGZmv1TJCPLRAG2deIdA/960px!AUL5hcFw13ufwPN35AxBVGPh595TmpMmIdOZmD_VFV61tA",
+   "creators": [
+    "Knut Hamsun"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:800010-katalog:99122568206005763",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [
+    {
+     "title": "Gyldendals klassikerkasse"
+    }
+   ],
+   "title": "Sult",
+   "workYear": "1890"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:07813414",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [
+    {
+     "title": "Gyldendals klassikerkasse"
+    }
+   ],
+   "title": "1984",
+   "workYear": "1949"
+  }
+ ],
+ "isExternal": false
+}

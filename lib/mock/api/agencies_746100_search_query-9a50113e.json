@@ -1,0 +1,231 @@
+{
+ "data": [
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/ZjQduvaOQSiqcDFWLl9nRg/960px!AUJ-IlGWPVT-bE66qtyjKa_5KOFVhn89MjyUKy0861NL-A",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:07813414",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [
+    {
+     "title": "Gyldendals klassikerkasse"
+    }
+   ],
+   "title": "1984",
+   "workYear": "1949"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/CT4pWBdxQ_aqWYNYcY9dRw/960px!AUL2VoS7MuOHsuc-blXm7_Gyi_uXkUTJ9Pi9hMinPI5Fmw",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:04643313",
+   "materialTypes": [
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Bech",
+   "series": [],
+   "shelfmark": "97.4",
+   "title": "Hyldest til Catalonien"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/OUtqZ5JfQt2FoyF7XDvpWA/960px!AUKzvQxpAeoPUAEzmZT627d73WmJwFnnh5jOyZm2O4szmQ",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:62916079",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Animal farm",
+   "workYear": "1945"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/cefD1ZAlQP68oobr5IQ-kw/960px!AULxJhfK8prkB5Mt2Orpgmu5lRlW0Nb8foqEMMLiOub5Cw",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:01572571",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Gyldendal",
+   "series": [],
+   "title": "Kammerat Napoleon",
+   "workYear": "1945"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/Sf6J8s7iRVuastFqwf1DnA/960px!AUIBILxS8I8nGSivys-fuV0j7fihsqw7E7Vmheu8UYBkGg",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": true,
+   "id": "work-of:870970-basis:01367536",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Lindhardt og Ringhof",
+   "series": [],
+   "title": "Burma dage",
+   "workYear": "1935"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/c7_9jhxTShiA6ooR2b84Dg/960px!AUKkTnrLqeqvy-Shi_uUxh6_29Fliv3hTFXhACeYNHrYoQ",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:06031765",
+   "materialTypes": [
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Straarup & Co",
+   "series": [],
+   "title": "1984",
+   "workYear": "1949"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/JYultkdKT5-PAlnPVlQ-0A/960px!AULeCLOpF_0TLGe3wCsN9u3LsjQ-Knfp3q-bQxhIAKPyvQ",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:62679662",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Viatone",
+   "series": [],
+   "shelfmark": "30.1626",
+   "title": "Vejen til Wigan Pier"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/7VynhogpR-GiSM506zs_Bg/960px!AULZ7XtKsYgmwvuSO0LZ-TeK1SrFsY5a09N6lliyduxSGA",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:38494457",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    },
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Bech",
+   "series": [],
+   "title": "Dyregården",
+   "workYear": "1945"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/RxE5o7-0S9mwgZ5jLClDmQ/960px!AULmUEUS5EUOpbLlHFK_1FrzMk86bMF3XnbUnr-WVWO4Xg",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:136678272",
+   "materialTypes": [
+    {
+     "category": "EBOOKS",
+     "display": "e-bog",
+     "displayWithPronoun": "Denne e-bog"
+    }
+   ],
+   "publisher": "Straarup & Co",
+   "series": [
+    {
+     "title": "Letlæste klassikere"
+    }
+   ],
+   "title": "1984"
+  },
+  {
+   "coverUrl": "https://fbiinfo-present.dbc.dk/images/KG2fcfinRXaIrmDjMqCpbw/960px!AUIgT9tyOG7sFioKIhQAhdHPCwWsMZVTYPT3aItMVNQLQg",
+   "creators": [
+    "George Orwell"
+   ],
+   "hasRecordWithBlueTitle": false,
+   "id": "work-of:870970-basis:05009529",
+   "materialTypes": [
+    {
+     "category": "AUDIO_BOOKS_ONLINE",
+     "display": "lydbog (online)",
+     "displayWithPronoun": "Denne lydbog (online)"
+    }
+   ],
+   "publisher": "Viatone",
+   "series": [],
+   "shelfmark": "99.4 Orwell, George",
+   "title": "Paris og London på vrangen"
+  }
+ ]
+}

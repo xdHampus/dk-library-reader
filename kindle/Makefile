@@ -1,12 +1,18 @@
-# Desktop preview build. Run inside `nix develop` (sets EREOLEN_WRAPPER).
+# Desktop preview build. Run inside `nix develop` from the repo root.
+# Builds libbiblo first (into ../build/lib) and links against it.
 CXX ?= g++
 PKGS = gtk+-2.0 libcurl
-CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations $(shell pkg-config --cflags $(PKGS)) -I$(EREOLEN_WRAPPER)/include
-LDLIBS += $(shell pkg-config --libs $(PKGS)) -L$(EREOLEN_WRAPPER)/lib -lereolenwrapper -Wl,-rpath,$(EREOLEN_WRAPPER)/lib -lpthread
+LIBDIR = ../build/lib
+CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations $(shell pkg-config --cflags $(PKGS)) -I../lib/include
+LDLIBS += $(shell pkg-config --libs $(PKGS)) -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR)) -lpthread
 
-build/ereolen: src/main.cpp src/core.cpp src/core.h
+build/biblo: src/main.cpp src/core.cpp src/core.h $(LIBDIR)/libbiblo.so
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/core.cpp $(LDLIBS)
+
+$(LIBDIR)/libbiblo.so: $(wildcard ../lib/src/*) ../lib/include/biblo/biblo.h ../lib/CMakeLists.txt
+	cmake -S ../lib -B $(LIBDIR) -DBIBLO_TESTS=ON >/dev/null
+	cmake --build $(LIBDIR) -j8 --target biblo
 
 clean:
 	rm -rf build
