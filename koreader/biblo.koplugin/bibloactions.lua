@@ -381,6 +381,13 @@ function Actions:drawActionButton(c, a, x, y, w, h, primary)
 end
 
 function Actions:showLoanBook(book)
+    if self:loanReader() == "native" then
+        local ok, opened = pcall(function() return require("biblokoreader").open(book) end)
+        if ok and opened then return end
+        require("bibloreader").open(book)
+        Kit.notice(_("KOReader could not open this loan. Using the embedded reader."))
+        return
+    end
     require("bibloreader").open(book)
 end
 
@@ -619,6 +626,27 @@ function Actions:choosePerson()
 end
 
 ---------------------------------------------------------------------- settings
+
+function Actions:loanReader()
+    return G_reader_settings:readSetting("biblo_loan_reader", "embedded")
+end
+
+function Actions:chooseLoanReader()
+    local choice = self:loanReader()
+    local function pick(value)
+        G_reader_settings:saveSetting("biblo_loan_reader", value)
+        G_reader_settings:flush()
+        self:refresh()
+    end
+    self:openPanel{
+        title = _("Loan reader"),
+        options = {
+            { label = _("Embedded reader"), check = choice ~= "native", fn = function() pick("embedded") end },
+            { label = _("Native KOReader"), check = choice == "native", fn = function() pick("native") end },
+        },
+        buttons = { { label = _("Cancel") } },
+    }
+end
 
 function Actions:chooseLanguage()
     local choice = I18n.setting()

@@ -25,6 +25,11 @@ local da = {
     ["Connect to check whether this loan was renewed"] = "Gå online for at tjekke, om lånet blev fornyet.",
     ["Back"] = "Tilbage",
     ["Read"] = "Læs",
+    ["Loan reader"] = "Læser til lån",
+    ["Embedded reader"] = "Indbygget læser",
+    ["Native KOReader"] = "KOReaders egen læser",
+    ["KOReader could not open this loan. Using the embedded reader."] =
+        "KOReader kunne ikke åbne lånet. Bruger den indbyggede læser.",
     ["Download"] = "Hent",
     ["Open this loan once in the Biblo app, then try again"] = "Åbn først lånet i Biblo-appen, og prøv igen",
     ["The Biblo reader connection isn't configured"] = "Forbindelsen til Biblos læser er ikke sat op.",

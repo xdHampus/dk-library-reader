@@ -69,6 +69,11 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   an online loan check after its last confirmed due date. See
   [protected reading setup](../lib/README.md#protected-reading). Demo loans
   and audiobook loans cannot be opened in the plugin.
+
+  In **Account → Settings → Loan reader**, choose **Native KOReader** to
+  use KOReader's EPUB reader and its font, layout and reading controls.
+  **Embedded reader** is the default. Native mode opens from RAM and
+  keeps loan annotations and reading position for that session only.
 - **Some live writes untested.** Borrowing, want-to-read, the reminder
   settings and changing the PIN have been tried on a real account. Renewing,
   reserving a title that is out and deleting messages have only been

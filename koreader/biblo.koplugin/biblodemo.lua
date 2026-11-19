@@ -12,7 +12,7 @@ Specs (`what` or `what:arg`):
   borrow:<workId> | editions:<workId> | sample:<workId> |
   downloading:<workId> (the sample's download, frozen past 60 %) |
   downloaded:<workId> (the title with its sample saved) | downloads |
-  loans | loan-downloads | reservations | favorites | account | signedout | signin |
+  native-reader[:expired] | loans | loan-downloads | reservations | favorites | account | signedout | signin |
   messages | message | settings | fees | rules | libraries |
   libpick:<text> (the library picker, <text> typed) | people |
   shared:<spec> (two people signed in)
@@ -135,6 +135,47 @@ function Demo.run(app, spec)
             app.library_dialog:setInputText(arg)
             UIManager:scheduleIn(0.5, app.library_ask)
         end)
+    elseif what == "native-reader" then
+        -- Feed the bundled, unprotected EPUB fixture through the same native
+        -- path without making a provider request or changing a live account.
+        local fixture = assert(io.open(require("bibloutil").pluginDir() .. "/mock/samples/offline-sample.epub", "rb"))
+        local bytes = fixture:read("*a")
+        fixture:close()
+        local call, loanEpub = BibloApi.call, BibloApi.loanEpub
+        local active = true
+        BibloApi.loanEpub = function() return bytes end
+        BibloApi.call = function(api, op, args, ...)
+            if op == "loan_reader_status" or op == "close_loan_reader" then
+                if args.reader == "mock-native-epub" then
+                    if op == "close_loan_reader" then
+                        BibloApi.call, BibloApi.loanEpub = call, loanEpub
+                        return {}
+                    end
+                    return active and {} or nil, "Fixture reading session ended"
+                end
+            end
+            return call(api, op, args, ...)
+        end
+        local preference = app.loanReader
+        app.loanReader = function() return "native" end
+        app:showLoanBook({ reader = "mock-native-epub" })
+        app.loanReader = preference
+        local reader = require("apps/reader/readerui")
+        local original = assert(reader.instance, "Native EPUB fixture did not open")
+        if arg == "expired" then
+            local file = original.document.file
+            UIManager:scheduleIn(1, function()
+                original:reloadDocument()
+                assert(reader.instance ~= original and reader.instance.document.file == file,
+                    "Native EPUB fixture did not reload")
+            end)
+            UIManager:scheduleIn(3, function() active = false end)
+            UIManager:scheduleIn(5, function()
+                assert(not reader.instance, "The expired fixture is still open")
+                assert(not require("libs/libkoreader-lfs").symlinkattributes(file), "The fixture path survived expiry")
+                assert(G_reader_settings:readSetting("lastfile") ~= file, "The loan was added to history")
+            end)
+        end
     elseif what == "loans" or what == "loan-downloads" then
         app.demoLoanDownloads = what == "loan-downloads"
         app.loans_reservations = false

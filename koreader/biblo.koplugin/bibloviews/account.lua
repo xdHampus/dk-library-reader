@@ -16,6 +16,11 @@ local px = Kit.px
 
 local V = {}
 
+local function loanReaderRow(app)
+    local reader = app:loanReader() == "native" and _("Native KOReader") or _("Embedded reader")
+    return { label = _("Loan reader"), value = reader, fn = function() app:chooseLoanReader() end }
+end
+
 V.account = {
     load = function(app, v)
         v.signedIn = BibloApi:signedIn()
@@ -67,7 +72,13 @@ V.account = {
             return
         end
         app:header(c, _("Account"))
-        if v.error then return c:centerMessage(v.error) end
+        if v.error then
+            if not v.signedIn then return c:centerMessage(v.error) end
+            return app:rowsPage(c, v, {
+                { kind = "note", label = v.error },
+                loanReaderRow(app),
+            }, Kit.contentTop() + px(10))
+        end
         local a = v.account
         local shared = #(v.people or {}) > 1
         local rows = {}
@@ -336,6 +347,7 @@ V.settings = {
         table.insert(rows, { kind = "header", label = _("This device") })
         table.insert(rows, { label = _("Change library"), value = a.agencyName, fn = function() app:changeLibrary() end })
         table.insert(rows, { label = _("Language"), value = languageLabel(), fn = function() app:chooseLanguage() end })
+        table.insert(rows, loanReaderRow(app))
         table.insert(rows, { label = _("Downloads"), fn = function() app:show("downloads") end })
         table.insert(rows, { label = _("Help and support"), fn = function() app:show("help") end })
         table.insert(rows, { kind = "header", label = _("About") })
