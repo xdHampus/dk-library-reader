@@ -96,6 +96,9 @@ Environment:
 | `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |
 | `BIBLO_DOCUMENTS` | `<BIBLO_DATA>/documents` | Where samples go; on a Kindle, `/mnt/us/documents`. |
 
+`--steps` runs only with `BIBLO_MOCK=all`: the steps sign in with demo cards
+and borrow, so they never touch a real library.
+
 Screenshot steps: `home`, `always`, `categories`, `category=<n>`, `search=<q>`, `type=<text>` (typed, with
 suggestions), `suggestion=<n>` (pick one), `searchhome` (empty search with recent
 searches), `ebooks=on|off`, `filters`, `shelf=<n>`,
@@ -104,4 +107,41 @@ searches), `ebooks=on|off`, `filters`, `shelf=<n>`,
 the n-th ready reservation), `account`, `messages`, `message=<n>`, `settings`,
 `editcontact=email|phone`, `changepin`, `help`, `changelibrary`, `login`,
 `libraries`, `signin`, `shared` (two demo people, the first active), `borrow`,
-`reserve`, `return`, `favorite`, `related=<n>`.
+`reserve`, `return`, `favorite`, `related=<n>`, `lang=da|en|auto`, `wait`.
+
+`tools/screenshots.sh DIR` retakes every picture in this README into `DIR`
+(each in a fresh offline session, halved and in greyscale as committed);
+compare with `compare -metric AE`. Only lines that count days from today
+("Expires in 5 days", "Today") change with the date.
+
+## Tests
+
+```sh
+nix develop --command make -C kindle check     # or: nix build .#checks.x86_64-linux.kindle-tests
+```
+
+- `make test`: unit tests (doctest) for the data layer against libbiblo's
+  offline fixtures: dates and days left, the JSON-to-struct mapping, the
+  shelves rule, the text helpers and translations, the worker pool and the
+  stale-result guard; and the translation check, which fails when a string
+  passed to `tr()`/`trf()`/`N_()` has no Danish and lists unused entries.
+- `make smoke`: `test/smoke.sh` drives the app through every screen offline
+  under Xvfb and checks the exit status, one PNG per step and a silent stderr.
+
+## Source
+
+| File | |
+|---|---|
+| `src/main.cpp` | Navigation (`go`, `open`, `goBack`), the session cache, GTK plumbing, `main`. |
+| `src/app.h` | `App` (state shared across screens), `Screen`, navigation. |
+| `src/async.{h,cpp}` | The worker pools, `async()`, and `Slot` (generation counters that drop stale answers). Its header states the threading rules. |
+| `src/core.{h,cpp}` | libbiblo to structs; the cover download. No GTK. |
+| `src/draw.{h,cpp}`, `src/icons.cpp` | Text, rules, buttons, chips, header, tab bar, pager, sheets, icons; layout constants; `paginate`. |
+| `src/rows.{h,cpp}` | Book rows and settings-style rows. |
+| `src/covers.{h,cpp}` | The cover cache (greyscale, scaled once per size, capped). |
+| `src/screen_*.cpp` | One file per area: home, search (with filters), loans, title (with editions, samples, the whose-card sheet), account (with messages and settings), login (with the library list). |
+| `src/preview.cpp` | The `--shot`/`--steps` screenshot driver. |
+| `src/i18n.{h,cpp}`, `src/text.{h,cpp}` | Danish and English; small text helpers. |
+
+The main thread never calls `Core`: a call holds Core's mutex for the whole
+network round trip. Screens start loads with `async()` and draw from `App`.
