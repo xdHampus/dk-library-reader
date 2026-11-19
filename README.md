@@ -140,5 +140,10 @@ keeps.
 
 ## License
 
-MIT. This is an independent project, not made by or affiliated with Det
-Digitale Folkebibliotek or Biblo.
+[MIT](LICENSE). The license covers this project's code and docs. It does not
+cover the catalogue data recorded in `lib/mock/` (descriptions and cover links
+belong to their publishers and DBC), the book covers in the screenshots, or
+the Biblo app identifiers in `lib/src/appid.h`.
+
+This is an independent project, not made by or affiliated with Det Digitale
+Folkebibliotek or Biblo.

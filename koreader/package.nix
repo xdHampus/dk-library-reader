@@ -9,7 +9,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "biblo-koplugin";
-  version = "0.2.0";
+  version = lib.fileContents ../lib/VERSION;
   src = lib.cleanSource ./biblo.koplugin;
 
   dontConfigure = true;
@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "KOReader plugin for Biblo, the Danish public libraries' e-book service";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };
 }

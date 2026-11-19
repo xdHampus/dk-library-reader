@@ -14,7 +14,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "biblo-koplugin-${target}";
-  version = "0.2.0";
+  version = lib.fileContents ../lib/VERSION;
 
   src = lib.cleanSource ./biblo.koplugin;
   mock = lib.cleanSource ../lib/mock;
@@ -41,7 +41,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "biblo.koplugin with the ${target} (ARM) build of libbiblo";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];
   };
 }

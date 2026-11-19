@@ -112,5 +112,10 @@ Projektet fortsætter de tidligere eReolen-projekter og bevarer deres historik.
 
 ## Licens
 
-MIT. Dette er et uafhængigt projekt, som hverken er lavet af eller tilknyttet
+[MIT](LICENSE). Licensen dækker projektets kode og dokumentation. Den dækker
+ikke katalogdata optaget i `lib/mock/` (beskrivelser og omslagslinks tilhører
+forlagene og DBC), bogomslagene på skærmbillederne eller Biblo-appens
+identifikatorer i `lib/src/appid.h`.
+
+Dette er et uafhængigt projekt, som hverken er lavet af eller tilknyttet
 Det Digitale Folkebibliotek eller Biblo.
