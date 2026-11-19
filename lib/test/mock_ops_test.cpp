@@ -145,6 +145,50 @@ TEST_CASE_FIXTURE(Fixture, "mock = all never touches the network") {
     CHECK(srv.log.empty());
 }
 
+TEST_CASE_FIXTURE(Fixture, "sample: offline file, progress, downloads, delete") {
+    std::string id = workId();
+    std::vector<std::pair<int64_t, int64_t>> steps;
+    c.setProgress([&](int64_t done, int64_t total) {
+        steps.emplace_back(done, total);
+        return true;
+    });
+    auto r = c.call("sample", {{"id", id}});
+    REQUIRE(r.ok);
+    REQUIRE(steps.size() == 8);
+    CHECK(steps.back().first == steps.back().second);
+    CHECK(steps.front().first < steps.back().first);
+
+    auto list = c.call("downloads", json::object());
+    REQUIRE(list.ok);
+    REQUIRE(list.data.size() == 1);
+    CHECK(list.data[0]["kind"] == "sample");
+    CHECK(list.data[0]["id"] == id);
+    CHECK(list.data[0]["path"] == r.data["path"]);
+    CHECK(list.data[0]["size"].get<int64_t>() > 0);
+    CHECK(c.call("downloads", {{"id", "someone-else"}}).data.empty());
+
+    steps.clear();
+    CHECK(c.call("sample", {{"id", id}}).ok);
+    CHECK(steps.empty());  // already on the device
+
+    CHECK(c.call("delete_download", {{"path", "/etc/passwd"}}).code == "not_found");
+    CHECK(c.call("delete_download", {{"path", dir.path + "/samples/../accounts.json"}}).code == "not_found");
+    CHECK(c.call("delete_download", {{"path", r.data["path"]}}).ok);
+    CHECK_FALSE(std::filesystem::exists(r.data["path"].get<std::string>()));
+    CHECK(c.call("downloads", json::object()).data.empty());
+    CHECK(c.call("delete_download", {{"path", r.data["path"]}}).code == "not_found");
+}
+
+TEST_CASE_FIXTURE(Fixture, "sample: the progress callback can cancel") {
+    std::string id = workId();
+    c.setProgress([](int64_t done, int64_t) { return done == 0; });
+    auto r = c.call("sample", {{"id", id}});
+    CHECK(r.code == "cancelled");
+    c.setProgress({});
+    CHECK(c.call("downloads", json::object()).data.empty());
+    CHECK(c.call("sample", {{"id", id}}).ok);
+}
+
 TEST_CASE_FIXTURE(Fixture, "state files are private") {
     login();
     c.borrow(workId());

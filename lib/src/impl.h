@@ -95,6 +95,7 @@ struct ClientImpl {
     std::map<std::string, Operation> ops;
     Transport transport;            // the network; tests substitute a fake
     std::function<std::string(const std::string&, std::string&)> downloader;  // sample files, likewise
+    Progress progress;              // Client::setProgress; read by downloader
     std::unique_ptr<Backend> backend;
 
     explicit ClientImpl(Config c);
@@ -154,6 +155,12 @@ struct ClientImpl {
     // `want` = "audiobook" the audiobook. Without either, the first one.
     Result rawWork(const std::string& id, json& work, json& record, const std::string& want = "");
     std::string sampleDir() const;
+    // Downloaded files: <sampleDir>/index.json, { "<file name>": Download }.
+    json downloadIndex(const std::string& dir) const;
+    bool saveDownloadIndex(const std::string& dir, const json& index) const;
+    // Fetch `url` to `path`, reporting progress; with mock = "all", copy the
+    // offline fixture instead. A Result with code "cancelled" if stopped.
+    Result fetchFile(const std::string& url, const std::string& path, const std::string& fixture);
 
     // ---- patron (patron.cpp)
     Result patronList(const std::string& which, json& dtos);  // "loans" | "reservations"

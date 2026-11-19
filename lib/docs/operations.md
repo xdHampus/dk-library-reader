@@ -54,6 +54,8 @@ A trailing ? marks a field that may be absent. Dates are unix seconds
                  email?: { address, notify }, phone?: { number, notify },
                  feesOutstanding (DKK), unreadMessages, pinLength? }
   Agency       { id, name, city? }
+  Download     { kind: "sample", id (work), format, title, creator, path,
+                 size (bytes), savedAt }: a file saved on this device.
   account tag  { id, name }: whose a Loan or Reservation is, on multi-account lists.
   card         always masked for display ("010190-••••"); the full number is
                never stored.
@@ -80,6 +82,7 @@ A trailing ? marks a field that may be absent. Dates are unix seconds
 | `not_renewable` | renew: a loan cannot be renewed (nothing was renewed). |
 | `unsupported` | Not possible with Biblo (an early return). |
 | `partial` | Not an error: ok is true, but some accounts' items are missing; `error` says whose and why. |
+| `cancelled` | A download was stopped by the progress callback (Client::setProgress). |
 | `unknown_operation` | No operation by that name. |
 | `internal` | A bug in libbiblo (an exception escaped an operation). Please report it. |
 
@@ -254,11 +257,26 @@ A related list from a Work's `related[].url` or a suggestion's `url`.
 
 #### `sample`
 
-Download a title's free sample (EPUB, or MP3 with format audiobook) into <stateDir>/samples, or a per-user cache directory without one. Not available with mock = "all".
+Download a title's free sample (EPUB, or MP3 with format audiobook) into <stateDir>/samples, or a per-user cache directory without one, and list it in `downloads`. Reports progress through Client::setProgress. With mock = "all", a small offline EPUB stands in.
 
 - Arguments: `{ id: string; format?: "ebook" | "audiobook" = "ebook" }`
 - Result: `{ path, url, format, title, creator }`
-- Errors: `no_library`, `not_found`, `offline`
+- Errors: `no_library`, `not_found`, `offline`, `cancelled`
+
+#### `downloads`
+
+Files saved on this device, newest first. `kind` is "sample"; callers should show other kinds the same way and not assume the list holds samples only. Entries whose file has gone are left out.
+
+- Arguments: `{ id?: string (only this work's) }`
+- Result: `[Download]`
+
+#### `delete_download`
+
+Delete a file listed by `downloads`.
+
+- Arguments: `{ path: string (as `downloads` gave it) }`
+- Result: `{}`
+- Errors: `not_found`
 
 ### Patron (signed in)
 

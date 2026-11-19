@@ -1,6 +1,7 @@
 // Internal: one HTTP exchange, and the hook that lets the mock backend answer
 // instead of the network.
 #pragma once
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <string>
@@ -34,8 +35,15 @@ struct HttpOptions {
 HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
 // What a Client sends requests through: send() in production, a fake in tests.
 using Transport = std::function<HttpResponse(const HttpRequest&)>;
-// GET an absolute URL (no API headers) into `body`. "" on success, else the error.
-std::string download(const HttpOptions& opt, const std::string& url, std::string& body);
+// Byte progress of a download: total is -1 until the server states it.
+// Returning false cancels the transfer.
+using Progress = std::function<bool(int64_t done, int64_t total)>;
+// What download() returns when `progress` cancelled it.
+inline constexpr const char* kCancelled = "cancelled";
+// GET an absolute URL (no API headers) into `body`. "" on success, else the
+// error (kCancelled if `progress` returned false).
+std::string download(const HttpOptions& opt, const std::string& url, std::string& body,
+                     const Progress& progress = {});
 
 std::string urlEncode(const std::string& s);
 // %XX and '+' decoding; a malformed escape is kept literally.

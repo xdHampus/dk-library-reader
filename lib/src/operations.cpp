@@ -70,9 +70,16 @@ const std::vector<OperationInfo>& operationInfo() {
          "url: string", "[Work]", {"not_found"}},
         {"sample", "catalogue",
          "Download a title's free sample (EPUB, or MP3 with format audiobook) into <stateDir>/samples, or a "
-         "per-user cache directory without one. Not available with mock = \"all\".",
+         "per-user cache directory without one, and list it in `downloads`. Reports progress through "
+         "Client::setProgress. With mock = \"all\", a small offline EPUB stands in.",
          "id: string; format?: \"ebook\" | \"audiobook\" = \"ebook\"",
-         "{ path, url, format, title, creator }", {"no_library", "not_found", "offline"}},
+         "{ path, url, format, title, creator }", {"no_library", "not_found", "offline", "cancelled"}},
+        {"downloads", "catalogue",
+         "Files saved on this device, newest first. `kind` is \"sample\"; callers should show other kinds "
+         "the same way and not assume the list holds samples only. Entries whose file has gone are left out.",
+         "id?: string (only this work's)", "[Download]", {}},
+        {"delete_download", "catalogue", "Delete a file listed by `downloads`.",
+         "path: string (as `downloads` gave it)", "{}", {"not_found"}},
 
         // ---- patron
         {"account", "patron", "The card: counts, quotas, contact details, fees and unread messages.", kAccountArg,
@@ -145,6 +152,7 @@ const std::vector<ErrorCodeInfo>& errorCodes() {
         {"not_renewable", "renew: a loan cannot be renewed (nothing was renewed)."},
         {"unsupported", "Not possible with Biblo (an early return)."},
         {"partial", "Not an error: ok is true, but some accounts' items are missing; `error` says whose and why."},
+        {"cancelled", "A download was stopped by the progress callback (Client::setProgress)."},
         {"unknown_operation", "No operation by that name."},
         {"internal", "A bug in libbiblo (an exception escaped an operation). Please report it."},
     };

@@ -70,13 +70,24 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
     return out;
 }
 
-std::string download(const HttpOptions& opt, const std::string& url, std::string& body) {
+std::string download(const HttpOptions& opt, const std::string& url, std::string& body,
+                     const Progress& progress) {
     cpr::Session session;
     session.SetUrl(cpr::Url{url});
     session.SetTimeout(cpr::Timeout{60000});
     if (!opt.userAgent.empty()) session.SetHeader(cpr::Header{{"User-Agent", opt.userAgent}});
     if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
+    bool cancelled = false;
+    if (progress) {
+        session.SetProgressCallback(cpr::ProgressCallback{
+            [&](cpr::cpr_pf_arg_t total, cpr::cpr_pf_arg_t now, cpr::cpr_pf_arg_t, cpr::cpr_pf_arg_t, intptr_t) {
+                if (!progress(static_cast<int64_t>(now), total > 0 ? static_cast<int64_t>(total) : -1))
+                    cancelled = true;
+                return !cancelled;
+            }});
+    }
     cpr::Response r = session.Get();
+    if (cancelled) return kCancelled;
     if (r.error) return r.error.message;
     if (r.status_code != 200) return "HTTP " + std::to_string(r.status_code);
     body = std::move(r.text);

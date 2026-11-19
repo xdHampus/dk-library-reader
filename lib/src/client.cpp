@@ -59,7 +59,7 @@ ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stat
     http.caBundle = cfg.caBundle;
     http.userAgent = cfg.userAgent.empty() ? std::string("biblo-ereader/") + version() : cfg.userAgent;
     transport = [this](const HttpRequest& req) { return send(http, req); };
-    downloader = [this](const std::string& url, std::string& body) { return download(http, url, body); };
+    downloader = [this](const std::string& url, std::string& body) { return download(http, url, body, progress); };
     backend = mockAccount() ? makeDemoBackend(*this) : makeLiveBackend(*this);
     installationId = stateSecret("installation-id", 32);
     cardKey = stateSecret("card-key", 64);
@@ -138,6 +138,8 @@ std::vector<std::string> Client::operations() const {
 }
 
 bool Client::signedIn() const { return impl_->signedIn(); }
+
+void Client::setProgress(Progress fn) { impl_->progress = std::move(fn); }
 
 void detail::ClientAccess::setTransport(Client& c, Transport t) { c.impl_->transport = std::move(t); }
 

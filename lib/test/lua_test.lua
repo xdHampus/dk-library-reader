@@ -65,6 +65,27 @@ local t = {}
 t.self = t
 check(biblo.call("search", { query = "orwell", filters = t }).ok ~= nil, "cyclic table")
 
+-- A progress function sees the download; returning false cancels it, and
+-- calling back into biblo from it is refused.
+local state = os.tmpname()
+os.remove(state)
+biblo.configure({ mock = "all", mock_dir = mockDir, agency = "746100", state_dir = state })
+local id = biblo.call("search", { query = "orwell" }).data.items[2].id
+local calls, last, lastTotal = 0, 0, 0
+local stopped = biblo.call("sample", { id = id }, function(done, total) return false end)
+check(not stopped.ok and stopped.code == "cancelled", "progress returning false cancels")
+local got = biblo.call("sample", { id = id }, function(done, total)
+    calls, last, lastTotal = calls + 1, done, total
+end)
+check(got.ok and calls > 1 and last == lastTotal, "progress reaches the total")
+local downloads = biblo.call("downloads", {})
+check(downloads.ok and #downloads.data == 1 and downloads.data[1].kind == "sample", "downloads lists it")
+check(biblo.call("delete_download", { path = downloads.data[1].path }).ok, "delete_download")
+local nested = pcall(biblo.call, "sample", { id = id }, function() biblo.call("agencies") end)
+check(not nested, "biblo.call inside a progress function is an error")
+check(biblo.call("agencies").ok, "biblo works again after that")
+os.execute("rm -rf '" .. state .. "'")
+
 if failures > 0 then
     io.stderr:write(failures .. " failure(s)\n")
     os.exit(1)

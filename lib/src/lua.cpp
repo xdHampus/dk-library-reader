@@ -7,6 +7,9 @@
 //   biblo.configure{ base_url=..., ca_bundle=..., mock="account"|"all"|"", mock_dir=..., state_dir=... }
 //   local r = biblo.call("search", { query = "orwell", offset = 0, limit = 20 })
 //   -- r.ok, r.status, r.error, r.data
+//   biblo.call("sample", { id = id }, function(done, total) ... end)
+//   -- optional progress function for downloads: bytes done, total (-1 while
+//   -- unknown); return false to cancel. It must not call biblo itself.
 //   biblo.operations() -> { "account", "agencies", ... }
 //
 // On an e-reader the lua_* symbols come from the host interpreter
@@ -201,14 +204,55 @@ int l_configure(lua_State* L) {
     return 0;
 }
 
+// Set while biblo.call runs, so a progress function calling back in fails
+// cleanly instead of deadlocking on g_mutex.
+thread_local bool t_inCall = false;
+
 bool callImpl(lua_State* L, const char* name) {
     std::string err;
+    if (t_inCall) {
+        lua_pushliteral(L, "biblo.call: not allowed inside a progress function");
+        return false;
+    }
     try {
         json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
+        const bool hasProgress = lua_isfunction(L, 3);
+        std::string progressError;
         biblo::Result r;
         {
             std::lock_guard<std::mutex> lock(g_mutex);
-            r = client().call(name, args);
+            t_inCall = true;
+            if (hasProgress) {
+                // progress(done, total): total is -1 while unknown; returning
+                // false cancels. Runs on this thread, inside biblo.call.
+                client().setProgress([L, &progressError](int64_t done, int64_t total) {
+                    lua_pushvalue(L, 3);
+                    lua_pushnumber(L, static_cast<lua_Number>(done));
+                    lua_pushnumber(L, static_cast<lua_Number>(total));
+                    if (lua_pcall(L, 2, 1, 0) != 0) {
+                        progressError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "error in progress function";
+                        lua_pop(L, 1);
+                        return false;
+                    }
+                    bool go = !(lua_isboolean(L, -1) && !lua_toboolean(L, -1));
+                    lua_pop(L, 1);
+                    return go;
+                });
+            }
+            try {
+                r = client().call(name, args);
+            } catch (...) {
+                client().setProgress({});
+                t_inCall = false;
+                throw;
+            }
+            client().setProgress({});
+            t_inCall = false;
+        }
+        if (!progressError.empty()) {
+            err = "biblo.call: progress function: " + progressError;
+            lua_pushlstring(L, err.data(), err.size());
+            return false;
         }
         pushResult(L, r);
         return true;

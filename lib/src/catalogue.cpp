@@ -1,5 +1,6 @@
 // The anonymous operations: libraries, content pages, search, works,
 // related lists and samples.
+#include <filesystem>
 #include <unistd.h>
 
 #include <algorithm>
@@ -88,6 +89,34 @@ std::string ClientImpl::sampleDir() const {
     else if (const char* home = std::getenv("HOME"); home && *home) dir = std::string(home) + "/.cache/biblo/samples";
     else dir = "/tmp/biblo-samples-" + std::to_string(::getuid());
     return ensurePrivateDir(dir) ? dir : "";
+}
+
+json ClientImpl::downloadIndex(const std::string& dir) const {
+    json index = json::parse(readFile(dir + "/index.json"), nullptr, false);
+    return index.is_object() ? index : json::object();
+}
+
+bool ClientImpl::saveDownloadIndex(const std::string& dir, const json& index) const {
+    return writeFileAtomic(dir + "/index.json", index.dump(), true);
+}
+
+Result ClientImpl::fetchFile(const std::string& url, const std::string& path, const std::string& fixture) {
+    std::string body;
+    if (mockAll()) {
+        // Offline: the fixture, handed over in steps so progress shows.
+        body = readFile(fixture);
+        if (body.empty()) return Result::fail("offline", "No offline file for this download");
+        const int64_t total = static_cast<int64_t>(body.size());
+        for (int step = 1; step <= 8; ++step)
+            if (progress && !progress(total * step / 8, total))
+                return Result::fail("cancelled", "The download was stopped");
+    } else {
+        std::string err = downloader(url, body);
+        if (err == kCancelled) return Result::fail("cancelled", "The download was stopped");
+        if (!err.empty()) return Result::fail("network", "Could not download the file: " + err);
+    }
+    if (!writeFileAtomic(path, body)) return Result::fail("internal", "Could not save the file");
+    return Result::success(json::object());
 }
 
 void ClientImpl::registerCatalogueOps() {
@@ -278,8 +307,10 @@ void ClientImpl::registerCatalogueOps() {
         std::string recordId = str(rec, "recordId");
         json raw;
         r = get(agencyPath("records/" + recordId + "/sample"), {{"format", ext}}, raw);
-        if (!r.ok) return r;
-        std::string url = str(obj(raw, "data"), "sampleUrl");
+        // Offline data has few sample links; the offline file stands in for any.
+        bool offline = !r.ok && mockAll() && r.code == "offline";
+        if (!r.ok && !offline) return r;
+        std::string url = offline ? "offline:" + recordId : str(obj(raw, "data"), "sampleUrl");
         if (url.empty()) return Result::fail("not_found", "This title has no sample");
         std::string dir = sampleDir();
         if (dir.empty()) return Result::fail("internal", "No private directory to save the sample in");
@@ -287,17 +318,61 @@ void ClientImpl::registerCatalogueOps() {
         if (name.empty()) name = safeFileName(recordId);
         if (name.empty()) name = "sample";
         std::string path = dir + "/" + name + "." + ext;
-        if (!fileExists(path)) {
-            if (mockAll()) return Result::fail("offline", "Samples are not part of the offline data");
-            std::string body;
-            std::string err = downloader(url, body);
-            if (!err.empty()) return Result::fail("network", "Could not download the sample: " + err);
-            if (!writeFileAtomic(path, body)) return Result::fail("internal", "Could not save the sample");
-        }
         json creators = arr(work, "creators");
         std::string creator = !creators.empty() && creators[0].is_string() ? creators[0].get<std::string>() : "";
+        if (!fileExists(path)) {
+            r = fetchFile(url, path, cfg.mockDir + "/samples/offline-sample." + ext);
+            if (!r.ok) return r;
+        }
+        json index = downloadIndex(dir);
+        std::string file = name + "." + ext;
+        if (!index.contains(file)) {
+            std::error_code ec;
+            auto size = std::filesystem::file_size(path, ec);
+            index[file] = {{"kind", "sample"}, {"id", strArg(a, "id")}, {"format", fmt},
+                           {"title", str(work, "title")}, {"creator", creator},
+                           {"size", ec ? 0 : static_cast<int64_t>(size)}, {"savedAt", now()}};
+            saveDownloadIndex(dir, index);
+        }
         return Result::success({{"path", path}, {"url", url}, {"format", fmt}, {"title", str(work, "title")},
                                 {"creator", creator}});
+    });
+
+    define("downloads", [this](const json& a) {
+        std::string dir = sampleDir();
+        json out = json::array();
+        if (dir.empty()) return Result::success(out);
+        std::string only = strArg(a, "id");
+        const json index = downloadIndex(dir);
+        for (auto& [file, d] : index.items()) {
+            if (!d.is_object() || (!only.empty() && str(d, "id") != only)) continue;
+            std::string path = dir + "/" + file;
+            if (safeFileName(file) != file || !fileExists(path)) continue;
+            json item = d;
+            item["path"] = path;
+            out.push_back(item);
+        }
+        std::sort(out.begin(), out.end(), [](const json& x, const json& y) {
+            return x.value("savedAt", int64_t(0)) > y.value("savedAt", int64_t(0));
+        });
+        return Result::success(out);
+    });
+
+    // Only files the index lists, by the exact path `downloads` gave.
+    define("delete_download", [this](const json& a) {
+        std::string dir = sampleDir(), path = strArg(a, "path");
+        std::string prefix = dir + "/";
+        if (dir.empty() || path.compare(0, prefix.size(), prefix) != 0)
+            return Result::fail("not_found", "No such download");
+        std::string file = path.substr(prefix.size());
+        json index = downloadIndex(dir);
+        if (safeFileName(file) != file || !index.contains(file))
+            return Result::fail("not_found", "No such download");
+        std::error_code ec;
+        std::filesystem::remove(path, ec);
+        index.erase(file);
+        if (ec || !saveDownloadIndex(dir, index)) return Result::fail("internal", "Could not delete the file");
+        return Result::success(json::object());
     });
 }
 

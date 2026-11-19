@@ -45,6 +45,8 @@
 //                  email?: { address, notify }, phone?: { number, notify },
 //                  feesOutstanding (DKK), unreadMessages, pinLength? }
 //   Agency       { id, name, city? }
+//   Download     { kind: "sample", id (work), format, title, creator, path,
+//                  size (bytes), savedAt }: a file saved on this device.
 //   account tag  { id, name }: whose a Loan or Reservation is, on multi-account lists.
 //   card         always masked for display ("010190-••••"); the full number is
 //                never stored.
@@ -66,6 +68,8 @@
 #pragma once
 
 #include <nlohmann/json.hpp>
+#include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -157,6 +161,12 @@ public:
     Result borrow(const std::string& workId) { return call("borrow", {{"id", workId}}); }
 
     bool signedIn() const;
+
+    // Called while call() downloads a file (`sample`), on the calling thread,
+    // with bytes done and the total (-1 while unknown). Return false to cancel;
+    // the call then fails with code "cancelled". Don't call() from inside it.
+    using Progress = std::function<bool(int64_t done, int64_t total)>;
+    void setProgress(Progress fn);
 
 private:
     friend struct detail::ClientAccess;  // test hooks (src/client_access.h)
