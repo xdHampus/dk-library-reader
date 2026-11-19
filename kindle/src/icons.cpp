@@ -84,6 +84,13 @@ void icon(cairo_t* cr, Icon ic, double x, double y, double sz, bool heavy) {
         cairo_close_path(cr);
         if (ic == Icon::HeartFilled) cairo_fill_preserve(cr);
         break;
+    case Icon::Trash:
+        cairo_move_to(cr, 3.5, 6); cairo_line_to(cr, 20.5, 6);
+        cairo_move_to(cr, 9, 6); cairo_line_to(cr, 9, 3); cairo_line_to(cr, 15, 3); cairo_line_to(cr, 15, 6);
+        cairo_move_to(cr, 5.5, 6); cairo_line_to(cr, 6.8, 21); cairo_line_to(cr, 17.2, 21); cairo_line_to(cr, 18.5, 6);
+        cairo_move_to(cr, 10, 10); cairo_line_to(cr, 10, 17);
+        cairo_move_to(cr, 14, 10); cairo_line_to(cr, 14, 17);
+        break;
     }
     cairo_stroke(cr);
     cairo_restore(cr);

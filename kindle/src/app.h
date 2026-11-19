@@ -6,6 +6,7 @@
 #include <gtk/gtk.h>
 
 #include <functional>
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
@@ -13,9 +14,11 @@
 #include "async.h"
 #include "core.h"
 #include "covers.h"
+#include "downloads.h"
 
 enum class Screen { Login, Libraries, Home, Shelf, Search, Loans, Title, Account,
-                    Messages, Message, Editions, Filters, Settings, EditContact, ChangePin, Help, Category };
+                    Messages, Message, Editions, Filters, Settings, EditContact, ChangePin, Help, Category,
+                    TitleMore, Downloads };
 
 struct App {
     Core* core = nullptr;
@@ -30,6 +33,7 @@ struct App {
     GtkWidget* pinOldEntry = nullptr;
     GtkWidget* pinNewEntry = nullptr;
     GtkWidget* pinNew2Entry = nullptr;
+    GtkWidget* libraryEntry = nullptr;
     int W = 1236, H = 1648;
     double s = 1.0;  // scale against the 1236 px Paperwhite 5 layout
 
@@ -82,6 +86,15 @@ struct App {
     std::vector<Message> messages;
     bool messagesLoaded = false;
     Message message;
+
+    // Downloads by downloadKey(kind, work id): in flight, done or failed.
+    // Drives the progress drawn on the button that started it.
+    std::map<std::string, DownloadState> downloads;
+    unsigned downloadGen = 0;
+    // Settings > Downloads: every file saved on this device.
+    std::vector<Download> downloadList;
+    bool downloadListLoaded = false;
+    Slot downloadListSlot;
 
     // "Borrow on whose card?" over the title page, on a shared device.
     struct Choice { Person person; std::string detail; };

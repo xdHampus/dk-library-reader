@@ -7,10 +7,10 @@ LIBDIR = ../build/lib
 CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations -I../lib/include -DAPP_VERSION='"$(APP_VERSION)"'
 LIBBIBLO = -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR))
 
-APP_SRC = src/main.cpp src/async.cpp src/core.cpp src/i18n.cpp src/text.cpp src/draw.cpp src/icons.cpp \
+APP_SRC = src/main.cpp src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp src/draw.cpp src/icons.cpp \
           src/covers.cpp src/rows.cpp src/screen_home.cpp src/screen_search.cpp src/screen_loans.cpp \
-          src/screen_title.cpp src/screen_account.cpp src/screen_login.cpp src/preview.cpp
-CORE_SRC = src/async.cpp src/core.cpp src/i18n.cpp src/text.cpp
+          src/screen_title.cpp src/screen_downloads.cpp src/screen_account.cpp src/screen_login.cpp src/preview.cpp
+CORE_SRC = src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp
 HEADERS = $(wildcard src/*.h)
 
 # doctest from the flake's nixpkgs unless given (the Nix check passes it).

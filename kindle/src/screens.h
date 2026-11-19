@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "core.h"
+#include "downloads.h"
 
 // Home, categories, shelves (screen_home.cpp).
 void drawHome(cairo_t* cr);
@@ -43,6 +44,9 @@ void doConvert(const Book& b);
 void drawTitle(cairo_t* cr);
 void drawEditions(cairo_t* cr);
 void drawChooser(cairo_t* cr);
+// "More about this book": the whole blurb, details, editions, related lists.
+void drawTitleMore(cairo_t* cr);
+void openTitleMore();
 void enterTitle();
 void openTitle(const Book& b);
 void openEditions();
@@ -51,7 +55,18 @@ std::vector<Related> shownRelated(const Book& b);
 void doBorrow();
 void doReserve();
 void doFavorite();
+
+// Samples and other downloads (screen_downloads.cpp).
+// Starts the title's sample download, or cancels it while it runs.
 void getSample(const Book& b);
+// Re-reads a work's download state from disk (after the title loads).
+void refreshDownload(const std::string& kind, const std::string& workId);
+// Asks, then deletes the file and the app's copies of it.
+void confirmRemove(const Download& d);
+void drawDownloads(cairo_t* cr);
+void enterDownloads();
+// Preview only: shows a download stopped at `fraction` (-1: size unknown).
+void freezeDownload(const std::string& kind, const std::string& workId, double fraction);
 // After a borrow, return, renew or reserve: the error, or reload the title and show `ok`.
 void afterAccountChange(const std::string& err, const std::string& ok);
 
@@ -76,6 +91,7 @@ void confirmChangeLibrary();
 void drawLogin(cairo_t* cr);
 void drawLibraries(cairo_t* cr);
 void enterLibraries();
+void onLibraryTyped(GtkEditable*, gpointer);
 void doLogin();
 
 // Screenshot driver (preview.cpp): parses --shot/--steps; true if it will run.

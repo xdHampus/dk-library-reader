@@ -5,7 +5,7 @@
 set -u
 BIN=$(realpath "$1")
 cd "$(dirname "$0")/.." || exit 1
-STEPS=home,always,categories,category=1,shelf=1,search=orwell,filters,type=orw,suggestion=1,title=result1,page=2,editions,related=1,searchhome,ebooks=off,ebooks=on,login,libraries,signin,loans,howloans,renewall,reservations,convert=1,title=loan1,renew,return,account,messages,message=1,settings,editcontact=email,editcontact=phone,changepin,help,changelibrary,shared,account,search=orwell,title=result2,borrow,sample,favorite,lang=da,home,loans
+STEPS=home,always,categories,category=1,shelf=1,search=orwell,filters,type=orw,suggestion=1,title=result1,more,editions,related=1,searchhome,ebooks=off,ebooks=on,login,libraries,libraries=ode,libraries=xyz,signin,loans,howloans,renewall,reservations,convert=1,title=loan1,renew,return,account,messages,message=1,settings,downloads,editcontact=email,editcontact=phone,changepin,help,changelibrary,shared,account,search=orwell,title=result3,sample=60,sample=?,title=result2,borrow,sample,favorite,removesample,panel=2,downloads,title=result2,removesample,panel=1,downloads,lang=da,home,loans
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/data"

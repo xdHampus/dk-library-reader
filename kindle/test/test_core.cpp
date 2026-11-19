@@ -12,6 +12,7 @@
 
 #include "async.h"
 #include "core.h"
+#include "downloads.h"
 #include "i18n.h"
 #include "text.h"
 
@@ -274,4 +275,160 @@ TEST_CASE("Slot: only the newest load's answer is taken") {
     for (auto it = answers.rbegin(); it != answers.rend(); ++it)
         if (title.finish(it->first, "")) shown = it->second;
     CHECK(shown == "title 2");
+}
+
+TEST_CASE("filterLibraries: name or town, any case, æøå either way") {
+    std::vector<Library> all = {
+        {"1", "Aarhus Kommunes Biblioteker", "Aarhus C"}, {"2", "Københavns Biblioteker", "København K"},
+        {"3", "Rødovre Bibliotek", "Rødovre"},           {"4", "Odense Bibliotekerne", "Odense C"},
+        {"5", "Syddjurs Bibliotek", "Rønde"},            {"6", "Ærø Folkebibliotek", "Ærøskøbing"},
+        {"7", "Rebild Bibliotekerne", "Støvring"},
+    };
+    auto ids = [&](const std::string& q) {
+        std::string out;
+        for (const auto& l : filterLibraries(all, q)) out += l.id;
+        return out;
+    };
+    CHECK(ids("") == "1234567");
+    CHECK(ids("   ") == "1234567");
+    CHECK(ids("ode") == "4");
+    CHECK(ids("ODE") == "4");
+    CHECK(ids("århus") == "1");
+    CHECK(ids("aarhus") == "1");
+    CHECK(ids("kobenhavn") == "2");
+    CHECK(ids("koebenhavn") == "2");
+    CHECK(ids("KØBEN") == "2");
+    CHECK(ids("rodovre") == "3");
+    CHECK(ids("aero") == "6");
+    CHECK(ids("ronde") == "5");      // by town
+    CHECK(ids("stovring") == "7");
+    CHECK(ids("bib kom") == "1");    // every word must match
+    CHECK(ids("xyz") == "");
+    // A match at the start of a name word ranks above one inside a word.
+    CHECK(ids("bibliotekerne") == "47");
+    all.push_back({"8", "Det Lille Bibliotek", "Rødby"});
+    CHECK(ids("rød").substr(0, 1) == "3");
+
+    Core core(g_tmp + "/libs", "all", KINDLE_MOCK_DIR, "");
+    std::string err;
+    auto libs = core.libraries(err);
+    CHECK(err.empty());
+    CHECK(libs.size() > 90);
+    auto hits = filterLibraries(libs, "ode");
+    REQUIRE(!hits.empty());
+    CHECK(hits[0].name.rfind("Odense", 0) == 0);
+}
+
+TEST_CASE("download helpers") {
+    language("en");
+    CHECK(progressFraction(0, 100) == 0.0);
+    CHECK(progressFraction(60, 100) == doctest::Approx(0.6));
+    CHECK(progressFraction(150, 100) == 1.0);
+    CHECK(progressFraction(10, -1) == -1.0);
+    CHECK(progressFraction(10, 0) == -1.0);
+    CHECK(percentText(0.6) == "60%");
+    CHECK(percentText(1.0) == "100%");
+    CHECK(percentText(-1) == "");
+    CHECK(formatSize(1227) == "2 KB");
+    CHECK(formatSize(1) == "1 KB");
+    CHECK(formatSize(840000) == "840 KB");
+    CHECK(formatSize(1234567) == "1.2 MB");
+    CHECK(kindName("sample") == "Sample");
+    CHECK(kindName("something-else") == "something-else");
+    language("da");
+    CHECK(percentText(0.6) == "60 %");
+    CHECK(formatSize(1234567) == "1,2 MB");
+    CHECK(kindName("sample") == "Prøve");
+    language("en");
+
+    CHECK(downloadKey("sample", "w1") != downloadKey("other", "w1"));
+    auto list = toDownloads(json::array({
+        {{"kind", "sample"}, {"id", "w1"}, {"title", "1984"}, {"creator", "George Orwell"}, {"path", "/s/a.epub"},
+         {"size", 1227}, {"savedAt", 5}},
+        {{"kind", "other"}, {"id", "w2"}, {"path", "/s/b.bin"}},
+        {{"kind", "sample"}, {"title", "no path"}},
+        "junk",
+    }));
+    REQUIRE(list.size() == 2);
+    CHECK(list[0].title == "1984");
+    CHECK(list[0].size == 1227);
+    CHECK(list[1].kind == "other");
+    CHECK(toDownloads(json::object()).empty());
+
+    // Copies in the documents folder: a sample's two names; another kind none yet.
+    auto copies = documentCopies(list[0], "/docs");
+    CHECK(copies == std::vector<std::string>{"/docs/Sample - 1984.azw3", "/docs/Sample - 1984.epub"});
+    CHECK(documentCopies(list[1], "/docs").empty());
+
+    ProgressThrottle t(0.1, 250);
+    CHECK(t.due(0, 100, 0));          // the first
+    CHECK(!t.due(5, 100, 1000));      // too small a step
+    CHECK(!t.due(20, 100, 100));      // too soon
+    CHECK(t.due(20, 100, 300));
+    CHECK(t.due(100, 100, 301));      // the last, always
+    ProgressThrottle u(0.1, 250);
+    CHECK(u.due(1, -1, 0));
+    CHECK(!u.due(2, -1, 100));
+    CHECK(u.due(3, -1, 400));         // size unknown: by time only
+}
+
+TEST_CASE("samples: download with progress, list, cancel, remove with the copies") {
+    language("en");
+    unsetenv("BIBLO_DOCUMENTS");
+    Core core(g_tmp + "/dl", "all", KINDLE_MOCK_DIR, "746100");
+    std::string docs = documentsDir(core.dataDir());
+    CHECK(docs == g_tmp + "/dl/documents");
+    std::string err, code;
+    int total = 0;
+    auto hits = core.search("orwell", 0, total, err);
+    REQUIRE(!hits.empty());
+    const Book& b = hits[0];
+
+    CHECK(downloadOnDisk(core, "sample", b.id, docs).phase == DownloadState::Idle);
+    // Cancelled from the progress callback: nothing saved.
+    auto none = saveSample(core, b.id, b.title, docs, "", [](int64_t, int64_t) { return false; }, err, code);
+    CHECK(code == "cancelled");
+    CHECK(!err.empty());
+    CHECK(none.copy.empty());
+    CHECK(listDownloads(core, err).empty());
+
+    err.clear();
+    code.clear();
+    std::vector<std::pair<int64_t, int64_t>> steps;
+    auto saved = saveSample(core, b.id, b.title, docs, "", [&](int64_t d, int64_t t) {
+        steps.push_back({d, t});
+        return true;
+    }, err, code);
+    CHECK(err.empty());
+    REQUIRE(steps.size() == 8);
+    CHECK(steps.back().first == steps.back().second);
+    CHECK(fs::exists(saved.file.path));
+    CHECK(fs::exists(saved.copy));
+    CHECK(saved.copy.rfind(docs + "/Sample - ", 0) == 0);
+
+    auto list = listDownloads(core, err);
+    REQUIRE(list.size() == 1);
+    CHECK(list[0].kind == "sample");
+    CHECK(list[0].id == b.id);
+    CHECK(list[0].path == saved.file.path);
+    CHECK(list[0].size > 0);
+
+    DownloadState st = downloadOnDisk(core, "sample", b.id, docs);
+    CHECK(st.phase == DownloadState::Done);
+    CHECK(st.copy == saved.copy);
+    CHECK(downloadOnDisk(core, "other", b.id, docs).phase == DownloadState::Idle);
+
+    // The copy gone from the documents folder: not "done" any more.
+    fs::rename(saved.copy, saved.copy + ".bak");
+    CHECK(downloadOnDisk(core, "sample", b.id, docs).phase == DownloadState::Idle);
+    fs::rename(saved.copy + ".bak", saved.copy);
+
+    CHECK(removeDownload(core, list[0], docs, err));
+    CHECK(err.empty());
+    CHECK(!fs::exists(saved.file.path));
+    CHECK(!fs::exists(saved.copy));
+    CHECK(listDownloads(core, err).empty());
+    CHECK(downloadOnDisk(core, "sample", b.id, docs).phase == DownloadState::Idle);
+    // Removing again is fine: it is gone either way.
+    CHECK(removeDownload(core, list[0], docs, err));
 }

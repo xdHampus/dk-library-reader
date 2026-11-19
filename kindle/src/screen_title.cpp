@@ -1,8 +1,7 @@
 // A title: cover, formats, where you stand, the actions, facts and blurb;
-// its editions; samples; borrowing and reserving, with the whose-card sheet.
+// "More about this book"; its editions; borrowing and reserving, with the
+// whose-card sheet. Samples are in screen_downloads.cpp.
 #include <algorithm>
-#include <filesystem>
-#include <map>
 #include <optional>
 
 #include "app.h"
@@ -12,11 +11,6 @@
 #include "rows.h"
 #include "screens.h"
 #include "text.h"
-
-namespace fs = std::filesystem;
-
-// Samples, by work id: "downloading" or "done".
-static std::map<std::string, std::string> sampleState;
 
 void openTitle(const Book& b) {
     A.title = b;
@@ -38,6 +32,7 @@ void enterTitle() {
             A.titleLoaded = true;
             redraw();
         });
+    refreshDownload("sample", id);
 }
 
 std::vector<Related> shownRelated(const Book& b) {
@@ -60,6 +55,7 @@ static void reloadTitle(const std::string& msg) {
             if (A.screen == Screen::Title && A.title.id == id) A.status = msg;
             redraw();
         });
+    refreshDownload("sample", id);
 }
 
 void afterAccountChange(const std::string& err, const std::string& ok) {
@@ -137,96 +133,6 @@ void doFavorite() {
                 });
 }
 
-static std::string docsDir() {
-    const char* d = getenv("BIBLO_DOCUMENTS");
-    return d ? d : A.core->dataDir() + "/documents";
-}
-
-static bool sampleOnKindle(const Book& b) {
-    std::string base = docsDir() + "/" + sampleBase(b);
-    std::error_code ec;
-    return fs::exists(base + ".azw3", ec) || fs::exists(base + ".epub", ec);
-}
-
-// Runs $BIBLO_CONVERT (a command, possibly with arguments) on `epub`, writing
-// into `outDir`; its stderr goes to `log`. No shell: the paths come from
-// titles and must not be interpreted.
-static bool convertSample(const char* conv, const std::string& epub, const std::string& outDir, const std::string& log) {
-    gint argc = 0;
-    gchar** cmd = nullptr;
-    if (!g_shell_parse_argv(conv, &argc, &cmd, nullptr)) return false;
-    std::vector<gchar*> argv(cmd, cmd + argc);
-    std::string noPush = "--no-push", outFlag = "--out-dir";
-    argv.push_back(noPush.data());
-    argv.push_back(outFlag.data());
-    argv.push_back(const_cast<gchar*>(outDir.c_str()));
-    argv.push_back(const_cast<gchar*>(epub.c_str()));
-    argv.push_back(nullptr);
-    gchar* errText = nullptr;
-    gint status = -1;
-    GError* e = nullptr;
-    bool ran = g_spawn_sync(nullptr, argv.data(), nullptr,
-                            GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDOUT_TO_DEV_NULL),
-                            nullptr, nullptr, nullptr, &errText, &status, &e);
-    g_strfreev(cmd);
-    if (FILE* f = fopen(log.c_str(), "w")) {
-        fputs(ran ? (errText ? errText : "") : (e ? e->message : "spawn failed"), f);
-        fclose(f);
-    }
-    g_free(errText);
-    if (e) g_error_free(e);
-    return ran && g_spawn_check_exit_status(status, nullptr);
-}
-
-// Download the free sample (a plain EPUB), make it Kindle-readable with
-// $BIBLO_CONVERT if there is one, and put it in the documents folder.
-void getSample(const Book& b) {
-    sampleState[b.id] = "downloading";
-    A.status.clear();
-    redraw();
-    Book copy = b;
-    std::string docs = docsDir();
-    const char* convEnv = getenv("BIBLO_CONVERT");
-    std::string conv = convEnv ? convEnv : "";
-    async<std::pair<std::string, std::string>>([copy, docs, conv](std::string&) -> std::pair<std::string, std::string> {
-        std::string err;
-        biblo::json r = A.core->call("sample", {{"id", copy.id}}, err);
-        if (r.is_null()) return {"error", err};
-        auto pathIt = r.find("path");
-        std::string epub = pathIt != r.end() && pathIt->is_string() ? pathIt->get<std::string>() : "";
-        std::string base = sampleBase(copy);
-        std::error_code ec;
-        fs::create_directories(docs, ec);
-        if (!conv.empty()) {
-            std::string tmp = A.core->dataDir() + "/tmp", out = tmp + "/conv";
-            fs::remove_all(out, ec);
-            fs::create_directories(out, ec);
-            if (convertSample(conv.c_str(), epub, out, tmp + "/convert.log"))
-                for (fs::directory_iterator it(out, ec), end; !ec && it != end; it.increment(ec))
-                    if (it->path().extension() == ".azw3") {
-                        fs::rename(it->path(), docs + "/" + base + ".azw3", ec);
-                        if (!ec) return {"kindle", ""};
-                        break;
-                    }
-            return {"error", tr("Couldn't convert the sample for the Kindle (see convert.log)")};
-        }
-        std::string dest = docs + "/" + base + ".epub";
-        fs::copy_file(epub, dest, fs::copy_options::overwrite_existing, ec);
-        if (ec) return {"error", trf("Couldn't save the sample: %1", {ec.message()})};
-        return {"epub", dest};
-    }, [id = b.id](std::pair<std::string, std::string> r, std::string err) {
-        if (!err.empty()) r = {"error", err};
-        if (r.first == "error") sampleState.erase(id);
-        else sampleState[id] = "done";
-        // The notice belongs to this title's page; elsewhere the state shows on return.
-        if (A.screen != Screen::Title || A.title.id != id) { redraw(); return; }
-        A.status = r.first == "error" ? r.second
-                 : r.first == "kindle" ? tr("The sample is in your Kindle library.")
-                                       : tr("Sample saved as EPUB in documents/ (no Kindle converter installed).");
-        redraw();
-    });
-}
-
 void openEditions() { open(Screen::Editions); }
 
 void drawTitle(cairo_t* cr) {
@@ -238,53 +144,10 @@ void drawTitle(cairo_t* cr) {
         hit(A.W - px(150), 0, px(150), px(HEADER), doFavorite);
     }
     double x = px(MARGIN), bw = A.W - 2 * px(MARGIN);
-    int pages = A.titleLoaded ? 2 : 1;
-    A.page = std::min(A.page, pages - 1);
-    std::vector<Related> rel = shownRelated(b);
+    // No pager here: "More about this book" at the bottom opens the rest.
+    double bottom = A.H - px(NAV);
 
-    if (A.page == 1) {
-        // Page 2: the whole blurb, the details, editions and related lists.
-        double y = contentTop() + px(30);
-        y += text(cr, x, y, b.title, 40, true, 0, bw, 2) + px(24);
-        if (!b.description.empty()) {
-            y += text(cr, x, y, b.description, TEXT_M, false, 0.1, bw, 9) + px(30);
-        }
-        std::vector<std::pair<std::string, std::string>> facts;
-        if (!b.publisher.empty()) facts.push_back({tr("Publisher"), b.publisher});
-        if (!b.series.empty()) facts.push_back({tr("Series"), b.series});
-        if (!b.shelfmark.empty()) facts.push_back({tr("Classification"), b.shelfmark});
-        if (!b.audience.empty()) facts.push_back({tr("Audience"), b.audience});
-        if (!b.language.empty()) facts.push_back({tr("Language"), b.language});
-        if (!b.extent.empty()) facts.push_back({tr("Extent"), b.extent});
-        for (const auto& [k, v] : facts) {
-            text(cr, x, y + px(24), k, TEXT_M, true, 0, bw * 0.4, 1);
-            double vw = std::min(bw * 0.58, textWidth(cr, v, TEXT_M, false));
-            text(cr, x + bw - vw, y + px(24), v, TEXT_M, false, 0.25, vw, 1);
-            y += px(84);
-            rule(cr, x, y - px(2), bw, 0.88);
-        }
-        y += px(20);
-        auto link = [&](const std::string& label, std::function<void()> fn) {
-            if (y + px(92) > contentBottom()) return;
-            text(cr, x, y + px(24), label, 32, false, 0, bw - px(80), 1);
-            icon(cr, Icon::Next, x + bw - px(48), y + px(22), px(44));
-            hit(x, y, bw, px(92), fn);
-            y += px(92);
-            rule(cr, x, y - px(2), bw, 0.88);
-        };
-        if (!b.records.empty()) link(trf("Editions (%1)", {(long long)b.records.size()}), openEditions);
-        for (const Related& r : rel) {
-            Related copy = r;
-            std::string label = r.type == "AUTHOR" ? trf("More by %1", {r.title})
-                              : r.type == "SERIES" ? trf("Series: %1", {r.title}) : tr("Readers also borrowed");
-            if (copy.type == "RECOMMENDATION") copy.title = tr("Readers also borrowed");
-            link(label, [copy]() { openRelated(copy); });
-        }
-        pager(cr, pages);
-        return;
-    }
-
-    // Page 1, like the Biblo app's title page: the cover big and centred, the
+    // Like the Biblo app's title page: the cover big and centred, the
     // formats, where you stand, the actions, the facts, then the blurb.
     double y = contentTop() + px(30);
     // The cover takes what the rest leaves (up to 440), so nothing below it
@@ -298,7 +161,7 @@ void drawTitle(cairo_t* cr) {
         if (!b.loanId.empty()) need += px(36);
         need += px(170);  // a few lines of the blurb
     }
-    double ch = std::clamp(contentBottom() - y - need, px(260), px(440)), cw = coverWidth(b, ch);
+    double ch = std::clamp(bottom - y - need, px(260), px(440)), cw = coverWidth(b, ch);
     cover(cr, b, (A.W - cw) / 2, y, cw, ch);
     y += ch + px(24);
     y += text(cr, x, y, b.title, 40, true, 0, bw, 2, true) + px(6);
@@ -328,7 +191,6 @@ void drawTitle(cairo_t* cr) {
 
     if (!A.titleLoaded) {
         text(cr, x, y, tr("Loading…"), TEXT_M, false, 0.35);
-        pager(cr, 1);
         return;
     }
     // Where you stand: the state on the left, the detail on the right.
@@ -387,18 +249,32 @@ void drawTitle(cairo_t* cr) {
         if (b.availability == "reservable") acts.push_back({A.busy ? tr("Reserving…") : tr("Reserve"), doReserve, !A.busy});
         else if (b.availability == "available") acts.push_back({A.busy ? tr("Borrowing…") : tr("Borrow"), doBorrow, !A.busy});
     }
-    std::string st = sampleState.count(b.id) ? sampleState[b.id] : sampleOnKindle(b) ? "done" : "";
-    if (hasEbook)
-        acts.push_back({st == "downloading" ? tr("Downloading…") : st == "done" ? tr("Sample on your Kindle ✓") : tr("Read a sample"),
-                        [copy]() { getSample(copy); }, !sampleState.count(b.id)});
-    // One row: the main action filled, the second beside it (side by side
-    // leaves room for the blurb on this page).
-    size_t n = std::min<size_t>(2, acts.size());
+    // The sample, except for a title on loan to the person using the Kindle.
+    bool mine = onLoan && (b.ownerId.empty() || std::any_of(A.people.begin(), A.people.end(), [&](const Person& p) {
+                               return p.active && p.id == b.ownerId; }));
+    bool sample = hasEbook && !mine;
+    // One row: the main action filled, the second (or the sample) beside it,
+    // side by side to leave room for the blurb.
+    size_t n = std::min<size_t>(2, acts.size() + (sample ? 1 : 0));
     double bwid = n == 2 ? (bw - px(20)) / 2 : bw;
     for (size_t i = 0; i < n; ++i) {
+        double bx = x + i * (bwid + px(20));
+        if (i < acts.size()) { button(cr, bx, y, bwid, px(100), acts[i].label, i == 0, acts[i].fn, acts[i].enabled); continue; }
         // The sample is never the main action, even when it is the only one.
-        bool sample = hasEbook && i + 1 == acts.size();
-        button(cr, x + i * (bwid + px(20)), y, bwid, px(100), acts[i].label, i == 0 && !sample, acts[i].fn, acts[i].enabled);
+        auto it = A.downloads.find(downloadKey("sample", b.id));
+        const DownloadState* ds = it == A.downloads.end() ? nullptr : &it->second;
+        if (ds && ds->phase == DownloadState::Downloading) {
+            std::string pct = percentText(ds->fraction);
+            progressButton(cr, bx, y, bwid, px(100), pct.empty() ? tr("Downloading…") : trf("Downloading %1", {pct}),
+                           ds->fraction, [copy]() { getSample(copy); });
+        } else if (ds && ds->phase == DownloadState::Done) {
+            double tb = px(100), sw = bwid - tb - px(16);
+            button(cr, bx, y, sw, px(100), tr("Sample downloaded ✓"), false, nullptr);
+            Download file = ds->file;
+            iconButton(cr, bx + sw + px(16), y, tb, Icon::Trash, [file]() { confirmRemove(file); });
+        } else {
+            button(cr, bx, y, bwid, px(100), tr("Read a sample"), false, [copy]() { getSample(copy); });
+        }
     }
     if (n) y += px(100 + 18);
     y += px(12);
@@ -428,28 +304,93 @@ void drawTitle(cairo_t* cr) {
 
     // The blurb in what is left, and the way to the rest.
     auto more = [&]() {
-        double ly = contentBottom() - px(70);
-        text(cr, x, ly + px(14), tr("More about this book"), TEXT_M, true, 0, bw - px(60), 1);
-        icon(cr, Icon::Next, x + bw - px(44), ly + px(12), px(40));
-        hit(0, ly, A.W, px(70), []() { A.page = 1; redraw(); });
+        double ly = bottom - px(84);
+        rule(cr, x, ly, bw, 0.85);
+        text(cr, x, ly + px(22), tr("More about this book"), TEXT_M, true, 0, bw - px(60), 1);
+        icon(cr, Icon::Next, x + bw - px(44), ly + px(20), px(40));
+        hit(0, ly, A.W, px(84), openTitleMore);
         return ly;
     };
     double limit = more();
+    const std::string& notice = A.status.empty() ? A.titleSlot.err : A.status;
+    if (!notice.empty()) limit -= px(64);
     if (!b.description.empty() && limit - y > px(80)) {
         text(cr, x, y, tr("About this book"), TEXT_M, true);
         y += px(48);
         int lines = std::max(1, (int)((limit - y - px(10)) / px(38)));
         text(cr, x, y, b.description, TEXT_S, false, 0.1, bw, lines);
     }
-    const std::string& notice = A.status.empty() ? A.titleSlot.err : A.status;
-    if (!notice.empty()) {
-        double sy = contentBottom() - px(60);
-        cairo_set_source_rgb(cr, 1, 1, 1);
-        cairo_rectangle(cr, 0, sy - px(10), A.W, px(70));
-        cairo_fill(cr);
-        text(cr, x, sy, notice, TEXT_S, true, 0, bw, 1);
+    if (!notice.empty()) text(cr, x, limit + px(10), notice, TEXT_S, true, 0, bw, 1);
+}
+
+void openTitleMore() { open(Screen::TitleMore); }
+
+// More about this book: the whole blurb, the details, editions and related
+// lists. Paged in the rare case they don't fit one page.
+void drawTitleMore(cairo_t* cr) {
+    header(cr, tr("More about this book"), true);
+    const Book& b = A.title;
+    double x = px(MARGIN), bw = A.W - 2 * px(MARGIN);
+    // Blocks of known height, each drawn at its y.
+    struct Block { double h; std::function<void(double)> draw; };
+    std::vector<Block> blocks;
+    auto measure = [&](const std::string& t, double size, bool bold, int lines) {
+        PangoLayout* l = layout(cr, t, size, bold, bw, lines);
+        int lw, lh;
+        pango_layout_get_pixel_size(l, &lw, &lh);
+        g_object_unref(l);
+        return (double)lh;
+    };
+    {
+        double h = measure(b.title, 40, true, 2);
+        blocks.push_back({h + px(24), [&](double y) { text(cr, x, y, b.title, 40, true, 0, bw, 2); }});
     }
-    pager(cr, pages);
+    if (!b.description.empty()) {
+        double h = measure(b.description, TEXT_M, false, 9);
+        blocks.push_back({h + px(30), [&](double y) { text(cr, x, y, b.description, TEXT_M, false, 0.1, bw, 9); }});
+    }
+    std::vector<std::pair<std::string, std::string>> facts;
+    if (!b.publisher.empty()) facts.push_back({tr("Publisher"), b.publisher});
+    if (!b.series.empty()) facts.push_back({tr("Series"), b.series});
+    if (!b.shelfmark.empty()) facts.push_back({tr("Classification"), b.shelfmark});
+    if (!b.audience.empty()) facts.push_back({tr("Audience"), b.audience});
+    if (!b.language.empty()) facts.push_back({tr("Language"), b.language});
+    if (!b.extent.empty()) facts.push_back({tr("Extent"), b.extent});
+    for (const auto& kv : facts) {
+        blocks.push_back({px(84), [&, kv](double y) {
+            text(cr, x, y + px(24), kv.first, TEXT_M, true, 0, bw * 0.4, 1);
+            double vw = std::min(bw * 0.58, textWidth(cr, kv.second, TEXT_M, false));
+            text(cr, x + bw - vw, y + px(24), kv.second, TEXT_M, false, 0.25, vw, 1);
+            rule(cr, x, y + px(82), bw, 0.88);
+        }});
+    }
+    if (!facts.empty()) blocks.push_back({px(20), [](double) {}});
+    auto link = [&](const std::string& label, std::function<void()> fn) {
+        blocks.push_back({px(92), [&, label, fn](double y) {
+            text(cr, x, y + px(24), label, 32, false, 0, bw - px(80), 1);
+            icon(cr, Icon::Next, x + bw - px(48), y + px(22), px(44));
+            hit(x, y, bw, px(92), fn);
+            rule(cr, x, y + px(90), bw, 0.88);
+        }});
+    };
+    if (!b.records.empty()) link(trf("Editions (%1)", {(long long)b.records.size()}), openEditions);
+    for (const Related& r : shownRelated(b)) {
+        Related copy = r;
+        std::string label = r.type == "AUTHOR" ? trf("More by %1", {r.title})
+                          : r.type == "SERIES" ? trf("Series: %1", {r.title}) : tr("Readers also borrowed");
+        if (copy.type == "RECOMMENDATION") copy.title = tr("Readers also borrowed");
+        link(label, [copy]() { openRelated(copy); });
+    }
+    std::vector<double> heights;
+    for (const auto& bl : blocks) heights.push_back(bl.h);
+    double top = contentTop() + px(30);
+    PageSpan span = paginate(heights, heights, top, contentBottom());
+    double y = top;
+    for (int i = span.from; i < span.to; ++i) {
+        blocks[i].draw(y);
+        y += blocks[i].h;
+    }
+    pager(cr, span.pages);
 }
 
 // "Borrow on whose card?", as a sheet: one row per person, then Cancel.

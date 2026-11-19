@@ -38,15 +38,22 @@ void hit(double x, double y, double w, double h, std::function<void()> fn);
 // Kindle-style button: filled black (primary) or 3px black outline, rounded.
 void button(cairo_t* cr, double x, double y, double w, double h, const std::string& label,
             bool primary, std::function<void()> fn, bool enabled = true);
+// A button that fills from the left as a download runs, its label white on
+// the filled part. fraction < 0 (size unknown): evenly shaded instead.
+// A tap runs fn (cancel), if given.
+void progressButton(cairo_t* cr, double x, double y, double w, double h, const std::string& label,
+                    double fraction, std::function<void()> fn);
 // A rounded chip, filled black when on. Returns its width.
 double toggleChip(cairo_t* cr, double x, double y, const std::string& label, bool on, std::function<void()> fn);
 // Library-style text tabs under the header; returns the y below their rule.
 double textTabs(cairo_t* cr, double y, const std::vector<std::pair<std::string, std::string>>& items,
                 const std::string& active, std::function<void(const std::string&)> pick);
 
-enum class Icon { Home, Search, Book, Person, Back, Menu, Check, Prev, Next, Close, Calendar, Globe, Clock, People, Heart, HeartFilled };
+enum class Icon { Home, Search, Book, Person, Back, Menu, Check, Prev, Next, Close, Calendar, Globe, Clock, People, Heart, HeartFilled, Trash };
 // Stroked icons in a 24-unit box drawn sz wide at (x, y).
 void icon(cairo_t* cr, Icon ic, double x, double y, double sz, bool heavy = false);
+// A square outlined button holding an icon (the trash beside a sample).
+void iconButton(cairo_t* cr, double x, double y, double size, Icon ic, std::function<void()> fn);
 
 // The title bar: a back arrow on pushed screens, ✕ (quit) on main ones.
 void header(cairo_t* cr, const std::string& title, bool canGoBack, bool menu = true);

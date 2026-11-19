@@ -147,6 +147,10 @@ public:
     // Any other libbiblo operation; returns its data, or null with err set
     // (translated) and, if asked, the library's error code.
     biblo::json call(const std::string& op, const biblo::json& args, std::string& err, std::string* code = nullptr);
+    // The same, reporting download progress to `progress` (on this worker
+    // thread, with Core's mutex held: it must not call Core) for this call only.
+    biblo::json call(const std::string& op, const biblo::json& args, std::string& err, std::string* code,
+                     biblo::Client::Progress progress);
 
     // Local file path of a cover, downloading it on first use. "" on failure.
     std::string coverPath(const Book& b);

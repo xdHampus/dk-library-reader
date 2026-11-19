@@ -395,6 +395,20 @@ json Core::call(const std::string& op, const json& args, std::string& err, std::
     return r.data.is_null() ? json::object() : r.data;
 }
 
+json Core::call(const std::string& op, const json& args, std::string& err, std::string* code,
+                biblo::Client::Progress progress) {
+    std::lock_guard<std::mutex> l(mutex_);
+    // Set and cleared under the lock, so the callback never outlives this call.
+    struct Reset {
+        biblo::Client& c;
+        ~Reset() { c.setProgress(nullptr); }
+    } reset{*client_};
+    client_->setProgress(std::move(progress));
+    auto r = client_->call(op, args);
+    if (!r.ok) { err = errOf(r); if (code) *code = r.code; return nullptr; }
+    return r.data.is_null() ? json::object() : r.data;
+}
+
 // ---------------------------------------------------------------- covers
 
 static size_t writeFile(void* p, size_t sz, size_t nmemb, void* f) { return fwrite(p, sz, nmemb, (FILE*)f); }

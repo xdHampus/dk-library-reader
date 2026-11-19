@@ -18,6 +18,7 @@ static Shot SHOT;
 //   signin | shared     sign in with one or two demo cards (offline only)
 //   borrow | reserve | return | favorite   on the open title
 //   related=<n>         open the n-th related list of the open title
+//   sample[=<percent>]  get the open title's sample, or show it stopped at <percent>
 //   wait                take another shot without doing anything
 static void runStep(const std::string& st) {
     auto eq = st.find('=');
@@ -27,7 +28,11 @@ static void runStep(const std::string& st) {
     else if (k == "reservations") { A.back.clear(); A.showReservations = true; go(Screen::Loans); }
     else if (k == "account") { A.back.clear(); go(Screen::Account); }
     else if (k == "login") { A.back.clear(); go(Screen::Login); }
-    else if (k == "libraries") { A.back = {Screen::Login}; go(Screen::Libraries); }
+    else if (k == "libraries") {  // libraries=<text>: with that typed in the filter
+        A.back = {Screen::Login};
+        go(Screen::Libraries);
+        gtk_entry_set_text(GTK_ENTRY(A.libraryEntry), v.c_str());
+    }
     else if (k == "signin" || k == "shared") {  // shared: a household of two, the first active
         // The demo cards exist only in the offline fixtures; main() already
         // refuses steps otherwise, this keeps them from ever reaching a library.
@@ -96,7 +101,25 @@ static void runStep(const std::string& st) {
     else if (k == "help") { A.back = {Screen::Account, Screen::Settings}; go(Screen::Help); }
     else if (k == "changelibrary") confirmChangeLibrary();
     else if (k == "editions") openEditions();
-    else if (k == "sample") getSample(A.title);
+    else if (k == "sample") {  // sample=<percent>: shows the download stopped there, without downloading
+        if (v.empty()) getSample(A.title);
+        else freezeDownload("sample", A.title.id, v == "?" ? -1 : std::stoi(v) / 100.0);
+    }
+    else if (k == "removesample") {  // tap the trash beside a downloaded sample
+        auto it = A.downloads.find(downloadKey("sample", A.title.id));
+        if (it != A.downloads.end() && it->second.phase == DownloadState::Done) confirmRemove(it->second.file);
+    }
+    else if (k == "panel") {  // tap the n-th button of the open panel
+        size_t n = std::stoul(v.empty() ? "1" : v);
+        if (A.panel.open && n >= 1 && n <= A.panel.actions.size()) {
+            auto fn = A.panel.actions[n - 1].second;
+            A.panel.open = false;
+            if (fn) fn();
+            redraw();
+        }
+    }
+    else if (k == "downloads") { A.back = {Screen::Account, Screen::Settings}; go(Screen::Downloads); }
+    else if (k == "more") openTitleMore();
     else if (k == "filters") { A.back = {Screen::Search}; go(Screen::Filters); }
     else if (k == "ebooks") { A.ebooksOnly = v != "off"; savePrefs(); if (!A.query.empty()) runSearch(A.query); }
     else if (k == "renew") doRenew({A.title});

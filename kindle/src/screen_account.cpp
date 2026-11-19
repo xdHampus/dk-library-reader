@@ -262,10 +262,11 @@ void drawSettings(cairo_t* cr) {
     rows.push_back(setting(tr("Change PIN"), "", []() { open(Screen::ChangePin); }));
     rows.push_back(header_(tr("This device")));
     rows.push_back(setting(tr("Change library"), a.libraryName, confirmChangeLibrary));
+    rows.push_back(setting(tr("Downloads"), "", []() { open(Screen::Downloads); }));
     rows.push_back(setting(tr("Language"), languageLabel(), i18n::forcedByEnv() ? std::function<void()>() : cycleLanguage));
-    rows.push_back(setting(tr("Help and support"), "", []() { open(Screen::Help); }));
-    rows.push_back(header_(tr("About")));
-    rows.push_back(setting("Biblo for Kindle", std::string(APP_VERSION) + " · libbiblo " + biblo::version()));
+    // The version under Help, so the page holds on one screen.
+    rows.push_back(setting(tr("Help and support"), "", []() { open(Screen::Help); },
+                           std::string("Biblo for Kindle ") + APP_VERSION + " · libbiblo " + biblo::version()));
     if (!A.status.empty()) rows.push_back(note(A.status));
     drawRows(cr, rows, contentTop() + px(10));
 }

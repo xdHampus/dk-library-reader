@@ -72,13 +72,13 @@ static void hideEntries() {
     gtk_widget_hide(A.searchEntry);
     gtk_widget_hide(A.cardEntry);
     gtk_widget_hide(A.pinEntry);
-    for (GtkWidget* w : {A.editEntry, A.pinOldEntry, A.pinNewEntry, A.pinNew2Entry}) gtk_widget_hide(w);
+    for (GtkWidget* w : {A.editEntry, A.pinOldEntry, A.pinNewEntry, A.pinNew2Entry, A.libraryEntry}) gtk_widget_hide(w);
 }
 
 void go(Screen s) {
     // Browsing works signed out (the API allows it); loans and account need a card.
     bool needsCard = s == Screen::Loans || s == Screen::Account || s == Screen::Messages || s == Screen::Settings ||
-                     s == Screen::EditContact || s == Screen::ChangePin;
+                     s == Screen::EditContact || s == Screen::ChangePin || s == Screen::Downloads;
     if (needsCard && !A.signedIn) s = Screen::Login;
     A.screen = s;
     A.page = 0;
@@ -91,7 +91,11 @@ void go(Screen s) {
         gtk_widget_show(A.cardEntry);
         gtk_widget_show(A.pinEntry);
         break;
-    case Screen::Libraries: enterLibraries(); break;
+    case Screen::Libraries:
+        gtk_entry_set_text(GTK_ENTRY(A.libraryEntry), "");
+        gtk_widget_show(A.libraryEntry);
+        enterLibraries();
+        break;
     case Screen::Search:
         gtk_widget_show(A.searchEntry);
         gtk_widget_grab_focus(A.searchEntry);
@@ -118,6 +122,8 @@ void go(Screen s) {
     case Screen::Shelf: break;
     case Screen::Loans: loadLoans(); break;
     case Screen::Title: enterTitle(); break;
+    case Screen::TitleMore: break;
+    case Screen::Downloads: enterDownloads(); break;
     case Screen::Account: loadAccount(); break;
     }
     redraw();
@@ -162,6 +168,8 @@ static gboolean onExpose(GtkWidget* w, GdkEventExpose*, gpointer) {
     case Screen::EditContact: drawEditContact(cr); break;
     case Screen::ChangePin: drawChangePin(cr); break;
     case Screen::Help: drawHelp(cr); break;
+    case Screen::TitleMore: drawTitleMore(cr); break;
+    case Screen::Downloads: drawDownloads(cr); break;
     }
     if (A.screen != Screen::Login && A.screen != Screen::Libraries) bottomNav(cr);
     if (A.chooser.open && A.screen == Screen::Title) drawChooser(cr);
@@ -269,6 +277,8 @@ int main(int argc, char** argv) {
     A.pinNewEntry = makeEntry(true);
     A.pinNew2Entry = makeEntry(true);
     g_signal_connect(A.pinNew2Entry, "activate", G_CALLBACK(+[](GtkEntry*, gpointer) { savePin(); }), nullptr);
+    A.libraryEntry = makeEntry(false);
+    g_signal_connect(A.libraryEntry, "changed", G_CALLBACK(onLibraryTyped), nullptr);
 
     gtk_widget_show_all(A.window);
     // Read once before the main loop runs (nothing waits on it yet); from

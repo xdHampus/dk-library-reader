@@ -94,6 +94,51 @@ void button(cairo_t* cr, double x, double y, double w, double h, const std::stri
     if (enabled && fn) hit(x, y, w, h, fn);
 }
 
+void progressButton(cairo_t* cr, double x, double y, double w, double h, const std::string& label,
+                    double fraction, std::function<void()> fn) {
+    PangoLayout* l = layout(cr, label, TEXT_L, true, w - px(20), 1, true);
+    int lw, lh;
+    pango_layout_get_pixel_size(l, &lw, &lh);
+    auto drawLabel = [&](double g) {
+        cairo_set_source_rgb(cr, g, g, g);
+        cairo_move_to(cr, x + px(10), y + (h - lh) / 2);
+        pango_cairo_show_layout(cr, l);
+    };
+    cairo_save(cr);
+    roundRect(cr, x, y, w, h, px(12));
+    cairo_clip(cr);
+    if (fraction < 0) {
+        cairo_set_source_rgb(cr, 0.88, 0.88, 0.88);
+        cairo_paint(cr);
+        drawLabel(0);
+    } else {
+        double fw = w * std::clamp(fraction, 0.0, 1.0);
+        drawLabel(0);
+        cairo_rectangle(cr, x, y, fw, h);
+        cairo_clip(cr);
+        cairo_set_source_rgb(cr, 0, 0, 0);
+        cairo_paint(cr);
+        drawLabel(1);
+    }
+    cairo_restore(cr);
+    g_object_unref(l);
+    roundRect(cr, x, y, w, h, px(12));
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_set_line_width(cr, px(3));
+    cairo_stroke(cr);
+    if (fn) hit(x, y, w, h, fn);
+}
+
+void iconButton(cairo_t* cr, double x, double y, double size, Icon ic, std::function<void()> fn) {
+    roundRect(cr, x, y, size, size, px(12));
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_set_line_width(cr, px(3));
+    cairo_stroke(cr);
+    double is = size * 0.48;
+    icon(cr, ic, x + (size - is) / 2, y + (size - is) / 2, is, true);
+    if (fn) hit(x, y, size, size, fn);
+}
+
 void header(cairo_t* cr, const std::string& title, bool canGoBack, bool menu) {
     double x = px(MARGIN);
     if (canGoBack) {
@@ -122,7 +167,7 @@ static Screen rootTab() {
     if (A.screen == Screen::Title || A.screen == Screen::Shelf || A.screen == Screen::Category || A.screen == Screen::Editions ||
         A.screen == Screen::Filters || A.screen == Screen::Messages || A.screen == Screen::Message ||
         A.screen == Screen::Settings || A.screen == Screen::EditContact || A.screen == Screen::ChangePin ||
-        A.screen == Screen::Help)
+        A.screen == Screen::Help || A.screen == Screen::TitleMore || A.screen == Screen::Downloads)
         return A.back.empty() ? Screen::Home : A.back.front();
     return A.screen;
 }

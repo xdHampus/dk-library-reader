@@ -5,6 +5,7 @@
 #include "draw.h"
 #include "i18n.h"
 #include "screens.h"
+#include "text.h"
 
 void drawLogin(cairo_t* cr) {
     double x = px(MARGIN), w = A.W - 2 * px(MARGIN);
@@ -63,17 +64,50 @@ void enterLibraries() {
         });
 }
 
+// Typing filters the list at once; it is all on the device.
+void onLibraryTyped(GtkEditable*, gpointer) {
+    A.page = 0;
+    redraw();
+}
+
 void drawLibraries(cairo_t* cr) {
     header(cr, tr("Choose your library"), true);
     if (libraries.empty()) { centerMessage(cr, librariesSlot.loading ? tr("Loading…") : librariesSlot.err); return; }
-    double y = contentTop();
+    // The search field, as on Search: rounded box, magnifier, the entry on top.
+    double x = px(MARGIN), w = A.W - 2 * px(MARGIN);
+    double y = contentTop() + px(30);
+    std::string query = gtk_entry_get_text(GTK_ENTRY(A.libraryEntry));
+    std::vector<Library> shown = filterLibraries(libraries, query);
+    text(cr, x, y, tr("Search for a library"), TEXT_M, true);
+    std::string count = query.empty() ? trf("%1 libraries", {(long long)libraries.size()})
+                      : shown.size() == 1 ? tr("1 match") : trf("%1 matches", {(long long)shown.size()});
+    double cw = textWidth(cr, count, TEXT_S, false);
+    text(cr, x + w - cw, y + px(2), count, TEXT_S, false, 0.35);
+    y += px(54);
+    double bh = px(100);
+    roundRect(cr, x, y, w, bh, px(14));
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_set_line_width(cr, px(3));
+    cairo_stroke(cr);
+    icon(cr, Icon::Search, x + px(28), y + px(25), px(50));
+    gtk_fixed_move(GTK_FIXED(A.fixed), A.libraryEntry, (int)(x + px(100)), (int)(y + px(18)));
+    gtk_widget_set_size_request(A.libraryEntry, (int)(w - px(130)), (int)(bh - px(36)));
+    y += bh + px(24);
+    rule(cr, 0, y, A.W, 0.85);
+    if (shown.empty()) { centerMessage(cr, trf("No library matches “%1”.", {query})); return; }
     double rowH = px(110);
-    PageSpan span = paginate((int)libraries.size(), (int)((contentBottom() - y) / rowH));
+    PageSpan span = paginate((int)shown.size(), (int)((contentBottom() - y) / rowH));
     const std::string& current = A.agency;
     for (int i = span.from; i < span.to; ++i) {
-        const Library& l = libraries[i];
+        const Library& l = shown[i];
         bool sel = l.id == current;
-        text(cr, px(MARGIN), y + px(30), l.name, TEXT_L, sel, 0, A.W - 2 * px(MARGIN) - px(80), 1);
+        // The town in grey when it isn't already in the name.
+        double nw = w - px(80);
+        std::string town = l.city;
+        if (!town.empty() && l.name.find(town.substr(0, town.find(' '))) != std::string::npos) town.clear();
+        double tw = town.empty() ? 0 : std::min(nw * 0.4, textWidth(cr, town, TEXT_S, false));
+        text(cr, x, y + px(30), l.name, TEXT_L, sel, 0, nw - tw - (tw ? px(24) : 0), 1);
+        if (tw) text(cr, x + nw - tw, y + px(36), town, TEXT_S, false, 0.45, tw, 1);
         if (sel) icon(cr, Icon::Check, A.W - px(MARGIN) - px(50), y + px(30), px(48), true);
         Library copy = l;
         hit(0, y, A.W, rowH, [copy]() {
