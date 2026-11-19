@@ -49,6 +49,13 @@ std::string download(const HttpOptions& opt, const std::string& url, std::string
 // Bounded download of a protected archive without following redirects.
 bool downloadInMemory(const HttpOptions&, const std::string& url, size_t limit, std::string& bytes);
 
+// Runs `tasks` side by side on a few long-lived worker threads (each with
+// its own connections) and returns when all have finished. A task's
+// exception is rethrown here.
+void parallel(const std::vector<std::function<void()>>& tasks);
+// Queues `task` on separate background workers and returns at once.
+void background(std::function<void()> task);
+
 std::string urlEncode(const std::string& s);
 // %XX and '+' decoding; a malformed escape is kept literally.
 std::string percentDecode(const std::string& s);

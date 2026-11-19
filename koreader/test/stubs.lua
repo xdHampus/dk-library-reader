@@ -54,6 +54,7 @@ local UIManager = {
     setDirty = function() end,
     forceRePaint = function() end,
     scheduleIn = function(self, _t, fn) table.insert(self.queue, fn) end,
+    nextTick = function(self, fn) table.insert(self.queue, fn) end,
     unschedule = function() end,
     isWidgetShown = function(_self, w) return not w.closed end,
     sendEvent = function() end,
@@ -136,6 +137,7 @@ local modules = {
     ["ui/gesturerange"] = class(),
     ["ui/event"] = class(),
     ["ui/uimanager"] = UIManager,
+    ["ui/time"] = { now = function() return 0 end, since = function() return 0 end, to_s = function() return 0 end },
     ["ui/network/manager"] = {
         -- Covers stay placeholders: nothing in the tests may reach the network.
         isConnected = function() return false end,

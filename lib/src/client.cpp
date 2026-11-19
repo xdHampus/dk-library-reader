@@ -67,6 +67,7 @@ ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stat
     installationId = stateSecret("installation-id", 32);
     cardKey = stateSecret("card-key", 64);
     loadSession();
+    pruneDiskCopies();
 
     registerSessionOps();
     registerCatalogueOps();

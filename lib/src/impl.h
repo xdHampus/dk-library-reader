@@ -42,6 +42,9 @@ bool hasLoan(const json& loans, const std::string& workId, const json& record);
 
 constexpr int kBlueMax = 30;  // always-available titles at a time (Biblo's own rule)
 
+// The "prefetch" operation (prefetch.cpp): background downloads to files.
+Result prefetchFiles(const HttpOptions& http, const json& files);
+
 struct ClientImpl;
 
 // The patron operations' two implementations: the real API (LiveBackend)
@@ -165,6 +168,11 @@ struct ClientImpl {
     Result get(const std::string& path, std::vector<std::pair<std::string, std::string>> query, json& out,
                bool needsAuth = false);
     Result getUrl(const std::string& url, json& out);
+    void prefetchUrls(const std::vector<std::string>& urls);
+    // Content pages on disk (transport.cpp): shown at once, refreshed behind.
+    std::string diskCopyPath(const HttpRequest& req, const std::string& key) const;
+    bool diskCopy(const HttpRequest& req, const std::string& key, std::string& body);
+    void pruneDiskCopies();
     std::string agencyPath(const std::string& rest) const { return "v1/agencies/" + agencyId() + "/" + rest; }
     static Result needAgency() { return Result::fail("no_library", "Choose your library first"); }
 

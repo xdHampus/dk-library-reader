@@ -16,6 +16,7 @@ load whichever module of that name comes first.
 
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
+local time = require("ui/time")
 local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
@@ -81,11 +82,13 @@ function App:load(v)
     self:refresh()
     -- The load blocks; a moment's delay lets "Loading…" reach the screen first.
     UIManager:scheduleIn(0.05, function()
+        local t0 = time.now()
         local ok, err = pcall(spec.load, self, v)
         if not ok then
             logger.err("Biblo: loading", v.name, "failed:", err)
             v.error = tostring(err)
         end
+        logger.dbg("Biblo: loaded", v.name, "in", time.to_s(time.since(t0)), "s")
         v.loading = false
         if v == self.view then self:refresh() end
     end)

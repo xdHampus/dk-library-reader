@@ -4,14 +4,22 @@ Cover art.
 Every record from libbiblo already carries an absolute cover URL (DBC's image
 service), so there is nothing to resolve: this module only fetches and caches.
 
-Two caches:
+Three caches:
 
-  * the encoded bytes, on disk, keyed by URL. A cover is 20-60 KB and never
-    changes, so re-fetching one over Wi-Fi to draw a grid the user has already
-    seen is pure latency. pruneCache keeps it to CACHE_MAX_FILES, oldest
-    out first; it runs when Biblo closes.
-  * decoded thumbnails, in memory, keyed by URL and target size. Decoding is
-    fast but not free, and a grid redraws on every page turn.
+  * the encoded bytes, on disk, keyed by URL. The image service only serves
+    960 px JPEGs (about 300 KB; the size is part of a signed URL), and a
+    cover never changes, so re-fetching one to draw a grid the user has
+    already seen is pure latency. libbiblo's "prefetch" downloads them in the
+    background (see biblokit's want/poll).
+  * the thumbnails, on disk, as PNGs keyed by URL and size: decoding and
+    scaling a 960 px JPEG takes an e-reader's CPU far longer than reading a
+    shelf-sized PNG, and a grid would do it for every cover each time Biblo
+    opens.
+  * decoded thumbnails, in memory, keyed by URL and target size, since a grid
+    redraws on every page turn.
+
+pruneCache keeps the directory to CACHE_MAX_FILES, oldest out first; it runs
+when Biblo closes.
 ]]
 
 local DataStorage = require("datastorage")
@@ -28,7 +36,7 @@ local util = require("util")
 local Util = require("bibloutil")
 
 local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
-local CACHE_MAX_FILES = 400
+local CACHE_MAX_FILES = 800  -- covers and their thumbnails
 local THUMB_LRU_MAX = 24
 -- Seconds. A cover is small; a connection this slow will not draw a grid anyway.
 local QUICK_BLOCK_TIMEOUT, QUICK_TOTAL_TIMEOUT = 8, 15
@@ -175,10 +183,19 @@ local function lruTouch(self, key)
     end
 end
 
---- A cover scaled to fit `w` x `h`, cached. Returns a BlitBuffer or nil.
--- The buffer belongs to this cache: draw it, do not free it, and do not hand it
--- to a widget that disposes of its image.
-function BibloCovers:thumbnail(url, w, h)
+function BibloCovers:thumbPath(url, w, h)
+    return string.format("%s@%dx%d.png", self:cachePath(url), w, h)
+end
+
+local function readable(path)
+    return lfs.attributes(path, "mode") == "file"
+end
+
+--- A cover scaled to fit `w` x `h`, from the caches only (no network); nil
+-- when it has not been downloaded yet. The buffer belongs to this cache:
+-- draw it, do not free it, and do not hand it to a widget that disposes of
+-- its image.
+function BibloCovers:ready(url, w, h)
     if not url then return nil end
     local key = string.format("%s@%dx%d", url, w, h)
     local hit = self.thumbs[key]
@@ -186,7 +203,22 @@ function BibloCovers:thumbnail(url, w, h)
         lruTouch(self, key)
         return hit
     end
+    local png = self:thumbPath(url, w, h)
+    local bb = readable(png) and RenderImage:renderImageFile(png, false)
+    if not bb then
+        if not self:isCached(url) then return nil end
+        bb = self:decodeThumbnail(url, w, h)
+        if not bb then return nil end
+        -- Not fatal when it fails (full disk): the JPEG is still there.
+        local ok, err = pcall(bb.writePNG, bb, png)
+        if not ok then logger.dbg("Biblo: could not save thumbnail", png, err) end
+    end
+    self.thumbs[key] = bb
+    lruTouch(self, key)
+    return bb
+end
 
+function BibloCovers:decodeThumbnail(url, w, h)
     local data, err = self:bytes(url)
     if not data then
         logger.dbg("Biblo: cover fetch failed", url, err)
@@ -196,11 +228,7 @@ function BibloCovers:thumbnail(url, w, h)
     -- to whatever box they are given, and covers differ in shape.
     local bb = RenderImage:renderImageData(data, #data, false)
     if not bb then return nil end
-    bb = fitTo(bb, w, h, "height")
-
-    self.thumbs[key] = bb
-    lruTouch(self, key)
-    return bb
+    return fitTo(bb, w, h, "height")
 end
 
 --- Drop decoded thumbnails. Called when a view that used them goes away.

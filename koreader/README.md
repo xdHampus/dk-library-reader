@@ -182,7 +182,7 @@ patron, which test mode and the screenshots run on.
 | `bibloactions.lua` | What the user does: borrow, reserve, renew, sign in, the dialogs. |
 | `bibloviews/` | The screens, by tab: `home`, `search`, `title`, `loans`, `account`. |
 | `biblokit.lua` | The UI kit: the canvas, rows, sheets and the full-screen widget. |
-| `biblocovers.lua` | Cover images: download, disk cache, thumbnails. |
+| `biblocovers.lua` | Cover images: the disk caches (the downloads and shelf-sized PNG thumbnails) and decoded thumbnails in memory. |
 | `bibloapi.lua` | The one door to libbiblo. |
 | `bibloutil.lua` | Pure helpers (dates, money, filters, paging), unit-tested. |
 | `bibloi18n.lua` | The Danish, and the choice of language. |

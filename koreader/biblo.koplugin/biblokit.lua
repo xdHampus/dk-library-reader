@@ -27,8 +27,10 @@ local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
+local time = require("ui/time")
 local Screen = Device.screen
 
+local BibloApi = require("bibloapi")
 local BibloCovers = require("biblocovers")
 local Util = require("bibloutil")
 
@@ -216,46 +218,63 @@ end
 
 ---------------------------------------------------------------------- covers
 
-local wanted, loading = {}, false
+-- Covers download in the background, in libbiblo (the "prefetch"
+-- operation), several at a time; this side only asks what has landed and
+-- repaints, at most once a poll. Fetching them here, one after another on
+-- the UI thread, made a page fill in slowly and froze it meanwhile.
+local wanted, polling = {}, false
+local poll_started  -- time.now() when the queue last went from empty to busy
 -- After a failed connection, no fetches until then (os.time()): offline, every
--- repaint would otherwise queue the same covers and wait out their timeouts.
+-- repaint would otherwise queue the same covers again.
 local retry_after = 0
 local RETRY_DELAY = 30
+local POLL = 0.4
+local failed_at = {}  -- url -> os.time() of a failure; skipped for a minute
 
 --- The decoded cover if it is on disk already; nil means "draw a
 --- placeholder and fetch it".
 local function coverReady(url, w, h)
-    local key = string.format("%s@%dx%d", url, w, h)
-    if BibloCovers.thumbs[key] then return BibloCovers.thumbs[key] end
-    if BibloCovers:isCached(url) then return BibloCovers:thumbnail(url, w, h) end
-    return nil
+    return BibloCovers:ready(url, w, h)
 end
 
--- Covers arrive one at a time, each followed by a repaint, so a page shows
--- up at once and fills in. Sequential on purpose: a single Lua thread, and a
--- fetch blocks it, so each one has a short timeout.
-local function loadNext(screen)
-    local url = table.remove(wanted, 1)
-    if not url then loading = false return end
-    local ok, data, err, failed = pcall(BibloCovers.bytes, BibloCovers, url, true)
-    if not ok then logger.dbg("Biblo: cover", url, data) end
-    if ok and not data and failed then
-        logger.dbg("Biblo: covers paused:", err)
-        retry_after = os.time() + RETRY_DELAY
-        wanted, loading = {}, false
-        return
+local function poll(screen)
+    if #wanted == 0 then polling = false return end
+    local files = {}
+    for _i, url in ipairs(wanted) do table.insert(files, { url = url, path = BibloCovers:cachePath(url) }) end
+    local r = BibloApi:call("prefetch", { files = files })
+    if not r then wanted, polling = {}, false return end
+    local settled = {}
+    for _i, url in ipairs(r.done or {}) do settled[url] = true end
+    for _i, url in ipairs(r.failed or {}) do
+        settled[url] = true
+        failed_at[url] = os.time()
     end
-    if screen.shown then UIManager:setDirty(screen, "ui") end
-    UIManager:scheduleIn(0.05, function() loadNext(screen) end)
+    local left = {}
+    for _i, url in ipairs(wanted) do if not settled[url] then table.insert(left, url) end end
+    wanted = left
+    if r.offline then
+        logger.dbg("Biblo: covers paused, offline")
+        retry_after = os.time() + RETRY_DELAY
+        wanted = {}
+    end
+    if #(r.done or {}) > 0 and screen.shown then UIManager:setDirty(screen, "ui") end
+    if #wanted > 0 then
+        UIManager:scheduleIn(POLL, function() poll(screen) end)
+    else
+        polling = false
+        logger.dbg("Biblo: covers in", time.to_s(time.since(poll_started)), "s")
+    end
 end
 
 local function want(url, screen)
     if os.time() < retry_after or not NetworkMgr:isConnected() then return end
+    if failed_at[url] and os.time() - failed_at[url] < 60 then return end
     for _i, u in ipairs(wanted) do if u == url then return end end
     table.insert(wanted, url)
-    if not loading then
-        loading = true
-        UIManager:scheduleIn(0.2, function() loadNext(screen) end)
+    if not polling then
+        polling, poll_started = true, time.now()
+        -- After this paint, so every cover it wants goes in one request.
+        UIManager:nextTick(function() poll(screen) end)
     end
 end
 

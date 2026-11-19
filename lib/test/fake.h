@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <functional>
 #include <map>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -44,6 +45,7 @@ inline HttpResponse unreachable() { return {0, "", "Could not resolve host"}; }
 struct Server {
     std::map<std::string, std::function<HttpResponse(const HttpRequest&)>> routes;
     std::vector<HttpRequest> log;
+    std::mutex logMutex;  // a page's shelves arrive side by side
 
     void on(const std::string& methodPath, std::function<HttpResponse(const HttpRequest&)> h) {
         routes[methodPath] = std::move(h);
@@ -52,7 +54,10 @@ struct Server {
         routes[methodPath] = [body](const HttpRequest&) { return ok(body); };
     }
     HttpResponse operator()(const HttpRequest& req) {
-        log.push_back(req);
+        {
+            std::lock_guard<std::mutex> lock(logMutex);
+            log.push_back(req);
+        }
         auto it = routes.find(req.method + " " + req.path);
         if (it == routes.end()) return status(404, R"({"message":"no route"})");
         return it->second(req);

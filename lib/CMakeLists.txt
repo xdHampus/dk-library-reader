@@ -44,6 +44,7 @@ add_library(biblo_core OBJECT
     src/normalize.cpp
     src/operations.cpp
     src/patron.cpp
+    src/prefetch.cpp
     src/reader_ops.cpp
     src/session.cpp
     src/sha256.cpp

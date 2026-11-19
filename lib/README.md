@@ -115,6 +115,25 @@ request.
 KOReader on jailbroken Kindles (`kindlehf` and `kindlepw2`); `cross/kobo` has the standalone
 Kobo build script and QEMU smoke test.
 
+## Speed
+
+What an e-reader waits on is round trips, not bytes, so:
+
+- Every thread keeps its connections, TLS sessions and DNS answers between
+  requests (a libcurl share per thread). A handshake per request used to be
+  most of the front page's loading time.
+- A page's shelves (a dozen requests) are fetched side by side.
+- Anonymous answers are cached in memory for ten minutes. Content pages (the
+  front page, its shelves, the categories) are also kept on disk under
+  `<stateDir>/cache` for up to a week. They are shown from disk at once, and
+  a copy more than ten minutes old is fetched again in the background for next
+  time. Biblo's server can take seconds over a shelf nobody has asked for in a
+  while.
+- `prefetch` downloads cover images in the background, several at a time, for
+  front ends whose UI thread cannot wait on the network (KOReader).
+
+`BIBLO_HTTP_TRACE=1` prints each API request and how long it took to stderr.
+
 ## Notes on the API
 
 The reverse-engineered reference (endpoints, DTOs, auth flow, what works

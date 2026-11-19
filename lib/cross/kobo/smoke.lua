@@ -26,11 +26,34 @@ if search.ok then
     end
 end
 
+-- The worker threads: a page's shelves side by side, then covers in the
+-- background, polled until they land.
+local front = biblo.call("front_page", { max = 6 })
+print("front page shelves:", front.ok, front.ok and #front.data.shelves or front.error)
+local covers = os.tmpname()
+os.remove(covers)
+local files = {}
+for _, shelf in ipairs(front.ok and front.data.shelves or {}) do
+    for _, w in ipairs(shelf.items) do
+        if w.cover and #files < 6 then table.insert(files, { url = w.cover, path = covers .. "/" .. #files }) end
+    end
+end
+local landed = 0
+for _ = 1, 100 do
+    local r = biblo.call("prefetch", { files = files })
+    landed = r.ok and #r.data.done or 0
+    if not r.ok or r.data.pending == 0 then break end
+    os.execute("sleep 0.3")
+end
+print("covers prefetched:", landed .. "/" .. #files)
+os.execute("rm -rf '" .. covers .. "'")
+local fetched = front.ok and #front.data.shelves > 0 and landed == #files and landed > 0
+
 local mock_dir = os.getenv("BIBLO_MOCK_DIR")
-if not mock_dir then return end
+if not mock_dir then if not fetched then os.exit(1) end return end
 biblo.configure{ mock = "all", mock_dir = mock_dir, state_dir = state, agency = "746100" }
 local login = biblo.call("login", { card = "0101231234", pin = "1234" })
 local loans = biblo.call("loans")
 print("mock login/loans:", login.ok, loans.ok, loans.ok and #loans.data or loans.error)
 os.execute("rm -rf '" .. state .. "'")
-if not (agencies.ok and search.ok and login.ok and loans.ok) then os.exit(1) end
+if not (agencies.ok and search.ok and fetched and login.ok and loans.ok) then os.exit(1) end

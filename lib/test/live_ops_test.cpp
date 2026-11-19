@@ -211,3 +211,31 @@ TEST_CASE_FIXTURE(Live, "sample: saved once, under a sanitised name, in the stat
     biblo::detail::ClientAccess::setDownloader(c, [](const std::string&, std::string&) { return std::string("HTTP 403"); });
     CHECK(c.call("sample", {{"id", "w"}, {"format", "audiobook"}}).code == "not_found");  // no audiobook edition
 }
+
+TEST_CASE_FIXTURE(Live, "content pages are kept on disk; other answers are not") {
+    const std::string page = "https://api.detdigitalefolkebibliotek.dk/v1/agencies/746100/content/pages/p1";
+    srv.on("GET v1/agencies/746100/content/known-pages",
+           json{{"data", {{"explore", {{"url", page}, {"title", "Forside"}}}}}});
+    srv.on("GET v1/agencies/746100/content/pages/p1",
+           json{{"data", {{"title", "Forside"},
+                          {"elements", {{{"id", "e1"}, {"type", "AppContentElementMaterialSlider"}, {"title", "Nyt"},
+                                         {"link", {{"url", page + "/shelf"}}}}}}}}});
+    srv.on("GET v1/agencies/746100/content/pages/p1/shelf",
+           json{{"data", {{"title", "Nyt"}, {"workResult", {{{"workId", "w1"}, {"titles", {{"full", {"Bog"}}}}}}}}}});
+    srv.on("GET v1/agencies/746100/search/works", json{{"data", {{"hitcount", 0}, {"works", json::array()}}}});
+    auto first = c.call("front_page", json::object());
+    REQUIRE(first.ok);
+    REQUIRE(first.data["shelves"].size() == 1);
+    REQUIRE(c.call("search", {{"query", "x"}}).ok);
+
+    // A new client on the same state directory, with the server out of reach.
+    biblo::Client again{liveConfig(dir.path)};
+    fake::Server down;
+    down.attach(again);
+    down.on("GET v1/agencies/746100/search/works", [](const HttpRequest&) { return fake::unreachable(); });
+    auto cached = again.call("front_page", json::object());
+    REQUIRE(cached.ok);
+    CHECK(cached.data["shelves"][0]["items"].size() == 1);
+    CHECK(down.log.empty());
+    CHECK(again.call("search", {{"query", "x"}}).code == "network");
+}

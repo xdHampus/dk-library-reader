@@ -78,6 +78,14 @@ const std::vector<OperationInfo>& operationInfo() {
          "Files saved on this device, newest first. `kind` is \"sample\"; callers should show other kinds "
          "the same way and not assume the list holds samples only. Entries whose file has gone are left out.",
          "id?: string (only this work's)", "[Download]", {}},
+        {"prefetch", "catalogue",
+         "Download files (cover images) in the background and return at once; ask again with the same list "
+         "to learn what has landed. Each file is written whole or not at all. A failed one is reported, and "
+         "not tried again for a minute. Uses the network in every mock mode, like covers.",
+         "files: [ { url: string (https), path: string (absolute) } ]",
+         "{ done: [url] (on disk), pending: number, failed: [url], offline: bool (a failure never reached "
+         "the server) }",
+         {}},
         {"delete_download", "catalogue", "Delete a file listed by `downloads`.",
          "path: string (as `downloads` gave it)", "{}", {"not_found"}},
 

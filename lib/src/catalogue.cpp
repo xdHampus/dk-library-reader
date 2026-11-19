@@ -19,15 +19,25 @@ std::string formatArg(const json& a) {
 }
 
 // A page's elements are links; each shelf has to be fetched ("hydrated").
+static bool isShelf(const json& el) {
+    std::string type = str(el, "type");
+    bool works = type.find("MaterialGrid") != std::string::npos ||
+                 type.find("MaterialSlider") != std::string::npos ||
+                 type == "AppContentElementRecommendation";
+    return works && el.contains("link");
+}
+
 json ClientImpl::hydrateShelves(const json& elements, int max) {
+    // All at once first: `max` of them, and a few spare for shelves that
+    // come back empty.
+    std::vector<std::string> urls;
+    for (const auto& el : elements)
+        if (isShelf(el) && static_cast<int>(urls.size()) < max + 2) urls.push_back(str(field(el, "link"), "url"));
+    prefetchUrls(urls);
     json shelves = json::array();
     for (const auto& el : elements) {
         if (static_cast<int>(shelves.size()) >= max) break;
-        std::string type = str(el, "type");
-        bool works = type.find("MaterialGrid") != std::string::npos ||
-                     type.find("MaterialSlider") != std::string::npos ||
-                     type == "AppContentElementRecommendation";
-        if (!works || !el.contains("link")) continue;
+        if (!isShelf(el)) continue;
         json hydrated;
         if (!getUrl(str(field(el, "link"), "url"), hydrated).ok) continue;
         const json d = obj(hydrated, "data");
@@ -337,6 +347,8 @@ void ClientImpl::registerCatalogueOps() {
         return Result::success({{"path", path}, {"url", url}, {"format", fmt}, {"title", str(work, "title")},
                                 {"creator", creator}});
     });
+
+    define("prefetch", [this](const json& a) { return prefetchFiles(http, field(a, "files")); });
 
     define("downloads", [this](const json& a) {
         std::string dir = sampleDir();
