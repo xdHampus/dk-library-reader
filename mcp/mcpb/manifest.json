@@ -5,7 +5,7 @@
   "version": "0.3.0",
   "description": "Search and borrow e-books and audiobooks from Danish public libraries (Biblo).",
   "long_description": "Search the catalogue, browse the front page and categories, see loans, reservations and the want-to-read list for everyone signed in, borrow and reserve, renew, and download free samples. Sign in once in a terminal with `biblo-mcp login`; the PIN never goes through the model.",
-  "author": { "name": "biblo-ereader contributors" },
+  "author": { "name": "dk-library-reader contributors" },
   "server": {
     "type": "binary",
     "entry_point": "server/biblo-mcp",

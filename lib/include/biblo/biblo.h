@@ -89,7 +89,7 @@ const char* version();
 struct Config {
     std::string baseUrl = "https://api.detdigitalefolkebibliotek.dk/";
     std::string caBundle;    // empty: the TLS backend's default trust store
-    std::string userAgent;   // empty: "biblo-ereader/<version>"
+    std::string userAgent;   // empty: "dk-library-reader/<version>"
     std::string mock;        // "", "account" or "all"
     std::string mockDir;     // fixture directory (installed under share/biblo/mock)
     std::string stateDir;    // session, tokens, demo state, samples; "" = memory only

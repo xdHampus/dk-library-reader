@@ -57,7 +57,7 @@ std::string strArg(const json& args, const char* key) { return str(args, key); }
 ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stateDir) {
     http.baseUrl = cfg.baseUrl;
     http.caBundle = cfg.caBundle;
-    http.userAgent = cfg.userAgent.empty() ? std::string("biblo-ereader/") + version() : cfg.userAgent;
+    http.userAgent = cfg.userAgent.empty() ? std::string("dk-library-reader/") + version() : cfg.userAgent;
     transport = [this](const HttpRequest& req) { return send(http, req); };
     downloader = [this](const std::string& url, std::string& body) { return download(http, url, body, progress); };
     backend = mockAccount() ? makeDemoBackend(*this) : makeLiveBackend(*this);

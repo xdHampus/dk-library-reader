@@ -14,7 +14,7 @@ Reading or listening to a loan still happens in the Biblo app.
 With Nix:
 
 ```sh
-nix profile install github:<owner>/biblo-ereader#mcp   # or: nix build .#mcp
+nix profile install github:<owner>/dk-library-reader#mcp   # or: nix build .#mcp
 ```
 
 From source (needs CMake, libcurl, cpr and nlohmann_json):
