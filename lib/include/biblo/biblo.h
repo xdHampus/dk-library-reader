@@ -152,6 +152,10 @@ public:
     bool loanResource(const std::string& reader, const std::string& path,
                       std::string& bytes, std::string& mediaType);
 
+    // Rebuilds an active loan's EPUB for an in-process renderer. The caller
+    // must keep these bytes in memory and release them when the reader closes.
+    bool loanEpub(const std::string& reader, std::string& bytes);
+
     // Typed conveniences for C++ callers; each is call() underneath.
     Result agencies() { return call("agencies", json::object()); }
     Result frontPage() { return call("front_page", json::object()); }

@@ -338,55 +338,7 @@ function Actions:readLoan(loan)
 end
 
 function Actions:showLoanBook(book)
-    local TextViewer = require("ui/widget/textviewer")
-    local viewer, finished, check
-    local function finish()
-        if finished then return end
-        finished = true
-        UIManager:unschedule(check)
-        BibloApi:call("close_loan_reader", { reader = book.reader })
-    end
-    check = function()
-        if finished then return end
-        local ok, error = BibloApi:call("loan_reader_status", { reader = book.reader })
-        if not ok then
-            if viewer then viewer:onClose() else finish() end
-            return Kit.notice(error)
-        end
-        UIManager:scheduleIn(1, check)
-    end
-    local function show(index)
-        if finished then return end
-        local page, error = BibloApi:call("loan_reader_section", { reader = book.reader, section = index })
-        if not page then
-            if viewer then viewer:onClose() else finish() end
-            return Kit.notice(error)
-        end
-        if viewer then UIManager:close(viewer) end
-        local buttons = {{
-            { text = _("Prev"), enabled = index > 0, callback = function() show(index - 1) end },
-            { text = _("Next"), enabled = index + 1 < book.sections, callback = function() show(index + 1) end },
-            { text = _("Back"), callback = function() viewer:onClose() end },
-        }}
-        if book.canSaveOffline then
-            table.insert(buttons, {{ text = _("Save offline"), callback = function()
-                local ok, err = BibloApi:call("save_offline_loan", { reader = book.reader })
-                Kit.notice(ok and _("Saved for offline reading") or err)
-            end }})
-        end
-        viewer = TextViewer:new{
-            title = book.title or _("Offline book"),
-            text = page.text,
-            show_menu = false,
-            text_selection_callback = function() end,
-            close_callback = finish,
-            buttons_table = buttons,
-        }
-        viewer.onSuspend = function(widget) widget:onClose() end
-        UIManager:show(viewer)
-    end
-    show(0)
-    if not finished then UIManager:scheduleIn(1, check) end
+    require("bibloreader").open(book)
 end
 
 --- Asks, then deletes a file listed by `downloads` ({ kind, id, path }).

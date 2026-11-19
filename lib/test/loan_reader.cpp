@@ -115,6 +115,22 @@ void verify(const std::string& input, bool explicitIv, bool font) {
     check(!reader->resource(encryptionFile, resource, media), "keep the encryption manifest private");
     check(!reader->resource("../../OPS/book.opf", resource, media), "reject archive traversal");
     check(!reader->section(1).ok, "reject section out of bounds");
+    std::string rendered;
+    check(reader->renderEpub(rendered), "rebuild protected EPUB for the native renderer");
+    auto* source = zip_source_buffer_create(rendered.data(), rendered.size(), 0, nullptr);
+    check(source != nullptr, "make in-memory renderer source");
+    auto* epub = zip_open_from_source(source, ZIP_RDONLY | ZIP_CHECKCONS, nullptr);
+    if (!epub) zip_source_free(source);
+    check(epub != nullptr, "open rebuilt EPUB");
+    CHECK((zip_name_locate(epub, encryptionFile, 0) >= 0) == font);
+    auto* resourceFile = zip_fopen(epub, chapterFile, 0);
+    REQUIRE(resourceFile != nullptr);
+    std::string chapterBytes(chapter.size(), '\0');
+    CHECK(zip_fread(resourceFile, chapterBytes.data(), chapterBytes.size()) ==
+          static_cast<zip_int64_t>(chapter.size()));
+    CHECK(chapterBytes == chapter);
+    zip_fclose(resourceFile);
+    zip_discard(epub);
     check(readFixture(input) == bytes, "leave encrypted archive unchanged");
     std::filesystem::remove(input);
 }
@@ -211,7 +227,14 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
           "reject a resource outside the active reader");
     check(client.loanResource(session, "OPS/My%20Chapter.xhtml", resource, media) &&
           resource == chapter, "authorize a resource for the active reader");
+
+    std::string epub;
+    CHECK_FALSE(client.loanEpub("other session", epub));
+    CHECK(client.loanEpub(session, epub));
+    CHECK_FALSE(epub.empty());
     client.call("close_loan_reader", {{"reader", session}});
+    CHECK_FALSE(client.loanEpub(session, epub));
+    CHECK(epub.empty());
     check(client.call("switch_account", {{"id", "other"}}).ok, "switch to second account");
     check(!client.call("offline_loan_available", {}).data.value("available", true) &&
         !client.call("open_offline_loan", args).ok, "second account can't see or open the first account's book");

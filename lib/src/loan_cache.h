@@ -5,7 +5,7 @@
 
 namespace biblo::detail {
 
-inline constexpr auto maxLoanArchiveBytes = 32u * 1024 * 1024;
+inline constexpr auto maxLoanArchiveBytes = 64u * 1024 * 1024;
 
 std::string readLoanCache(const std::string& stateDir, const std::string& binding, const std::string& bookKey,
                           std::int64_t now);

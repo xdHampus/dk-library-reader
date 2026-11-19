@@ -3,6 +3,7 @@
 #include <cpr/cpr.h>
 
 #include <cctype>
+#include <chrono>
 #include <cstdio>
 
 namespace biblo::detail {
@@ -99,7 +100,11 @@ bool downloadInMemory(const HttpOptions& opt, const std::string& url, size_t lim
     cpr::Session session;
     session.SetUrl(cpr::Url{url});
     session.SetRedirect(cpr::Redirect{false});
-    session.SetTimeout(cpr::Timeout{60000});
+    // Illustrated books take longer to transfer over e-reader Wi-Fi. Keep a
+    // separate limit for connections that stop delivering data.
+    session.SetConnectTimeout(cpr::ConnectTimeout{12000});
+    session.SetTimeout(cpr::Timeout{300000});
+    session.SetLowSpeed(cpr::LowSpeed{1, std::chrono::seconds(30)});
     if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
     bytes.clear();
     const auto reply = session.Download(cpr::WriteCallback{[&](std::string_view chunk, intptr_t) {

@@ -79,6 +79,12 @@ function BibloApi:call(name, args, progress)
     return nil, Util.errorText(r.code, r.error), r.code
 end
 
+-- The full EPUB is only passed in memory to the active renderer.
+function BibloApi:loanEpub(reader)
+    self:configure()
+    return biblo.loan_epub(reader)
+end
+
 function BibloApi:session()
     return self:call("session") or { signedIn = false }
 end

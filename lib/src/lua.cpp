@@ -21,6 +21,7 @@ extern "C" {
 #include <lua.h>
 }
 
+#include <algorithm>
 #include <memory>
 #include <string>
 #include <mutex>
@@ -270,6 +271,22 @@ int l_call(lua_State* L) {
     return 1;
 }
 
+int l_loan_epub(lua_State* L) {
+    const char* reader = luaL_checkstring(L, 1);
+    if (t_inCall) return luaL_error(L, "biblo.loan_epub: not allowed inside a progress function");
+    std::string bytes;
+    {
+        std::lock_guard<std::mutex> lock(g_mutex);
+        if (!client().loanEpub(reader, bytes)) {
+            lua_pushnil(L);
+            return 1;
+        }
+    }
+    lua_pushlstring(L, bytes.data(), bytes.size());
+    std::fill(bytes.begin(), bytes.end(), '\0');
+    return 1;
+}
+
 int l_operations(lua_State* L) {
     std::lock_guard<std::mutex> lock(g_mutex);
     auto ops = client().operations();
@@ -291,6 +308,7 @@ const luaL_Reg kFunctions[] = {
     {"configure", l_configure},
     {"call", l_call},
     {"operations", l_operations},
+    {"loan_epub", l_loan_epub},
     {"version", l_version},
     {nullptr, nullptr},
 };

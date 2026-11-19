@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <list>
 #include <memory>
 
 namespace biblo::detail {
@@ -510,6 +511,93 @@ bool LoanReader::resource(const std::string& path, std::string& bytes, std::stri
 
     const auto index = zip_name_locate(impl_->book.get(), name.c_str(), 0);
     return index >= 0 && impl_->read(index, bytes, maxResource);
+}
+
+bool LoanReader::renderEpub(std::string& bytes) {
+    constexpr size_t maxClearBytes = 64u * 1024 * 1024;
+    struct Entry {
+        std::string bytes;
+        ~Entry() { Wipe wipe{bytes}; }
+    };
+    // zip_close reads the replacement buffers. Keep them alive until the
+    // ZIP has been finalized, then clear the decrypted resource bytes.
+    std::list<Entry> content;
+    Owned<zip_source_t, zip_source_free> source(
+        zip_source_buffer_create(impl_->archive.data(), impl_->archive.size(), 0, nullptr),
+        zip_source_free);
+    if (!source) return false;
+    Owned<zip_t, zip_discard> copy(zip_open_from_source(source.get(), 0, nullptr), zip_discard);
+    if (!copy) return false;
+    zip_source_keep(source.get());
+
+    const auto replace = [&](zip_uint64_t index, const std::string& data) {
+        auto* item = zip_source_buffer(copy.get(), data.data(), data.size(), 0);
+        if (!item) return false;
+        if (zip_file_replace(copy.get(), index, item, 0) == 0) return true;
+        zip_source_free(item);
+        return false;
+    };
+
+    size_t clearSize = 0;
+    for (const auto& entry : impl_->entries) {
+        auto& data = content.emplace_back().bytes;
+        if (!impl_->read(entry.first, data, maxResource) || data.size() > maxClearBytes - clearSize ||
+            !replace(entry.first, data)) return false;
+        clearSize += data.size();
+    }
+
+    // Preserve standard font obfuscation entries, which the EPUB renderer
+    // handles using the package metadata.
+    const auto manifestIndex = zip_name_locate(copy.get(), encryptionPath, 0);
+    auto& manifest = content.emplace_back().bytes;
+    if (manifestIndex < 0 || !readEntry(impl_->book.get(), manifestIndex, manifest, 1024 * 1024)) return false;
+    const auto encryption = parseXml(manifest);
+    auto* root = encryption ? xmlDocGetRootElement(encryption.get()) : nullptr;
+    if (!root) return false;
+    bool fontEntries = false;
+    for (auto* node = root->children; node;) {
+        auto* next = node->next;
+        if (named(node, "EncryptedData", xmlenc)) {
+            const auto algo = attribute(child(node, "EncryptionMethod", xmlenc), "Algorithm");
+            if (algo == std::string(xmlenc) + "aes256-cbc") {
+                xmlUnlinkNode(node);
+                xmlFreeNode(node);
+            } else {
+                fontEntries = true;
+            }
+        }
+        node = next;
+    }
+    if (fontEntries) {
+        xmlChar* xml = nullptr;
+        int size = 0;
+        xmlDocDumpMemory(encryption.get(), &xml, &size);
+        if (!xml || size <= 0) {
+            xmlFree(xml);
+            return false;
+        }
+        auto& fonts = content.emplace_back().bytes;
+        fonts.assign(reinterpret_cast<const char*>(xml), size);
+        xmlFree(xml);
+        if (!replace(manifestIndex, fonts)) return false;
+    } else if (zip_delete(copy.get(), manifestIndex) != 0) {
+        return false;
+    }
+
+    if (zip_close(copy.get()) != 0) return false;
+    copy.release();
+    zip_stat_t info;
+    zip_stat_init(&info);
+    if (zip_source_stat(source.get(), &info) != 0 || !(info.valid & ZIP_STAT_SIZE) ||
+        info.size == 0 || info.size > maxClearBytes || zip_source_open(source.get()) != 0) return false;
+    bytes.resize(info.size);
+    size_t offset = 0;
+    while (offset < bytes.size()) {
+        const auto size = zip_source_read(source.get(), bytes.data() + offset, bytes.size() - offset);
+        if (size <= 0) break;
+        offset += size;
+    }
+    return zip_source_close(source.get()) == 0 && offset == bytes.size();
 }
 
 Result LoanReader::section(size_t index) {
