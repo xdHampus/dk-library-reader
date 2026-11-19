@@ -151,6 +151,16 @@ nix build .#koplugin
 cp -rL result/biblo.koplugin ~/.config/koreader/plugins/
 ```
 
+For a private install with protected reading already configured, build a ZIP
+with the plugin and provider key together.
+
+```sh
+koreader/tools/private-bundle.sh kobo /path/to/provider-key /private/path/biblo-kobo.zip
+```
+
+Extract it into the KOReader directory that contains `plugins/` and
+`settings/`. The ZIP contains the provider key and is created with mode 0600.
+
 Then restart KOReader and open the main menu → the search tab → **Biblo**.
 
 ## How it is put together
