@@ -84,16 +84,16 @@ refuses duplicates and consumes a matching reservation.
 
 ## Protected reading
 
-Enable the experimental EPUB reader with `BIBLO_WDB_APPROVED=1` and supply
-the configured provider API key privately via `BIBLO_WDB_API_KEY`. Open an
-active e-book loan from My Loans. An online reading session expires after
-15 minutes or at the confirmed loan expiry, whichever comes first.
+Supply the provider API key privately via `BIBLO_WDB_API_KEY` or the
+`wdb-api-key` file in the app's state directory. Open an active e-book loan
+from My Loans. An online reading session expires after 15 minutes or at the
+confirmed loan expiry, whichever comes first.
 
-`BIBLO_WDB_OFFLINE_APPROVED=1` also enables encrypted offline storage, with
-one saved loan per account and a locally stored software key. At the last
-confirmed due date the reader locks the saved copy. Checking with Biblo can
-unlock it after a renewal or remove it if Biblo confirms the loan has ended.
-Signing out removes the account's saved loan and key.
+When the app has a loan cache and a location for software keys, it can save
+one encrypted offline loan per account. At the last confirmed due date the
+reader locks the saved copy. Checking with Biblo can unlock it after a renewal
+or remove it if Biblo confirms the loan has ended. Signing out removes the
+account's saved loan and key.
 
 ## Build and test
 

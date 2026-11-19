@@ -210,13 +210,16 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
     cfg.baseUrl = "http://127.0.0.1:1";
     cfg.stateDir = dir;
     cfg.loanCacheDir = dir;
-    setenv("BIBLO_WDB_APPROVED", "1", 1);
     setenv("BIBLO_LOAN_KEY_DIR", keyRoot.c_str(), 1);
-    unsetenv("BIBLO_WDB_OFFLINE_APPROVED");
+    unsetenv("BIBLO_WDB_API_KEY");
+    fake::Server server;
+    server.on("GET v1/agencies/746100/account/loans", [](const auto&) { return fake::unreachable(); });
     biblo::Client client(cfg);
+    server.attach(client);
     const auto args = biblo::json::object();
-    check(client.call("open_offline_loan", args).code == "reader_setup", "require offline approval");
-    setenv("BIBLO_WDB_OFFLINE_APPROVED", "1", 1);
+    CHECK(client.call("read_loan", {{"loanId", "fixture"}}).error ==
+          "The Biblo reader connection isn't configured");
+    CHECK(server.log.empty());
     auto opened = client.call("open_offline_loan", args);
     check(opened.ok, "open through app API with no usable network");
     const auto session = opened.data.value("reader", "");
@@ -246,8 +249,10 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
     auto recheck = args;
     recheck["recheck"] = true;
     setenv("BIBLO_WDB_API_KEY", "fixture", 1);
-    check(!client.call("open_offline_loan", recheck).ok && hasOfflineCache(ownerCacheDir),
-        "failed live check preserves the locked download");
+    CHECK(client.call("read_loan", {{"loanId", "fixture"}}).code == "network");
+    CHECK(client.call("open_offline_loan", recheck).code == "network");
+    CHECK(server.count("GET v1/agencies/746100/account/loans") == 2);
+    CHECK(hasOfflineCache(ownerCacheDir));
     check(client.call("logout", {{"account", "owner"}}).ok && !hasOfflineCache(ownerCacheDir) &&
         offlineAccountKey(ownerKeyDir, false).empty(), "sign out removes offline book and key");
     check(offlineAccountKey(loanAccountDirectory(keyRoot, "other"), false) == otherKey,
@@ -262,8 +267,7 @@ TEST_CASE("protected EPUB resources, offline cache, and account isolation") {
     struct RestoreEnvironment {
         std::map<std::string, std::optional<std::string>> values;
         RestoreEnvironment() {
-            for (const auto* name : {"BIBLO_WDB_APPROVED", "BIBLO_WDB_OFFLINE_APPROVED",
-                                     "BIBLO_WDB_API_KEY", "BIBLO_LOAN_KEY_DIR"}) {
+            for (const auto* name : {"BIBLO_WDB_API_KEY", "BIBLO_LOAN_KEY_DIR"}) {
                 const auto* value = std::getenv(name);
                 values.emplace(name, value ? std::optional<std::string>(value) : std::nullopt);
             }

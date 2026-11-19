@@ -63,9 +63,8 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   audiobooks, not even in its own app. A loan ends by itself.
 - **Experimental:** protected reading for live e-book loans. Choose **Read**
   to open a protected EPUB with KOReader's bundled MuPDF renderer. If it asks
-  you to open the loan in the Biblo app first, do so and try again. When
-  offline storage is enabled, choose **Save offline** while reading, then
-  **Offline book** in My Loans. The saved copy is encrypted and requires
+  you to open the loan in the Biblo app first, do so and try again. Choose
+  **Save offline** while reading, then **Offline book** in My Loans. The saved copy is encrypted and requires
   an online loan check after its last confirmed due date. See
   [protected reading setup](../lib/README.md#protected-reading). Demo loans
   and audiobook loans cannot be opened in the plugin.

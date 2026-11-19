@@ -20,7 +20,6 @@ local SETTING = "biblo_language"
 local da = {
     ["Downloading the e-book…"] = "Henter e-bogen…",
     ["This reading session has ended"] = "Læsesessionen er afsluttet.",
-    ["Protected reading is awaiting provider approval"] = "Læsning af beskyttede lån afventer godkendelse.",
     ["Offline book"] = "Offlinebog",
     ["Could not open the e-book."] = "E-bogen kunne ikke åbnes.",
     ["Could not display this page."] = "Siden kunne ikke vises.",

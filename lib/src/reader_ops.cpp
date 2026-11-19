@@ -33,10 +33,8 @@ bool ClientImpl::readerActive(const json& args) {
 }
 
 bool ClientImpl::offlineReadingEnabled() const {
-    const auto* online = std::getenv("BIBLO_WDB_APPROVED");
-    const auto* offline = std::getenv("BIBLO_WDB_OFFLINE_APPROVED");
-    return online && offline && std::string(online) == "1" && std::string(offline) == "1" &&
-        !cfg.loanCacheDir.empty() && !offlineKeyDirectory(str(session, "id")).empty() && signedIn() && !mockAccount();
+    return signedIn() && !mockAccount() && !cfg.loanCacheDir.empty() &&
+        !offlineKeyDirectory(str(session, "id")).empty();
 }
 
 std::string ClientImpl::offlineKeyDirectory(const std::string& account) const {
@@ -65,9 +63,6 @@ Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const s
     const auto loanId = strArg(args, "loanId");
     if (loanId.empty()) return Result::fail("not_found", "No loan selected");
     if (mockAccount()) return Result::fail("offline", "Loan downloads require a live library account");
-    const auto* approved = std::getenv("BIBLO_WDB_APPROVED");
-    if (!approved || std::string(approved) != "1")
-        return Result::fail("reader_setup", "Protected reading is awaiting provider approval");
     reader.reset();
     std::string readerKey;
     if (const auto* key = std::getenv("BIBLO_WDB_API_KEY")) readerKey = key;

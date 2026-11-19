@@ -224,8 +224,6 @@ TEST_CASE("i18n: possessive, placeholders and error fallbacks") {
           "Kunne ikke logge ind i Biblos læser.");
     CHECK(trError("reader_checkout", "Open this loan once in the Biblo app, then try again") ==
           "Åbn først lånet i Biblo-appen, og prøv igen");
-    CHECK(trError("reader_setup", "Protected reading is awaiting provider approval") ==
-          "Læsning af beskyttede lån afventer godkendelse.");
     CHECK(trError("reader_setup", "The Biblo reader connection isn't configured") ==
           "Forbindelsen til Biblos læser er ikke sat op.");
     CHECK(trError("no_such_code", "Library said no") == "Library said no");

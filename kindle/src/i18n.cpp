@@ -222,7 +222,6 @@ const std::unordered_map<std::string, std::string>& table() {
         {N_("Couldn't open the downloaded e-book"), "Kunne ikke åbne den hentede e-bog."},
         {N_("Couldn't sign in to the Biblo reader"), "Kunne ikke logge ind i Biblos læser."},
         {N_("Open this loan once in the Biblo app, then try again"), "Åbn først lånet i Biblo-appen, og prøv igen"},
-        {N_("Protected reading is awaiting provider approval"), "Læsning af beskyttede lån afventer godkendelse."},
         {N_("The Biblo reader connection isn't configured"), "Forbindelsen til Biblos læser er ikke sat op."},
         {"Wrong card number or PIN.", "Forkert lånernummer eller pinkode."},
         {"Couldn't reach the library. Check the wifi connection.", "Kunne ikke få forbindelse til biblioteket. Tjek wifi-forbindelsen."},
