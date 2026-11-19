@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace {
 
@@ -38,7 +39,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Page %1 of %2", "Side %1 af %2"},
         {"Loading…", "Indlæser…"}, {"See all (%1)", "Se alle (%1)"}, {"Nothing here.", "Her er ikke noget."},
         // Formats
-        {"Ebook", "E-bog"}, {"Age %1", "Alder %1"}, {"Discover", "Opdag"}, {"Categories", "Kategorier"}, {"Nothing on this page right now.", "Intet her lige nu."}, {"Nothing in this category yet", "Intet i denne kategori endnu"}, {"This device", "Denne enhed"}, {"Help and support", "Hjælp og support"}, {"Audiobook", "Lydbog"}, {"Podcast", "Podcast"}, {"Other", "Andet"},
+        {"Age %1", "Alder %1"}, {"Discover", "Opdag"}, {"Categories", "Kategorier"}, {"Nothing on this page right now.", "Intet her lige nu."}, {"Nothing in this category yet", "Intet i denne kategori endnu"}, {"This device", "Denne enhed"}, {"Help and support", "Hjælp og support"}, {"Audiobook", "Lydbog"}, {"Podcast", "Podcast"}, {"Other", "Andet"},
         {"Always available", "Kan altid lånes"},
         // Urgency and dates
         {"Expired", "Udløbet"}, {"Expires today", "Udløber i dag"}, {"Expires tomorrow", "Udløber i morgen"},
@@ -58,7 +59,6 @@ const std::unordered_map<std::string, std::string>& table() {
          "Du har ingen reserveringer.\nReservér en bog, der er udlånt, og lån den, når det er din tur."},
         {"READY TO BORROW (%1)", "KLAR TIL LÅN (%1)"}, {"IN QUEUE (%1)", "I KØ (%1)"},
         {"Borrow by %1", "Lån senest %1"}, {"Ready to borrow", "Klar til lån"}, {"Borrow", "Lån"},
-        {"Borrow it in the Biblo app for now", "Lån den i Biblo-appen indtil videre"},
         {"%1 ahead of you in the queue", "%1 foran dig i køen"}, {"Expected around %1", "Forventet omkring %1"},
         {"In the queue", "I kø"},
         // Search
@@ -69,8 +69,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"%1 result", "%1 resultat"}, {"%1 results", "%1 resultater"},
         {"Searching…", "Søger…"}, {"RECENT SEARCHES", "SENESTE SØGNINGER"},
         {"Search the library by title, author or subject.", "Søg i biblioteket efter titel, forfatter eller emne."},
-        {"Loading filters…", "Indlæser filtre…"}, {"Show results", "Vis resultater"}, {"Clear filters", "Nulstil"},
-        {"Children or adults", "For børn / voksne"}, {"Author", "Forfatter"}, {"Age", "Alder"}, {"Clear", "Nulstil"},
+        {"Loading filters…", "Indlæser filtre…"}, {"Show results", "Vis resultater"}, {"Children or adults", "For børn / voksne"}, {"Author", "Forfatter"}, {"Age", "Alder"}, {"Clear", "Nulstil"},
         {"No filters for this search.", "Ingen filtre til denne søgning."}, {"Subject", "Emne"}, {"Title", "Titel"}, {"Fiction or non-fiction", "Fiktion / nonfiktion"},
         {"Genre", "Genre / form"}, {"Language", "Sprog"}, {"Subjects", "Emner"}, {"Year published", "Udgivelsesår"},
         {"Only titles that are always available", "Kun titler, der altid kan lånes"},
@@ -79,7 +78,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Borrowed. It's on My Loans.", "Lånt. Den ligger under Lån."},
         {"Reserved. You'll get it when it's your turn.", "Reserveret. Du får den, når det er din tur."},
         {"%1 of %2 loans used", "%1 af %2 lån brugt"}, {"Returned.", "Afleveret."},
-        {"Renewed. The loan runs 30 more days.", "Fornyet. Lånet løber 30 dage mere."},
+        {"Renewed. The loan runs %1 more days.", "Fornyet. Lånet løber %1 dage mere."},
         {"Renewed %1 loans.", "Du har fornyet %1 lån."},
         // Samples
         {"Downloading…", "Henter…"},
@@ -88,7 +87,6 @@ const std::unordered_map<std::string, std::string>& table() {
         {"The sample is in your Kindle library.", "Prøven ligger i dit Kindle-bibliotek."},
         {"Sample saved as EPUB in documents/ (no Kindle converter installed).",
          "Prøven er gemt som EPUB i documents/ (ingen Kindle-konverter installeret)."},
-        {"Sample", "Prøv"}, {"Sample ✓", "Prøve ✓"},
         // Title page
         {"You can borrow up to %1 e-books and %2 audiobooks at a time.\n\n"
          "A loan runs for %3 days and ends by itself: there is nothing to hand back. When it ends, the slot is free again.\n\n"
@@ -108,26 +106,14 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Classification", "Emnetal"}, {"Audience", "Målgruppe"}, {"Extent", "Omfang"},
         {"Editions (%1)", "Udgaver (%1)"}, {"More by %1", "Mere af %1"}, {"Series: %1", "Serie: %1"},
         {"Readers also borrowed", "Anbefalinger"},
-        {"On loan to %1 until %2", "Lånt af %1 til %2"}, {"On loan until %1", "Lånt til %1"},
         {"Read it in the Biblo app for now.", "Læs den i Biblo-appen indtil videre."},
-        {"It ends by itself. Read it in the Biblo app for now.", "Lånet udløber af sig selv. Læs den i Biblo-appen indtil videre."},
-        {"Reserved by %1", "Reserveret af %1"}, {"Reserved", "Reserveret"},
-        {"Borrow it by %1.", "Lån den senest %1."}, {"It's your turn.", "Det er din tur."},
-        {"%1 ahead of you in the queue.", "%1 foran dig i køen."}, {"Expected around %1.", "Forventet omkring %1."},
-        {"You'll get it when it's your turn.", "Du får den, når det er din tur."},
+        {"On loan to %1", "Lånt af %1"}, {"Reserved by %1", "Reserveret af %1"}, {"Reserved", "Reserveret"},
         {"Not offered in your municipality", "Ikke tilgængelig i din kommune"},
-        {"Biblo has this title, but your library doesn't lend it.", "Biblo har titlen, men dit bibliotek låner den ikke ud."},
-        {"Not available as an ebook", "Findes ikke som e-bog"}, {"Biblo has this as %1 only.", "Biblo har den kun som %1."},
-        {"Available to borrow", "Kan lånes"},
-        {"Always available: doesn't count toward your loans.", "Kan altid lånes: tæller ikke med i din lånekvote."},
-        {"Uses one of your ebook loans.", "Bruger et af dine e-bogslån."},
-        {"Borrowing from the Kindle isn't available yet. Borrow it in the Biblo app.",
-         "Lån fra Kindle er ikke muligt endnu. Lån den i Biblo-appen."},
+        {"Not available as an ebook", "Findes ikke som e-bog"}, {"Available to borrow", "Kan lånes"},
         {"All copies are out", "Alle eksemplarer er udlånt"},
-        {"Reserve it and borrow it when it's your turn.", "Reservér den, og lån den, når det er din tur."},
         {"Can't be borrowed right now", "Kan ikke lånes lige nu"},
-        {"Read", "Læs"}, {"Returning…", "Afleverer…"}, {"Borrowing…", "Låner…"},
-        {"On your list", "✓ Huskeliste"}, {"Want to read", "Huskeliste"},
+        {"Returning…", "Afleverer…"}, {"Borrowing…", "Låner…"},
+        {"Want to read", "Huskeliste"},
         {"Reserving…", "Reserverer…"}, {"Reserve", "Reservér"}, {"About this book", "Om bogen"},
         // Account
         {"People on this Kindle", "Personer på denne Kindle"}, {"Active", "Aktiv"}, {"Switch  ›", "Skift  ›"},
@@ -172,8 +158,8 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Email reminders", "Påmindelser på mail"}, {"On", "Til"}, {"Off", "Fra"},
         {"When a reservation is ready or a loan is ending", "Når en reservering er klar, eller et lån udløber"},
         {"Phone", "Telefon"}, {"SMS reminders", "Påmindelser på sms"}, {"Security", "Sikkerhed"},
-        {"Change PIN", "Skift pinkode"}, {"Help", "Hjælp"}, {"Help & support", "Hjælp & support"}, {"About", "Om"},
-        {"Automatic (%1)", "Automatisk (%1)"}, {"Dansk", "Dansk"}, {"English", "English"},
+        {"Change PIN", "Skift pinkode"}, {"About", "Om"},
+        {"Automatic (%1)", "Automatisk (%1)"},
         {"Phone number", "Telefonnummer"},
         {"Your library uses it to remind you when a reservation is ready or a loan is ending.",
          "Biblioteket bruger den til at minde dig om, når en reservering er klar, eller et lån udløber."},
@@ -238,6 +224,12 @@ const std::unordered_map<std::string, std::string>& table() {
 
 namespace i18n {
 
+std::vector<std::string> tableKeys() {
+    std::vector<std::string> out;
+    for (const auto& [en, da] : table()) out.push_back(en);
+    return out;
+}
+
 void init(const std::string& dataDir) {
     g_dataDir = dataDir;
     g_choice = "auto";
@@ -274,48 +266,55 @@ std::string tr(const char* en) {
     return it == table().end() ? std::string(en) : it->second;
 }
 
-std::string trf(const char* en, std::initializer_list<std::string> args) {
-    std::string s = tr(en);
-    int i = 1;
-    for (const auto& a : args) {
-        std::string key = "%" + std::to_string(i++);
-        size_t p = 0;
-        while ((p = s.find(key, p)) != std::string::npos) { s.replace(p, key.size(), a); p += a.size(); }
+namespace {
+
+// Fills %1..%9 in one pass, so a value that itself contains "%2" (a title,
+// a name) is left as it is.
+std::string fill(const std::string& pattern, const std::vector<std::string>& args) {
+    std::string out;
+    for (size_t i = 0; i < pattern.size(); ++i) {
+        char c = pattern[i];
+        if (c == '%' && i + 1 < pattern.size() && pattern[i + 1] >= '1' && pattern[i + 1] <= '9') {
+            size_t n = pattern[i + 1] - '1';
+            if (n < args.size()) { out += args[n]; ++i; continue; }
+        }
+        out += c;
     }
-    return s;
+    return out;
+}
+
+}  // namespace
+
+std::string trf(const char* en, std::initializer_list<std::string> args) {
+    return fill(tr(en), std::vector<std::string>(args));
 }
 
 std::string trf(const char* en, std::initializer_list<long long> args) {
-    std::string s = tr(en);
-    int i = 1;
-    for (long long n : args) {
-        std::string key = "%" + std::to_string(i++), a = std::to_string(n);
-        size_t p = 0;
-        while ((p = s.find(key, p)) != std::string::npos) { s.replace(p, key.size(), a); p += a.size(); }
-    }
-    return s;
+    std::vector<std::string> text;
+    for (long long n : args) text.push_back(std::to_string(n));
+    return fill(tr(en), text);
 }
 
 std::string trError(const std::string& code, const std::string& fallback) {
     // English keeps the library's own, more specific wording.
     if (!g_danish && !fallback.empty()) return fallback;
     static const std::unordered_map<std::string, const char*> byCode{
-        {"wrong_credentials", "Wrong card number or PIN."},
-        {"network", "Couldn't reach the library. Check the wifi connection."},
-        {"offline", "That isn't in the offline demo data."},
-        {"unauthorized", "Sign in first."},
-        {"unsupported", "That isn't possible from the Kindle yet. Use the Biblo app."},
-        {"quota", "You've used all your loans for now."},
-        {"already_loaned", "You already have this on loan."},
-        {"already_reserved", "You've already reserved this."},
-        {"not_found", "Couldn't find it."},
-        {"rejected", "The library didn't accept that."},
-        {"not_renewable", "This loan can't be renewed."},
-        {"no_library", "Choose your library first."},
-        {"login_failed", "Sign-in failed. Try again later."},
-        {"forbidden", "The library doesn't allow this."},
-        {"server", "The library's service isn't answering properly. Try again later."},
-        {"available", "It's available now, borrow it instead."},
+        {"wrong_credentials", N_("Wrong card number or PIN.")},
+        {"network", N_("Couldn't reach the library. Check the wifi connection.")},
+        {"offline", N_("That isn't in the offline demo data.")},
+        {"unauthorized", N_("Sign in first.")},
+        {"unsupported", N_("That isn't possible from the Kindle yet. Use the Biblo app.")},
+        {"quota", N_("You've used all your loans for now.")},
+        {"already_loaned", N_("You already have this on loan.")},
+        {"already_reserved", N_("You've already reserved this.")},
+        {"not_found", N_("Couldn't find it.")},
+        {"rejected", N_("The library didn't accept that.")},
+        {"not_renewable", N_("This loan can't be renewed.")},
+        {"no_library", N_("Choose your library first.")},
+        {"login_failed", N_("Sign-in failed. Try again later.")},
+        {"forbidden", N_("The library doesn't allow this.")},
+        {"server", N_("The library's service isn't answering properly. Try again later.")},
+        {"available", N_("It's available now, borrow it instead.")},
     };
     auto it = byCode.find(code);
     if (it != byCode.end()) return tr(it->second);
