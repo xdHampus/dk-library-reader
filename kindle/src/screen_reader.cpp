@@ -70,6 +70,8 @@ void getLoan(const Book& book) {
     }, [title = book.title](biblo::json opened, std::string err) {
         A.status = std::move(err);
         if (!opened.is_null()) showProtectedLoan(title, opened);
+        else if (A.screen == Screen::Loans && !A.status.empty())
+            showPanel(tr("Could not open the e-book."), A.status, {{tr("OK"), nullptr}});
         A.busy = false;
         redraw();
     });

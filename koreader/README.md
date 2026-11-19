@@ -61,15 +61,18 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   real loan (creating a loan needs no keys; only opening the book does).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
-- **Not built yet:**
-  - **Reading a loan.** Biblo hands a book's key only to its own app, so there
-    is no download; a loan's
-    **Read** button is greyed out. Samples are the exception: they are plain
-    EPUBs and open for real.
-  - **Some live writes untested.** Borrowing, want-to-read, the reminder
-    settings and changing the PIN have been tried on a real account; renew,
-    reserving a title that is out and deleting messages have only been
-    exercised against the demo patrons.
+- **Experimental:** protected reading for live e-book loans. Choose **Read**
+  to open a protected EPUB in the plugin's text reader. If the reader asks
+  you to open the loan in the Biblo app first, do so and try again. When
+  offline storage is enabled, choose **Save offline** while reading, then
+  **Offline book** in My Loans. The saved copy is encrypted and requires
+  an online loan check after its last confirmed due date. See
+  [protected reading setup](../lib/README.md#protected-reading). Demo loans
+  and audiobook loans cannot be opened in the plugin.
+- **Some live writes untested.** Borrowing, want-to-read, the reminder
+  settings and changing the PIN have been tried on a real account. Renewing,
+  reserving a title that is out and deleting messages have only been
+  exercised against the demo patrons.
 
 The mode is the `biblo_mock` setting: `""` (the default: everything real),
 `"account"` (demo patrons over the live catalogue, who can borrow)

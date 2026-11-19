@@ -215,6 +215,19 @@ TEST_CASE("i18n: possessive, placeholders and error fallbacks") {
     CHECK(possessive("Klaus") == "Klaus'");
     CHECK(trf("Page %1 of %2", {2LL, 5LL}) == "Side 2 af 5");
     CHECK(trError("quota", "Loan limit reached") == "Din lånekvote er opbrugt.");
+    CHECK(trError("reader_recheck", "Connect to check whether this loan was renewed") ==
+          "Gå online for at tjekke, om lånet blev fornyet.");
+    CHECK(trError("reader_download", "Couldn't download the e-book") == "Kunne ikke hente e-bogen.");
+    CHECK(trError("reader_format", "Couldn't open the downloaded e-book") ==
+          "Kunne ikke åbne den hentede e-bog.");
+    CHECK(trError("reader_auth", "Couldn't sign in to the Biblo reader") ==
+          "Kunne ikke logge ind i Biblos læser.");
+    CHECK(trError("reader_checkout", "Open this loan once in the Biblo app, then try again") ==
+          "Åbn først lånet i Biblo-appen, og prøv igen");
+    CHECK(trError("reader_setup", "Protected reading is awaiting provider approval") ==
+          "Læsning af beskyttede lån afventer godkendelse.");
+    CHECK(trError("reader_setup", "The Biblo reader connection isn't configured") ==
+          "Forbindelsen til Biblos læser er ikke sat op.");
     CHECK(trError("no_such_code", "Library said no") == "Library said no");
     CHECK(trError("no_such_code", "") == "Noget gik galt.");
     CHECK(tr("Not in the table") == "Not in the table");
