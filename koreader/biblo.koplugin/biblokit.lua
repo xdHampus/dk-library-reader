@@ -175,6 +175,27 @@ function Canvas:button(x, y, w, h, label, primary, fn, enabled)
     if enabled and fn then self:hit(x, y, w, h, fn) end
 end
 
+--- A button showing a download in progress: outlined, filling with grey from
+-- the left as `fraction` (0..1) grows; just outlined when it is nil (size
+-- unknown). The label stays black, readable over the light fill.
+function Canvas:progressButton(x, y, w, h, label, fraction)
+    local r = px(12)
+    if fraction and fraction > 0 then
+        self:fillRound(x, y, math.max(2 * r, math.floor(w * fraction)), h, r, 0.8)
+    end
+    self:strokeRound(x, y, w, h, r, px(3), 0)
+    local th = face(34, true).size * 1.3
+    self:text(x + px(10), y + math.floor((h - th) / 2), label, 34, true, 0, w - px(20), 1, "center")
+end
+
+--- A square outlined button with an icon (remove a download).
+function Canvas:iconButton(x, y, sz, icon, fn)
+    self:strokeRound(x, y, sz, sz, px(12), px(3), 0)
+    local isz = math.floor(sz * 0.5)
+    self:icon(icon, x + math.floor((sz - isz) / 2), y + math.floor((sz - isz) / 2), isz)
+    self:hit(x, y, sz, sz, fn)
+end
+
 --- A small outlined pill, e.g. "Always available".
 function Canvas:chip(x, y, label)
     local w, h = self:textWidth(label, 24, true) + px(28), px(44)

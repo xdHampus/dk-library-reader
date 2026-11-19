@@ -225,6 +225,11 @@ function App:pending(c, v)
     return false
 end
 
+--- "More about this book" for the title view `tv`.
+function App:showMore(tv)
+    self:show("title_more", { work = tv.work, activeId = tv.activeId, sample_link = tv.sample_link })
+end
+
 function App:openTitle(item)
     self:show("title", { id = item.workId or item.id, seed = item })
 end

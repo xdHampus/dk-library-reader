@@ -1,6 +1,7 @@
 --[[--
-A title: its page (cover, formats, status, actions, facts and blurb), its
-second page (details and related lists), the editions and one edition.
+A title: its page (cover, formats, status, actions, facts and blurb), "More
+about this book" (the whole blurb, details and related lists), the editions
+and one edition.
 ]]
 
 local _ = require("bibloi18n")
@@ -63,6 +64,71 @@ local function factsOf(w)
     return facts
 end
 
+--- The sample as an action ({ label, fn, kind }), its label showing the
+--- download's state; nil when the title has no e-book, or when the active
+--- person has it on loan (the loan's own buttons are enough then).
+local function sampleAction(app, v, w)
+    if not Util.hasEbook(w) then return nil end
+    if w.loan and (not w.loan.account or w.loan.account.id == v.activeId) then return nil end
+    local st = app:downloadState("sample", w.id)
+    local label = _("Read a sample")
+    if st.status == "downloading" then label = Util.downloadLabel(st)
+    elseif st.status == "error" then label = _("Try again") end
+    return { label, function() app:readSample(w) end, kind = "sample", id = w.id, title = w.title, state = st }
+end
+
+--- "More about this book": the links (sample when not a button, editions,
+--- related lists, subjects, cover) and the details (publisher, series, ...).
+local function moreOf(app, w, sample)
+    local links = {}
+    local function link(label, fn) table.insert(links, { label, fn }) end
+    if sample then table.insert(links, sample) end
+    if w.records and #w.records > 0 then
+        link(T(_("Editions (%1)"), #w.records), function() app:show("editions", { work = w }) end)
+    end
+    for _i, r in ipairs(w.related or {}) do
+        local label = RELATED[r.type]
+        if label then
+            -- "Kristian Leth (f. 1980)": the catalogue's disambiguation, not a name.
+            local name = (r.title or ""):gsub("%s*%b()%s*$", "")
+            local list_title = r.type == "RECOMMENDATION" and _("Readers also borrowed") or name
+            link(label(name), function() app:show("related", { title = list_title, url = r.url }) end)
+        end
+    end
+    if w.subjects and #w.subjects > 0 then
+        link(T(_("Subjects: %1"), table.concat(w.subjects, ", ")), function()
+            app:openPanel{ title = _("Subjects"), body = table.concat(w.subjects, "\n"), buttons = { { label = _("OK") } } }
+        end)
+    end
+    if w.cover then link(_("View cover full size"), function() app:showCover(w) end) end
+    local details = {}
+    if w.publisher and w.publisher ~= "" then table.insert(details, { _("Publisher"), w.publisher }) end
+    if w.series and w.series.title then
+        table.insert(details, { _("Series"), w.series.number and T(_("%1, book %2"), w.series.title, w.series.number) or w.series.title })
+    end
+    if w.originalTitle and w.originalTitle ~= "" and w.originalTitle ~= w.title then
+        table.insert(details, { _("Original title"), w.originalTitle })
+    end
+    if w.shelfmark and w.shelfmark ~= "" then table.insert(details, { _("Classification"), w.shelfmark }) end
+    return links, details
+end
+
+--- Draws an action button, or the progress of its download, or the
+--- download with a remove button beside it.
+local function actionButton(app, c, a, x, y, bw, bh, primary)
+    local st = a.state
+    if st and st.status == "downloading" then
+        c:progressButton(x, y, bw, bh, a[1], Util.downloadFraction(st))
+    elseif st and st.status == "done" then
+        local gap = px(20)
+        c:button(x, y, bw - bh - gap, bh, a[1], primary, a[2])
+        c:iconButton(x + bw - bh, y, bh, "trash", function() app:removeDownload(st, a.title) end)
+    else
+        c:button(x, y, bw, bh, a[1], primary, a[2])
+    end
+    if a.kind then app:setDownloadRect(a.kind, a.id, c.ox + x, c.oy + y, bw, bh) end
+end
+
 V.title = {
     load = function(app, v)
         local w, err = BibloApi:call("work", { id = v.id })
@@ -74,8 +140,12 @@ V.title = {
         end
         v.work = w
         v.shared = BibloApi:shared()
+        -- Drawing must not call libbiblo: it also runs inside a download's
+        -- progress function.
         local s = BibloApi:session()
+        v.signedIn, v.activeId = s.signedIn == true, s.id
         v.canBorrow, v.canReturn = s.canBorrow, s.canReturn
+        app:loadDownloads(w.id)
     end,
     draw = function(app, c, v)
         app:header(c, "")
@@ -90,14 +160,14 @@ V.title = {
         local w = v.work
 
         -- Want to read: the heart in the header.
-        if BibloApi:signedIn() then
+        if v.signedIn then
             local hx, hy = Kit.W - px(100), math.floor(px(Kit.HEADER) / 2 - px(28))
             c:icon(w.favorite and "heart-filled" or "heart", hx, hy, px(56))
             c:hit(Kit.W - px(150), 0, px(150), px(Kit.HEADER), function() app:toggleFavorite(w) end)
         end
 
         -- The actions: the main one filled, then one more (usually the sample).
-        local sample = Util.hasEbook(w) and { _("Read a sample"), function() app:readSample(w) end } or nil
+        local sample = sampleAction(app, v, w)
         local ebook = Util.ebookAvailability(w)
         local primary, second
         if w.loan then
@@ -118,70 +188,12 @@ V.title = {
             if ebook then primary = { _("Borrow"), can and function() app:borrow(w) end or nil } end
             second = sample
         end
-        local sample_shown = second == sample or primary == sample
-
-        -- Page 2 holds the rest: the whole blurb, details and related lists.
-        local links = {}
-        local function link(label, fn) table.insert(links, { label, fn }) end
-        if sample and not sample_shown then link(_("Read a sample"), sample[2]) end
-        if w.records and #w.records > 0 then
-            link(T(_("Editions (%1)"), #w.records), function() app:show("editions", { work = w }) end)
-        end
-        for _i, r in ipairs(w.related or {}) do
-            local label = RELATED[r.type]
-            if label then
-                -- "Kristian Leth (f. 1980)": the catalogue's disambiguation, not a name.
-                local name = (r.title or ""):gsub("%s*%b()%s*$", "")
-                local list_title = r.type == "RECOMMENDATION" and _("Readers also borrowed") or name
-                link(label(name), function() app:show("related", { title = list_title, url = r.url }) end)
-            end
-        end
-        if w.subjects and #w.subjects > 0 then
-            link(T(_("Subjects: %1"), table.concat(w.subjects, ", ")), function()
-                app:openPanel{ title = _("Subjects"), body = table.concat(w.subjects, "\n"), buttons = { { label = _("OK") } } }
-            end)
-        end
-        if w.cover then link(_("View cover full size"), function() app:showCover(w) end) end
-        local details = {}
-        if w.publisher and w.publisher ~= "" then table.insert(details, { _("Publisher"), w.publisher }) end
-        if w.series and w.series.title then
-            table.insert(details, { _("Series"), w.series.number and T(_("%1, book %2"), w.series.title, w.series.number) or w.series.title })
-        end
-        if w.originalTitle and w.originalTitle ~= "" and w.originalTitle ~= w.title then
-            table.insert(details, { _("Original title"), w.originalTitle })
-        end
-        if w.shelfmark and w.shelfmark ~= "" then table.insert(details, { _("Classification"), w.shelfmark }) end
+        local sample_shown = sample and (second == sample or primary == sample)
+        local links, details = moreOf(app, w, not sample_shown and sample or nil)
         local has_more = #links > 0 or #details > 0
-        app:clampPage(v, has_more and 2 or 1)
+        app:clampPage(v, 1)
 
-        if v.page == 2 then
-            local y = Kit.contentTop() + px(30)
-            y = y + c:text(x, y, w.title, 40, true, 0, bw, 2) + px(24)
-            if w.description and w.description ~= "" then
-                local room = Kit.contentBottom() - y - (#details * px(84)) - math.min(#links, 4) * px(92) - px(40)
-                local lines = math.max(3, math.floor(room / px(39)))
-                y = y + c:text(x, y, w.description, 30, false, 0.1, bw, lines) + px(30)
-            end
-            for _i, f in ipairs(details) do
-                c:text(x, y + px(24), f[1], 30, true, 0, math.floor(bw * 0.4), 1)
-                local vw = math.min(math.floor(bw * 0.58), c:textWidth(f[2], 30, false))
-                c:text(x + bw - vw, y + px(24), f[2], 30, false, 0.25, vw, 1)
-                y = y + px(84)
-                c:rule(x, y - px(2), bw, 0.88)
-            end
-            y = y + px(20)
-            for _i, l in ipairs(links) do
-                if y + px(92) > Kit.contentBottom() then break end
-                c:text(x, y + px(24), l[1], 32, false, 0, bw - px(80), 1)
-                c:icon("next", x + bw - px(48), y + px(22), px(44))
-                c:hit(x, y, bw, px(92), l[2])
-                y = y + px(92)
-                c:rule(x, y - px(2), bw, 0.88)
-            end
-            return app:pager(c, v)
-        end
-
-        -- Page 1: the cover, centred at its own shape.
+        -- The cover, centred at its own shape.
         local y = Kit.contentTop() + px(30)
         local ch = px(440)
         local cw = math.floor(ch * 2 / 3)
@@ -232,7 +244,7 @@ V.title = {
             local gap = px(20)
             local each = math.floor((bw - (#btns - 1) * gap) / #btns)
             for i, b in ipairs(btns) do
-                c:button(x + (i - 1) * (each + gap), y, each, bh, b[1][1], b[2], b[1][2])
+                actionButton(app, c, b[1], x + (i - 1) * (each + gap), y, each, bh, b[2])
             end
             y = y + bh + px(30)
         end
@@ -252,8 +264,9 @@ V.title = {
             y = y + px(24)
         end
 
-        -- The blurb in what is left, and the way to the rest.
-        local bottom = Kit.contentBottom() - (has_more and px(80) or 0)
+        -- The blurb in what is left, and the way to the rest. No pager: the
+        -- link below is the one way on.
+        local bottom = Kit.contentBottom() + px(Kit.PAGER) - (has_more and px(90) or 0)
         -- With room for a few lines the heading comes too; otherwise just the
         -- opening lines of the blurb, cut with an ellipsis.
         if w.description and w.description ~= "" and bottom - y >= px(37 * 2) then
@@ -265,11 +278,68 @@ V.title = {
             y = y + c:text(x, y, w.description, 28, false, 0.1, bw, lines)
         end
         if has_more then
-            local ly = Kit.contentBottom() - px(70)
-            local label = _("More about this book")
-            c:text(x, ly + px(14), label, 30, true, 0, bw - px(60), 1)
-            c:icon("next", x + bw - px(44), ly + px(12), px(40))
-            c:hit(x, ly, bw, px(70), function() app:turnPage(1) end)
+            local ly = Kit.contentBottom() + px(Kit.PAGER) - px(80)
+            c:rule(x, ly - px(2), bw, 0.88)
+            c:text(x, ly + px(20), _("More about this book"), 30, true, 0, bw - px(60), 1)
+            c:icon("next", x + bw - px(44), ly + px(18), px(40))
+            c:hit(x, ly, bw, px(80), function() app:showMore(v) end)
+        end
+        v.sample_link = sample ~= nil and not sample_shown
+        v.has_more = has_more
+    end,
+    -- A page turn (key or swipe) opens "More about this book".
+    turn = function(app, v, d)
+        if d > 0 and v.work and v.has_more then app:showMore(v) end
+        return true
+    end,
+}
+
+--- "More about this book": the whole blurb, the details and the links, the
+--- links running on to more pages when they don't fit.
+V.title_more = {
+    draw = function(app, c, v)
+        local w = v.work
+        app:header(c, _("More about this book"))
+        local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
+        local links, details = moreOf(app, w, v.sample_link and sampleAction(app, v, w) or nil)
+        local top, linkH = Kit.contentTop() + px(30), px(92)
+        local per = math.max(1, math.floor((Kit.contentBottom() - top) / linkH))
+        local first = v.first_links or #links
+        app:clampPage(v, 1 + math.ceil(math.max(0, #links - first) / per))
+        local y, from = top, 1
+        if v.page == 1 then
+            y = y + c:text(x, y, w.title, 40, true, 0, bw, 2) + px(24)
+            if w.description and w.description ~= "" then
+                local room = Kit.contentBottom() - y - (#details * px(84)) - math.min(#links, 4) * linkH - px(40)
+                local lines = math.max(3, math.floor(room / px(39)))
+                y = y + c:text(x, y, w.description, 30, false, 0.1, bw, lines) + px(30)
+            end
+            for _i, f in ipairs(details) do
+                c:text(x, y + px(24), f[1], 30, true, 0, math.floor(bw * 0.4), 1)
+                local vw = math.min(math.floor(bw * 0.58), c:textWidth(f[2], 30, false))
+                c:text(x + bw - vw, y + px(24), f[2], 30, false, 0.25, vw, 1)
+                y = y + px(84)
+                c:rule(x, y - px(2), bw, 0.88)
+            end
+            y = y + px(20)
+            -- How many links page 1 holds decides how many pages follow.
+            local fit = math.max(0, math.floor((Kit.contentBottom() - y) / linkH))
+            if fit < #links and v.first_links ~= fit then
+                v.first_links = fit
+                app:clampPage(v, 1 + math.ceil((#links - fit) / per))
+            end
+        else
+            from = first + (v.page - 2) * per + 1
+        end
+        for i = from, #links do
+            local l = links[i]
+            if y + linkH > Kit.contentBottom() then break end
+            c:text(x, y + px(24), l[1], 32, false, 0, bw - px(80), 1)
+            c:icon("next", x + bw - px(48), y + px(22), px(44))
+            c:hit(x, y, bw, linkH, l[2])
+            if l.kind then app:setDownloadRect(l.kind, l.id, c.ox + x, c.oy + y, bw, linkH) end
+            y = y + linkH
+            c:rule(x, y - px(2), bw, 0.88)
         end
         app:pager(c, v)
     end,

@@ -286,6 +286,106 @@ function Util.filterCount(chosen)
     return n
 end
 
+---------------------------------------------------------------------- libraries
+
+local FOLD_UPPER = { ["Æ"] = "æ", ["Ø"] = "ø", ["Å"] = "å", ["É"] = "é", ["Ü"] = "ü", ["Ö"] = "ö", ["Ä"] = "ä" }
+local FOLD = { ["æ"] = "ae", ["ø"] = "o", ["å"] = "a", ["é"] = "e", ["ü"] = "u", ["ö"] = "o", ["ä"] = "ae",
+               ["ð"] = "d", ["ý"] = "y", ["ó"] = "o", ["í"] = "i", ["á"] = "a", ["ú"] = "u" }
+
+--- Text for loose matching: lower case, Danish letters spelled out the ways
+-- people type them without the keys ("Høje-Taastrup", "hoje taastrup" and
+-- "hoeje tastrup" all give "hoje tastrup"), punctuation as spaces.
+function Util.fold(s)
+    s = (s or ""):gsub("[\195][\128-\191]", function(c) return FOLD_UPPER[c] or c end):lower()
+    s = s:gsub("[\195][\128-\191]", function(c) return FOLD[c] or c end)
+    s = s:gsub("aa", "a"):gsub("oe", "o")
+    return (s:gsub("[%p%s]+", " "):gsub("^ ", ""):gsub(" $", ""))
+end
+
+--- The libraries (`agencies`: { id, name, city? }) that match what was typed,
+-- by name or town. Every word typed must start a word of the name or town,
+-- or failing that occur inside one; matches at the start of the name come
+-- first, then other word starts, then the rest, each in the list's order.
+function Util.filterAgencies(list, query)
+    local words = {}
+    for word in Util.fold(query):gmatch("%S+") do table.insert(words, word) end
+    if #words == 0 then return list end
+    local ranked = {}
+    for i, a in ipairs(list or {}) do
+        local hay = " " .. Util.fold(a.name) .. " " .. Util.fold(a.city) .. " "
+        local rank = 0
+        for _j, word in ipairs(words) do
+            local r
+            if hay:find(" " .. word, 1, true) then r = 1
+            elseif hay:find(word, 1, true) then r = 2 end
+            if not r then rank = nil break end
+            rank = math.max(rank, r)
+        end
+        if rank then
+            if rank == 1 and (" " .. Util.fold(a.name)):find(" " .. words[1], 1, true) == 1 then rank = 0 end
+            table.insert(ranked, { a = a, rank = rank, i = i })
+        end
+    end
+    table.sort(ranked, function(p, q)
+        if p.rank ~= q.rank then return p.rank < q.rank end
+        return p.i < q.i
+    end)
+    local out = {}
+    for _i, r in ipairs(ranked) do table.insert(out, r.a) end
+    return out
+end
+
+---------------------------------------------------------------------- downloads
+
+--[[ A download's state, one per kind and work, kept by the app:
+  { status = "idle" }
+  { status = "downloading", done = bytes, total = bytes or -1 (unknown) }
+  { status = "done", path, size }
+  { status = "error", error = message }
+]]
+Util.DOWNLOAD_IDLE = { status = "idle" }
+
+function Util.downloadKey(kind, id) return tostring(kind) .. ":" .. tostring(id) end
+
+--- How far a download is, 0..1; nil while the total is unknown.
+function Util.downloadFraction(st)
+    if not st or st.status ~= "downloading" then return st and st.status == "done" and 1 or nil end
+    if not st.total or st.total <= 0 then return nil end
+    return math.max(0, math.min(1, (st.done or 0) / st.total))
+end
+
+--- Records progress in `st`; true when the screen should show it: the first
+-- report, the total becoming known, the end, and every `step` (default 5 %)
+-- in between, so an e-ink screen is not refreshed for every packet.
+function Util.downloadStep(st, done, total, step)
+    step = step or 0.05
+    local before = st.shown
+    st.done, st.total = done, total
+    local f = Util.downloadFraction(st)
+    local now = f and math.floor(f / step) or -1
+    if f == 1 then now = math.huge end
+    if before == now then return false end
+    st.shown = now
+    return true
+end
+
+--- "Downloading 60%" / "Henter 60 %", or "Downloading…" while the size is unknown.
+function Util.downloadLabel(st)
+    local f = Util.downloadFraction(st)
+    if not f then return _("Downloading…") end
+    return T(_("Downloading %1%"), math.floor(f * 100))
+end
+
+--- "340 KB", "1.2 MB" ("1,2 MB" in Danish).
+function Util.formatSize(bytes)
+    bytes = bytes or 0
+    local s
+    if bytes < 1000 * 1000 then s = string.format("%d KB", math.max(1, math.floor(bytes / 1000 + 0.5)))
+    else s = string.format("%.1f MB", bytes / (1000 * 1000)) end
+    if I18n.language() == "da" then s = s:gsub("%.", ",") end
+    return s
+end
+
 ---------------------------------------------------------------------- paging
 
 --- The items page `page` shows when `per` fit on a page: from, to (to < from

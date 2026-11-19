@@ -212,3 +212,74 @@ test("owners and the queue", function()
     eq(Util.queueText{ expectedDate = at(2026, 12, 7, 12) }, "Expected around 7 Dec")
     eq(Util.queueText{}, nil)
 end)
+
+test("fold: case, Danish letters and their spelled-out forms", function()
+    eq(Util.fold("Høje-Taastrup"), "hoje tastrup")
+    eq(Util.fold("hoeje taastrup"), "hoje tastrup")
+    eq(Util.fold("ÆRØ"), "aero")
+    eq(Util.fold("  Køge, Bibliotekerne "), "koge bibliotekerne")
+    eq(Util.fold(nil), "")
+end)
+
+local AGENCIES = {
+    { id = "1", name = "Aalborg Bibliotekerne", city = "Aalborg" },
+    { id = "2", name = "Faaborg-Midtfyn Bibliotekerne", city = "Ringe" },
+    { id = "3", name = "Københavns Biblioteker", city = "København K" },
+    { id = "4", name = "Lyngby-Taarbæk Bibliotekerne", city = "Kongens Lyngby" },
+    { id = "5", name = "Nordfyns Bibliotek", city = "Bogense" },
+    { id = "6", name = "Odder Bibliotek", city = "Odder" },
+    { id = "7", name = "Odense Bibliotekerne", city = "Odense C" },
+    { id = "8", name = "Ærø Folkebibliotek", city = "Ærøskøbing" },
+}
+
+local function ids(list)
+    local out = {}
+    for _i, a in ipairs(list) do table.insert(out, a.id) end
+    return table.concat(out, ",")
+end
+
+test("filterAgencies: by name or town, start of the name first", function()
+    eq(ids(Util.filterAgencies(AGENCIES, "ode")), "7", "ode")
+    eq(ids(Util.filterAgencies(AGENCIES, "Od")), "6,7", "od")
+    eq(ids(Util.filterAgencies(AGENCIES, "københavn")), "3", "with ø")
+    eq(ids(Util.filterAgencies(AGENCIES, "kobenhavn")), "3", "without ø")
+    eq(ids(Util.filterAgencies(AGENCIES, "KØBENH")), "3", "capitals")
+    eq(ids(Util.filterAgencies(AGENCIES, "aero")), "8", "æ as ae")
+    eq(ids(Util.filterAgencies(AGENCIES, "lyngby tarb")), "4", "two words, aa as a")
+    eq(ids(Util.filterAgencies(AGENCIES, "bogense")), "5", "town")
+    eq(ids(Util.filterAgencies(AGENCIES, "borg")), "1,2", "inside a word")
+    eq(ids(Util.filterAgencies(AGENCIES, "zz")), "", "nothing")
+    eq(#Util.filterAgencies(AGENCIES, " - "), #AGENCIES, "nothing typed: all")
+end)
+
+test("download state: fraction, steps and labels", function()
+    lang("en")
+    local st = { status = "downloading", done = 0, total = -1 }
+    eq(Util.downloadFraction(st), nil, "unknown total")
+    eq(Util.downloadLabel(st), "Downloading…")
+    ok(Util.downloadStep(st, 0, -1), "first report shows")
+    ok(not Util.downloadStep(st, 500, -1), "still unknown")
+    ok(Util.downloadStep(st, 10, 1000), "total known")
+    ok(not Util.downloadStep(st, 40, 1000), "under 5 %")
+    ok(Util.downloadStep(st, 60, 1000), "5 %")
+    ok(not Util.downloadStep(st, 99, 1000), "still 5 %")
+    ok(Util.downloadStep(st, 600, 1000), "60 %")
+    eq(Util.downloadLabel(st), "Downloading 60%")
+    ok(Util.downloadStep(st, 1000, 1000), "the end")
+    ok(not Util.downloadStep(st, 1000, 1000), "the end once")
+    eq(Util.downloadFraction({ status = "done" }), 1)
+    eq(Util.downloadFraction(Util.DOWNLOAD_IDLE), nil)
+    eq(Util.downloadKey("sample", "w1"), "sample:w1")
+    lang("da")
+    eq(Util.downloadLabel({ status = "downloading", done = 1, total = 4 }), "Henter 25 %")
+end)
+
+test("formatSize", function()
+    lang("en")
+    eq(Util.formatSize(1227), "1 KB")
+    eq(Util.formatSize(340400), "340 KB")
+    eq(Util.formatSize(1234567), "1.2 MB")
+    eq(Util.formatSize(0), "1 KB")
+    lang("da")
+    eq(Util.formatSize(1234567), "1,2 MB")
+end)
