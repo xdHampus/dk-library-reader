@@ -25,8 +25,6 @@
 //   mock = "all"      every request, fully offline (screenshots, tests)
 //   mock = "account"  only what needs a signed-in user; browsing stays live
 //   mock = ""         nothing (default)
-// Borrowing is real; reading a loan is not: the files are encrypted with a
-// key bound to the reading app, which this library does not implement.
 #pragma once
 
 #include <nlohmann/json.hpp>
@@ -48,6 +46,7 @@ struct Config {
     std::string stateDir;    // where the session and mock state are kept; "" = memory only
     std::string agencyId;    // the library; may also come from the session
     bool record = false;     // save live catalogue responses into mockDir/api (biblo-cli --record)
+    std::string loanCacheDir; // optional; empty keeps protected loan archives in memory only
 };
 
 struct Result {
@@ -84,6 +83,9 @@ public:
     // operations(); `args` is an object of named arguments.
     Result call(const std::string& name, const json& args);
     std::vector<std::string> operations() const;
+    // Supplies one EPUB resource to an in-process, active protected reader.
+    bool loanResource(const std::string& reader, const std::string& path,
+                      std::string& bytes, std::string& mediaType);
 
     // Typed conveniences for C++ callers; each is call() underneath.
     Result agencies() { return call("agencies", json::object()); }

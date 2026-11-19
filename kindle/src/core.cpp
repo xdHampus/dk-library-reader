@@ -1,9 +1,11 @@
 #include "core.h"
 
 #include <curl/curl.h>
+#include <glib.h>
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <ctime>
 #include <filesystem>
@@ -70,6 +72,7 @@ Book toBook(const json& w) {
     if (w.contains("loan")) {
         owner(w["loan"]);
         out.loanId = s(w["loan"], "loanId");
+        out.loanFormat = s(w["loan"], "format");
         out.loanDate = n(w["loan"], "loanDate");
         out.expires = n(w["loan"], "dueDate");
     }
@@ -81,6 +84,7 @@ Book toBook(const json& w) {
     // Loan and reservation documents.
     if (!s(w, "loanId").empty()) {
         out.loanId = s(w, "loanId");
+        out.loanFormat = s(w, "format");
         out.loanDate = n(w, "loanDate");
         out.expires = n(w, "dueDate");
     }
@@ -119,6 +123,8 @@ Core::Core(std::string dataDir, std::string mock, std::string mockDir, std::stri
     fs::create_directories(dataDir_);
     biblo::Config cfg;
     cfg.stateDir = dataDir_;
+    if (const char* cache = std::getenv("BIBLO_LOAN_CACHE_DIR")) cfg.loanCacheDir = cache;
+    else cfg.loanCacheDir = std::string(g_get_user_cache_dir()) + "/biblo-kindle";
     cfg.mock = mock_;
     cfg.mockDir = std::move(mockDir);
     cfg.agencyId = std::move(agency);
@@ -343,6 +349,12 @@ std::vector<Message> Core::messages(std::string& err) {
     if (!r.ok) { err = errOf(r); return out; }
     for (const auto& m : r.data) out.push_back({s(m, "id"), s(m, "title"), s(m, "body"), n(m, "created"), b(m, "seen")});
     return out;
+}
+
+bool Core::loanResource(const std::string& reader, const std::string& path,
+                        std::string& bytes, std::string& mediaType) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return client_->loanResource(reader, path, bytes, mediaType);
 }
 
 json Core::call(const std::string& op, const json& args, std::string& err, std::string* code) {

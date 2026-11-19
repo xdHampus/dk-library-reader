@@ -42,8 +42,7 @@ Settings can choose one. Danish wording follows the Biblo app's own
   reservations, want-to-read and loan quotas, live.
 - **Borrowing is real; returning doesn't exist.** Creating a loan needs no
   keys (only opening the book does), so Borrow and borrowing a ready
-  reservation are the real thing, tested on a real account. Reading still
-  happens in the Biblo app. Biblo has no early return at all: e-book loans end
+  reservation are the real thing, tested on a real account. Biblo has no early return at all: e-book loans end
   by themselves (the API refuses returns from the Biblo app type), so live
   mode shows no Return. Demo patrons (`BIBLO_MOCK=account`) can also return.
 - **Shared devices**: several people can sign in on one e-reader. Lists show
@@ -57,7 +56,36 @@ Settings can choose one. Danish wording follows the Biblo app's own
   renewing loans, unpaid fees, and settings (contact details and reminders,
   change PIN, change library, help). The physical-library parts of DDF's apps
   (pickup branches, events, opening hours) are left out.
-- **Reading a loan is not implemented** (samples are the exception).
+- **Protected reading is experimental and disabled by default.** The Kindle
+  desktop preview renders loans in a paginated EPUB view. The KOReader plugin
+  displays extracted text. Decrypted resources and keys stay in memory. An
+  online session ends after 15 minutes or at loan expiry, whichever is earlier.
+  The Kindle app remains a desktop preview.
+- Enable live use only after approval for this integration. An approved
+  setup uses `BIBLO_WDB_APPROVED=1` and the provider's client key
+  (`BIBLO_WDB_API_KEY` or `wdb-api-key` in the private state directory).
+  The loan must already have a provider checkout. The Kindle desktop preview
+  has opened a live loan and reopened its encrypted offline copy. Physical
+  device validation is still pending.
+- The download cache uses authenticated encryption for the entire archive.
+  It keeps one book until its checkout or loan ends, for at most 24 hours.
+  Expired files are removed the next time the app checks the cache, and
+  signing out clears it. Set `BIBLO_LOAN_CACHE_DIR` to an empty value to
+  disable caching or to a directory excluded from device backups.
+- **Offline reading needs separate provider approval.** With
+  `BIBLO_WDB_OFFLINE_APPROVED=1`, choose **Save offline** in the reader.
+  Each account keeps one encrypted offline book and gets a random software key
+  on its first save. No passphrase is required.
+  **Offline book** reopens it without network access until the last confirmed
+  loan or checkout expiry. Once locked, **Check with Biblo** reopens a
+  confirmed renewal or removes a confirmed inactive loan. Failed checks leave
+  the download in place. Signing out deletes that account's book and key.
+- Keys default to `loan-keys` under app state. Set `BIBLO_LOAN_KEY_DIR`
+  to a writable internal directory outside the USB-visible volume and backups
+  where one has been verified. The software key can be copied with sufficient
+  filesystem access; this does not provide hardware-backed protection. The
+  recorded clock floor cannot stop rollback of a full backup or modified
+  device. Keep offline use disabled until the provider accepts this design.
 - **Devices**: the Kobo plugin builds (`nix build .#kobo`). The Kindle app runs
   as a desktop preview; its device build is still to do.
 

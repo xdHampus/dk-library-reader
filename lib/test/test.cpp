@@ -41,9 +41,13 @@ int main() {
     CHECK(work.data.contains("materialId"));
 
     CHECK(!c.loans().ok);  // signed out
+    CHECK(c.call("read_loan", {{"loanId", "fixture"}}).code == "unauthorized");
     auto login = c.call("login", {{"card", "1234567890"}, {"pin", "0000"}});
     CHECK(login.ok);
     CHECK(c.signedIn());
+    CHECK(c.call("read_loan", {{"loanId", "fixture"}}).code == "offline");
+    CHECK(c.call("loan_reader_status", {{"reader", "fixture"}}).code == "reader_expired");
+    CHECK(c.call("loan_reader_section", {{"reader", "fixture"}, {"section", 0}}).code == "reader_expired");
 
     auto before = c.loans();
     CHECK(before.ok);

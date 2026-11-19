@@ -40,6 +40,7 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
 
     cpr::Session session;
     session.SetUrl(cpr::Url{url});
+    session.SetRedirect(cpr::Redirect{req.followRedirects});
     cpr::Header headers{{"Accept", "application/json"}};
     for (const auto& [k, v] : req.headers) headers[k] = v;
     if (!req.contentType.empty()) headers["Content-Type"] = req.contentType;
@@ -68,21 +69,44 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
     return out;
 }
 
-std::string download(const HttpOptions& opt, const std::string& url, const std::string& path) {
-    cpr::Session session;
-    session.SetUrl(cpr::Url{url});
-    session.SetTimeout(cpr::Timeout{60000});
-    if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
-    cpr::Response r = session.Get();
-    if (r.error) return r.error.message;
-    if (r.status_code != 200) return "HTTP " + std::to_string(r.status_code);
+std::string download(const HttpOptions& opt, const std::string& url, const std::string& path,
+                     bool followRedirects, size_t limit) {
     std::string tmp = path + ".part";
     FILE* f = std::fopen(tmp.c_str(), "wb");
-    if (!f) return "cannot write " + tmp;
-    std::fwrite(r.text.data(), 1, r.text.size(), f);
-    std::fclose(f);
-    if (std::rename(tmp.c_str(), path.c_str()) != 0) return "cannot write " + path;
-    return "";
+    if (!f) return "cannot write download";
+    cpr::Session session;
+    session.SetUrl(cpr::Url{url});
+    session.SetRedirect(cpr::Redirect{followRedirects});
+    session.SetTimeout(cpr::Timeout{60000});
+    if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
+    size_t written = 0;
+    auto r = session.Download(cpr::WriteCallback{[&](std::string_view bytes, intptr_t) {
+        if (limit && bytes.size() > limit - written) return false;
+        written += bytes.size();
+        return std::fwrite(bytes.data(), 1, bytes.size(), f) == bytes.size();
+    }});
+    const bool closed = std::fclose(f) == 0;
+    std::string error;
+    if (r.error) error = "transfer did not complete";
+    else if (r.status_code != 200) error = "HTTP " + std::to_string(r.status_code);
+    else if (!closed || std::rename(tmp.c_str(), path.c_str()) != 0) error = "cannot save download";
+    if (!error.empty()) std::remove(tmp.c_str());
+    return error;
+}
+
+bool downloadInMemory(const HttpOptions& opt, const std::string& url, size_t limit, std::string& bytes) {
+    cpr::Session session;
+    session.SetUrl(cpr::Url{url});
+    session.SetRedirect(cpr::Redirect{false});
+    session.SetTimeout(cpr::Timeout{60000});
+    if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
+    bytes.clear();
+    const auto reply = session.Download(cpr::WriteCallback{[&](std::string_view chunk, intptr_t) {
+        if (chunk.size() > limit - bytes.size()) return false;
+        bytes.append(chunk.data(), chunk.size());
+        return true;
+    }});
+    return !reply.error && reply.status_code == 200 && !bytes.empty();
 }
 
 // One decoded value from a URL's query string ("" when absent).

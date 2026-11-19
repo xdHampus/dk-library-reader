@@ -15,6 +15,7 @@
 // BIBLO_LANG (da|en; otherwise Settings, then the Kindle's locale).
 #include "core.h"
 #include "i18n.h"
+#include "reader_view.h"
 
 #include <gtk/gtk.h>
 #include <pango/pangocairo.h>
@@ -25,6 +26,7 @@
 #include <atomic>
 #include <cmath>
 #include <cstdlib>
+#include <ctime>
 #include <filesystem>
 #include <functional>
 #include <map>
@@ -63,6 +65,7 @@ enum class Screen { Login, Libraries, Home, Shelf, Search, Loans, Title, Account
 
 struct App {
     Core* core = nullptr;
+    bool offlineLoanAvailable = false;
     GtkWidget* window = nullptr;
     GtkWidget* fixed = nullptr;
     GtkWidget* area = nullptr;
@@ -398,6 +401,8 @@ static void cover(cairo_t* cr, const Book& b, double x, double y, double w, doub
 }
 
 static void openTitle(const Book& b);
+static void getLoan(const Book& b);
+static void openOfflineLoan();
 
 // Caption lines under a shelf cover: title and author, one line each.
 static const double CAPTION = 74;
@@ -891,9 +896,13 @@ static double quotaStrip(cairo_t* cr, double y, double width) {
 
 static void drawLoans(cairo_t* cr) {
     header(cr, tr("My Loans"), false);
+    double y = contentTop() + px(24);
+    if (A.offlineLoanAvailable) {
+        button(cr, px(MARGIN), y, A.W - 2 * px(MARGIN), px(76), tr("Offline book"), false, openOfflineLoan, !A.busy);
+        y += px(94);
+    }
     if (!A.loansLoaded) { centerMessage(cr, A.loading ? tr("Loading…") : A.status); return; }
     // Library-style filter tabs, and "How loans work" on the right.
-    double y = contentTop() + px(24);
     std::string t1 = trf("Loans (%1)", {(long long)A.loans.size()});
     std::string t2 = trf("Reservations (%1)", {(long long)A.reservations.size()});
     double w1 = textWidth(cr, t1, 32, !A.showReservations);
@@ -931,6 +940,10 @@ static void drawLoans(cairo_t* cr) {
             button(cr, A.W - px(MARGIN) - px(230), y + px(22), px(230), px(80), A.busy ? tr("Renewing…") : tr("Renew all"), false,
                    [renewable]() { doRenew(renewable); }, !A.busy);
         y += quotaStrip(cr, y, stripW);
+        if (!A.status.empty()) {
+            text(cr, px(MARGIN), y + px(8), A.status, 28, false, 0.35, A.W - 2 * px(MARGIN), 2);
+            y += px(78);
+        }
         rule(cr, 0, y, A.W, 0.85);
         if (A.loans.empty()) { centerMessage(cr, tr("No loans right now.\nBorrow a book from Home or Search.")); return; }
         int per = rowsPerPage(y);
@@ -941,7 +954,9 @@ static void drawLoans(cairo_t* cr) {
             std::string detail = urgency(b.expires);
             if (shared() && !b.ownerName.empty()) detail = firstName(b.ownerName) + " · " + detail;
             if (b.blue) detail += "\n" + tr("Always available");
-            if (b.renewable) y += bookRow(cr, b, y, detail, tr("Renew"), [b]() { doRenew({b}); });
+            if (!A.core->mocked() && b.loanFormat == "ebook")
+                y += bookRow(cr, b, y, detail, tr("Read"), [b]() { getLoan(b); });
+            else if (b.renewable) y += bookRow(cr, b, y, detail, tr("Renew"), [b]() { doRenew({b}); });
             // Real returns aren't built yet; only the demo accounts return here.
             else if (A.core->mocked()) y += bookRow(cr, b, y, detail, tr("Return"), [b]() { doReturn(b); });
             else y += bookRow(cr, b, y, detail, "", nullptr);
@@ -1476,6 +1491,83 @@ static std::string docsDir() {
     return d ? d : A.core->dataDir() + "/documents";
 }
 
+static void refreshOfflineLoanAvailable() {
+    std::string ignored;
+    const auto answer = A.core->call("offline_loan_available", {}, ignored);
+    A.offlineLoanAvailable = answer.is_object() && answer.value("available", false);
+}
+
+
+static void showProtectedLoan(const std::string& title, const biblo::json& book) {
+    const biblo::json labels{
+        {"lang", i18n::danish() ? "da" : "en"}, {"back", tr("Back")},
+        {"contents", tr("Contents")}, {"settings", tr("Reading settings")},
+        {"previous", tr("Previous page")}, {"next", tr("Next page")}, {"dismiss", tr("Close")},
+        {"font", tr("Text size")}, {"smaller", tr("Smaller text")}, {"larger", tr("Larger text")},
+        {"page", tr("Page %1 of %2")}, {"loading", tr("Opening the e-book…")},
+        {"save", tr("Save offline")}, {"saving", tr("Saving…")}, {"saved", tr("Saved for offline reading")},
+        {"saveError", tr("Could not save the offline book.")}, {"error", tr("Could not open the e-book.")}
+    };
+    const auto result = runReaderView(GTK_WINDOW(A.window), *A.core, title, book, labels);
+    if (result == ReaderExit::Expired) A.status = tr("This reading session has ended");
+    else if (result == ReaderExit::Failed) A.status = tr("Could not open the e-book.");
+    std::string ignored;
+    A.core->call("close_loan_reader", {{"reader", book.value("reader", "")}}, ignored);
+    refreshOfflineLoanAvailable();
+}
+
+static void readSavedLoan(bool recheck) {
+    if (A.busy) return;
+    A.busy = true;
+    A.status.clear();
+    redraw();
+    struct Opened { biblo::json book; std::string error, code; };
+    async<Opened>([recheck]() {
+        Opened opened;
+        opened.book = A.core->call("open_offline_loan", {{"recheck", recheck}}, opened.error, &opened.code);
+        return opened;
+    }, [recheck](Opened opened) {
+        A.status = std::move(opened.error);
+        refreshOfflineLoanAvailable();
+        bool check = false;
+        if (!opened.book.is_null()) showProtectedLoan(opened.book.value("title", ""), opened.book);
+        else if (!A.status.empty()) {
+            const bool offerCheck = !recheck && opened.code == "reader_recheck";
+            auto* notice = gtk_message_dialog_new(GTK_WINDOW(A.window), GTK_DIALOG_MODAL,
+                GTK_MESSAGE_INFO, offerCheck ? GTK_BUTTONS_NONE : GTK_BUTTONS_OK, "%s", A.status.c_str());
+            if (offerCheck) {
+                gtk_dialog_add_button(GTK_DIALOG(notice), tr("Cancel").c_str(), GTK_RESPONSE_CANCEL);
+                gtk_dialog_add_button(GTK_DIALOG(notice), tr("Check with Biblo").c_str(), GTK_RESPONSE_APPLY);
+            }
+            check = gtk_dialog_run(GTK_DIALOG(notice)) == GTK_RESPONSE_APPLY;
+            gtk_widget_destroy(notice);
+        }
+        A.busy = false;
+        redraw();
+        if (check) readSavedLoan(true);
+    });
+}
+
+static void openOfflineLoan() { readSavedLoan(false); }
+
+static void getLoan(const Book& book) {
+    if (A.busy) return;
+    A.busy = true;
+    A.status = tr("Downloading the e-book…");
+    redraw();
+    using Opened = std::pair<biblo::json, std::string>;
+    async<Opened>([book]() {
+        Opened opened;
+        opened.first = A.core->call("read_loan", {{"loanId", book.loanId}, {"account", book.ownerId}}, opened.second);
+        return opened;
+    }, [title = book.title](Opened opened) {
+        A.status = std::move(opened.second);
+        if (!opened.first.is_null()) showProtectedLoan(title, opened.first);
+        A.busy = false;
+        redraw();
+    });
+}
+
 static std::string sampleBase(const Book& b) {
     std::string n = "Sample - " + b.title;
     for (auto& c : n)
@@ -1646,11 +1738,10 @@ static void drawTitle(cairo_t* cr) {
     // Where you stand: the state on the left, the detail on the right.
     bool onLoan = !b.loanId.empty();
     bool reserved = !b.reservationId.empty();
-    std::string state, sub, note;
+    std::string state, sub;
     if (onLoan) {
         state = shared() && !b.ownerName.empty() ? trf("On loan to %1", {firstName(b.ownerName)}) : tr("On loan");
         sub = daysLeft(b.expires) <= 7 ? urgency(b.expires) : trf("Expires %1", {formatDate(b.expires)});
-        note = tr("Read it in the Biblo app for now.");
     } else if (reserved) {
         bool ready = b.status == "ready";
         state = ready ? tr("Ready to borrow")
@@ -1680,7 +1771,6 @@ static void drawTitle(cairo_t* cr) {
             text(cr, x + bw - dw, y + px(2), sub, 30, false, 0.35, dw, 1);
         }
         y += px(54);
-        if (!note.empty()) { text(cr, x, y - px(8), note, 26, false, 0.4, bw, 1); y += px(36); }
         y += px(14);
     }
 
@@ -1689,6 +1779,8 @@ static void drawTitle(cairo_t* cr) {
     std::vector<Act> acts;
     Book copy = b;
     if (onLoan) {
+        if (!A.core->mocked() && b.loanFormat == "ebook")
+            acts.push_back({tr("Read"), [copy]() { getLoan(copy); }, !A.busy});
         if (b.renewable) acts.push_back({A.busy ? tr("Renewing…") : tr("Renew"), [copy]() { doRenew({copy}); }, !A.busy});
         // Biblo has no early return for digital loans; only the demo patrons can.
         if (A.core->mocked())
@@ -2322,6 +2414,7 @@ static void go(Screen s) {
     bool needsCard = s == Screen::Loans || s == Screen::Account || s == Screen::Messages || s == Screen::Settings ||
                      s == Screen::EditContact || s == Screen::ChangePin;
     if (needsCard && !A.core->loggedIn()) s = Screen::Login;
+    if (s == Screen::Loans) refreshOfflineLoanAvailable();
     A.screen = s;
     A.page = 0;
     A.status.clear();
@@ -2693,6 +2786,7 @@ int main(int argc, char** argv) {
     const char* agency = getenv("BIBLO_AGENCY");
     static Core core(dataDir, mock, defaultMockDir(), agency ? agency : "");
     A.core = &core;
+    refreshOfflineLoanAvailable();
     i18n::init(dataDir);
 
     A.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);

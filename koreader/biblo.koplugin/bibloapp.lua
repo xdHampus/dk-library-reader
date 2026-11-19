@@ -1002,6 +1002,90 @@ function App:readSample(work)
     end)
 end
 
+function App:openOfflineLoan()
+    local function open(recheck)
+        local book, err, code = BibloApi:call("open_offline_loan", { recheck = recheck })
+        if book then return self:showLoanBook(book) end
+        if not recheck and code == "reader_recheck" then
+            UIManager:show(ConfirmBox:new{
+                text = err,
+                ok_text = _("Check with Biblo"),
+                ok_callback = function() NetworkMgr:runWhenOnline(function() open(true) end) end,
+            })
+        else
+            notice(err)
+        end
+    end
+    open(false)
+end
+
+function App:readLoan(loan)
+    local wait = InfoMessage:new{ text = _("Downloading the e-book…") }
+    UIManager:show(wait)
+    UIManager:forceRePaint()
+    NetworkMgr:runWhenOnline(function()
+        local book, err = BibloApi:call("read_loan", {
+            loanId = loan.loanId,
+            account = loan.account and loan.account.id or nil,
+        })
+        UIManager:close(wait)
+        if not book then return notice(err) end
+        self:showLoanBook(book)
+    end)
+end
+
+function App:showLoanBook(book)
+    local TextViewer = require("ui/widget/textviewer")
+    local viewer, finished, check
+    local function finish()
+        if finished then return end
+        finished = true
+        UIManager:unschedule(check)
+        BibloApi:call("close_loan_reader", { reader = book.reader })
+    end
+    check = function()
+        if finished then return end
+        local ok, error = BibloApi:call("loan_reader_status", { reader = book.reader })
+        if not ok then
+            if viewer then viewer:onClose() else finish() end
+            return notice(error)
+        end
+        UIManager:scheduleIn(1, check)
+    end
+    local function show(index)
+        if finished then return end
+        local page, error = BibloApi:call("loan_reader_section", { reader = book.reader, section = index })
+        if not page then
+            if viewer then viewer:onClose() else finish() end
+            return notice(error)
+        end
+        if viewer then UIManager:close(viewer) end
+        local buttons = {{
+            { text = _("Prev"), enabled = index > 0, callback = function() show(index - 1) end },
+            { text = _("Next"), enabled = index + 1 < book.sections, callback = function() show(index + 1) end },
+            { text = _("Back"), callback = function() viewer:onClose() end },
+        }}
+        if book.canSaveOffline then
+            table.insert(buttons, {{ text = _("Save offline"), callback = function()
+                local ok, err = BibloApi:call("save_offline_loan", { reader = book.reader })
+                notice(ok and _("Saved for offline reading") or err)
+            end }})
+        end
+        viewer = TextViewer:new{
+            title = book.title or _("Offline book"),
+            text = page.text,
+            show_menu = false,
+            text_selection_callback = function() end,
+            close_callback = finish,
+            buttons_table = buttons,
+        }
+        viewer.onSuspend = function(widget) widget:onClose() end
+        UIManager:show(viewer)
+    end
+    show(0)
+    if not finished then UIManager:scheduleIn(1, check) end
+end
+
 local function showCover(work)
     NetworkMgr:runWhenOnline(function()
         local bb, err = BibloCovers:fetch(work.cover)
@@ -1026,7 +1110,7 @@ local function statusLine(w, shared)
     if w.loan then
         local owner = shared and BibloApi.ownerName(w.loan)
         return owner and T(_("On loan to %1"), owner) or _("On loan"),
-            BibloApi.urgency(w.loan.dueDate), _("Read it in the Biblo app for now.")
+            BibloApi.urgency(w.loan.dueDate)
     end
     if w.reservation then
         local r = w.reservation
@@ -1104,7 +1188,10 @@ V.title = {
         local primary, second
         if w.loan then
             local ret = v.canReturn and { _("Return"), function() app:returnLoan(w.title, w.loan) end } or nil
-            if w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, ret or sample
+            if not v.canReturn and w.loan.format == "ebook" then
+                primary = { _("Read"), function() app:readLoan(w.loan) end }
+                second = w.loan.renewable and { _("Renew"), function() app:renew({ w.loan }) end } or sample
+            elseif w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, ret or sample
             elseif ret then primary, second = ret, sample
             else second = sample end
         elseif w.reservation and w.reservation.status == "ready" then
@@ -1379,6 +1466,14 @@ V.loans = {
     end,
     draw = function(app, c, v)
         app:header(c, _("My Loans"))
+        local cached = BibloApi:call("offline_loan_available")
+        local tabY = Kit.contentTop() + px(24)
+        if cached and cached.available then
+            local width = px(440)
+            c:button(math.floor((Kit.W - width) / 2), tabY, width, px(84),
+                _("Offline book"), false, function() app:openOfflineLoan() end)
+            tabY = tabY + px(102)
+        end
         if app:pending(c, v) then return end
         if not v.signedIn then
             c:centerMessage(_("Sign in on the Account tab to see your loans."))
@@ -1392,7 +1487,7 @@ V.loans = {
             { id = "reservations", label = T(_("Reservations (%1)"), #v.list) },
         }
         local active = v.reservations and "reservations" or "loans"
-        local y = textTabs(c, Kit.contentTop() + px(24), tabs, active, function(id)
+        local y = textTabs(c, tabY, tabs, active, function(id)
             v.reservations = id == "reservations"
             app.loans_reservations = v.reservations
             v.page = 1
@@ -1420,6 +1515,7 @@ V.loans = {
             c:rule(0, y, Kit.W, 0.85)
             if #v.loans == 0 then return c:centerMessage(_("No loans right now.\nBorrow a book from Home or Search.")) end
             local action = function(l)
+                if not v.canReturn and l.format == "ebook" then return _("Read"), function() app:readLoan(l) end end
                 if l.renewable then return _("Renew"), function() app:renew({ l }) end end
                 -- Biblo has no early return; only the demo patrons can return here.
                 if v.canReturn then return _("Return"), function() app:returnLoan(l.title, l) end end

@@ -160,6 +160,7 @@ int l_configure(lua_State* L) {
     c.mock = cfg.value("mock", c.mock);
     c.mockDir = cfg.value("mock_dir", c.mockDir);
     c.stateDir = cfg.value("state_dir", c.stateDir);
+    c.loanCacheDir = cfg.value("loan_cache_dir", c.loanCacheDir);
     c.userAgent = cfg.value("user_agent", c.userAgent);
     c.agencyId = cfg.value("agency", c.agencyId);
     std::lock_guard<std::mutex> lock(g_mutex);

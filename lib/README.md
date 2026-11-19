@@ -40,7 +40,7 @@ Operations: `session`, `accounts`, `switch_account`, `set_agency`, `login`,
 `login_url`, `login_code`, `logout`, `agencies`, `agency`, `front_page`,
 `always_loanable`, `page`, `categories`, `category`, `search`, `suggest`,
 `facets`, `recent_searches`, `work`, `related`, `sample`, `account`, `loans`,
-`reservations`, `favorites`, `borrow`, `return`, `reserve`,
+`reservations`, `favorites`, `borrow`, `return`, `reserve`, `read_loan`,
 `cancel_reservation`, `convert_reservation`, `renew`, `favorite`,
 `update_contact`, `change_pin`, `messages`, `message_seen`, `delete_messages`,
 `fees`, `help`, `mock_reset`. `biblo-cli --list` prints them; `src/client.cpp`
@@ -53,6 +53,12 @@ one return everyone's, each tagged with `account: {id, name}`.
 `borrow`, `reserve` and `sample` act on the e-book edition; pass
 `format: "audiobook"` for the audiobook. A title can be on loan as both.
 
+`read_loan` takes `{loanId, account?}` for an active e-book loan and returns
+an in-process reader ID, section count and expiry. The UI requests a text
+section with `loan_reader_section`, checks `loan_reader_status` while it is
+visible, and calls `close_loan_reader` on exit. No file, signed URL or content
+key is returned. See the [reader setup notes](../README.md#status).
+
 ## What is real and what is mocked
 
 | | Status |
@@ -63,7 +69,8 @@ one return everyone's, each tagged with `account: {id, name}`.
 | Borrow | **Live** (tested). Creating a loan needs no keys. |
 | Return | **Not possible** in Biblo: loans end by themselves (the return endpoint is Mit Biblo's). Demo patrons can return. |
 | Samples | **Live.** E-book samples are plain EPUBs, audiobook samples plain MP3s, both fetched anonymously. |
-| Reading a loan, listening to an audiobook loan | **Not implemented.** The files are encrypted and the key is bound to the reading app (WeDoBooks/Colibrio); out of scope. |
+| Reading an e-book loan | **Experimental.** The EPUB processing is tested with generated fixtures; live delivery still needs a test with an existing loan. |
+| Listening to an audiobook loan | **Not implemented.** |
 
 Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
 

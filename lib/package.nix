@@ -1,4 +1,4 @@
-{ lib, stdenv, cmake, pkg-config, nlohmann_json, libcpr, curl, lua ? null }:
+{ lib, stdenv, cmake, pkg-config, nlohmann_json, libcpr, curl, openssl, zlib, libzip, libxml2, lua ? null }:
 
 stdenv.mkDerivation {
   pname = "libbiblo";
@@ -6,7 +6,7 @@ stdenv.mkDerivation {
   src = lib.cleanSource ./.;
 
   nativeBuildInputs = [ cmake pkg-config ];
-  buildInputs = [ nlohmann_json libcpr curl ] ++ lib.optional (lua != null) lua;
+  buildInputs = [ nlohmann_json libcpr curl openssl zlib libzip libxml2 ] ++ lib.optional (lua != null) lua;
 
   cmakeFlags = [ "-DBIBLO_TESTS=ON" ]
     ++ lib.optionals (lua != null) [

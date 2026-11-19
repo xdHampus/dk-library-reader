@@ -7,7 +7,9 @@ Provenance tags used below:
 - **[live]**: seen in a production response.
 - **[inferred]**: a reasoned guess. Verify it before relying on it.
 
-Content delivery (book/audio files, keys, the WeDoBooks/Colibrio reader) is deliberately **out of scope**.
+The REST routes below cover account and catalogue access. See
+[E-book delivery](#e-book-delivery) for the reader connection inferred from
+the Android app. Audiobook delivery is out of scope.
 
 ---
 
@@ -114,8 +116,39 @@ The app stores `accessToken = "Bearer " + access_token`, `expiresAt = now + expi
 
 ### 3.6 Other auth-adjacent
 
-- `POST v1/user/wdb-sdk/authorize` returns `{"data":{"wdbToken":"string"}}` (WeDoBooks reader SDK). This is part of content delivery and out of scope.
+- `POST v1/user/wdb-sdk/authorize` returns `{"data":{"wdbToken":"string"}}`
+  (WeDoBooks reader SDK). Requires the signed-in patron.
 - Firebase is used for crash reporting, remote config and messaging. It is not needed for the REST API.
+
+### E-book delivery
+
+The WeDoBooks Android SDK uses a separate Firebase project for the reader.
+It signs in with the custom token from Biblo, lists the signed-in user's
+active checkouts, and requests a download for a matching checkout. Biblo's
+account loan ID and the reader checkout ID are separate identifiers.
+
+The Android app downloads the protected EPUB into its app-specific
+downloads directory. It wraps cached content keys with an RSA key in
+Android Keystore; Colibrio decrypts resources as it reads them. The active
+checkout query filters by patron, active status and end time. These are
+observations from the app code, not verification of offline expiry,
+hardware-backed key storage, or screenshot behavior.
+
+Biblo selects Library mode in the WeDoBooks SDK. The downloader matches an
+active Biblo e-book loan by ISBN against the signed-in user's active reader
+checkouts in Firestore at `shared/application_data/loans`. It calls
+`Streaming-ebook_file_link_v2` to get a signed link and a book key wrapped to
+a new client key pair. The EPUB lists encrypted resources in its encryption
+manifest. The reader downloads into memory and decodes individual text
+sections for display.
+
+Online caching seals the archive under a key derived from the fresh book key
+and checkout. With offline reading enabled, the app encrypts the archive and
+book key under a randomly generated account key and checks the last confirmed
+expiry on each open. Both feature flags are disabled by default. The
+downloader only reads existing checkouts. Download, text rendering, and
+offline reopening were verified with an active loan in the desktop test
+client.
 
 ## 4. Conventions
 
@@ -306,7 +339,7 @@ How the app's front page works **[code+live]**:
 | POST | `v1/user/device` | JSON `{pushToken: string}` (`qn8`), the FCM push token | empty | not called |
 | HEAD | `v1/user/device` | — (`@nt4` = HEAD). Checks whether the device is registered. | empty | not called |
 | DELETE | `v1/user/device` | — | empty | not called |
-| POST | `v1/user/wdb-sdk/authorize` | — | `{data: {wdbToken}}`. Content delivery, out of scope. | not called |
+| POST | `v1/user/wdb-sdk/authorize` | — | `{data: {wdbToken}}`. See [E-book delivery](#e-book-delivery). | not called |
 
 ### 5.7 Branches, opening hours, events (lower priority)
 

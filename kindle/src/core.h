@@ -36,6 +36,7 @@ struct Book {
     bool favorite = false;
     // Loans and reservations.
     std::string loanId;
+    std::string loanFormat;
     int64_t loanDate = 0;
     int64_t expires = 0;     // loan due date, unix seconds
     std::string reservationId;
@@ -103,6 +104,8 @@ public:
     // mock: "", "account" or "all" (see libbiblo). mockDir: the fixtures.
     Core(std::string dataDir, std::string mock, std::string mockDir, std::string agency);
     ~Core();
+    bool loanResource(const std::string& reader, const std::string& path,
+                      std::string& bytes, std::string& mediaType);
 
     bool loggedIn() const;
     // Adds a person (or switches to them if already signed in).

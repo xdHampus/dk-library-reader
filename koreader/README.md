@@ -57,11 +57,12 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   real loan (creating a loan needs no keys; only opening the book does).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
-- **Not built yet:**
-  - **Reading a loan.** Biblo hands a book's key only to its own app, so there
-    is no download; a loan's
-    **Read** button is greyed out. Samples are the exception: they are plain
-    EPUBs and open for real.
+- **Protected reading is experimental.** **Read** opens a text view in the
+  plugin after an online loan check. The app may reuse a sealed archive from
+  its cache; readable content stays in memory. See the
+  [setup notes](../README.md#status). Use the Nix Kobo build for this feature;
+  the standalone cross build only supports samples.
+- **Still to test:**
   - **Some live writes untested.** Borrowing, want-to-read, the reminder
     settings and changing the PIN have been tried on a real account; renew,
     reserving a title that is out and deleting messages have only been

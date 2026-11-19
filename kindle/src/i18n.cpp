@@ -36,6 +36,12 @@ const std::unordered_map<std::string, std::string>& table() {
         // Tabs and headers
         {"Home", "Forside"}, {"Search", "Søg"}, {"My Loans", "Lån"}, {"Account", "Konto"},
         {"Page %1 of %2", "Side %1 af %2"},
+        {"Contents", "Indhold"}, {"Reading settings", "Læseindstillinger"},
+        {"Previous page", "Forrige side"}, {"Next page", "Næste side"},
+        {"Text size", "Tekststørrelse"}, {"Smaller text", "Mindre tekst"}, {"Larger text", "Større tekst"},
+        {"Opening the e-book…", "Åbner e-bogen…"}, {"Saving…", "Gemmer…"},
+        {"Could not save the offline book.", "Den offline bog kunne ikke gemmes."},
+        {"Could not open the e-book.", "E-bogen kunne ikke åbnes."},
         {"Loading…", "Indlæser…"}, {"See all (%1)", "Se alle (%1)"}, {"Nothing here.", "Her er ikke noget."},
         // Formats
         {"Ebook", "E-bog"}, {"Age %1", "Alder %1"}, {"Discover", "Opdag"}, {"Categories", "Kategorier"}, {"Nothing on this page right now.", "Intet her lige nu."}, {"Nothing in this category yet", "Intet i denne kategori endnu"}, {"This device", "Denne enhed"}, {"Help and support", "Hjælp og support"}, {"Audiobook", "Lydbog"}, {"Podcast", "Podcast"}, {"Other", "Andet"},
@@ -83,6 +89,21 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Renewed %1 loans.", "Du har fornyet %1 lån."},
         // Samples
         {"Downloading…", "Henter…"},
+        {"Downloading the e-book…", "Henter e-bogen…"},
+        {"This reading session has ended", "Læsesessionen er afsluttet."},
+        {"Protected reading is awaiting provider approval", "Læsning af beskyttede lån afventer godkendelse."},
+        {"Offline book", "Offlinebog"},
+        {"Save offline", "Gem til offlinebrug"},
+        {"Saved for offline reading", "Gemt til offline læsning"},
+        {"Check with Biblo", "Tjek hos Biblo"},
+        {"Connect to check whether this loan was renewed", "Gå online for at tjekke, om lånet blev fornyet."},
+        {"Prev", "Forrige"},
+        {"Next", "Næste"},
+        {"Open this loan once in the Biblo app, then try again", "Åbn først lånet i Biblo-appen, og prøv igen"},
+        {"The Biblo reader connection isn't configured", "Forbindelsen til Biblos læser er ikke sat op."},
+        {"Couldn't sign in to the Biblo reader", "Kunne ikke logge ind i Biblos læser."},
+        {"Couldn't download the e-book", "Kunne ikke hente e-bogen."},
+        {"Couldn't open the downloaded e-book", "Kunne ikke åbne den hentede e-bog."},
         {"Couldn't convert the sample for the Kindle (see convert.log)", "Prøven kunne ikke konverteres til Kindle (se convert.log)"},
         {"Couldn't save the sample: %1", "Prøven kunne ikke gemmes: %1"},
         {"The sample is in your Kindle library.", "Prøven ligger i dit Kindle-bibliotek."},
@@ -319,7 +340,7 @@ std::string trError(const std::string& code, const std::string& fallback) {
     };
     auto it = byCode.find(code);
     if (it != byCode.end()) return tr(it->second);
-    return fallback.empty() ? tr("Something went wrong.") : fallback;
+    return fallback.empty() ? tr("Something went wrong.") : tr(fallback.c_str());
 }
 
 std::string possessive(const std::string& name) {

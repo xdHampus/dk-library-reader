@@ -34,10 +34,14 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           cmake gnumake pkg-config gdb
-          libcpr nlohmann_json curl luajit
-          gtk2                                   # Kindle app (desktop preview)
+          libcpr nlohmann_json curl luajit openssl zlib libzip libxml2
+          gtk2 webkitgtk_4_1                     # Kindle catalogue and EPUB viewer
           xvfb-run xdotool imagemagick           # screenshots
         ];
+        BIBLO_EPUBJS_TARBALL = pkgs.fetchurl {
+          url = "https://registry.npmjs.org/epubjs/-/epubjs-0.3.93.tgz";
+          hash = "sha256-GAszBZyhXitPEp63/vbK4L9gBcAq9RlNE+XLSDeNU48=";
+        };
         LUA_INCLUDE_DIR = "${pkgs.luajit}/include/luajit-2.1";
       };
     };

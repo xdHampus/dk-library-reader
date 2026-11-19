@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblo Reader</title>
+  <link rel="stylesheet" href="/reader.css">
+  <script defer src="/epub.min.js"></script>
+  <script defer src="/reader.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <button id="back" class="icon-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7"/></svg>
+    </button>
+    <h1 id="title"></h1>
+    <button id="contents" class="icon-button" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>
+    </button>
+    <button id="settings" class="icon-button" aria-haspopup="dialog" disabled>Aa</button>
+  </header>
+  <main id="reader"></main>
+  <p id="message" role="status"></p>
+  <footer class="navigation">
+    <button id="previous" class="icon-button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7"/></svg>
+    </button>
+    <div id="position" aria-live="polite"></div>
+    <button id="next" class="icon-button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
+    </button>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-heading">
+      <h2 id="panel-title"></h2>
+      <button id="dismiss" class="icon-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="chapter-list"></div>
+    <div id="options" hidden>
+      <div class="font-row">
+        <span id="font-label"></span>
+        <button id="smaller" class="icon-button">−</button>
+        <output id="font-size"></output>
+        <button id="larger" class="icon-button">+</button>
+      </div>
+      <button id="save" hidden></button>
+      <p id="save-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

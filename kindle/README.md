@@ -49,7 +49,7 @@ Also in `docs/screenshots/da/`: the title page and the account.
   library form, as in the Biblo app; the PIN is not stored, only the
   session. Loans, reservations, want-to-read and quotas are your real ones.
 - **Borrowing is real.** Borrow (and borrowing a ready reservation) creates a
-  real loan on your card; read it in the Biblo app for now. There is no
+  real loan on your card. There is no
   Return: Biblo has no early return for e-books or audiobooks (not even in its
   own app), so a loan simply ends on its due date. `BIBLO_MOCK=account` swaps
   in demo patrons that can also return.
@@ -65,10 +65,13 @@ Also in `docs/screenshots/da/`: the title page and the account.
   unpaid-fee notices, messages from the library, editions and catalogue
   details, and settings: email and phone with reminders, change PIN, change
   library, help.
-- **Reading a loan is not there yet.** A loan shows "Read it in the Biblo app
-  for now" instead of a download; samples can be read.
-- **Runs on the desktop only so far.** The device build (KUAL launcher and an
-  ARM cross build) is still to do.
+- **Protected reading is experimental.** The paginated EPUB view provides
+  contents, text sizing, and offline save. It runs EPUB.js in an ephemeral
+  WebKitGTK process. The native catalogue supplies resources over a private
+  socket and closes the viewer when the session expires. See the
+  [setup notes](../README.md#status).
+- **Runs on the desktop only so far.** Packaging the ARM catalogue and
+  providing a compatible EPUB viewer on Kindle firmware are still to do.
 
 ## Preview on a desktop
 
@@ -76,7 +79,7 @@ Also in `docs/screenshots/da/`: the title page and the account.
 kindle/tools/preview.sh --shot shots/demo --steps home,search=orwell,title=result2
 ```
 
-That builds `libbiblo` and the app inside the repo's `nix develop` shell and
+That builds `libbiblo`, the catalogue, and the EPUB viewer inside the repo's `nix develop` shell and
 runs it under Xvfb at Paperwhite size, saving a PNG after each step. Without
 `--shot` it just runs (open it with `xvfb-run`'s display, or run
 `build/biblo` directly in a desktop session).
@@ -90,8 +93,8 @@ Environment:
 | `BIBLO_DATA` | `~/.local/share/biblo-kindle` | Session, demo-patron state and cover cache. |
 | `BIBLO_MOCK_DIR` | found next to the binary | The recorded data in `lib/mock`. |
 | `BIBLO_LANG` | (Settings, then the Kindle's locale) | `da` or `en`. |
-| `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |
-| `BIBLO_DOCUMENTS` | `<BIBLO_DATA>/documents` | Where samples go; on a Kindle, `/mnt/us/documents`. |
+| `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for free samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |
+| `BIBLO_DOCUMENTS` | `<BIBLO_DATA>/documents` | Where free samples go; on a Kindle, `/mnt/us/documents`. |
 
 Screenshot steps: `home`, `always`, `categories`, `category=<n>`, `search=<q>`, `type=<text>` (typed, with
 suggestions), `suggestion=<n>` (pick one), `searchhome` (empty search with recent

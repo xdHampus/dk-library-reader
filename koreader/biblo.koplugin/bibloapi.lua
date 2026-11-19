@@ -65,6 +65,7 @@ function BibloApi:configure()
     local mock_dir = pluginDir() .. "/mock"
     biblo.configure{
         state_dir = state_dir,
+        loan_cache_dir = os.getenv("BIBLO_LOAN_CACHE_DIR") or (DataStorage:getDataDir() .. "/cache/biblo"),
         ca_bundle = ca,
         mock = self:mockMode(),
         mock_dir = mock_dir,
@@ -114,7 +115,7 @@ function BibloApi.errorText(code, message)
     local I18n = require("bibloi18n")
     local known = code and ERRORS[code]
     if I18n.language() == "da" and known then return _(known) end
-    if message and message ~= "" then return message end
+    if message and message ~= "" then return _(message) end
     return known and _(known) or _("Something went wrong.")
 end
 

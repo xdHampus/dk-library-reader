@@ -36,6 +36,7 @@ let
   libresslSdk = callPackage ./libressl-sdk.nix { };
   koboCurl = callPackage ./curl.nix { inherit koboToolchain libresslSdk; };
   koboCpr = callPackage ./cpr.nix { inherit koboToolchain koboCurl toolchainFile; };
+  readerDeps = callPackage ./reader-deps.nix { inherit koboToolchain toolchainFile; };
 
   # kobo.cmake points CMAKE_FIND_ROOT_PATH at exactly one prefix, and
   # FIND_ROOT_PATH_MODE_PACKAGE is ONLY, so everything findable has to live
@@ -43,7 +44,7 @@ let
   # independent, so the ordinary native nixpkgs outputs are correct here.
   koboPrefix = symlinkJoin {
     name = "kobo-prefix";
-    paths = [ koboCurl koboCpr nlohmann_json lua5_1 ];
+    paths = [ koboCurl koboCpr nlohmann_json lua5_1 libresslSdk readerDeps ];
   };
 
   # What the device can actually resolve. The Libra H2O runs glibc 2.19; the
@@ -81,6 +82,8 @@ stdenvNoCC.mkDerivation {
     "-DBIBLO_LUA_LINK=OFF"
     "-DBIBLO_TESTS=OFF"
     "-DCMAKE_PREFIX_PATH=${koboPrefix}"
+    "-DOPENSSL_INCLUDE_DIR=${libresslSdk}/include"
+    "-DOPENSSL_CRYPTO_LIBRARY=${libresslSdk}/lib/libcrypto.so"
     "-DLUA_INCLUDE_DIR=${koboPrefix}/include"
   ];
 

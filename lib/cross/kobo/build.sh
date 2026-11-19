@@ -142,6 +142,7 @@ rm -rf "$WORKDIR/build-biblo"
 cmake -S "$SRC" -B "$WORKDIR/build-biblo" \
     -DCMAKE_TOOLCHAIN_FILE="$HERE/kobo.cmake" \
     -DBIBLO_LUA=ON -DBIBLO_LUA_LINK=OFF -DBIBLO_TESTS=OFF \
+    -DBIBLO_LOAN_READER=OFF \
     -DCMAKE_PREFIX_PATH="$KOBO_PREFIX" \
     -DLUA_INCLUDE_DIR="$KOBO_PREFIX/include" \
     -DCMAKE_CXX_FLAGS="-Wall -Wextra -DCURL_STATICLIB" \

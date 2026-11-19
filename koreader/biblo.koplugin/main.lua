@@ -51,6 +51,7 @@ function Biblo:onShowBibloCatalog()
     return true
 end
 
+
 function Biblo:addToMainMenu(menu_items)
     if not self.ui.view then
         menu_items.biblo = {
@@ -58,6 +59,14 @@ function Biblo:addToMainMenu(menu_items)
             sorting_hint = "search",
             callback = function() self:showCatalog() end
         }
+        local available = require("bibloapi"):call("offline_loan_available")
+        if available and available.available then
+            menu_items.biblo_offline = {
+                text = _("Offline book"),
+                sorting_hint = "search",
+                callback = function() require("bibloapp").new(function() end):openOfflineLoan() end,
+            }
+        end
     end
 end
 
