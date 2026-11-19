@@ -62,8 +62,14 @@
           touch $out
         '';
       };
+
+      # The Kindle app's checks: unit tests, the i18n key check and a smoke
+      # run of every screen under Xvfb.
+      kindleChecks = {
+        kindle-tests = pkgs.callPackage ./kindle/check.nix { };
+      };
     in {
-      checks.${system} = libChecks // koreaderChecks;
+      checks.${system} = libChecks // koreaderChecks // kindleChecks;
 
       packages.${system} = {
         default = koplugin;
@@ -78,8 +84,6 @@
 
       apps.${system}.mcp = { type = "app"; program = "${mcp}/bin/biblo-mcp"; };
 
-      # Kindle app: unit tests, i18n key check, offline smoke run under Xvfb.
-      checks.x86_64-linux.kindle-tests = pkgs.callPackage ./kindle/check.nix { };
 
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
