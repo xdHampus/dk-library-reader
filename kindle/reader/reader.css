@@ -96,7 +96,7 @@ button:active:not(:disabled) { background: #eee; }
     font-size: .9rem;
     line-height: 1.5;
 }
-#message:empty, #save-status:empty { display: none; }
+#message:empty { display: none; }
 
 dialog {
     width: min(calc(100% - 2.25rem), 24rem);
@@ -139,5 +139,3 @@ dialog::backdrop { background: rgb(0 0 0 / 20%); }
 .font-row { display: flex; gap: .45rem; align-items: center; margin: .25rem 0 .65rem; }
 #font-label { margin-inline-end: auto; }
 #font-size { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
-#save { width: 100%; padding: .65rem; min-height: 2.75rem; }
-#save-status { font-size: .83rem; }

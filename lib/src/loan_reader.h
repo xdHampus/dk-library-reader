@@ -32,11 +32,11 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
     friend Result downloadLoanEpub(const HttpOptions&, const std::string&, const std::string&, const json&,
-                                   const std::string&, std::unique_ptr<LoanReader>&, OfflineLoan*);
+                                   const std::string&, std::unique_ptr<LoanReader>&, OfflineLoan*, const Progress&);
 };
 
 Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
                        const std::string& firebaseKey, const json& loan, const std::string& stateDir,
-                       std::unique_ptr<LoanReader>& reader, OfflineLoan* retained = nullptr);
+                       std::unique_ptr<LoanReader>& reader, OfflineLoan* retained, const Progress& progress);
 
 }  // namespace biblo::detail

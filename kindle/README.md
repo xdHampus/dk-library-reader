@@ -67,8 +67,10 @@ Also in `docs/screenshots/da/`: the title page and the account.
   unpaid-fee notices, messages from the library, editions and catalogue
   details, and settings: email and phone with reminders, change PIN, change
   library, help.
-- **Protected reading is experimental.** The paginated EPUB view has a table
-  of contents, adjustable text size and offline save. It runs EPUB.js in an
+- **Protected reading is experimental.** Use **Download** on a live e-book
+  loan, then **Read** to open the encrypted offline copy. The trash button
+  removes that loan's saved copy. The paginated EPUB view has a table of
+  contents and adjustable text size. It runs EPUB.js in an
   ephemeral WebKitGTK process and receives book resources over a private socket.
   See [protected reading setup](../lib/README.md#protected-reading).
 - **Runs on the desktop only so far.** The device build is still to do: an

@@ -95,6 +95,8 @@ Book toBook(const json& w) {
         owner(loan);
         out.loanId = s(loan, "loanId");
         out.loanFormat = s(loan, "format");
+        out.loanSaved = b(loan, "saved");
+        out.offlineLoan = b(loan, "offlineOnly");
         out.loanDate = n(loan, "loanDate");
         out.expires = n(loan, "dueDate");
     }
@@ -107,6 +109,8 @@ Book toBook(const json& w) {
     if (!s(w, "loanId").empty()) {
         out.loanId = s(w, "loanId");
         out.loanFormat = s(w, "format");
+        out.loanSaved = b(w, "saved");
+        out.offlineLoan = b(w, "offlineOnly");
         out.loanDate = n(w, "loanDate");
         out.expires = n(w, "dueDate");
     }

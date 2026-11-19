@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace biblo::detail {
 
@@ -19,6 +20,9 @@ void clearOfflineKey(const std::string& dir);
 bool hasOfflineCache(const std::string& dir);
 std::string readOfflineCache(const std::string& dir, const std::string& accountKey);
 bool saveOfflineCache(const std::string& dir, const std::string& accountKey, const std::string& payload);
-void clearOfflineCache(const std::string& dir);
+bool clearOfflineCache(const std::string& dir);
+std::string offlineLoanDirectory(const std::string& accountDir, const std::string& loanId);
+std::vector<std::string> offlineLoanDirectories(const std::string& accountDir);
+bool migrateOfflineCache(const std::string& from, const std::string& to);
 
 }  // namespace biblo::detail

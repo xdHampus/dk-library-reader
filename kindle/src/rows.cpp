@@ -18,12 +18,13 @@ std::string formatList(const Book& b) {
 // A list row in the Kindle library's list view: cover, title, author, detail lines.
 // `compact`: a shorter row for long lists (search, shelves), so four fit a page.
 double bookRow(cairo_t* cr, const Book& b, double y, const std::string& detail,
-               const std::string& action, std::function<void()> onAction, bool compact) {
+               const std::string& action, std::function<void()> onAction, bool compact,
+               std::function<void(double, double, double, double)> drawAction) {
     double rowH = compact ? px(ROW_BOOK_COMPACT) : px(ROW_BOOK), cw = compact ? px(132) : px(150), ch = compact ? px(198) : px(225);
     double x = px(MARGIN);
     cover(cr, b, x, y + (rowH - ch) / 2, cw, ch);
     double tx = x + cw + px(40);
-    double btnW = action.empty() ? 0 : px(240);
+    double btnW = action.empty() && !drawAction ? 0 : px(240);
     double tw = A.W - tx - px(MARGIN) - (btnW ? btnW + px(30) : 0);
     double ty = y + (compact ? px(20) : px(28));
     ty += text(cr, tx, ty, b.title, compact ? 36 : 38, true, 0, tw, compact ? 1 : 2) + px(6);
@@ -31,9 +32,10 @@ double bookRow(cairo_t* cr, const Book& b, double y, const std::string& detail,
     if (!detail.empty()) text(cr, tx, ty, detail, TEXT_S, false, 0.35, tw, 2);
     Book copy = b;
     hit(x, y, A.W - 2 * px(MARGIN) - (btnW ? btnW + px(30) : 0), rowH, [copy]() { openTitle(copy); });
-    if (!action.empty()) {
+    if (btnW > 0) {
         double bx = A.W - px(MARGIN) - btnW, by = y + (rowH - px(84)) / 2;
-        if (onAction) button(cr, bx, by, btnW, px(84), action, false, onAction);
+        if (drawAction) drawAction(bx, by, btnW, px(84));
+        else if (onAction) button(cr, bx, by, btnW, px(84), action, false, onAction);
         else text(cr, bx, by + px(22), action, TEXT_M, false, 0.35, btnW, 1);
     }
     rule(cr, px(MARGIN), y + rowH, A.W - 2 * px(MARGIN), 0.85);

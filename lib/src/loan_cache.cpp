@@ -126,17 +126,40 @@ static bool saveCache(const std::string& stateDir, const std::string& binding, c
     return written;
 }
 
-std::string loanAccountDirectory(const std::string& root, const std::string& account) {
-    if (root.empty() || account.empty()) return {};
+static std::string hashedDirectory(const std::string& root, const std::string& id, const char* prefix) {
+    if (root.empty() || id.empty()) return {};
     unsigned char digest[SHA256_DIGEST_LENGTH];
-    if (!SHA256(reinterpret_cast<const unsigned char*>(account.data()), account.size(), digest)) return {};
-    std::string dir = root + "/account-";
+    if (!SHA256(reinterpret_cast<const unsigned char*>(id.data()), id.size(), digest)) return {};
+    std::string dir = root + "/" + prefix;
     constexpr char hex[] = "0123456789abcdef";
     for (auto byte : digest) {
         dir += hex[byte >> 4];
         dir += hex[byte & 15];
     }
     return dir;
+}
+
+std::string loanAccountDirectory(const std::string& root, const std::string& account) {
+    return hashedDirectory(root, account, "account-");
+}
+
+std::string offlineLoanDirectory(const std::string& accountDir, const std::string& loanId) {
+    return hashedDirectory(accountDir, loanId, "loan-");
+}
+
+std::vector<std::string> offlineLoanDirectories(const std::string& accountDir) {
+    std::vector<std::string> dirs;
+    if (accountDir.empty()) return dirs;
+    std::error_code error;
+    const std::filesystem::directory_iterator end;
+    for (std::filesystem::directory_iterator it(accountDir, error); !error && it != end; it.increment(error)) {
+        const auto name = it->path().filename().string();
+        if (name.size() == 69 && name.compare(0, 5, "loan-") == 0 &&
+            name.find_first_not_of("0123456789abcdef", 5) == std::string::npos &&
+            std::filesystem::is_directory(it->symlink_status(error)) && hasOfflineCache(it->path().string()))
+            dirs.push_back(it->path().string());
+    }
+    return dirs;
 }
 
 std::string offlineAccountKey(const std::string& dir, bool create) {
@@ -194,8 +217,21 @@ bool saveOfflineCache(const std::string& dir, const std::string& accountKey, con
     return saveCache(dir, {}, accountKey, payload, 0, true);
 }
 
-void clearOfflineCache(const std::string& dir) {
-    if (!dir.empty()) unlink(cachePath(dir, true).c_str());
+bool clearOfflineCache(const std::string& dir) {
+    return !dir.empty() && (unlink(cachePath(dir, true).c_str()) == 0 || errno == ENOENT);
+}
+
+bool migrateOfflineCache(const std::string& from, const std::string& to) {
+    if (from.empty() || to.empty()) return false;
+    std::error_code error;
+    std::filesystem::create_directories(to, error);
+    if (error) return false;
+    // A hard link avoids replacing an entry saved by another process.
+    const auto source = cachePath(from, true);
+    if (link(source.c_str(), cachePath(to, true).c_str()) == 0) return clearOfflineCache(from);
+    // Kobo's FAT partition has no hard links.
+    if (hasOfflineCache(to)) return clearOfflineCache(from);
+    return rename(source.c_str(), cachePath(to, true).c_str()) == 0;
 }
 
 void pruneLoanCache(const std::string& stateDir, std::int64_t now) {

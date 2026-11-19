@@ -618,7 +618,7 @@ Result LoanReader::section(size_t index) {
 
 Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
                         const std::string& firebaseKey, const json& loan, const std::string& stateDir,
-                        std::unique_ptr<LoanReader>& reader, OfflineLoan* retained) {
+                        std::unique_ptr<LoanReader>& reader, OfflineLoan* retained, const Progress& progress) {
     auto isbn = str(loan, "isbn");
     isbn.erase(std::remove(isbn.begin(), isbn.end(), '-'), isbn.end());
     if (isbn.empty() || isbn.find_first_not_of("0123456789X") != std::string::npos)
@@ -688,8 +688,9 @@ Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
     auto archive = reader ? std::string{} : readLoanCache(stateDir, binding, key, std::time(nullptr));
     if (!reader && !archive.empty()) reader = LoanReader::open(std::move(archive), key, iv);
     if (!reader) {
-        if (!downloadInMemory(http, url, maxLoanArchiveBytes, archive))
-            return Result::fail("reader_download", "Couldn't download the e-book");
+        const auto error = downloadInMemory(http, url, maxLoanArchiveBytes, archive, progress);
+        if (error == kCancelled) return Result::fail(kCancelled, "Download cancelled");
+        if (!error.empty()) return Result::fail("reader_download", error);
         reader = LoanReader::open(std::move(archive), key, iv);
         if (!reader) return Result::fail("reader_format", "Couldn't open the downloaded e-book");
         const int64_t fetchedAt = std::time(nullptr);

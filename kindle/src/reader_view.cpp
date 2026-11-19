@@ -14,7 +14,6 @@ struct ReaderSession {
     Core& core;
     const biblo::json args;
     const biblo::json info;
-    const bool canSave;
     GMainLoop* loop;
     GPid pid;
     int fd;
@@ -48,9 +47,6 @@ gboolean serveReader(GIOChannel* channel, GIOCondition condition, gpointer data)
         kill(session.pid, SIGTERM);
     } else if (request == "/session") {
         respond(session.fd, 200, "application/json", session.info.dump());
-    } else if (request == "/save" && session.canSave) {
-        const auto saved = session.core.call("save_offline_loan", session.args, ignored);
-        respond(session.fd, saved.is_null() ? 500 : 200, "application/json", "{}");
     } else if (request == "/ready") {
         session.result = ReaderExit::Closed;
         respond(session.fd, 200, "application/json", "{}");
@@ -123,11 +119,10 @@ ReaderExit runReaderView(GtkWindow* parent, Core& core, const std::string& title
         return ReaderExit::Failed;
     }
 
-    const bool canSave = book.value("canSaveOffline", false);
     GMainLoop* loop = g_main_loop_new(nullptr, FALSE);
     ReaderSession session{core, {{"reader", book.value("reader", "")}},
-        {{"title", title}, {"labels", labels}, {"package", url}, {"canSave", canSave}},
-        canSave, loop, pid, sockets[0]};
+        {{"title", title}, {"labels", labels}, {"package", url}},
+        loop, pid, sockets[0]};
     auto* channel = g_io_channel_unix_new(sockets[0]);
     g_io_channel_set_encoding(channel, nullptr, nullptr);
     // Each request is a single line sent before the viewer waits for a response.

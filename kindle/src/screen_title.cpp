@@ -28,7 +28,20 @@ void enterTitle() {
                 Book keep = A.title;
                 A.title = *b;
                 if (A.title.coverUrl.empty()) A.title.coverUrl = keep.coverUrl;
+                if (!keep.loanId.empty() && !b->loanId.empty() &&
+                    (keep.loanId != b->loanId || keep.ownerId != b->ownerId)) {
+                    A.title.loanId = keep.loanId;
+                    A.title.loanFormat = keep.loanFormat;
+                    A.title.ownerId = keep.ownerId;
+                    A.title.ownerName = keep.ownerName;
+                    A.title.loanDate = keep.loanDate;
+                    A.title.expires = keep.expires;
+                    A.title.renewable = keep.renewable;
+                    A.title.loanSaved = keep.loanSaved;
+                    A.title.offlineLoan = keep.offlineLoan;
+                }
             }
+            if (!b && A.title.loanSaved) A.titleSlot.err.clear();
             A.titleLoaded = true;
             redraw();
         });
@@ -235,12 +248,11 @@ void drawTitle(cairo_t* cr) {
     }
 
     // The actions, full width: the main one filled, then at most one more.
-    struct Act { std::string label; std::function<void()> fn; bool enabled; };
+    struct Act { std::string label; std::function<void()> fn; bool enabled; bool loan = false; };
     std::vector<Act> acts;
     Book copy = b;
     if (onLoan) {
-        if (!A.core->mocked() && b.loanFormat == "ebook")
-            acts.push_back({tr("Read"), [copy]() { getLoan(copy); }, !A.busy});
+        if (hasLoanAction(b)) acts.push_back({"", nullptr, !A.busy, true});
         if (b.renewable) acts.push_back({A.busy ? tr("Renewing…") : tr("Renew"), [copy]() { doRenew({copy}); }, !A.busy});
     } else if (reserved && b.status == "ready") {
         acts.push_back({A.busy ? tr("Borrowing…") : tr("Borrow"), [copy]() { doConvert(copy); }, !A.busy});
@@ -258,7 +270,12 @@ void drawTitle(cairo_t* cr) {
     double bwid = n == 2 ? (bw - px(20)) / 2 : bw;
     for (size_t i = 0; i < n; ++i) {
         double bx = x + i * (bwid + px(20));
-        if (i < acts.size()) { button(cr, bx, y, bwid, px(100), acts[i].label, i == 0, acts[i].fn, acts[i].enabled); continue; }
+        if (i < acts.size()) {
+            const auto& action = acts[i];
+            if (action.loan) drawLoanAction(cr, b, bx, y, bwid, px(100), i == 0);
+            else button(cr, bx, y, bwid, px(100), action.label, i == 0, action.fn, action.enabled);
+            continue;
+        }
         // The sample is never the main action, even when it is the only one.
         auto it = A.downloads.find(downloadKey("sample", b.id));
         const DownloadState* ds = it == A.downloads.end() ? nullptr : &it->second;

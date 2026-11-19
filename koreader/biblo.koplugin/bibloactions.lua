@@ -7,7 +7,6 @@ library goes through NetworkMgr:runWhenOnline, so it can bring Wi-Fi up.
 
 local ConfirmBox = require("ui/widget/confirmbox")
 local Geom = require("ui/geometry")
-local InfoMessage = require("ui/widget/infomessage")
 local ImageViewer = require("ui/widget/imageviewer")
 local InputDialog = require("ui/widget/inputdialog")
 local MultiInputDialog = require("ui/widget/multiinputdialog")
@@ -210,7 +209,7 @@ end
 -- The kinds of download: the libbiblo operation that fetches one for a work.
 -- Other download kinds plug in here; the state, the progress on the button
 -- and the downloads list treat every kind alike.
-local DOWNLOAD_OPS = { sample = "sample" }
+local DOWNLOAD_OPS = { sample = "sample", loan = "download_loan" }
 local DOWNLOAD_KINDS = { -- i18n
     sample = "Sample",
 }
@@ -263,13 +262,13 @@ end
 
 --- Downloads `kind` of `work`, its progress drawn on the element that shows
 --- it, then calls on_done(state). Blocks until the file is saved.
-function Actions:download(kind, work, on_done)
+function Actions:download(kind, work, on_done, args)
     local key = Util.downloadKey(kind, work.id)
     local st = { status = "downloading", kind = kind, id = work.id, done = 0, total = -1 }
     self:setDownloadState(kind, work.id, st)
     Util.downloadStep(st, 0, -1)
     self:showDownload(key)
-    local result, err = BibloApi:call(DOWNLOAD_OPS[kind], { id = work.id }, function(done, total)
+    local result, err = BibloApi:call(DOWNLOAD_OPS[kind], args or { id = work.id }, function(done, total)
         -- No calls into libbiblo from here, so views draw from what they loaded.
         if Util.downloadStep(st, done, total) then self:showDownload(key) end
         return true
@@ -305,9 +304,15 @@ function Actions:readSample(work)
     end)
 end
 
-function Actions:openOfflineLoan()
+local function loanArgs(loan)
+    return { loanId = loan.loanId, account = loan.account and loan.account.id }
+end
+
+function Actions:readLoan(loan)
+    local args = loanArgs(loan)
     local function open(recheck)
-        local book, err, code = BibloApi:call("open_offline_loan", { recheck = recheck })
+        args.recheck = recheck
+        local book, err, code = BibloApi:call("open_offline_loan", args)
         if book then return self:showLoanBook(book) end
         if not recheck and code == "reader_recheck" then
             UIManager:show(ConfirmBox:new{
@@ -316,25 +321,63 @@ function Actions:openOfflineLoan()
                 ok_callback = function() NetworkMgr:runWhenOnline(function() open(true) end) end,
             })
         else
+            if code == "not_found" then
+                loan.saved = false
+                if recheck then self:reload() else self:refresh() end
+            end
             Kit.notice(err)
         end
     end
     open(false)
 end
 
-function Actions:readLoan(loan)
-    local wait = InfoMessage:new{ text = _("Downloading the e-book…") }
-    UIManager:show(wait)
-    UIManager:forceRePaint()
-    NetworkMgr:runWhenOnline(function()
-        local book, err = BibloApi:call("read_loan", {
-            loanId = loan.loanId,
-            account = loan.account and loan.account.id or nil,
-        })
-        UIManager:close(wait)
-        if not book then return Kit.notice(err) end
-        self:showLoanBook(book)
-    end)
+function Actions:loanAction(loan)
+    if loan.format ~= "ebook" or not loan.loanId or loan.loanId == "" then return end
+    local id = (loan.account and loan.account.id or "") .. ":" .. loan.loanId
+    local state = self:downloadState("loan", id)
+    if state.status == "downloading" then
+        return { Util.downloadLabel(state), kind = "loan", id = id, state = state }
+    end
+    if loan.saved or state.status == "done" then
+        return { _("Read"), function() self:readLoan(loan) end, kind = "loan", id = id,
+                 state = {status = "done"}, remove = function() self:removeLoan(loan, id) end }
+    end
+    if loan.offlineOnly or (loan.dueDate or 0) <= os.time() then return end
+    return { _("Download"), function()
+        NetworkMgr:runWhenOnline(function()
+            self:download("loan", { id = id, title = loan.title }, function(result)
+                if result.status == "done" then loan.saved = true end
+                self:setDownloadState("loan", id, nil)
+                self:refresh()
+            end, loanArgs(loan))
+        end)
+    end, kind = "loan", id = id, state = state }
+end
+
+function Actions:removeLoan(loan, id)
+    self:openPanel{
+        title = T(_("Remove “%1” from this device?"), loan.title or ""),
+        buttons = { { label = _("Remove"), fn = function()
+            local ok, err = BibloApi:call("delete_offline_loan", loanArgs(loan))
+            if not ok then return Kit.notice(err) end
+            loan.saved = false
+            self:setDownloadState("loan", id, nil)
+            if loan.offlineOnly then self:reload() else self:refresh() end
+        end }, { label = _("Cancel") } },
+    }
+end
+
+function Actions:drawActionButton(c, a, x, y, w, h, primary)
+    local st = a.state
+    if st and st.status == "downloading" then
+        c:progressButton(x, y, w, h, a[1], Util.downloadFraction(st))
+    elseif st and st.status == "done" then
+        c:button(x, y, w - h - px(20), h, a[1], primary, a[2])
+        c:iconButton(x + w - h, y, h, "trash", a.remove or function() self:removeDownload(st, a.title) end)
+    else
+        c:button(x, y, w, h, a[1], primary, a[2])
+    end
+    if a.kind then self:setDownloadRect(a.kind, a.id, c.ox + x, c.oy + y, w, h) end
 end
 
 function Actions:showLoanBook(book)

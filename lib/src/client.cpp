@@ -92,7 +92,8 @@ ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stat
     // what a shared device shows.
     for (const char* name : {"account", "favorites", "borrow", "return", "reserve", "cancel_reservation", "favorite",
                              "mock_reset", "messages", "message_seen", "delete_messages", "fees", "renew",
-                             "convert_reservation", "update_contact", "change_pin", "read_loan"}) {
+                             "convert_reservation", "update_contact", "change_pin", "read_loan",
+                             "download_loan", "open_offline_loan", "delete_offline_loan"}) {
         Operation inner = ops.at(name);
         ops[name] = [this, inner](const json& a) { return asAccount(strArg(a, "account"), [&]() { return inner(a); }); };
     }

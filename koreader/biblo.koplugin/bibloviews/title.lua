@@ -113,25 +113,19 @@ local function moreOf(app, w, sample)
     return links, details
 end
 
---- Draws an action button, or the progress of its download, or the
---- download with a remove button beside it.
-local function actionButton(app, c, a, x, y, bw, bh, primary)
-    local st = a.state
-    if st and st.status == "downloading" then
-        c:progressButton(x, y, bw, bh, a[1], Util.downloadFraction(st))
-    elseif st and st.status == "done" then
-        local gap = px(20)
-        c:button(x, y, bw - bh - gap, bh, a[1], primary, a[2])
-        c:iconButton(x + bw - bh, y, bh, "trash", function() app:removeDownload(st, a.title) end)
-    else
-        c:button(x, y, bw, bh, a[1], primary, a[2])
-    end
-    if a.kind then app:setDownloadRect(a.kind, a.id, c.ox + x, c.oy + y, bw, bh) end
-end
-
 V.title = {
     load = function(app, v)
         local w, err = BibloApi:call("work", { id = v.id })
+        local seed = v.seed
+        if seed and seed.loanId then
+            if not w and seed.saved then
+                w = { id = v.id, title = seed.title, creator = seed.creator,
+                      cover = seed.cover, formats = { "ebook" }, loan = seed }
+            elseif w and w.loan and (w.loan.loanId ~= seed.loanId or
+                (w.loan.account or {}).id ~= (seed.account or {}).id) then
+                w.loan = seed
+            end
+        end
         if not w then v.error = err return end
         -- A work's own cover is whichever edition the catalogue picked, often
         -- the square audiobook one; on an e-reader the e-book's fits.
@@ -174,7 +168,7 @@ V.title = {
         if w.loan then
             -- Biblo loans can't be returned early; they end on their due date.
             if not v.demoPatron and w.loan.format == "ebook" then
-                primary = { _("Read"), function() app:readLoan(w.loan) end }
+                primary = app:loanAction(w.loan)
                 second = w.loan.renewable and { _("Renew"), function() app:renew({ w.loan }) end } or sample
             elseif w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, sample
             else second = sample end
@@ -247,7 +241,7 @@ V.title = {
             local gap = px(20)
             local each = math.floor((bw - (#btns - 1) * gap) / #btns)
             for i, b in ipairs(btns) do
-                actionButton(app, c, b[1], x + (i - 1) * (each + gap), y, each, bh, b[2])
+                app:drawActionButton(c, b[1], x + (i - 1) * (each + gap), y, each, bh, b[2])
             end
             y = y + bh + px(30)
         end

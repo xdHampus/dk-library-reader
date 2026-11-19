@@ -175,6 +175,17 @@ HttpResponse send(const HttpOptions& opt, const HttpRequest& req) {
     return out;
 }
 
+static void watchDownload(cpr::Session& session, const Progress& progress, bool& cancelled) {
+    if (progress) {
+        session.SetProgressCallback(cpr::ProgressCallback{
+            [&](cpr::cpr_pf_arg_t total, cpr::cpr_pf_arg_t now, cpr::cpr_pf_arg_t, cpr::cpr_pf_arg_t, intptr_t) {
+                if (!progress(static_cast<int64_t>(now), total > 0 ? static_cast<int64_t>(total) : -1))
+                    cancelled = true;
+                return !cancelled;
+            }});
+    }
+}
+
 std::string download(const HttpOptions& opt, const std::string& url, std::string& body,
                      const Progress& progress) {
     cpr::Session session;
@@ -184,14 +195,7 @@ std::string download(const HttpOptions& opt, const std::string& url, std::string
     if (!opt.userAgent.empty()) session.SetHeader(cpr::Header{{"User-Agent", opt.userAgent}});
     if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
     bool cancelled = false;
-    if (progress) {
-        session.SetProgressCallback(cpr::ProgressCallback{
-            [&](cpr::cpr_pf_arg_t total, cpr::cpr_pf_arg_t now, cpr::cpr_pf_arg_t, cpr::cpr_pf_arg_t, intptr_t) {
-                if (!progress(static_cast<int64_t>(now), total > 0 ? static_cast<int64_t>(total) : -1))
-                    cancelled = true;
-                return !cancelled;
-            }});
-    }
+    watchDownload(session, progress, cancelled);
     cpr::Response r = session.Get();
     if (cancelled) return kCancelled;
     if (r.error) return r.error.message;
@@ -200,7 +204,8 @@ std::string download(const HttpOptions& opt, const std::string& url, std::string
     return "";
 }
 
-bool downloadInMemory(const HttpOptions& opt, const std::string& url, size_t limit, std::string& bytes) {
+std::string downloadInMemory(const HttpOptions& opt, const std::string& url, size_t limit, std::string& bytes,
+                             const Progress& progress) {
     cpr::Session session;
     session.SetUrl(cpr::Url{url});
     session.SetRedirect(cpr::Redirect{false});
@@ -211,12 +216,15 @@ bool downloadInMemory(const HttpOptions& opt, const std::string& url, size_t lim
     session.SetLowSpeed(cpr::LowSpeed{1, std::chrono::seconds(30)});
     if (!opt.caBundle.empty()) session.SetSslOptions(cpr::Ssl(cpr::ssl::CaInfo{std::string(opt.caBundle)}));
     bytes.clear();
+    bool cancelled = false;
+    watchDownload(session, progress, cancelled);
     const auto reply = session.Download(cpr::WriteCallback{[&](std::string_view chunk, intptr_t) {
         if (chunk.size() > limit - bytes.size()) return false;
         bytes.append(chunk.data(), chunk.size());
         return true;
     }});
-    return !reply.error && reply.status_code == 200 && !bytes.empty();
+    if (cancelled) return kCancelled;
+    return !reply.error && reply.status_code == 200 && !bytes.empty() ? "" : "Couldn't download the e-book";
 }
 
 static int hexValue(char c) {

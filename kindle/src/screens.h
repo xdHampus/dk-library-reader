@@ -33,8 +33,8 @@ void savePrefs();
 // My Loans and reservations (screen_loans.cpp).
 void drawLoans(cairo_t* cr);
 void loadLoans();
-void openOfflineLoan();
-void getLoan(const Book& b);
+bool hasLoanAction(const Book& b);
+void drawLoanAction(cairo_t* cr, const Book& b, double x, double y, double w, double h, bool primary);
 // "Expires in 3 days", Biblo's urgency wording, else the date.
 std::string urgency(int64_t due);
 void showHowLoansWork();

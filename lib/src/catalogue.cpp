@@ -282,10 +282,11 @@ void ClientImpl::registerCatalogueOps() {
             asAccount(str(accEntry, "id"), [&]() {
                 warm({agencyPath("account/loans"), agencyPath("account/reservations")});  // the others on the device
                 json list;
-                if (patronList("loans", list).ok)
-                    for (const auto& l : list)
-                        if (str(field(l, "record"), "workId") == id && !w.contains("loan")) {
-                            w["loan"] = loan(l);
+                const auto loans = patronLoans();
+                if (loans.ok)
+                    for (const auto& l : loans.data)
+                        if (str(l, "workId") == id && !w.contains("loan")) {
+                            w["loan"] = l;
                             w["loan"]["account"] = accountTag();
                         }
                 if (patronList("reservations", list).ok)

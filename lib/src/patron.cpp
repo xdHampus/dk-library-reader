@@ -7,6 +7,27 @@
 
 namespace biblo::detail {
 
+Result ClientImpl::patronLoans() {
+    json raw, out = json::array();
+    Result r = patronList("loans", raw);
+    if (r.ok) {
+        for (const auto& item : raw) out.push_back(loan(item));
+#ifdef BIBLO_LOAN_READER
+        reconcileOfflineLoans(out);
+        markSavedLoans(out);
+#endif
+    } else {
+#ifdef BIBLO_LOAN_READER
+        if (r.code == "network" || r.code == "server") out = savedLoans();
+#endif
+        if (out.empty()) return r;
+    }
+    std::sort(out.begin(), out.end(), [](const json& a, const json& b) {
+        return num(a, "dueDate", 0) < num(b, "dueDate", 0);
+    });
+    return Result::success(out);
+}
+
 bool hasLoan(const json& loans, const std::string& workId, const json& rec) {
     std::string recordId = str(rec, "recordId");
     std::string fmt = formatOf(obj(rec, "materialType"));
@@ -31,12 +52,6 @@ std::vector<std::string> stringList(const json& a, const char* key) {
     for (const auto& i : arr(a, key))
         if (i.is_string()) out.push_back(i.get<std::string>());
     return out;
-}
-
-void byDueDate(json& loans) {
-    std::sort(loans.begin(), loans.end(), [](const json& x, const json& y) {
-        return x["dueDate"].get<int64_t>() < y["dueDate"].get<int64_t>();
-    });
 }
 
 Result unauthorized() { return Result::fail("unauthorized", "Sign in first"); }
@@ -97,15 +112,7 @@ void ClientImpl::registerPatronOps() {
         return Result::success(out);
     });
 
-    define("loans", [this](const json&) {
-        json raw;
-        Result r = patronList("loans", raw);
-        if (!r.ok) return r;
-        json out = json::array();
-        for (const auto& l : raw) out.push_back(loan(l));
-        byDueDate(out);
-        return Result::success(out);
-    });
+    define("loans", [this](const json&) { return patronLoans(); });
 
     define("reservations", [this](const json&) {
         json raw;

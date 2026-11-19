@@ -269,7 +269,10 @@ private:
     Result list(const std::string& rest, json& out) {
         json raw;
         Result r = c_.get(c_.agencyPath(rest), {}, raw, true);
-        if (r.ok) out = arr(raw, "data");
+        if (r.ok) {
+            out = field(raw, "data");
+            if (!out.is_array()) return Result::fail("server", "The library returned an invalid list");
+        }
         return r;
     }
 };

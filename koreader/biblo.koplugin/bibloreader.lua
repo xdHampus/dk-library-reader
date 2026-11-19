@@ -7,7 +7,6 @@ local DrawContext = require("ffi/drawcontext")
 local ImageViewer = require("ui/widget/imageviewer")
 local Kit = require("biblokit")
 local MuPDF = require("ffi/mupdf")
-local TitleBar = require("ui/widget/titlebar")
 local UIManager = require("ui/uimanager")
 local _ = require("bibloi18n")
 
@@ -79,7 +78,7 @@ function Reader.open(book)
     local first = drawPage(1)
     if not first then return finish() end
 
-    local title = book.title or _("Offline book")
+    local title = book.title or _("Read")
     viewer = ImageViewer:new{
         image = { first },
         images_list_nb = page_count,
@@ -104,26 +103,6 @@ function Reader.open(book)
     end
     function viewer:onSaveImageView()
         return true
-    end
-    if book.canSaveOffline then
-        local title_bar = viewer.title_bar
-        viewer.title_bar = TitleBar:new{
-            width = viewer.width,
-            align = "left",
-            title = title,
-            title_multilines = true,
-            with_bottom_line = true,
-            left_icon = "download",
-            left_icon_tap_callback = function()
-                if not active() then return end
-                local ok, err = BibloApi:call("save_offline_loan", { reader = book.reader })
-                Kit.notice(ok and _("Saved for offline reading") or err)
-            end,
-            close_callback = function() viewer:onClose() end,
-            show_parent = viewer,
-        }
-        viewer:update()
-        title_bar:free()
     end
     check = function()
         if active() then UIManager:scheduleIn(1, check) end

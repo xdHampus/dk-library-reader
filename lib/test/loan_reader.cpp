@@ -206,6 +206,11 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
     biblo::json grant{{"loanId", "fixture"}, {"account", "owner"}, {"title", "Synthetic book"},
                      {"checkedAt", now - 60}, {"until", now + 60}};
     check(reader && reader->saveOffline(ownerCacheDir, secret, grant), "seed saved book");
+    const auto firstDir = offlineLoanDirectory(ownerCacheDir, "fixture");
+    const auto secondDir = offlineLoanDirectory(ownerCacheDir, "other-loan");
+    auto secondGrant = grant;
+    secondGrant["loanId"] = "other-loan";
+    check(reader->saveOffline(secondDir, secret, secondGrant), "seed second saved book");
     biblo::Config cfg;
     cfg.baseUrl = "http://127.0.0.1:1";
     cfg.stateDir = dir;
@@ -216,12 +221,22 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
     server.on("GET v1/agencies/746100/account/loans", [](const auto&) { return fake::unreachable(); });
     biblo::Client client(cfg);
     server.attach(client);
-    const auto args = biblo::json::object();
+    const biblo::json args{{"loanId", "fixture"}};
     CHECK(client.call("read_loan", {{"loanId", "fixture"}}).error ==
           "The Biblo reader connection isn't configured");
     CHECK(server.log.empty());
     auto opened = client.call("open_offline_loan", args);
     check(opened.ok, "open through app API with no usable network");
+    CHECK_FALSE(hasOfflineCache(ownerCacheDir));
+    CHECK(hasOfflineCache(firstDir));
+    CHECK(hasOfflineCache(secondDir));
+    const auto offline = client.call("loans", {{"account", "owner"}});
+    REQUIRE(offline.ok);
+    REQUIRE(offline.data.size() == 2);
+    CHECK(offline.data[0].value("saved", false));
+    CHECK(client.call("delete_offline_loan", {{"loanId", "other-loan"}, {"account", "owner"}}).ok);
+    CHECK_FALSE(hasOfflineCache(secondDir));
+    CHECK(hasOfflineCache(firstDir));
     const auto session = opened.data.value("reader", "");
     const auto page = client.call("loan_reader_section", {{"reader", session}, {"section", 0}});
     check(page.ok && page.data.value("text", "") == "Loan fixture", "render through app API");
@@ -243,17 +258,22 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
         !client.call("open_offline_loan", args).ok, "second account can't see or open the first account's book");
     check(client.call("switch_account", {{"id", "owner"}}).ok, "switch back to owner");
     grant["until"] = now - 1;
-    check(reader->saveOffline(ownerCacheDir, secret, grant), "seed expired book");
-    check(client.call("open_offline_loan", args).code == "reader_recheck" && hasOfflineCache(ownerCacheDir),
+    check(reader->saveOffline(firstDir, secret, grant), "seed expired book");
+    check(client.call("open_offline_loan", args).code == "reader_recheck" && hasOfflineCache(firstDir),
         "require an online check without deleting the download");
     auto recheck = args;
     recheck["recheck"] = true;
     setenv("BIBLO_WDB_API_KEY", "fixture", 1);
+    const auto beforeChecks = server.count("GET v1/agencies/746100/account/loans");
     CHECK(client.call("read_loan", {{"loanId", "fixture"}}).code == "network");
     CHECK(client.call("open_offline_loan", recheck).code == "network");
-    CHECK(server.count("GET v1/agencies/746100/account/loans") == 2);
-    CHECK(hasOfflineCache(ownerCacheDir));
-    check(client.call("logout", {{"account", "owner"}}).ok && !hasOfflineCache(ownerCacheDir) &&
+    CHECK(server.count("GET v1/agencies/746100/account/loans") == beforeChecks + 2);
+    CHECK(hasOfflineCache(firstDir));
+    server.on("GET v1/agencies/746100/account/loans", biblo::json{{"data", biblo::json::array()}});
+    CHECK(client.call("loans", {{"account", "owner"}}).ok);
+    CHECK_FALSE(hasOfflineCache(firstDir));
+    CHECK(reader->saveOffline(secondDir, secret, secondGrant));
+    check(client.call("logout", {{"account", "owner"}}).ok && !hasOfflineCache(secondDir) &&
         offlineAccountKey(ownerKeyDir, false).empty(), "sign out removes offline book and key");
     check(offlineAccountKey(loanAccountDirectory(keyRoot, "other"), false) == otherKey,
         "sign out leaves the other account key alone");

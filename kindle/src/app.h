@@ -69,7 +69,6 @@ struct App {
     std::vector<Book> loans, reservations;
     bool loansLoaded = false;
     bool showReservations = false;
-    bool offlineLoanAvailable = false;
 
     // Search: e-books only (on by default, remembered) and facet filters.
     std::vector<Book> results;

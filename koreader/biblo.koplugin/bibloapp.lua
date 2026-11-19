@@ -205,9 +205,10 @@ function App:bookList(c, v, list, top, detail, action, compact, total)
     local from, to = self:slice(v, #list, per)
     for i = from, to do
         local b = list[i]
-        local label, fn
-        if action then label, fn = action(b) end
-        y = y + c:bookRow(b, y, detail and detail(b) or "", label, fn, function() self:openTitle(b) end, compact)
+        local label, fn, drawAction
+        if action then label, fn, drawAction = action(b) end
+        y = y + c:bookRow(b, y, detail and detail(b) or "", label, fn, function() self:openTitle(b) end,
+            compact, drawAction)
     end
     local shown = v.pages
     if total and total > #list then shown = math.max(shown, math.ceil(total / per)) end

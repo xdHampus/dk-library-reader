@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <set>
 
 #include "normalize.h"
 
@@ -37,6 +38,87 @@ bool ClientImpl::offlineReadingEnabled() const {
         !offlineKeyDirectory(str(session, "id")).empty();
 }
 
+std::string ClientImpl::offlineLoanDir(const std::string& id) const {
+    return offlineLoanDirectory(loanAccountDirectory(cfg.loanCacheDir, str(session, "id")), id);
+}
+
+std::string ClientImpl::migrateOfflineLoan() {
+    const auto account = str(session, "id");
+    const auto dir = loanAccountDirectory(cfg.loanCacheDir, account);
+    if (!hasOfflineCache(dir)) return {};
+    OfflineKey key{offlineAccountKey(offlineKeyDirectory(account), false)};
+    auto saved = key.bytes.empty() ? nullptr : loadOfflineLoan(dir, key.bytes);
+    if (!saved || str(saved->metadata, "account") != account) return {};
+    const auto destination = offlineLoanDir(str(saved->metadata, "loanId"));
+    return migrateOfflineCache(dir, destination) ? destination : std::string{};
+}
+
+json ClientImpl::savedLoans() {
+    json out = json::array();
+    if (!offlineReadingEnabled()) return out;
+    migrateOfflineLoan();
+    const auto account = str(session, "id");
+    OfflineKey key{offlineAccountKey(offlineKeyDirectory(account), false)};
+    if (key.bytes.empty()) return out;
+    for (const auto& dir : offlineLoanDirectories(loanAccountDirectory(cfg.loanCacheDir, account))) {
+        auto saved = loadOfflineLoan(dir, key.bytes);
+        if (!saved || str(saved->metadata, "account") != account) continue;
+        const auto id = str(saved->metadata, "loanId");
+        if (id.empty() || offlineLoanDir(id) != dir) continue;
+        json entry = obj(saved->metadata, "book");
+        entry["loanId"] = id;
+        entry["format"] = "ebook";
+        if (str(entry, "title").empty()) entry["title"] = str(saved->metadata, "title");
+        if (!entry.contains("dueDate")) entry["dueDate"] = num(saved->metadata, "until", 0);
+        entry["renewable"] = false;
+        entry["saved"] = true;
+        entry["offlineOnly"] = true;
+        out.push_back(std::move(entry));
+    }
+    return out;
+}
+
+void ClientImpl::markSavedLoans(json& loans) {
+    if (!offlineReadingEnabled()) return;
+    for (auto& item : loans) {
+        if (str(item, "format") == "ebook" && hasOfflineCache(offlineLoanDir(str(item, "loanId"))))
+            item["saved"] = true;
+    }
+}
+
+void ClientImpl::reconcileOfflineLoans(json& checked) {
+    if (!offlineReadingEnabled()) return;
+    migrateOfflineLoan();
+    const auto dirs = offlineLoanDirectories(loanAccountDirectory(cfg.loanCacheDir, str(session, "id")));
+    if (dirs.empty()) return;
+    const auto activeDirs = [&](const json& rows, std::set<std::string>& active) {
+        std::set<std::string> ids;
+        for (const auto& item : rows) {
+            const auto id = str(item, "loanId");
+            const auto due = num(item, "dueDate", 0);
+            if (id.empty() || due <= 0 || !ids.insert(id).second) return false;
+            if (due > now()) active.insert(offlineLoanDir(id));
+        }
+        return true;
+    };
+    std::set<std::string> active;
+    if (!activeDirs(checked, active) ||
+        std::all_of(dirs.begin(), dirs.end(), [&](const auto& dir) { return active.count(dir); })) return;
+
+    // A cached GET can lag a renewal or a new loan. Confirm with the library
+    // before deleting any encrypted copy that appears to have expired.
+    authCache.clear();
+    json raw;
+    if (!patronList("loans", raw).ok) return;
+    json fresh = json::array();
+    for (const auto& item : raw) fresh.push_back(loan(item));
+    active.clear();
+    if (!activeDirs(fresh, active)) return;
+    for (const auto& dir : dirs)
+        if (!active.count(dir)) clearOfflineCache(dir);
+    checked = std::move(fresh);
+}
+
 std::string ClientImpl::offlineKeyDirectory(const std::string& account) const {
     if (const auto* dir = std::getenv("BIBLO_LOAN_KEY_DIR")) return loanAccountDirectory(dir, account);
     return cfg.stateDir.empty() ? "" : loanAccountDirectory(cfg.stateDir + "/loan-keys", account);
@@ -54,16 +136,16 @@ Result ClientImpl::beginReader(std::unique_ptr<LoanReader> opened, json grant, i
     readerUntil = started + lease;
     readerDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(lease);
     return Result::success({{"reader", readerId}, {"sections", reader->sections()}, {"until", readerUntil},
-                            {"title", str(readerGrant, "title")}, {"packagePath", reader->packagePath()},
-                            {"canSaveOffline", online && offlineReadingEnabled()}});
+                            {"title", str(readerGrant, "title")}, {"packagePath", reader->packagePath()}});
 }
 
-Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const std::string* offlineKey) {
+Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const std::string* offlineKey,
+                                bool saveOnly) {
     if (!signedIn()) return Result::fail("unauthorized", "Sign in first");
     const auto loanId = strArg(args, "loanId");
     if (loanId.empty()) return Result::fail("not_found", "No loan selected");
     if (mockAccount()) return Result::fail("offline", "Loan downloads require a live library account");
-    reader.reset();
+    if (!saveOnly) reader.reset();
     std::string readerKey;
     if (const auto* key = std::getenv("BIBLO_WDB_API_KEY")) readerKey = key;
     if (readerKey.empty() && !cfg.stateDir.empty())
@@ -71,6 +153,7 @@ Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const s
     readerKey.erase(readerKey.find_last_not_of(" \t\r\n") + 1);
     if (readerKey.empty())
         return Result::fail("reader_setup", "The Biblo reader connection isn't configured");
+    if (retained || saveOnly) authCache.clear();
     json response;
     Result current = get(agencyPath("account/loans"), {}, response, true);
     if (!current.ok) return current;
@@ -89,7 +172,7 @@ Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const s
     if (selected.is_object() && selected.value("dueDate", int64_t(0)) <= 0)
         return Result::fail("reader_recheck", "Couldn't confirm the loan status");
     if (!selected.is_object() || selected["dueDate"].get<int64_t>() <= now()) {
-        if (retained) clearOfflineCache(loanAccountDirectory(cfg.loanCacheDir, str(session, "id")));
+        if (retained) clearOfflineCache(offlineLoanDir(loanId));
         return Result::fail("not_found", "This loan has ended or is no longer on your account");
     }
     if (str(selected, "format") != "ebook")
@@ -113,7 +196,7 @@ Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const s
     std::unique_ptr<LoanReader> opened;
     try {
         pruneLoanCache(cfg.loanCacheDir, now());
-        result = downloadLoanEpub(http, token, readerKey, selected, cfg.loanCacheDir, opened, retained);
+        result = downloadLoanEpub(http, token, readerKey, selected, cfg.loanCacheDir, opened, retained, progress);
     } catch (const std::exception&) {
         return Result::fail("reader_download", "The Biblo reader returned an unexpected response");
     }
@@ -121,11 +204,15 @@ Result ClientImpl::openLiveLoan(const json& args, OfflineLoan* retained, const s
     const int64_t until = std::min(selected["dueDate"].get<int64_t>(), result.data.value("checkoutEnd", int64_t(0)));
     const auto started = now();
     json grant{{"until", until}, {"checkedAt", started}, {"account", str(session, "id")},
-               {"loanId", loanId}, {"title", selected.value("title", "")}};
+               {"loanId", loanId}, {"title", selected.value("title", "")}, {"book", selected}};
     if (until <= started) return Result::fail("reader_expired", "This reading session has ended");
-    if (offlineKey && !opened->saveOffline(loanAccountDirectory(cfg.loanCacheDir, str(session, "id")), *offlineKey, grant))
-        return Result::fail("reader_offline_save", "Couldn't update the offline download");
-    return beginReader(std::move(opened), std::move(grant), started, true);
+    if (offlineKey) {
+        if (!opened->saveOffline(offlineLoanDir(loanId), *offlineKey, grant))
+            return Result::fail("reader_offline_save", "Couldn't save the offline download");
+        authCache.clear();
+        if (saveOnly) return Result::success({{"saved", true}});
+    }
+    return beginReader(std::move(opened), std::move(grant), started, !offlineKey);
 }
 #endif
 
@@ -139,7 +226,9 @@ void ClientImpl::discardAccountLoans(const std::string& id) {
 #ifdef BIBLO_LOAN_READER
     if (id == readerAccount) closeReader();
     clearLoanCache(cfg.loanCacheDir);
-    clearOfflineCache(loanAccountDirectory(cfg.loanCacheDir, id));
+    const auto dir = loanAccountDirectory(cfg.loanCacheDir, id);
+    for (const auto& loanDir : offlineLoanDirectories(dir)) clearOfflineCache(loanDir);
+    clearOfflineCache(dir);
     clearOfflineKey(offlineKeyDirectory(id));
 #else
     (void)id;
@@ -161,11 +250,43 @@ void ClientImpl::registerReaderOps() {
 #endif
     });
 
+    define("download_loan", [this](const json& args) {
+#ifdef BIBLO_LOAN_READER
+        if (!offlineReadingEnabled()) return Result::fail("reader_setup", "Offline reading is unavailable");
+        migrateOfflineLoan();
+        OfflineKey key{offlineAccountKey(offlineKeyDirectory(str(session, "id")), true)};
+        if (key.bytes.empty()) return Result::fail("reader_offline_save", "Couldn't store the offline key");
+        return openLiveLoan(args, nullptr, &key.bytes, true);
+#else
+        (void)args;
+        return Result::fail("reader_setup", "Offline reading is unavailable");
+#endif
+    });
+
+    define("delete_offline_loan", [this](const json& args) {
+#ifdef BIBLO_LOAN_READER
+        if (!offlineReadingEnabled()) return Result::fail("reader_setup", "Offline reading is unavailable");
+        migrateOfflineLoan();
+        const auto id = strArg(args, "loanId");
+        if (id.empty()) return Result::fail("not_found", "No loan selected");
+        if (!clearOfflineCache(offlineLoanDir(id)))
+            return Result::fail("reader_offline_save", "Couldn't remove the offline download");
+        if (readerAccount == str(session, "id") && str(readerGrant, "loanId") == id) closeReader();
+        authCache.clear();
+        return Result::success(nullptr);
+#else
+        (void)args;
+        return Result::fail("reader_setup", "Offline reading is unavailable");
+#endif
+    });
+
     define("offline_loan_available", [this](const json&) {
 #ifdef BIBLO_LOAN_READER
         const auto account = str(session, "id");
-        return Result::success({{"available", offlineReadingEnabled() &&
-            hasOfflineCache(loanAccountDirectory(cfg.loanCacheDir, account))}});
+        if (!offlineReadingEnabled()) return Result::success({{"available", false}});
+        migrateOfflineLoan();
+        return Result::success({{"available", !offlineLoanDirectories(
+            loanAccountDirectory(cfg.loanCacheDir, account)).empty()}});
 #else
         return Result::success({{"available", false}});
 #endif
@@ -177,9 +298,12 @@ void ClientImpl::registerReaderOps() {
             return Result::fail("reader_expired", "This reading session has ended");
         OfflineKey key{offlineAccountKey(offlineKeyDirectory(readerAccount), true)};
         if (key.bytes.empty()) return Result::fail("reader_offline_save", "Couldn't store the offline key");
-        if (reader->saveOffline(loanAccountDirectory(cfg.loanCacheDir, readerAccount), key.bytes, readerGrant))
-            return Result::success(nullptr);
-        return Result::fail("reader_offline_save", "Couldn't save the offline download");
+        const auto dir = offlineLoanDirectory(loanAccountDirectory(cfg.loanCacheDir, readerAccount),
+                                              str(readerGrant, "loanId"));
+        if (!reader->saveOffline(dir, key.bytes, readerGrant))
+            return Result::fail("reader_offline_save", "Couldn't save the offline download");
+        authCache.clear();
+        return Result::success(nullptr);
 #else
         (void)args;
         return Result::fail("reader_setup", "Offline reading is unavailable");
@@ -190,13 +314,20 @@ void ClientImpl::registerReaderOps() {
 #ifdef BIBLO_LOAN_READER
         if (!offlineReadingEnabled()) return Result::fail("reader_setup", "Offline reading is unavailable");
         const auto account = str(session, "id");
-        const auto dir = loanAccountDirectory(cfg.loanCacheDir, account);
+        migrateOfflineLoan();
+        const auto requested = strArg(args, "loanId");
+        auto dir = offlineLoanDir(requested);
+        if (requested.empty()) {
+            const auto saved = offlineLoanDirectories(loanAccountDirectory(cfg.loanCacheDir, account));
+            if (saved.size() == 1) dir = saved.front();
+        }
+        if (!hasOfflineCache(dir)) return Result::fail("not_found", "No saved copy of this loan");
         OfflineKey key{offlineAccountKey(offlineKeyDirectory(account), false)};
         auto saved = key.bytes.empty() ? nullptr : loadOfflineLoan(dir, key.bytes);
         if (!saved) return Result::fail("reader_offline_key", "Couldn't unlock the offline download. Save it again while online.");
         const auto owner = str(saved->metadata, "account");
         const auto id = str(saved->metadata, "loanId");
-        if (owner != account || id.empty())
+        if (owner != account || id.empty() || offlineLoanDir(id) != dir)
             return Result::fail("unauthorized", "Sign in with the account that saved this download");
         if (flag(args, "recheck"))
             return openLiveLoan({{"loanId", id}}, saved.get(), &key.bytes);

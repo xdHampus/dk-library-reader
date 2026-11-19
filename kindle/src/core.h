@@ -42,6 +42,7 @@ struct Book {
     // Loans and reservations.
     std::string loanId;
     std::string loanFormat;
+    bool loanSaved = false, offlineLoan = false;
     int64_t loanDate = 0;
     int64_t expires = 0;     // loan due date, unix seconds
     std::string reservationId;

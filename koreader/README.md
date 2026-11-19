@@ -61,10 +61,11 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   real loan (creating a loan needs no keys; only opening the book does).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
-- **Experimental:** protected reading for live e-book loans. Choose **Read**
-  to open a protected EPUB with KOReader's bundled MuPDF renderer. If it asks
-  you to open the loan in the Biblo app first, do so and try again. Choose
-  **Save offline** while reading, then **Offline book** in My Loans. The saved copy is encrypted and requires
+- **Experimental:** protected reading for live e-book loans. Choose **Download**
+  in My Loans or on the title page, then **Read** to open the encrypted copy
+  in KOReader's bundled MuPDF renderer. Use the trash button to remove a copy.
+  If Biblo asks you to open the loan in its official app first, do so and try
+  again. A saved copy requires
   an online loan check after its last confirmed due date. See
   [protected reading setup](../lib/README.md#protected-reading). Demo loans
   and audiobook loans cannot be opened in the plugin.

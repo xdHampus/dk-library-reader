@@ -19,7 +19,8 @@ std::string searchDetail(const Book& b);
 // (a button, or quiet text when onAction is empty). `compact`: a shorter row
 // for long lists (search, shelves). Returns its height.
 double bookRow(cairo_t* cr, const Book& b, double y, const std::string& detail,
-               const std::string& action, std::function<void()> onAction, bool compact = false);
+               const std::string& action, std::function<void()> onAction, bool compact = false,
+               std::function<void(double, double, double, double)> drawAction = {});
 // How many rows of rowH fit between top and the pager.
 int rowsPerPage(double top, double rowH = ROW_BOOK + 2);
 // Compact rows of books, paged.

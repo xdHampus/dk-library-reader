@@ -54,10 +54,6 @@ void drawLoans(cairo_t* cr) {
     if (!A.loansLoaded) { centerMessage(cr, A.loansSlot.loading ? tr("Loading…") : A.loansSlot.err); return; }
     // Library-style filter tabs, and "How loans work" on the right.
     double y = contentTop() + px(24);
-    if (A.offlineLoanAvailable) {
-        button(cr, px(MARGIN), y, A.W - 2 * px(MARGIN), px(76), tr("Offline book"), false, openOfflineLoan, !A.busy);
-        y += px(94);
-    }
     std::string t1 = trf("Loans (%1)", {(long long)A.loans.size()});
     std::string t2 = trf("Reservations (%1)", {(long long)A.reservations.size()});
     double w1 = textWidth(cr, t1, 32, !A.showReservations);
@@ -103,8 +99,9 @@ void drawLoans(cairo_t* cr) {
             std::string detail = urgency(b.expires);
             if (shared() && !b.ownerName.empty()) detail = firstName(b.ownerName) + " · " + detail;
             if (b.blue) detail += "\n" + tr("Always available");
-            if (!A.core->mocked() && b.loanFormat == "ebook")
-                y += bookRow(cr, b, y, detail, tr("Read"), [b]() { getLoan(b); });
+            if (hasLoanAction(b))
+                y += bookRow(cr, b, y, detail, "", nullptr, false,
+                    [cr, &b](double x, double by, double w, double h) { drawLoanAction(cr, b, x, by, w, h, false); });
             else if (b.renewable) y += bookRow(cr, b, y, detail, tr("Renew"), [b]() { doRenew({b}); });
             else y += bookRow(cr, b, y, detail, "", nullptr);
         }
@@ -207,7 +204,6 @@ struct LoansData {
     std::vector<Book> loans, reservations;
     AccountInfo account;
     bool haveAccount = false;
-    bool offlineLoanAvailable = false;
     Session session;  // whose loans these are, for the owner labels
 };
 
@@ -217,20 +213,17 @@ void loadLoans() {
         [](std::string& err) {
             LoansData d;
             d.loans = A.core->loans(err);
-            d.reservations = A.core->reservations(err);
+            std::string reservationError;
+            d.reservations = A.core->reservations(reservationError);
             std::string ae;
             d.account = A.core->account(ae);  // for the quota strip and the fees banner
             d.haveAccount = ae.empty();
             d.session = readSession();
-            std::string offlineError;
-            const auto offline = A.core->call("offline_loan_available", {}, offlineError);
-            d.offlineLoanAvailable = offline.is_object() && offline.value("available", false);
             return d;
         },
         [g](LoansData d, std::string err) {
             if (!A.loansSlot.finish(g, err)) return;
             applySession(d.session);
-            A.offlineLoanAvailable = d.offlineLoanAvailable;
             A.loans = std::move(d.loans);
             A.reservations = std::move(d.reservations);
             if (d.haveAccount) { A.account = d.account; A.accountLoaded = true; }

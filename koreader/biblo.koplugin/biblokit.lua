@@ -432,7 +432,7 @@ end
 
 --- A book in a list: cover, title, author, detail lines, optional action.
 -- `compact`: the shorter row long lists use, so four fit a page.
-function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
+function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact, drawAction)
     local rowH = px(compact and Kit.ROW_COMPACT or Kit.ROW)
     local cw, ch = compact and px(132) or px(150), compact and px(198) or px(225)
     local x = px(Kit.MARGIN)
@@ -449,7 +449,8 @@ function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
     self:hit(x, y, Kit.W - 2 * px(Kit.MARGIN) - (btnW > 0 and btnW + px(30) or 0), rowH, onOpen)
     if btnW > 0 then
         local bx, by = Kit.W - px(Kit.MARGIN) - btnW, y + math.floor((rowH - px(84)) / 2)
-        if onAction then self:button(bx, by, btnW, px(84), action, false, onAction)
+        if drawAction then drawAction(self, bx, by, btnW, px(84))
+        elseif onAction then self:button(bx, by, btnW, px(84), action, false, onAction)
         else self:text(bx, by + px(22), action, 30, false, 0.35, btnW, 1) end
     end
     self:rule(px(Kit.MARGIN), y + rowH, Kit.W - 2 * px(Kit.MARGIN), 0.85)

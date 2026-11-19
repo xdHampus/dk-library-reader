@@ -37,12 +37,11 @@ const std::unordered_map<std::string, std::string>& table() {
         // Tabs and headers
         {"Home", "Forside"}, {"Search", "Søg"}, {"My Loans", "Lån"}, {"Account", "Konto"},
         {"Page %1 of %2", "Side %1 af %2"},
-        {"Back", "Tilbage"}, {"Close", "Luk"}, {"Read", "Læs"},
+        {"Back", "Tilbage"}, {"Close", "Luk"}, {"Read", "Læs"}, {"Download", "Hent"},
         {"Contents", "Indhold"}, {"Reading settings", "Læseindstillinger"},
         {"Previous page", "Forrige side"}, {"Next page", "Næste side"},
         {"Text size", "Tekststørrelse"}, {"Smaller text", "Mindre tekst"}, {"Larger text", "Større tekst"},
-        {"Opening the e-book…", "Åbner e-bogen…"}, {"Saving…", "Gemmer…"},
-        {"Could not save the offline book.", "Den offline bog kunne ikke gemmes."},
+        {"Opening the e-book…", "Åbner e-bogen…"},
         {"Could not open the e-book.", "E-bogen kunne ikke åbnes."},
         {"Loading…", "Indlæser…"}, {"See all (%1)", "Se alle (%1)"}, {"Nothing here.", "Her er ikke noget."},
         // Formats
@@ -89,11 +88,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Renewed %1 loans.", "Du har fornyet %1 lån."},
         // Samples
         {"Downloading…", "Henter…"},
-        {"Downloading the e-book…", "Henter e-bogen…"},
         {"This reading session has ended", "Læsesessionen er afsluttet."},
-        {"Offline book", "Offlinebog"},
-        {"Save offline", "Gem til offlinebrug"},
-        {"Saved for offline reading", "Gemt til offline læsning"},
         {"Check with Biblo", "Tjek hos Biblo"},
         {"Couldn't convert the sample for the Kindle (see convert.log)", "Prøven kunne ikke konverteres til Kindle (se convert.log)"},
         {"Couldn't save the sample: %1", "Prøven kunne ikke gemmes: %1"},

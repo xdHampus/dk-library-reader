@@ -47,7 +47,8 @@ std::string download(const HttpOptions& opt, const std::string& url, std::string
                      const Progress& progress = {});
 
 // Bounded download of a protected archive without following redirects.
-bool downloadInMemory(const HttpOptions&, const std::string& url, size_t limit, std::string& bytes);
+std::string downloadInMemory(const HttpOptions&, const std::string& url, size_t limit, std::string& bytes,
+                             const Progress& progress);
 
 // Runs `tasks` side by side on a few long-lived worker threads (each with
 // its own connections) and returns when all have finished. A task's

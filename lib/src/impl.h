@@ -118,10 +118,16 @@ struct ClientImpl {
 
     bool readerActive(const json& args);
     bool offlineReadingEnabled() const;
+    std::string offlineLoanDir(const std::string& loanId) const;
+    std::string migrateOfflineLoan();
+    json savedLoans();
+    void reconcileOfflineLoans(json& checked);
+    void markSavedLoans(json& loans);
     std::string offlineKeyDirectory(const std::string& account) const;
     Result beginReader(std::unique_ptr<LoanReader> opened, json grant, int64_t started, bool online);
-    Result openLiveLoan(const json& args, OfflineLoan* retained = nullptr, const std::string* offlineKey = nullptr);
+    Result openLiveLoan(const json& args, OfflineLoan* retained = nullptr, const std::string* offlineKey = nullptr, bool saveOnly = false);
 #endif
+    Result patronLoans();
     void registerReaderOps();
     void closeReader();
     void discardAccountLoans(const std::string& id);

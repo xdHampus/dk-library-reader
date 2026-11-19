@@ -34,8 +34,6 @@ V.loans = {
     load = function(app, v)
         v.signedIn = BibloApi:signedIn()
         if not v.signedIn then return end
-        local cached = BibloApi:call("offline_loan_available")
-        v.offline_loan = cached and cached.available == true
         local loans, err = BibloApi:call("loans")
         if not loans then v.error = err return end
         v.loans = loans
@@ -45,6 +43,12 @@ V.loans = {
         local s = BibloApi:session()
         -- Only demo patrons have canReturn; their loans can't be read.
         v.canBorrow, v.demoPatron = s.canBorrow, s.canReturn
+        if app.demoLoanDownloads then
+            v.demoPatron = false
+            for _, loan in ipairs(v.loans) do
+                if loan.format == "ebook" then loan.saved = true break end
+            end
+        end
     end,
     draw = function(app, c, v)
         app:header(c, _("My Loans"))
@@ -62,11 +66,6 @@ V.loans = {
         }
         local active = v.reservations and "reservations" or "loans"
         local y = Kit.contentTop() + px(24)
-        if v.offline_loan then
-            c:button(px(Kit.MARGIN), y, Kit.W - 2 * px(Kit.MARGIN), px(76),
-                _("Offline book"), false, function() app:openOfflineLoan() end)
-            y = y + px(94)
-        end
         y = c:textTabs(y, tabs, active, function(id)
             v.reservations = id == "reservations"
             app.loans_reservations = v.reservations
@@ -95,8 +94,11 @@ V.loans = {
             c:rule(0, y, Kit.W, 0.85)
             if #v.loans == 0 then return c:centerMessage(_("No loans right now.\nBorrow a book from Home or Search.")) end
             local action = function(l)
-                if not v.demoPatron and l.format == "ebook" then
-                    return _("Read"), function() app:readLoan(l) end
+                local button = not v.demoPatron and app:loanAction(l)
+                if button then
+                    return button[1], button[2], function(canvas, x, by, w, h)
+                        app:drawActionButton(canvas, button, x, by, w, h, false)
+                    end
                 end
                 if l.renewable then return _("Renew"), function() app:renew({ l }) end end
                 return nil  -- Biblo loans can't be returned early

@@ -85,20 +85,6 @@ function changeFont(delta) {
     el("larger").disabled = fontSize >= 180;
 }
 
-async function saveOffline() {
-    const save = el("save");
-    save.disabled = true;
-    el("save-status").textContent = labels.saving;
-    try {
-        const response = await fetch("/save", { method: "POST", cache: "no-store" });
-        if (!response.ok) throw new Error();
-        el("save-status").textContent = labels.saved;
-    } catch {
-        el("save-status").textContent = labels.saveError;
-        save.disabled = false;
-    }
-}
-
 function closeReader() {
     window.location.href = "/close";
 }
@@ -117,9 +103,6 @@ el("dismiss").onclick = () => panel.close();
     for (const id of buttons) setLabel(id);
     el("font-label").textContent = labels.font;
     el("font-size").value = "100%";
-    el("save").hidden = !session.canSave;
-    el("save").textContent = labels.save;
-    el("save").onclick = saveOffline;
     el("contents").onclick = () => showPanel(true);
     el("settings").onclick = () => showPanel(false);
     el("previous").onclick = () => turn(-1);

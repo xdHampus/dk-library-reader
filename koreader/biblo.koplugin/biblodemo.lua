@@ -12,7 +12,7 @@ Specs (`what` or `what:arg`):
   borrow:<workId> | editions:<workId> | sample:<workId> |
   downloading:<workId> (the sample's download, frozen past 60 %) |
   downloaded:<workId> (the title with its sample saved) | downloads |
-  loans | reservations | favorites | account | signedout | signin |
+  loans | loan-downloads | reservations | favorites | account | signedout | signin |
   messages | message | settings | fees | rules | libraries |
   libpick:<text> (the library picker, <text> typed) | people |
   shared:<spec> (two people signed in)
@@ -31,7 +31,7 @@ local Demo = {}
 local CARD, CARD2, PIN = "0101231234", "1503085678", "1234"
 
 local ACCOUNT_SCREENS = {
-    borrow = true, loans = true, reservations = true, favorites = true, account = true, mytitle = true,
+    borrow = true, loans = true, ["loan-downloads"] = true, reservations = true, favorites = true, account = true, mytitle = true,
     messages = true, message = true, settings = true, fees = true, rules = true, people = true,
 }
 
@@ -135,7 +135,10 @@ function Demo.run(app, spec)
             app.library_dialog:setInputText(arg)
             UIManager:scheduleIn(0.5, app.library_ask)
         end)
-    elseif what == "loans" then app.loans_reservations = false app:goTab("loans")
+    elseif what == "loans" or what == "loan-downloads" then
+        app.demoLoanDownloads = what == "loan-downloads"
+        app.loans_reservations = false
+        app:goTab("loans")
     elseif what == "reservations" then app.loans_reservations = true app:goTab("loans")
     elseif what == "favorites" then app:goTab("account") app:show("favorites")
     elseif what == "messages" then app:goTab("account") app:show("messages")

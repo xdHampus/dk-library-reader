@@ -89,11 +89,12 @@ Supply the provider API key privately via `BIBLO_WDB_API_KEY` or the
 from My Loans. An online reading session expires after 15 minutes or at the
 confirmed loan expiry, whichever comes first.
 
-When the app has a loan cache and a location for software keys, it can save
-one encrypted offline loan per account. At the last confirmed due date the
-reader locks the saved copy. Checking with Biblo can unlock it after a renewal
-or remove it if Biblo confirms the loan has ended. Signing out removes the
-account's saved loan and key.
+Use **Download** on an active loan to keep an encrypted offline copy, then
+**Read** to open it or the trash button to remove it. Copies are stored by
+account and loan. At the last confirmed due date the reader locks the copy.
+Checking with Biblo can unlock it after a renewal or remove it if Biblo
+confirms the loan has ended. Signing out removes that account's saved loans
+and software key.
 
 ## Build and test
 

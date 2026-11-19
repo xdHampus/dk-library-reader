@@ -303,8 +303,24 @@ Delete a file listed by `downloads`.
 Open a protected EPUB for an active loan with a provider checkout.
 
 - Arguments: `{ loanId: string; account?: string }`
-- Result: `{ reader, sections, until, title, packagePath, canSaveOffline }`
+- Result: `{ reader, sections, until, title, packagePath }`
 - Errors: `unauthorized`, `not_found`, `offline`, `unsupported`, `reader_setup`, `reader_auth`, `reader_permission`, `reader_checkout`, `reader_expired`, `reader_download`, `reader_key`, `reader_format`, `reader_recheck`
+
+#### `download_loan`
+
+Download and save an active e-book loan in the account's encrypted offline store.
+
+- Arguments: `{ loanId: string; account?: string }`
+- Result: `{ saved }`
+- Errors: `not_found`, `reader_setup`, `reader_offline_save`, `reader_expired`, `reader_download`, `cancelled`
+
+#### `delete_offline_loan`
+
+Delete the saved copy of one loan from this device.
+
+- Arguments: `{ loanId: string; account?: string }`
+- Result: `{}`
+- Errors: `not_found`, `reader_setup`, `reader_offline_save`
 
 #### `offline_loan_available`
 
@@ -323,11 +339,11 @@ Save the open loan and its key in the account's encrypted offline cache.
 
 #### `open_offline_loan`
 
-Open the active account's saved loan. Recheck with Biblo if the last confirmed expiry passed.
+Open a saved loan. Recheck with Biblo if the last confirmed expiry passed.
 
-- Arguments: `{ recheck?: boolean }`
-- Result: `{ reader, sections, until, title, packagePath, canSaveOffline }`
-- Errors: `unauthorized`, `reader_setup`, `reader_recheck`, `reader_offline_key`, `reader_expired`, `reader_format`, `reader_offline_save`
+- Arguments: `{ loanId?: string; account?: string; recheck?: boolean }`
+- Result: `{ reader, sections, until, title, packagePath }`
+- Errors: `not_found`, `unauthorized`, `reader_setup`, `reader_recheck`, `reader_offline_key`, `reader_expired`, `reader_format`, `reader_offline_save`
 
 #### `loan_reader_status`
 
@@ -364,7 +380,7 @@ The card: counts, quotas, contact details, fees and unread messages.
 
 #### `loans`
 
-Current loans, soonest due first. Without `account`: everyone's, each tagged with `account`; if some accounts fail, the rest are returned with code "partial".
+Current loans, soonest due first. Saved loans have `saved` set and are available offline. Without `account`: everyone's, each tagged with `account`; if some accounts fail, the rest are returned with code "partial".
 
 - Arguments: `{ account?: string (an id from `accounts`; default: the active account) }`
 - Result: `[Loan]`
