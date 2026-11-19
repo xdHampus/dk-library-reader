@@ -60,7 +60,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Loans (%1)", "Lån (%1)"}, {"Reservations (%1)", "Reserveringer (%1)"},
         {"Unpaid fees: %1", "Udestående betaling: %1"},
         {"Pay at your library or in the Biblo app.", "Betal på dit bibliotek eller i Biblo-appen."},
-        {"Renewing…", "Fornyer…"}, {"Renew all", "Forny alle"}, {"Renew", "Forny"}, {"Return", "Aflever"},
+        {"Renewing…", "Fornyer…"}, {"Renew all", "Forny alle"}, {"Renew", "Forny"},
         {"No loans right now.\nBorrow a book from Home or Search.", "Du har ingen lån lige nu.\nLån en bog fra Forside eller Søg."},
         {"No reservations.\nReserve a book that's out, and borrow it when it's your turn.",
          "Du har ingen reserveringer.\nReservér en bog, der er udlånt, og lån den, når det er din tur."},
@@ -84,7 +84,7 @@ const std::unordered_map<std::string, std::string>& table() {
         // Title actions
         {"Borrowed. It's on My Loans.", "Lånt. Den ligger under Lån."},
         {"Reserved. You'll get it when it's your turn.", "Reserveret. Du får den, når det er din tur."},
-        {"%1 of %2 loans used", "%1 af %2 lån brugt"}, {"Returned.", "Afleveret."},
+        {"%1 of %2 loans used", "%1 af %2 lån brugt"},
         {"Renewed. The loan runs %1 more days.", "Fornyet. Lånet løber %1 dage mere."},
         {"Renewed %1 loans.", "Du har fornyet %1 lån."},
         // Samples
@@ -139,7 +139,7 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Not available as an ebook", "Findes ikke som e-bog"}, {"Available to borrow", "Kan lånes"},
         {"All copies are out", "Alle eksemplarer er udlånt"},
         {"Can't be borrowed right now", "Kan ikke lånes lige nu"},
-        {"Returning…", "Afleverer…"}, {"Borrowing…", "Låner…"},
+        {"Borrowing…", "Låner…"},
         {"Want to read", "Huskeliste"},
         {"Reserving…", "Reserverer…"}, {"Reserve", "Reservér"}, {"About this book", "Om bogen"},
         // Account

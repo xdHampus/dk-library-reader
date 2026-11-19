@@ -106,8 +106,6 @@ void drawLoans(cairo_t* cr) {
             if (!A.core->mocked() && b.loanFormat == "ebook")
                 y += bookRow(cr, b, y, detail, tr("Read"), [b]() { getLoan(b); });
             else if (b.renewable) y += bookRow(cr, b, y, detail, tr("Renew"), [b]() { doRenew({b}); });
-            // Biblo has no early return for digital loans; only the demo patrons can.
-            else if (A.core->mocked()) y += bookRow(cr, b, y, detail, tr("Return"), [b]() { doReturn(b); });
             else y += bookRow(cr, b, y, detail, "", nullptr);
         }
         pager(cr, span.pages);
@@ -156,21 +154,6 @@ void drawLoans(cairo_t* cr) {
         }
     }
     pager(cr, span.pages);
-}
-
-void doReturn(const Book& b) {
-    A.busy = true;
-    std::string loanId = b.loanId, owner = b.ownerId;
-    redraw();
-    async<bool>([loanId, owner](std::string& e) { return A.core->returnLoan(loanId, owner, e); },
-                [](bool, std::string err) {
-                    A.busy = false;
-                    A.loansLoaded = false;
-                    A.accountLoaded = false;
-                    if (!err.empty()) { A.status = err; redraw(); return; }
-                    if (A.screen == Screen::Title) afterAccountChange("", tr("Returned."));
-                    else go(A.screen);
-                });
 }
 
 void doRenew(std::vector<Book> loans) {

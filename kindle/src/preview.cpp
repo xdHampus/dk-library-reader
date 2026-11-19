@@ -85,7 +85,6 @@ static void runStep(const std::string& st) {
     }
     else if (k == "borrow") doBorrow();
     else if (k == "reserve") doReserve();
-    else if (k == "return") doReturn(A.title);
     else if (k == "favorite") doFavorite();
     else if (k == "lang") { i18n::setChoice(v.empty() ? "auto" : v); redraw(); }
     else if (k == "searchhome") { A.back.clear(); A.query.clear(); A.results.clear(); A.searchSlot.cancel(); go(Screen::Search); }

@@ -43,7 +43,8 @@ V.loans = {
         v.account = BibloApi:call("account") or {}
         v.shared = BibloApi:shared()
         local s = BibloApi:session()
-        v.canBorrow, v.canReturn = s.canBorrow, s.canReturn
+        -- Only demo patrons have canReturn; their loans can't be read.
+        v.canBorrow, v.demoPatron = s.canBorrow, s.canReturn
     end,
     draw = function(app, c, v)
         app:header(c, _("My Loans"))
@@ -94,13 +95,11 @@ V.loans = {
             c:rule(0, y, Kit.W, 0.85)
             if #v.loans == 0 then return c:centerMessage(_("No loans right now.\nBorrow a book from Home or Search.")) end
             local action = function(l)
-                if not v.canReturn and l.format == "ebook" then
+                if not v.demoPatron and l.format == "ebook" then
                     return _("Read"), function() app:readLoan(l) end
                 end
                 if l.renewable then return _("Renew"), function() app:renew({ l }) end end
-                -- Biblo has no early return; only the demo patrons can return here.
-                if v.canReturn then return _("Return"), function() app:returnLoan(l.title, l) end end
-                return nil
+                return nil  -- Biblo loans can't be returned early
             end
             local detail = function(l)
                 local d = Util.ownerPrefix(l, v.shared) .. Util.urgency(l.dueDate)

@@ -179,21 +179,6 @@ function Actions:convertReservation(r, title)
     }
 end
 
-function Actions:returnLoan(title, loan)
-    self:openPanel{
-        title = T(_("Return “%1” now?"), title),
-        body = _("It frees up the loan straight away."),
-        buttons = { { label = _("Return"), fn = function()
-            NetworkMgr:runWhenOnline(function()
-                local ok, err = BibloApi:call("return",
-                    { loanId = loan.loanId, account = loan.account and loan.account.id or nil })
-                if not ok then return Kit.notice(err) end
-                self:changed(T(_("Returned “%1”."), title))
-            end)
-        end }, { label = _("Cancel") } },
-    }
-end
-
 function Actions:renew(loans)
     local ids, by_account = {}, nil
     for _i, l in ipairs(loans) do

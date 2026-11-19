@@ -39,7 +39,6 @@ void getLoan(const Book& b);
 std::string urgency(int64_t due);
 void showHowLoansWork();
 void doRenew(std::vector<Book> loans);
-void doReturn(const Book& b);
 void doConvert(const Book& b);
 
 // A title, its editions and the whose-card chooser (screen_title.cpp).

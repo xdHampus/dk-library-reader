@@ -14,7 +14,7 @@ white pages, black type, paged lists and a bottom tab bar.
 | ![Loans](docs/screenshots/loans.png) | ![How loans work](docs/screenshots/how-loans-work.png) | ![Reservations](docs/screenshots/reservations.png) |
 | Loans with what's left of the quota, renew, unpaid fees. | How loans work, from Biblo's own explanation. | Ready to borrow, and the queue. |
 | ![On loan](docs/screenshots/title-on-loan.png) | ![Whose card](docs/screenshots/whose-card.png) | ![Account](docs/screenshots/account.png) |
-| A loan: when it expires, renew or return it. No sample button for your own loan. | Borrowing on a shared Kindle: whose card? A sheet from the bottom. | The people on the Kindle, the card, the quotas. |
+| A loan: when it expires, and renew. No sample button for your own loan. | Borrowing on a shared Kindle: whose card? A sheet from the bottom. | The people on the Kindle, the card, the quotas. |
 | ![Messages](docs/screenshots/messages.png) | ![Settings](docs/screenshots/settings.png) | ![Sign in](docs/screenshots/sign-in.png) |
 | Messages from the library. | Contact details, reminders, PIN, library, downloads, help. | Sign in with any of the 101 Biblo libraries. |
 | ![Suggestions](docs/screenshots/search-suggestions.png) | ![Categories](docs/screenshots/categories.png) | ![Library search](docs/screenshots/library-search.png) |
@@ -53,8 +53,7 @@ Also in `docs/screenshots/da/`: the title page and the account.
 - **Borrowing is real.** Borrow (and borrowing a ready reservation) creates a
   real loan on your card; read it in the Biblo app for now. There is no
   Return: Biblo has no early return for e-books or audiobooks (not even in its
-  own app), so a loan simply ends on its due date. `BIBLO_MOCK=account` swaps
-  in demo patrons that can also return.
+  own app), so a loan simply ends on its due date.
 - **Several people can share the Kindle.** Each signs in with their own card.
   Loans and reservations show everyone's, marked with whose; Borrow and
   Reserve ask whose card to use, with each card's free loans; the Account
@@ -114,7 +113,7 @@ searches), `ebooks=on|off`, `filters`, `shelf=<n>`,
 the n-th ready reservation), `account`, `messages`, `message=<n>`, `settings`,
 `editcontact=email|phone`, `changepin`, `help`, `changelibrary`, `login`,
 `libraries[=<text>]` (with that typed in its search field), `signin`, `shared` (two demo people, the first active), `borrow`,
-`reserve`, `return`, `favorite`, `related=<n>`, `lang=da|en|auto`, `wait`.
+`reserve`, `favorite`, `related=<n>`, `lang=da|en|auto`, `wait`.
 
 `tools/screenshots.sh DIR` retakes every picture in this README into `DIR`
 (each in a fresh offline session, halved and in greyscale as committed);

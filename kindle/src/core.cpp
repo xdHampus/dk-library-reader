@@ -370,13 +370,6 @@ bool Core::reserve(const std::string& id, const std::string& accountId, std::str
     return r.ok;
 }
 
-bool Core::returnLoan(const std::string& loanId, const std::string& accountId, std::string& err) {
-    std::lock_guard<std::mutex> l(mutex_);
-    auto r = client_->call("return", withAccount({{"loanId", loanId}}, accountId));
-    if (!r.ok) err = errOf(r);
-    return r.ok;
-}
-
 bool Core::setFavorite(const std::string& id, bool on, std::string& err) {
     std::lock_guard<std::mutex> l(mutex_);
     auto r = client_->call("favorite", {{"id", id}, {"on", on}});

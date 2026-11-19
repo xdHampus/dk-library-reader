@@ -242,9 +242,6 @@ void drawTitle(cairo_t* cr) {
         if (!A.core->mocked() && b.loanFormat == "ebook")
             acts.push_back({tr("Read"), [copy]() { getLoan(copy); }, !A.busy});
         if (b.renewable) acts.push_back({A.busy ? tr("Renewing…") : tr("Renew"), [copy]() { doRenew({copy}); }, !A.busy});
-        // Biblo has no early return for digital loans; only the demo patrons can.
-        if (A.core->mocked())
-            acts.push_back({A.busy && !b.renewable ? tr("Returning…") : tr("Return"), [copy]() { doReturn(copy); }, !A.busy});
     } else if (reserved && b.status == "ready") {
         acts.push_back({A.busy ? tr("Borrowing…") : tr("Borrow"), [copy]() { doConvert(copy); }, !A.busy});
     } else if (!reserved && hasEbook && !b.external) {

@@ -144,7 +144,8 @@ V.title = {
         -- progress function.
         local s = BibloApi:session()
         v.signedIn, v.activeId = s.signedIn == true, s.id
-        v.canBorrow, v.canReturn = s.canBorrow, s.canReturn
+        -- Only demo patrons have canReturn; their loans can't be read.
+        v.canBorrow, v.demoPatron = s.canBorrow, s.canReturn
         app:loadDownloads(w.id)
     end,
     draw = function(app, c, v)
@@ -171,12 +172,11 @@ V.title = {
         local ebook = Util.ebookAvailability(w)
         local primary, second
         if w.loan then
-            local ret = v.canReturn and { _("Return"), function() app:returnLoan(w.title, w.loan) end } or nil
-            if not v.canReturn and w.loan.format == "ebook" then
+            -- Biblo loans can't be returned early; they end on their due date.
+            if not v.demoPatron and w.loan.format == "ebook" then
                 primary = { _("Read"), function() app:readLoan(w.loan) end }
                 second = w.loan.renewable and { _("Renew"), function() app:renew({ w.loan }) end } or sample
-            elseif w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, ret or sample
-            elseif ret then primary, second = ret, sample
+            elseif w.loan.renewable then primary, second = { _("Renew"), function() app:renew({ w.loan }) end }, sample
             else second = sample end
         elseif w.reservation and w.reservation.status == "ready" then
             primary = { _("Borrow"), v.canBorrow and function() app:convertReservation(w.reservation, w.title) end or nil }

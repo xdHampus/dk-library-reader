@@ -72,8 +72,7 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
     exercised against the demo patrons.
 
 The mode is the `biblo_mock` setting: `""` (the default: everything real),
-`"account"` (demo patrons over the live catalogue; they can borrow, and return
-early for the sake of trying it)
+`"account"` (demo patrons over the live catalogue, who can borrow)
 or `"all"` (everything from the bundled snapshot, fully offline). The
 `BIBLO_MOCK` environment variable overrides it.
 

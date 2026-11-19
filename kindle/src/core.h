@@ -142,7 +142,6 @@ public:
     // accountId "" = the active person.
     bool borrow(const std::string& id, const std::string& accountId, std::string& err);
     bool reserve(const std::string& id, const std::string& accountId, std::string& err);
-    bool returnLoan(const std::string& loanId, const std::string& accountId, std::string& err);
     bool setFavorite(const std::string& id, bool on, std::string& err);
 
     std::vector<Message> messages(std::string& err);
