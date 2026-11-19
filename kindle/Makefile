@@ -1,25 +1,28 @@
-# Desktop preview build. Run inside `nix develop` from the repo root.
+# Desktop preview build and tests. Run inside `nix develop` from the repo root.
 # Builds libbiblo first (into ../build/lib) and links against it.
 CXX ?= g++
+APP_VERSION = 0.3.0
 PKGS = gtk+-2.0 libcurl
 LIBDIR = ../build/lib
-CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations $(shell pkg-config --cflags $(PKGS)) -I../lib/include
-LDLIBS += $(shell pkg-config --libs $(PKGS)) -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR)) -lpthread
+CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations -I../lib/include -DAPP_VERSION='"$(APP_VERSION)"'
+LIBBIBLO = -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR))
 
-APP_SOURCES = src/main.cpp src/core.cpp src/i18n.cpp src/reader_view.cpp
-APP_HEADERS = src/core.h src/i18n.h src/reader_view.h src/reader_protocol.h
+APP_SRC = src/main.cpp src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp src/draw.cpp src/icons.cpp \
+          src/covers.cpp src/rows.cpp src/screen_home.cpp src/screen_search.cpp src/screen_loans.cpp \
+          src/screen_title.cpp src/screen_downloads.cpp src/screen_account.cpp src/screen_login.cpp src/preview.cpp \
+          src/reader_view.cpp src/screen_reader.cpp
+CORE_SRC = src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp
+HEADERS = $(wildcard src/*.h)
+
+# doctest from the flake's nixpkgs unless given (the Nix check passes it).
+DOCTEST_INCLUDE ?= $(shell nix build --no-link --print-out-paths --inputs-from .. nixpkgs#doctest 2>/dev/null)/include
+
 READER_ASSETS = reader/index.html reader/reader.css reader/reader.js
 
 all: build/biblo build/biblo-reader
 
-build/biblo: $(APP_SOURCES) $(APP_HEADERS) $(LIBDIR)/libbiblo.so
-	mkdir -p build
-	$(CXX) $(CXXFLAGS) -o $@ $(APP_SOURCES) $(LDLIBS)
-
 build/biblo-reader: src/reader_webkit.cpp src/reader_protocol.h build/reader/.assets
-	$(CXX) -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-declarations \
-		$$(pkg-config --cflags webkit2gtk-4.1) -o $@ src/reader_webkit.cpp \
-		$$(pkg-config --libs webkit2gtk-4.1)
+	$(CXX) $(CXXFLAGS) $$(pkg-config --cflags webkit2gtk-4.1) -o $@ src/reader_webkit.cpp 		$$(pkg-config --libs webkit2gtk-4.1)
 
 build/reader/.assets: $(READER_ASSETS) $(BIBLO_EPUBJS_TARBALL)
 	test -n "$(BIBLO_EPUBJS_TARBALL)" || { echo "Run make inside nix develop"; exit 1; }
@@ -29,10 +32,34 @@ build/reader/.assets: $(READER_ASSETS) $(BIBLO_EPUBJS_TARBALL)
 	tar -xOf "$(BIBLO_EPUBJS_TARBALL)" package/license > build/reader/epub.js-LICENSE
 	touch $@
 
+build/biblo: $(APP_SRC) $(HEADERS) $(LIBDIR)/libbiblo.so
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $(shell pkg-config --cflags $(PKGS)) -o $@ $(APP_SRC) \
+		$(shell pkg-config --libs $(PKGS)) $(LIBBIBLO) -lpthread
+
+# Unit tests: no GTK, only GLib (the main loop for async) and libbiblo's
+# offline fixtures.
+build/tests: $(CORE_SRC) $(HEADERS) test/test_core.cpp test/test_i18n_keys.cpp $(LIBDIR)/libbiblo.so
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $(shell pkg-config --cflags glib-2.0 libcurl) -isystem $(DOCTEST_INCLUDE) -Isrc \
+		-DKINDLE_MOCK_DIR='"$(abspath ../lib/mock)"' -DKINDLE_SRC_DIR='"$(abspath src)"' \
+		-o $@ test/test_core.cpp test/test_i18n_keys.cpp $(CORE_SRC) \
+		$(shell pkg-config --libs glib-2.0 libcurl) $(LIBBIBLO) -lpthread
+
 $(LIBDIR)/libbiblo.so: $(wildcard ../lib/src/*) ../lib/include/biblo/biblo.h ../lib/CMakeLists.txt
 	cmake -S ../lib -B $(LIBDIR) -DBIBLO_TESTS=ON >/dev/null
 	cmake --build $(LIBDIR) -j8 --target biblo
 
+# Unit tests and the i18n key check.
+test: build/tests
+	./build/tests
+
+# Every screen once, offline, under Xvfb.
+smoke: build/biblo
+	test/smoke.sh build/biblo
+
+check: test smoke build/biblo-reader
+
 clean:
 	rm -rf build
-.PHONY: all clean
+.PHONY: all clean test smoke check

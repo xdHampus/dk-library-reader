@@ -1,13 +1,15 @@
-{ stdenvNoCC, cmake, symlinkJoin, zlib, libzip, libxml2, koboToolchain, toolchainFile }:
+{ stdenvNoCC, cmake, symlinkJoin, zlib, libzip, libxml2, target, triple, archFlags, toolchain, toolchainFile }:
 
 let
   build = pname: src: prefix: flags:
     stdenvNoCC.mkDerivation {
       inherit pname src;
-      version = "kobo";
-      nativeBuildInputs = [ cmake koboToolchain ];
-      KOBO_TC = koboToolchain;
-      KOBO_PREFIX = prefix;
+      version = target;
+      nativeBuildInputs = [ cmake toolchain ];
+      EREADER_TC = toolchain;
+      EREADER_PREFIX = prefix;
+      EREADER_TRIPLE = triple;
+      EREADER_ARCH_FLAGS = archFlags;
       dontStrip = true;
       dontPatchELF = true;
       cmakeFlags = [
@@ -18,12 +20,12 @@ let
         "-DCMAKE_INSTALL_INCLUDEDIR=include"
       ] ++ flags;
     };
-  zlibKobo = build "zlib-kobo" zlib.src "" [
+  crossZlib = build "zlib-${target}" zlib.src "" [
     "-DZLIB_BUILD_SHARED=OFF"
     "-DZLIB_BUILD_TESTING=OFF"
   ];
-  zipKobo = build "libzip-kobo" libzip.src zlibKobo [
-    "-DCMAKE_PREFIX_PATH=${zlibKobo}"
+  crossZip = build "libzip-${target}" libzip.src crossZlib [
+    "-DCMAKE_PREFIX_PATH=${crossZlib}"
     "-DBUILD_TOOLS=OFF"
     "-DBUILD_REGRESS=OFF"
     "-DBUILD_EXAMPLES=OFF"
@@ -35,7 +37,7 @@ let
     "-DENABLE_GNUTLS=OFF"
     "-DENABLE_MBEDTLS=OFF"
   ];
-  xmlKobo = build "libxml2-kobo" libxml2.src "" [
+  crossXml = build "libxml2-${target}" libxml2.src "" [
     "-DLIBXML2_WITH_ICONV=OFF"
     "-DLIBXML2_WITH_ICU=OFF"
     "-DLIBXML2_WITH_LZMA=OFF"
@@ -46,6 +48,6 @@ let
     "-DLIBXML2_WITH_MODULES=OFF"
   ];
 in symlinkJoin {
-  name = "kobo-reader-deps";
-  paths = [ zlibKobo zipKobo xmlKobo ];
+  name = "${target}-reader-deps";
+  paths = [ crossZlib crossZip crossXml ];
 }

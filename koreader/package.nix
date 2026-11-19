@@ -9,7 +9,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "biblo-koplugin";
-  version = "0.2.0";
+  version = lib.fileContents ../lib/VERSION;
   src = lib.cleanSource ./biblo.koplugin;
 
   dontConfigure = true;
@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation {
     dir="$out/biblo.koplugin"
     mkdir -p "$dir/lib"
     cp *.lua "$dir/"
-    cp -r icons "$dir/icons"
+    cp -r bibloviews icons "$dir/"
     cp ${libbiblo}/lib/libbiblo_lua.so "$dir/lib/"
     cp -r ${libbiblo}/share/biblo/mock "$dir/mock"
     runHook postInstall
@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "KOReader plugin for Biblo, the Danish public libraries' e-book service";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };
 }

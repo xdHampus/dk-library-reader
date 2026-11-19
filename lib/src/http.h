@@ -1,7 +1,8 @@
 // Internal: one HTTP exchange, and the hook that lets the mock backend answer
 // instead of the network.
 #pragma once
-#include <cstddef>
+#include <cstdint>
+#include <functional>
 #include <map>
 #include <string>
 #include <vector>
@@ -16,6 +17,7 @@ struct HttpRequest {
     std::string body;            // already encoded
     std::string contentType;     // "" when there is no body
     bool followRedirects = true;
+    std::pair<std::string, std::string> basicAuth;  // user, password; empty user: none
 };
 
 struct HttpResponse {
@@ -32,12 +34,27 @@ struct HttpOptions {
 };
 
 HttpResponse send(const HttpOptions& opt, const HttpRequest& req);
-// GET an absolute URL into a file (atomically). Empty string on success, else the error.
-std::string download(const HttpOptions& opt, const std::string& url, const std::string& path,
-                     bool followRedirects = true, size_t limit = 0);
-bool downloadInMemory(const HttpOptions& opt, const std::string& url, size_t limit, std::string& bytes);
+// What a Client sends requests through: send() in production, a fake in tests.
+using Transport = std::function<HttpResponse(const HttpRequest&)>;
+// Byte progress of a download: total is -1 until the server states it.
+// Returning false cancels the transfer.
+using Progress = std::function<bool(int64_t done, int64_t total)>;
+// What download() returns when `progress` cancelled it.
+inline constexpr const char* kCancelled = "cancelled";
+// GET an absolute URL (no API headers) into `body`. "" on success, else the
+// error (kCancelled if `progress` returned false).
+std::string download(const HttpOptions& opt, const std::string& url, std::string& body,
+                     const Progress& progress = {});
+
+// Bounded download of a protected archive without following redirects.
+bool downloadInMemory(const HttpOptions&, const std::string& url, size_t limit, std::string& bytes);
 
 std::string urlEncode(const std::string& s);
+// %XX and '+' decoding; a malformed escape is kept literally.
+std::string percentDecode(const std::string& s);
+// "a=1&b=x%20y" -> {{"a","1"},{"b","x y"}}, decoded.
+std::vector<std::pair<std::string, std::string>> parseQuery(const std::string& queryString);
+// One decoded value from a URL's query string ("" when absent).
 std::string queryValue(const std::string& url, const std::string& key);
 std::string formEncode(const std::vector<std::pair<std::string, std::string>>& fields);
 

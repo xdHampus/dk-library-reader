@@ -2,7 +2,7 @@
 The plugin's own UI kit.
 
 KOReader's stock screens (Menu, TitleBar, its page footer and tabs) are built
-for file browsing; the plugin used to inherit their chrome and looked like it.
+for file browsing, and a catalogue built from them looks like a file browser.
 Instead, every Biblo screen is painted here, the way the Kindle app draws its
 pages with cairo: a full-screen widget asks the app to draw, and the app does
 so through a small canvas -- text at chosen sizes, hairline rules, rounded
@@ -20,27 +20,24 @@ local Font = require("ui/font")
 local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local ImageWidget = require("ui/widget/imagewidget")
+local InfoMessage = require("ui/widget/infomessage")
 local InputContainer = require("ui/widget/container/inputcontainer")
+local NetworkMgr = require("ui/network/manager")
 local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
-local Utf8Proc = require("ffi/utf8proc")
 local logger = require("logger")
 local Screen = Device.screen
 
 local BibloCovers = require("biblocovers")
+local Util = require("bibloutil")
 
 local Kit = {
     -- The Kindle app's chrome, in its 1236 px design units.
     HEADER = 150, NAV = 150, PAGER = 96, MARGIN = 60,
 }
 
---- Directory this file lives in, for the icons.
-local function pluginDir()
-    local source = debug.getinfo(1, "S").source
-    return source:match("^@(.*)/[^/]*$") or "."
-end
-local ICONS = pluginDir() .. "/icons/"
+local ICONS = Util.pluginDir() .. "/icons/"
 
 function Kit.setup()
     Kit.W, Kit.H = Screen:getWidth(), Screen:getHeight()
@@ -52,8 +49,7 @@ end
 
 function Kit.px(v) return math.floor(v * Kit.s + 0.5) end
 
---- Capitals that know æ, ø and å.
-function Kit.upper(s) return Utf8Proc.uppercase_dumb(s or "") end
+Kit.upper = Util.upper
 local px = Kit.px
 
 function Kit.contentTop() return px(Kit.HEADER) end
@@ -179,6 +175,27 @@ function Canvas:button(x, y, w, h, label, primary, fn, enabled)
     if enabled and fn then self:hit(x, y, w, h, fn) end
 end
 
+--- A button showing a download in progress: outlined, filling with grey from
+-- the left as `fraction` (0..1) grows; just outlined when it is nil (size
+-- unknown). The label stays black, readable over the light fill.
+function Canvas:progressButton(x, y, w, h, label, fraction)
+    local r = px(12)
+    if fraction and fraction > 0 then
+        self:fillRound(x, y, math.max(2 * r, math.floor(w * fraction)), h, r, 0.8)
+    end
+    self:strokeRound(x, y, w, h, r, px(3), 0)
+    local th = face(34, true).size * 1.3
+    self:text(x + px(10), y + math.floor((h - th) / 2), label, 34, true, 0, w - px(20), 1, "center")
+end
+
+--- A square outlined button with an icon (remove a download).
+function Canvas:iconButton(x, y, sz, icon, fn)
+    self:strokeRound(x, y, sz, sz, px(12), px(3), 0)
+    local isz = math.floor(sz * 0.5)
+    self:icon(icon, x + math.floor((sz - isz) / 2), y + math.floor((sz - isz) / 2), isz)
+    self:hit(x, y, sz, sz, fn)
+end
+
 --- A small outlined pill, e.g. "Always available".
 function Canvas:chip(x, y, label)
     local w, h = self:textWidth(label, 24, true) + px(28), px(44)
@@ -200,6 +217,10 @@ end
 ---------------------------------------------------------------------- covers
 
 local wanted, loading = {}, false
+-- After a failed connection, no fetches until then (os.time()): offline, every
+-- repaint would otherwise queue the same covers and wait out their timeouts.
+local retry_after = 0
+local RETRY_DELAY = 30
 
 --- The decoded cover if it is on disk already; nil means "draw a
 --- placeholder and fetch it".
@@ -211,17 +232,25 @@ local function coverReady(url, w, h)
 end
 
 -- Covers arrive one at a time, each followed by a repaint, so a page shows
--- up at once and fills in. Sequential on purpose: a single Lua thread.
+-- up at once and fills in. Sequential on purpose: a single Lua thread, and a
+-- fetch blocks it, so each one has a short timeout.
 local function loadNext(screen)
     local url = table.remove(wanted, 1)
     if not url then loading = false return end
-    local ok, err = pcall(function() BibloCovers:bytes(url) end)
-    if not ok then logger.dbg("Biblo: cover", url, err) end
+    local ok, data, err, failed = pcall(BibloCovers.bytes, BibloCovers, url, true)
+    if not ok then logger.dbg("Biblo: cover", url, data) end
+    if ok and not data and failed then
+        logger.dbg("Biblo: covers paused:", err)
+        retry_after = os.time() + RETRY_DELAY
+        wanted, loading = {}, false
+        return
+    end
     if screen.shown then UIManager:setDirty(screen, "ui") end
     UIManager:scheduleIn(0.05, function() loadNext(screen) end)
 end
 
 local function want(url, screen)
+    if os.time() < retry_after or not NetworkMgr:isConnected() then return end
     for _i, u in ipairs(wanted) do if u == url then return end end
     table.insert(wanted, url)
     if not loading then
@@ -248,6 +277,8 @@ end
 
 --- Height of the title and author lines under a shelf cover.
 Kit.CAPTION = 74
+--- A bookRow's height, without the rule under it; compact or not.
+Kit.ROW, Kit.ROW_COMPACT = 270, 236
 
 --- A shelf row like the Biblo app's: every cover h tall at its own width
 --- (never stretched), left to right with `gap` between, title and author
@@ -349,6 +380,32 @@ function Canvas:pager(page, pages, label, onTurn)
     end
 end
 
+--- Text tabs with an underline, like the Kindle library's filters, and an
+--- optional link on the right ({label, fn}). Returns the y of the rule below.
+function Canvas:textTabs(y, items, active, onPick, right)
+    local x = px(Kit.MARGIN)
+    for _i, t in ipairs(items) do
+        local sel = t.id == active
+        local w = self:textWidth(t.label, 32, sel)
+        self:text(x, y, t.label, 32, sel, sel and 0 or 0.35)
+        if sel then self:rect(x, y + px(52), w, px(5), 0) end
+        local id = t.id
+        self:hit(x - px(20), y - px(20), w + px(40), px(90), function() onPick(id) end)
+        x = x + w + px(56)
+    end
+    if right then
+        local room = Kit.W - px(Kit.MARGIN) - x
+        local rw = math.min(self:textWidth(right.label, 28, false), room)
+        if rw > px(80) then
+            self:text(Kit.W - px(Kit.MARGIN) - rw, y + px(4), right.label, 28, false, 0.35, rw, 1)
+            self:hit(Kit.W - px(Kit.MARGIN) - rw - px(20), y - px(20), rw + px(40), px(90), right.fn)
+        end
+    end
+    y = y + px(80)
+    self:rule(0, y, Kit.W, 0.85)
+    return y
+end
+
 function Canvas:centerMessage(msg)
     local y = math.floor((Kit.contentTop() + Kit.contentBottom()) / 2) - px(40)
     self:text(px(Kit.MARGIN), y, msg, 34, false, 0.35, Kit.W - 2 * px(Kit.MARGIN), 4, "center")
@@ -357,7 +414,7 @@ end
 --- A book in a list: cover, title, author, detail lines, optional action.
 -- `compact`: the shorter row long lists use, so four fit a page.
 function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
-    local rowH = compact and px(236) or px(270)
+    local rowH = px(compact and Kit.ROW_COMPACT or Kit.ROW)
     local cw, ch = compact and px(132) or px(150), compact and px(198) or px(225)
     local x = px(Kit.MARGIN)
     self:cover(book, x, y + math.floor((rowH - ch) / 2), cw, ch)
@@ -379,8 +436,6 @@ function Canvas:bookRow(book, y, detail, action, onAction, onOpen, compact)
     self:rule(px(Kit.MARGIN), y + rowH, Kit.W - 2 * px(Kit.MARGIN), 0.85)
     return rowH
 end
-Kit.ROW = 272
-Kit.ROW_COMPACT = 236
 
 ---------------------------------------------------------------- settings rows
 
@@ -402,18 +457,11 @@ end
 --- Splits rows into pages for the space below `top`; a header never ends a
 --- page. Returns the list of first-row indexes.
 function Kit.pageRows(rows, top)
-    local starts = { 1 }
-    local y = top
-    for i, r in ipairs(rows) do
-        local h = rowHeight(r)
-        local need = h + ((r.kind == "header" and rows[i + 1]) and rowHeight(rows[i + 1]) or 0)
-        if y + need > Kit.contentBottom() and i > starts[#starts] then
-            table.insert(starts, i)
-            y = top
-        end
-        y = y + h
-    end
-    return starts
+    local function height(i) return rowHeight(rows[i]) end
+    return Util.pageStarts(#rows, top, Kit.contentBottom(), height, function(i)
+        local r, nxt = rows[i], rows[i + 1]
+        return rowHeight(r) + ((r.kind == "header" and nxt) and rowHeight(nxt) or 0)
+    end)
 end
 
 function Canvas:banner(y, label, sub)
@@ -531,6 +579,7 @@ end
 --- The one full-screen widget. `app` draws it and handles turns and back.
 local BibloScreen = InputContainer:extend{
     app = nil,
+    -- UIManager then neither paints nor refreshes the widgets underneath.
     covers_fullscreen = true,
 }
 
@@ -574,6 +623,8 @@ end
 function BibloScreen:onCloseWidget()
     self.shown = false
     Kit.forgetWantedCovers()
+    -- UIManager:close repaints what was underneath but, without a refresh
+    -- type, refreshes nothing on the panel.
     UIManager:setDirty(nil, "ui")
 end
 
@@ -648,5 +699,10 @@ function Painted:repaint()
 end
 
 Kit.Painted = Painted
+
+--- A KOReader message box; it closes itself after `timeout` seconds if given.
+function Kit.notice(text, timeout)
+    UIManager:show(InfoMessage:new{ text = text, timeout = timeout })
+end
 
 return Kit

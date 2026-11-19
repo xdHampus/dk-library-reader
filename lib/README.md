@@ -36,28 +36,25 @@ auto r = c.search("orwell");
 for (auto& w : r.data["items"]) std::cout << w["title"] << "\n";
 ```
 
-Operations: `session`, `accounts`, `switch_account`, `set_agency`, `login`,
-`login_url`, `login_code`, `logout`, `agencies`, `agency`, `front_page`,
-`always_loanable`, `page`, `categories`, `category`, `search`, `suggest`,
-`facets`, `recent_searches`, `work`, `related`, `sample`, `account`, `loans`,
-`reservations`, `favorites`, `borrow`, `return`, `reserve`, `read_loan`,
-`cancel_reservation`, `convert_reservation`, `renew`, `favorite`,
-`update_contact`, `change_pin`, `messages`, `message_seen`, `delete_messages`,
-`fees`, `help`, `mock_reset`. `biblo-cli --list` prints them; `src/client.cpp`
-(`registerOps`) is the reference for their arguments.
+Every operation, with its arguments, result shape and error codes, is in
+[`docs/operations.md`](docs/operations.md). That file is generated from
+`src/operations.cpp` and the shapes in `biblo.h` (`biblo-cli --markdown
+include/biblo/biblo.h > docs/operations.md`); a test fails when it is out of
+date. `biblo-cli --list` prints the operation names.
 
 Several people can be signed in at once (one device, one household): patron
 operations take an optional `account`, and `loans` / `reservations` without
-one return everyone's, each tagged with `account: {id, name}`.
+one return everyone's, each tagged with `account: {id, name}`. If some
+accounts cannot be loaded, the others' items still come back, with
+`ok = true`, `code = "partial"` and `error` naming who is missing.
+
+A `Client` is single-threaded and blocking: one per thread. Clients in
+several processes can share a `stateDir` (the KOReader plugin and
+`biblo-mcp`, say): `accounts.json` is reloaded when it changes and written
+under a lock.
 
 `borrow`, `reserve` and `sample` act on the e-book edition; pass
 `format: "audiobook"` for the audiobook. A title can be on loan as both.
-
-`read_loan` takes `{loanId, account?}` for an active e-book loan and returns
-an in-process reader ID, section count and expiry. The UI requests a text
-section with `loan_reader_section`, checks `loan_reader_status` while it is
-visible, and calls `close_loan_reader` on exit. No file, signed URL or content
-key is returned. See the [reader setup notes](../README.md#status).
 
 ## What is real and what is mocked
 
@@ -69,8 +66,7 @@ key is returned. See the [reader setup notes](../README.md#status).
 | Borrow | **Live** (tested). Creating a loan needs no keys. |
 | Return | **Not possible** in Biblo: loans end by themselves (the return endpoint is Mit Biblo's). Demo patrons can return. |
 | Samples | **Live.** E-book samples are plain EPUBs, audiobook samples plain MP3s, both fetched anonymously. |
-| Reading an e-book loan | **Experimental.** The EPUB processing is tested with generated fixtures; live delivery still needs a test with an existing loan. |
-| Listening to an audiobook loan | **Not implemented.** |
+| Reading an e-book loan | Experimental EPUB support in the Kindle app and KOReader. See [protected reading](#protected-reading). |
 
 Mock modes (`Config::mock`, `BIBLO_MOCK` in the tools):
 
@@ -86,6 +82,19 @@ keeping its state in `<stateDir>/mock-account-<id>.json`.
 Borrowing respects the quota (always-available titles don't count),
 refuses duplicates and consumes a matching reservation.
 
+## Protected reading
+
+Enable the experimental EPUB reader with `BIBLO_WDB_APPROVED=1` and supply
+the configured provider API key privately via `BIBLO_WDB_API_KEY`. Open an
+active e-book loan from My Loans. An online reading session expires after
+15 minutes or at the confirmed loan expiry, whichever comes first.
+
+`BIBLO_WDB_OFFLINE_APPROVED=1` also enables encrypted offline storage, with
+one saved loan per account and a locally stored software key. At the last
+confirmed due date the reader locks the saved copy. Checking with Biblo can
+unlock it after a renewal or remove it if Biblo confirms the loan has ended.
+Signing out removes the account's saved loan and key.
+
 ## Build and test
 
 From the repo root:
@@ -94,7 +103,7 @@ From the repo root:
 nix develop
 cmake -S lib -B build/lib -DBIBLO_LUA=ON -DBIBLO_LUA_LINK=OFF -DLUA_INCLUDE_DIR=$LUA_INCLUDE_DIR
 cmake --build build/lib -j8
-build/lib/biblo-test                       # offline, against mock/
+(cd build/lib && ctest)                     # offline: unit tests, mock and fake-API tests, docs check
 build/lib/biblo-cli --agency 746100 search '{"query":"orwell"}'
 ```
 
@@ -102,10 +111,15 @@ Re-record the offline snapshot by running the CLI live with `--record
 --mock-dir lib/mock`: every successful catalogue GET is saved, one file per
 request.
 
-`cross/kobo` cross-builds `libbiblo_lua.so` for Kobo e-readers.
+`cross/ereader` cross-builds `libbiblo_lua.so` for Kobo e-readers and for
+KOReader on jailbroken Kindles (`kindlehf` and `kindlepw2`); `cross/kobo` has the standalone
+Kobo build script and QEMU smoke test.
 
 ## Notes on the API
 
 The reverse-engineered reference (endpoints, DTOs, auth flow, what works
-signed out) is [`docs/api.md`](../docs/api.md). The app identifiers in `src/appid.h`
-(API key, OAuth client) are constants shipped in every copy of the Biblo APK.
+signed out) is [`docs/api.md`](../docs/api.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The version is kept in [VERSION](VERSION).

@@ -1,3 +1,5 @@
+#ifdef BIBLO_LOAN_READER
+#include "support.h"
 #include "../src/loan_reader.h"
 #include "../src/loan_cache.h"
 
@@ -10,7 +12,8 @@
 #include <ctime>
 #include <filesystem>
 #include <fstream>
-#include <iostream>
+#include <map>
+#include <optional>
 #include <stdexcept>
 
 namespace {
@@ -230,27 +233,35 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
 
 }  // namespace
 
-int main() {
-    char temp[] = "/tmp/biblo-reader-test-XXXXXX";
-    if (!mkdtemp(temp)) return 1;
-    const auto input = std::string(temp) + "/download";
-    int status = 0;
-    try {
-        verify(input, false, false);
-        verify(input, true, true);
-        fixture(input, true, false);
-        verifyCache(temp, input);
-        verifyOffline(temp, input);
-        verifyClientOffline(temp, input);
-        auto wrong = biblo::detail::LoanReader::open(readFixture(input), std::string(32, 'Z'), iv);
-        check(wrong && !wrong->section(0).ok, "reject wrong key");
-        std::filesystem::remove(input);
-        fixture(input, true, false, true);
-        check(!biblo::detail::LoanReader::open(readFixture(input), key, iv), "reject unsupported protection");
-    } catch (const std::exception& e) {
-        std::cerr << e.what() << '\n';
-        status = 1;
-    }
-    std::filesystem::remove_all(temp);
-    return status;
+TEST_CASE("protected EPUB resources, offline cache, and account isolation") {
+    fake::TempDir temp;
+    const auto input = temp.path + "/download";
+    struct RestoreEnvironment {
+        std::map<std::string, std::optional<std::string>> values;
+        RestoreEnvironment() {
+            for (const auto* name : {"BIBLO_WDB_APPROVED", "BIBLO_WDB_OFFLINE_APPROVED",
+                                     "BIBLO_WDB_API_KEY", "BIBLO_LOAN_KEY_DIR"}) {
+                const auto* value = std::getenv(name);
+                values.emplace(name, value ? std::optional<std::string>(value) : std::nullopt);
+            }
+        }
+        ~RestoreEnvironment() {
+            for (const auto& [name, value] : values) {
+                if (value) setenv(name.c_str(), value->c_str(), 1);
+                else unsetenv(name.c_str());
+            }
+        }
+    } restore;
+    verify(input, false, false);
+    verify(input, true, true);
+    fixture(input, true, false);
+    verifyCache(temp.path, input);
+    verifyOffline(temp.path, input);
+    verifyClientOffline(temp.path, input);
+    auto wrong = biblo::detail::LoanReader::open(readFixture(input), std::string(32, 'Z'), iv);
+    check(wrong && !wrong->section(0).ok, "reject wrong key");
+    std::filesystem::remove(input);
+    fixture(input, true, false, true);
+    check(!biblo::detail::LoanReader::open(readFixture(input), key, iv), "reject unsupported protection");
 }
+#endif

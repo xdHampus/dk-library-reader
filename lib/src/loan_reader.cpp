@@ -30,12 +30,6 @@ constexpr char firebaseProject[] = "biblio-prod-dk";
 template<class T, auto Free>
 using Owned = std::unique_ptr<T, decltype(Free)>;
 
-std::string field(const json& data, const char* key) {
-    if (!data.is_object()) return {};
-    auto it = data.find(key);
-    return it != data.end() && it->is_string() ? it->get<std::string>() : std::string{};
-}
-
 std::string base64(const std::string& plain) {
     if (plain.empty()) return {};
     std::string encoded(4 * ((plain.size() + 2) / 3) + 1, '\0');
@@ -69,7 +63,7 @@ std::string firebaseUserId(const std::string& token) {
     auto payload = token.substr(first + 1, second - first - 1);
     std::replace(payload.begin(), payload.end(), '-', '+');
     std::replace(payload.begin(), payload.end(), '_', '/');
-    const auto uid = field(json::parse(unbase64(std::move(payload)), nullptr, false), "sub");
+    const auto uid = str(json::parse(unbase64(std::move(payload)), nullptr, false), "sub");
     return uid.size() <= 128 ? uid : std::string{};
 }
 
@@ -329,13 +323,13 @@ std::string checkoutFor(const json& rows, const std::string& uid, const std::str
         if (!row.is_object()) continue;
         const json doc = row.value("document", json::object());
         const json values = doc.value("fields", json::object());
-        if (field(values.value("uid", json::object()), "stringValue") != uid ||
-            field(values.value("material_id", json::object()), "stringValue") != isbn) continue;
-        auto path = field(doc, "name");
+        if (str(values.value("uid", json::object()), "stringValue") != uid ||
+            str(values.value("material_id", json::object()), "stringValue") != isbn) continue;
+        auto path = str(doc, "name");
         auto slash = path.find_last_of('/');
         if (slash == std::string::npos || slash + 1 == path.size() || !id.empty()) return {};
         id = path.substr(slash + 1);
-        expires = parseTime(field(values.value("end", json::object()), "timestampValue"));
+        expires = parseTime(str(values.value("end", json::object()), "timestampValue"));
     }
     return id;
 }
@@ -390,17 +384,17 @@ std::unique_ptr<OfflineLoan> loadOfflineLoan(const std::string& dir, const std::
     auto header = json::parse(payload.begin(), payload.begin() + separator, nullptr, false);
     if (!header.is_object() || !header.contains("loan") || !header["loan"].is_object()) return {};
     auto stored = std::make_unique<OfflineLoan>();
-    auto encodedKey = field(header, "key");
+    auto encodedKey = str(header, "key");
     Wipe wipeEncoded{encodedKey};
     if (auto it = header.find("key"); it != header.end() && it->is_string()) {
         auto& encoded = it->get_ref<std::string&>();
         OPENSSL_cleanse(encoded.data(), encoded.size());
     }
     stored->key = unbase64(encodedKey);
-    stored->iv = unbase64(field(header, "iv"));
+    stored->iv = unbase64(str(header, "iv"));
     if ((stored->key.size() != 16 && stored->key.size() != 24 && stored->key.size() != 32) ||
         (!stored->iv.empty() && stored->iv.size() != 16)) return {};
-    stored->binding = field(header, "binding");
+    stored->binding = str(header, "binding");
     stored->metadata = std::move(header["loan"]);
     stored->archive.assign(payload.data() + separator + 1, payload.size() - separator - 1);
     return stored;
@@ -537,7 +531,7 @@ Result LoanReader::section(size_t index) {
 Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
                         const std::string& firebaseKey, const json& loan, const std::string& stateDir,
                         std::unique_ptr<LoanReader>& reader, OfflineLoan* retained) {
-    auto isbn = field(loan, "isbn");
+    auto isbn = str(loan, "isbn");
     isbn.erase(std::remove(isbn.begin(), isbn.end(), '-'), isbn.end());
     if (isbn.empty() || isbn.find_first_not_of("0123456789X") != std::string::npos)
         return Result::fail("unsupported", "This loan has no ISBN for the Biblo reader");
@@ -545,7 +539,7 @@ Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
     const auto authReply = request(http, "https://identitytoolkit.googleapis.com",
         "v1/accounts:signInWithCustomToken", {{"token", wdbToken}, {"returnSecureToken", true}}, {}, firebaseKey);
     const auto auth = response(authReply);
-    const auto idToken = field(auth, "idToken");
+    const auto idToken = str(auth, "idToken");
     const auto uid = firebaseUserId(idToken);
     if (uid.empty())
         return Result::fail("reader_auth", "Couldn't sign in to the Biblo reader", authReply.status);
@@ -587,19 +581,19 @@ Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
         "Streaming-ebook_file_link_v2", {{"data", {{"checkoutId", checkout}, {"clientPublicKey", publicKey}}}}, idToken);
     const auto envelope = response(linkReply);
     const auto link = envelope.is_object() ? envelope.value("result", json::object()) : json::object();
-    const auto url = field(link, "signedLink");
+    const auto url = str(link, "signedLink");
     if (url.compare(0, 8, "https://") != 0)
         return Result::fail("reader_download", "The Biblo reader didn't provide an e-book download", linkReply.status);
-    const auto encodedIv = field(link, "iv");
+    const auto encodedIv = str(link, "iv");
     const auto iv = unbase64(encodedIv);
-    auto unwrapped = unwrapKey(pair.get(), field(link, "wrappedKey"));
+    auto unwrapped = unwrapKey(pair.get(), str(link, "wrappedKey"));
     Wipe wipeUnwrapped{unwrapped};
     auto key = encodedIv.empty() ? unhex(unwrapped) : unbase64(unwrapped);
     Wipe wipeKey{key};
     if ((!encodedIv.empty() && iv.size() != 16) || (key.size() != 32 && key.size() != 24 && key.size() != 16))
         return Result::fail("reader_key", "Couldn't unlock this e-book");
 
-    const auto binding = json::array({uid, checkout, field(loan, "loanId"),
+    const auto binding = json::array({uid, checkout, str(loan, "loanId"),
         url.substr(0, url.find_first_of("?#")), encodedIv}).dump();
     if (retained && retained->binding == binding && retained->key == key && retained->iv == iv)
         reader = LoanReader::open(std::move(retained->archive), key, iv);

@@ -4,7 +4,9 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
     message(FATAL_ERROR "Build out of source: cmake -S lib -B build")
 endif()
 
-project(biblo VERSION 0.2.0 LANGUAGES CXX)
+# The one place the version is set: lib/VERSION (read by the Nix packages too).
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/VERSION" BIBLO_VERSION_FILE LIMIT_COUNT 1)
+project(biblo VERSION ${BIBLO_VERSION_FILE} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,10 +35,19 @@ find_package(CURL REQUIRED)   # the login.bib.dk walk drives libcurl directly
 
 # One set of objects, compiled once, linked into both the C++ library and the Lua module.
 add_library(biblo_core OBJECT
+    src/catalogue.cpp
     src/client.cpp
+    src/demo.cpp
     src/http.cpp
+    src/live.cpp
     src/mock.cpp
     src/normalize.cpp
+    src/operations.cpp
+    src/patron.cpp
+    src/reader_ops.cpp
+    src/session.cpp
+    src/sha256.cpp
+    src/transport.cpp
     src/weblogin.cpp
 )
 target_include_directories(biblo_core PUBLIC
@@ -85,29 +96,64 @@ endif()
 
 if(BIBLO_TESTS)
     enable_testing()
-    add_executable(biblo-test test/test.cpp)
-    target_link_libraries(biblo-test PRIVATE biblo)
-    target_compile_definitions(biblo-test PRIVATE BIBLO_MOCK_DIR="${PROJECT_SOURCE_DIR}/mock")
-    add_test(NAME biblo-test COMMAND biblo-test)
+    # doctest from the system (nixpkgs' doctest in the dev shell and the Nix
+    # build). Without it only biblo-cli and the docs check are built.
+    find_package(doctest QUIET)
+    if(doctest_FOUND)
+        # Linked from the objects, not libbiblo.so, so the tests reach internals.
+        add_executable(biblo-test
+            test/main.cpp
+            test/normalize_test.cpp
+            test/weblogin_test.cpp
+            test/session_test.cpp
+            test/mock_ops_test.cpp
+            test/live_ops_test.cpp
+            test/files_test.cpp
+            test/loan_reader.cpp
+            $<TARGET_OBJECTS:biblo_core>)
+        target_include_directories(biblo-test PRIVATE ${PROJECT_SOURCE_DIR}/include)
+        target_link_libraries(biblo-test PRIVATE doctest::doctest nlohmann_json::nlohmann_json cpr::cpr CURL::libcurl ${LOAN_READER_LIBS})
+        target_compile_options(biblo-test PRIVATE -Wall -Wextra)
+        target_compile_definitions(biblo-test PRIVATE
+            BIBLO_MOCK_DIR="${PROJECT_SOURCE_DIR}/mock"
+            BIBLO_TEST_FIXTURES="${PROJECT_SOURCE_DIR}/test/fixtures")
+        if(BIBLO_LOAN_READER)
+            target_compile_definitions(biblo-test PRIVATE BIBLO_LOAN_READER)
+        endif()
+        add_test(NAME biblo-test COMMAND biblo-test)
+    else()
+        message(WARNING "doctest not found: the unit tests are not built")
+    endif()
 
-    if(BIBLO_LOAN_READER)
-        add_executable(biblo-reader-test test/loan_reader.cpp)
-        target_link_libraries(biblo-reader-test PRIVATE biblo ${LOAN_READER_LIBS})
-        add_test(NAME biblo-reader-test COMMAND biblo-reader-test)
+    # The Lua module from LuaJIT, the way KOReader loads it.
+    find_program(LUAJIT luajit)
+    if(BIBLO_LUA AND LUAJIT)
+        add_test(NAME lua-binding
+            COMMAND ${LUAJIT} ${PROJECT_SOURCE_DIR}/test/lua_test.lua $<TARGET_FILE_DIR:biblo_lua> ${PROJECT_SOURCE_DIR}/mock)
     endif()
 
     add_executable(biblo-cli test/cli.cpp)
     target_link_libraries(biblo-cli PRIVATE biblo)
+
+    # docs/operations.md must match what the code says; regenerate with
+    #   biblo-cli --markdown include/biblo/biblo.h > docs/operations.md
+    add_test(NAME operations-doc
+        COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:biblo-cli> -DSRC=${PROJECT_SOURCE_DIR}
+                -DOUT=${CMAKE_CURRENT_BINARY_DIR}/operations.md -P ${PROJECT_SOURCE_DIR}/test/docs-check.cmake)
 endif()
 
-if(BIBLO_LUA)
-    install(TARGETS biblo_lua LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
-endif()
-install(TARGETS biblo
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(DIRECTORY include/biblo DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(DIRECTORY mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)
-if(BIBLO_TESTS)
-    install(TARGETS biblo-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# Only when libbiblo is the project being built, not when another one (mcp/)
+# pulls it in with add_subdirectory for its objects.
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    if(BIBLO_LUA)
+        install(TARGETS biblo_lua LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+    endif()
+    install(TARGETS biblo
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(DIRECTORY include/biblo DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(DIRECTORY mock/ DESTINATION ${CMAKE_INSTALL_DATADIR}/biblo/mock)
+    if(BIBLO_TESTS)
+        install(TARGETS biblo-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif()
 endif()

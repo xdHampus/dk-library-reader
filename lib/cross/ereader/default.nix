@@ -1,15 +1,16 @@
-# libbiblo_lua.so for Kobo e-readers, as a Nix output.
+# libbiblo_lua.so for Kobo or KOReader's kindlepw2 Kindle family.
 #
-# Same recipe as build.sh, with the downloads turned into fixed-output
+# Same recipe as ../kobo/build.sh, with the downloads turned into fixed-output
 # derivations so the build itself runs offline and reproducibly. Everything is
-# pinned in the files beside this one; see README.md for why each choice is
+# pinned in the files beside this one; see ../kobo/README.md for why each choice is
 # what it is.
 #
-#   nix build .#kobo-lib      (the plugin with it: nix build .#kobo)
+#   nix build .#kobo-lib        (the plugin with it: nix build .#kobo)
+#   nix build .#kindlepw2-lib   (the plugin with it: nix build .#kindlepw2)
 #
 # What comes out is one stripped ARM shared library, the Lua C module KOReader
 # loads from the plugin's lib/ directory:
-#   /mnt/onboard/.adds/koreader/plugins/biblo.koplugin/lib/libbiblo_lua.so
+#   <koreader>/plugins/biblo.koplugin/lib/libbiblo_lua.so
 { lib
 , stdenvNoCC
 , callPackage
@@ -17,6 +18,8 @@
 , symlinkJoin
 , lua5_1
 , nlohmann_json
+, target ? "kobo"
+, runtimeBaseline ? { }
 , source ? lib.cleanSourceWith {
     name = "libbiblo-source";
     src = ../..;
@@ -28,45 +31,107 @@
   }
 }:
 
+assert lib.assertMsg
+  (runtimeBaseline == { } || builtins.all (name: builtins.hasAttr name runtimeBaseline)
+    [ "koreaderVersion" "koreaderHash" "libresslVersion" "libresslHash" ])
+  "runtimeBaseline must include koreaderVersion, koreaderHash, libresslVersion, and libresslHash";
+
 let
-  toolchainFile = ./kobo.cmake;
-  triple = "arm-kobo-linux-gnueabihf";
+  toolchainFile = ./toolchain.cmake;
+  config = {
+    kobo = {
+      triple = "arm-kobo-linux-gnueabihf";
+      archFlags = "-march=armv7-a -mfpu=vfpv3 -mfloat-abi=hard";
+      floatAbi = "hard";
+      caBundle = "/mnt/onboard/.adds/koreader/data/ca-bundle.crt";
+      toolchain = { };
+      tls = { };
+      abiCeiling = {
+        GLIBC = "2.19";
+        GLIBCXX = "3.4.33";
+        CXXABI = "1.3.15";
+      };
+    };
+    kindlepw2 = {
+      triple = "arm-kindlepw2-linux-gnueabi";
+      archFlags = "-march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp -mthumb";
+      floatAbi = "soft";
+      caBundle = "/mnt/us/koreader/data/ca-bundle.crt";
+      toolchain = {
+        toolchainHash = "sha256-Xlxhlw0kWY/sUMPWCdDrl3VwUg1U0850hm3IfDcjhQY=";
+      };
+      tls = {
+        koreaderVersion = "v2026.07.1";
+        koreaderHash = "sha256-6h9XXFRJKixnnRKLfzIQ/X1qh+X1of8fen/iCA/2j4Y=";
+        libresslVersion = "4.3.2";
+        libresslHash = "sha256-7fAa7iTGXWnmqe/LnUS82mgv+dTzu72V55Th36kIR7U=";
+      };
+      abiCeiling = {
+        GLIBC = "2.12.2";
+        GLIBCXX = "3.4.33";
+        CXXABI = "1.3.15";
+      };
+    };
+    # KOReader's kindlehf family: Kindles on firmware 5.16.3 and later, whose
+    # userland moved to hard float.
+    kindlehf = {
+      triple = "arm-kindlehf-linux-gnueabihf";
+      archFlags = "-march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=hard -mthumb";
+      floatAbi = "hard";
+      caBundle = "/mnt/us/koreader/data/ca-bundle.crt";
+      toolchain = {
+        toolchainHash = "sha256-dY4vz+ElTAem9Mz/lnXKPy02t+wUYc1IqfYKpzT6cls=";
+      };
+      tls = {
+        koreaderVersion = "v2026.07.1";
+        koreaderHash = "sha256-M0OpFtEvNsAbWd8fZb2D/1YW5sKk376Rnn+hQAuLG7s=";
+        libresslVersion = "4.3.2";
+        libresslHash = "sha256-7fAa7iTGXWnmqe/LnUS82mgv+dTzu72V55Th36kIR7U=";
+      };
+      abiCeiling = {
+        GLIBC = "2.20";
+        GLIBCXX = "3.4.33";
+        CXXABI = "1.3.15";
+      };
+    };
+  }.${target};
+  inherit (config) triple archFlags abiCeiling;
 
-  koboToolchain = callPackage ./toolchain.nix { };
-  libresslSdk = callPackage ./libressl-sdk.nix { };
-  koboCurl = callPackage ./curl.nix { inherit koboToolchain libresslSdk; };
-  koboCpr = callPackage ./cpr.nix { inherit koboToolchain koboCurl toolchainFile; };
-  readerDeps = callPackage ./reader-deps.nix { inherit koboToolchain toolchainFile; };
+  toolchain = callPackage ./toolchain.nix (config.toolchain // { inherit target triple; });
+  libresslSdk = callPackage ./libressl-sdk.nix (config.tls // runtimeBaseline // { inherit target; });
+  crossCurl = callPackage ./curl.nix {
+    inherit target triple archFlags toolchain libresslSdk;
+    inherit (config) caBundle;
+  };
+  crossCpr = callPackage ./cpr.nix {
+    inherit target triple archFlags toolchain crossCurl toolchainFile;
+  };
 
-  # kobo.cmake points CMAKE_FIND_ROOT_PATH at exactly one prefix, and
+  # toolchain.cmake points CMAKE_FIND_ROOT_PATH at exactly one prefix, and
   # FIND_ROOT_PATH_MODE_PACKAGE is ONLY, so everything findable has to live
   # under a single root. The two header-only dependencies are architecture
   # independent, so the ordinary native nixpkgs outputs are correct here.
-  koboPrefix = symlinkJoin {
-    name = "kobo-prefix";
-    paths = [ koboCurl koboCpr nlohmann_json lua5_1 libresslSdk readerDeps ];
+  readerDeps = callPackage ./reader-deps.nix {
+    inherit target triple archFlags toolchain toolchainFile;
+  };
+  prefix = symlinkJoin {
+    name = "${target}-prefix";
+    paths = [ crossCurl crossCpr nlohmann_json lua5_1 libresslSdk readerDeps ];
   };
 
-  # What the device can actually resolve. The Libra H2O runs glibc 2.19; the
-  # C++ runtime is whatever KOReader ships, currently GLIBCXX 3.4.33 and
-  # CXXABI 1.3.15. Linking something newer compiles cleanly and then fails at
-  # dlopen time on the device, which is a slow way to find out.
-  abiCeiling = {
-    GLIBC = "2.19";
-    GLIBCXX = "3.4.33";
-    CXXABI = "1.3.15";
-  };
 in
 stdenvNoCC.mkDerivation {
-  pname = "libbiblo-lua-kobo";
-  version = "0.2.0";
+  pname = "libbiblo-lua-${target}";
+  version = lib.fileContents ../../VERSION;
 
   src = source;
 
-  nativeBuildInputs = [ cmake koboToolchain koboCurl ];
+  nativeBuildInputs = [ cmake toolchain crossCurl ];
 
-  KOBO_TC = koboToolchain;
-  KOBO_PREFIX = koboPrefix;
+  EREADER_TC = toolchain;
+  EREADER_PREFIX = prefix;
+  EREADER_TRIPLE = triple;
+  EREADER_ARCH_FLAGS = archFlags;
 
   # Release, which is the setup hook's default and is left alone deliberately.
   # lib/CMakeLists.txt defines CMAKE_CXX_FLAGS_RELEASE as "-O2" and falls back
@@ -81,10 +146,10 @@ stdenvNoCC.mkDerivation {
     # Lua into the module would give it two of everything.
     "-DBIBLO_LUA_LINK=OFF"
     "-DBIBLO_TESTS=OFF"
-    "-DCMAKE_PREFIX_PATH=${koboPrefix}"
+    "-DCMAKE_PREFIX_PATH=${prefix}"
     "-DOPENSSL_INCLUDE_DIR=${libresslSdk}/include"
     "-DOPENSSL_CRYPTO_LIBRARY=${libresslSdk}/lib/libcrypto.so"
-    "-DLUA_INCLUDE_DIR=${koboPrefix}/include"
+    "-DLUA_INCLUDE_DIR=${prefix}/include"
   ];
 
   # Anything with a space in it has to go through cmakeFlagsArray: entries of
@@ -92,7 +157,7 @@ stdenvNoCC.mkDerivation {
   # "-lcrypto" and make it exit with "Unknown argument".
   preConfigure = ''
     cmakeFlagsArray+=(
-      "-DCMAKE_CXX_FLAGS=-Wall -Wextra -DCURL_STATICLIB"
+      "-DCMAKE_CXX_FLAGS=-Wall -Wextra -DCURL_STATICLIB ${archFlags}"
       # libcurl.a is processed after -lssl/-lcrypto, so with the default
       # --as-needed the linker has not yet seen the SSL references and drops
       # both from DT_NEEDED; the module then fails to load on the device.
@@ -117,7 +182,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
     mkdir -p "$out/lib"
     cp libbiblo_lua.so "$out/lib/"
-    ${koboToolchain}/bin/${triple}-strip "$out/lib/libbiblo_lua.so"
+    ${toolchain}/bin/${triple}-strip "$out/lib/libbiblo_lua.so"
     runHook postInstall
   '';
 
@@ -129,13 +194,15 @@ stdenvNoCC.mkDerivation {
   installCheckPhase = ''
     runHook preInstallCheck
     so="$out/lib/libbiblo_lua.so"
-    readelf="${koboToolchain}/bin/${triple}-readelf"
+    readelf="${toolchain}/bin/${triple}-readelf"
 
     # Everything below reads readelf's output from a file rather than a pipe:
     # the stdenv sets `set -o pipefail`, so a `grep -q` that quits early kills
     # readelf with SIGPIPE and fails the pipeline regardless of what it found.
     $readelf -h "$so" > header.txt
     grep -q 'Machine:.*ARM' header.txt || { echo "not an ARM object"; exit 1; }
+    grep -q 'Flags:.*${config.floatAbi}-float ABI' header.txt \
+      || { echo "wrong float ABI for ${target}"; exit 1; }
 
     $readelf -d "$so" > dynamic.txt
     echo "--- DT_NEEDED:"
@@ -176,11 +243,11 @@ stdenvNoCC.mkDerivation {
     runHook postInstallCheck
   '';
 
-  passthru = { inherit koboToolchain libresslSdk koboCurl koboCpr koboPrefix; };
+  passthru = { inherit toolchain libresslSdk crossCurl crossCpr prefix; };
 
   meta = with lib; {
-    description = "libbiblo_lua.so cross-built for Kobo e-readers (KOReader Lua C module)";
-    license = licenses.lgpl3Plus;
+    description = "libbiblo_lua.so cross-built for ${target} e-readers (KOReader Lua C module)";
+    license = licenses.mit;
     platforms = [ "x86_64-linux" ];
   };
 }

@@ -10,7 +10,7 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 | ![Search results](docs/screenshots/search-results.png) | ![Filters](docs/screenshots/filters.png) |
 | Search results, cover-first, e-books only by default. | Biblo's own filters as chips, with Clear and Show results. |
 | ![Title](docs/screenshots/title.png) | ![Sample](docs/screenshots/sample.png) |
-| A title: cover, formats, where you stand, the actions and the key facts; the rest is one page on. | A free sample opens as a real book in KOReader's reader. |
+| A title: cover, formats, where you stand, the actions and the key facts; "More about this book" has the rest. | A free sample opens as a real book in KOReader's reader. |
 | ![Loans](docs/screenshots/loans.png) | ![Reservations](docs/screenshots/reservations.png) |
 | Everyone's loans on a shared device, with expiry, Renew and the fee notice. | Ready to borrow first (with the deadline), then the queue. |
 | ![Account](docs/screenshots/account.png) | ![Messages](docs/screenshots/messages.png) |
@@ -21,8 +21,12 @@ e-book and audiobook service (formerly eReolen), without leaving KOReader.
 | Every edition of a title, each with its details. | "How loans work", with your card's numbers. |
 | ![Sign in](docs/screenshots/sign-in.png) | ![Suggestions](docs/screenshots/search-suggestions.png) |
 | Signed out: pick your library and sign in. | Suggestions as you type: authors, subjects, titles. |
-| ![More about a title](docs/screenshots/title-more.png) | |
-| A title's second page: the whole blurb, details, editions and related lists. | |
+| ![More about a title](docs/screenshots/title-more.png) | ![Library search](docs/screenshots/library-search.png) |
+| More about a title: the whole blurb, details, editions and related lists. | Choosing a library: "ode" finds Odense, by name or town. |
+| ![Sample downloading](docs/screenshots/sample-downloading.png) | ![Sample downloaded](docs/screenshots/sample-downloaded.png) |
+| A sample downloading: the button fills as it comes. | A saved sample, with a button to remove it. |
+| ![Downloads](docs/screenshots/downloads.png) | |
+| Settings › Downloads: the files saved on this device. | |
 
 The screens are the plugin's own, not KOReader's file-browser menus: a small
 UI kit (`biblokit.lua`) paints them with the Kindle app's layout, type scale,
@@ -57,12 +61,11 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   real loan (creating a loan needs no keys; only opening the book does).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
-- **Protected reading is experimental.** **Read** opens a text view in the
-  plugin after an online loan check. The app may reuse a sealed archive from
-  its cache; readable content stays in memory. See the
-  [setup notes](../README.md#status). Use the Nix Kobo build for this feature;
-  the standalone cross build only supports samples.
-- **Still to test:**
+- **Not built yet:**
+  - **Reading a loan.** Biblo hands a book's key only to its own app, so there
+    is no download; a loan's
+    **Read** button is greyed out. Samples are the exception: they are plain
+    EPUBs and open for real.
   - **Some live writes untested.** Borrowing, want-to-read, the reminder
     settings and changing the PIN have been tried on a real account; renew,
     reserving a title that is out and deleting messages have only been
@@ -84,8 +87,11 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
   filters (language, genre, audience, …). Results are e-books only by default;
   switch that off on the Search tab or in Filters.
 - **Read a sample**: every title with an e-book has a free sample, an ordinary
-  EPUB, which opens in KOReader's reader. The one thing you can really read
-  here today.
+  EPUB, which opens in KOReader's reader. The button shows download progress.
+  Remove a saved sample from its title page or Settings › Downloads. A title
+  you have on loan shows no sample button.
+- **Read a loan** in the experimental protected text reader, which also allows
+  offline save. See [protected reading setup](../lib/README.md#protected-reading).
 - **Titles** show the blurb, formats, year, language, publisher and series,
   whether you can borrow or reserve it, and links to more by the author, the
   rest of the series and what other readers borrowed, plus every edition with
@@ -105,7 +111,8 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
   how soon they expire; reservations; want-to-read; messages from the
   library; and a notice when you have unpaid fees.
 - **Settings**: your email and phone with their reminders, change PIN, add a
-  person, change library (any of the 101 Danish public libraries), help.
+  person, change library (any of the 101 Danish public libraries, found by
+  typing part of its name or town), the downloaded files, help.
 - Pages turn with the arrows above the tabs, a swipe, or the page-turn keys;
   Back (or the arrow top left) returns to where you were, ✕ leaves Biblo.
 
@@ -120,6 +127,20 @@ will run it. From the repository root:
 nix build .#kobo
 scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
 ```
+
+**Kindle** (jailbroken, with KOReader). Take the build matching the KOReader
+you installed: `kindlehf` for firmware 5.16.3 and later, `kindlepw2` for older
+firmware on the Paperwhite 2 and later.
+
+```sh
+nix build .#kindlehf       # or .#kindlepw2
+cp -rL result/biblo.koplugin /mnt/kindle/koreader/plugins/   # Kindle mounted over USB
+```
+
+The Kindle build recipe is tblum's, from ereolenWrapper#28. Both builds pass
+`lib/cross/ereader/qemu-smoke.sh` (the library loads in that KOReader's own
+LuaJIT under QEMU, reaches Biblo over HTTPS and signs in a demo patron), but
+neither has been tried on a device yet.
 
 **Desktop**
 
@@ -142,6 +163,43 @@ library needs no binding work. `bibloapi.lua` is the only file that touches it.
 The plugin also carries `mock/`, the recorded catalogue snapshot and the sample
 patron, which test mode and the screenshots run on.
 
+| File | What it does |
+|---|---|
+| `main.lua` | The KOReader plugin: menu entry, dispatcher action, opening Biblo. |
+| `bibloapp.lua` | Navigation: the view stack, tabs, loading, paging. |
+| `bibloactions.lua` | What the user does: borrow, reserve, renew, sign in, the dialogs. |
+| `bibloviews/` | The screens, by tab: `home`, `search`, `title`, `loans`, `account`. |
+| `biblokit.lua` | The UI kit: the canvas, rows, sheets and the full-screen widget. |
+| `biblocovers.lua` | Cover images: download, disk cache, thumbnails. |
+| `bibloapi.lua` | The one door to libbiblo. |
+| `bibloutil.lua` | Pure helpers (dates, money, filters, paging), unit-tested. |
+| `bibloi18n.lua` | The Danish, and the choice of language. |
+| `biblodemo.lua` | `BIBLO_DEMO` screens for the screenshots; offline mock mode only. |
+
+Every module name starts with `biblo`: KOReader appends plugin directories to
+the end of `package.path`, so a plain `app` or `views/home` could load another
+plugin's file.
+
+## Tests
+
+```sh
+nix build .#checks.x86_64-linux.koreader-tests
+```
+
+runs, under plain LuaJIT with KOReader stubbed out (`test/stubs.lua`):
+
+- `test/test_util.lua`: the helpers in `bibloutil.lua` and the date formats,
+  in Danish and English, across daylight saving time.
+- `test/test_draw.lua`: a smoke test. Every view loads from the real libbiblo
+  in offline mock mode and draws through the real canvas, signed out, signed
+  in and with two people on the device, without an error.
+- `tools/check-i18n.lua`: every translated string has Danish, with no key
+  twice; Danish nothing uses is listed. Tables that `_` reaches indirectly are
+  marked `-- i18n`.
+
+Without Nix: `luajit test/run.lua [PLUGIN_DIR]`, with `BIBLO_LIB_DIR` pointing
+at a directory holding `libbiblo_lua.so` for the draw test.
+
 ## Screenshots
 
 ```sh
@@ -152,8 +210,17 @@ koreader/tools/screenshots.sh shots/ result front-page=frontpage search-results=
 Each `name=demo` pair is one emulator run with `BIBLO_DEMO=demo`, which opens a
 screen at startup: `frontpage`, `always`, `categories`, `category:<n>`,
 `search:<query>`, `type:<text>` (the search box with suggestions),
-`pick:<text>` (and a tap on the first one), `title:<workId>`, `title2:<workId>` (its second page), `mytitle:<workId>` (signed in),
-`loans`, `reservations`, `favorites`, `account` or `signin`.
+`pick:<text>` (and a tap on the first one), `title:<workId>`, `title2:<workId>` (its "More about this book"), `mytitle:<workId>` (signed in),
+`downloading:<workId>` (the sample's download, held past 60 %),
+`downloaded:<workId>`, `downloads`, `libpick:<text>` (the library search),
+`loans`, `reservations`, `favorites`, `account` or `signin`; `shared:<demo>`
+signs in a second sample patron first. The full list is in `biblodemo.lua`.
+`WAIT` (seconds per shot, default 14) gives slow connections time for the
+covers, which load one by one behind the front page's.
+The demo runs only with `BIBLO_MOCK=all`, since it signs in with made-up card
+numbers. The script exits 1 when a KOReader log shows the plugin failing to
+load, a view failing to load or draw, or a Lua error, so a screenshot run is
+also a smoke test of the real thing.
 
 ## Known gaps
 

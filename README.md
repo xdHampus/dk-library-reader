@@ -1,104 +1,152 @@
-# biblo-ereader
+<h1 align="center">dk-library-reader</h1>
 
-Borrow from [Biblo](https://biblo.dk), the Danish public libraries' e-book
-service, on e-readers. Biblo replaced eReolen in November 2026; this repo
-replaces the three eReolen projects that came before it (the wrapper, the
-KOReader plugin and the Kindle port), with their history kept.
+<p align="center">
+  <strong>Borrow e-books from Danish public libraries, right on your e-reader.</strong><br>
+  Browse, search, borrow and reserve from <a href="https://biblo.dk">Biblo</a> on a Kobo or a Kindle.
+</p>
 
-| Part | What it is |
-|---|---|
-| [`lib/`](lib/README.md) | **libbiblo**, a C++ client for Biblo's API. `libbiblo.so` for C++, `libbiblo_lua.so` for Lua. |
-| [`koreader/`](koreader/README.md) | **biblo.koplugin**, a KOReader plugin. Desktop and Kobo builds. |
-| [`kindle/`](kindle/README.md) | **Biblo for Kindle**, a native GTK 2 app for jailbroken Kindles (desktop preview so far). |
-| [`mcp/`](mcp/README.md) | **biblo-mcp**, an MCP server so an assistant can search, check loans and borrow (`nix run .#mcp`). |
-| [`docs/api.md`](docs/api.md) | The reverse-engineered API reference. |
+<p align="center">
+  English · <a href="README.da.md">Dansk</a>
+</p>
 
-KOReader (Kobo Libra) on the left, Kindle (Paperwhite 5) on the right:
+<table align="center">
+  <tr>
+    <td><img src="koreader/docs/screenshots/front-page.png" width="260" alt="Front page"></td>
+    <td><img src="koreader/docs/screenshots/title.png" width="260" alt="A title"></td>
+    <td><img src="koreader/docs/screenshots/loans.png" width="260" alt="Loans"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The library's front page</sub></td>
+    <td align="center"><sub>A title, ready to borrow</sub></td>
+    <td align="center"><sub>Your loans and quota</sub></td>
+  </tr>
+</table>
 
-![Front page](docs/compare/front-page.png)
-![Search](docs/compare/search-results.png)
-![Search filters](docs/compare/filters.png)
-![Title on loan](docs/compare/title.png)
-![Loans](docs/compare/loans.png)
-![Reservations](docs/compare/reservations.png)
-![Borrowing on a shared device](docs/compare/household.png)
-![Messages](docs/compare/messages.png)
-![Account](docs/compare/account.png)
-![Settings](docs/compare/settings.png)
+Biblo is the Danish public libraries' e-book and audiobook service, which
+replaced eReolen in November 2026. This project brings it to e-readers: a
+KOReader plugin for Kobo and Kindle, a native Kindle app, and the C++ library
+underneath both.
 
-Both apps speak Danish and English: they follow the device's language, and
-Settings can choose one. Danish wording follows the Biblo app's own
-(Lån, Reservér, Huskeliste, Udgaver). In Danish:
+## Features
 
-![Forside](docs/compare/da/front-page.png)
-![Lån](docs/compare/da/loans.png)
+- **Browse** the library's front page, the always-available titles and the
+  curated categories.
+- **Search** with suggestions as you type, an e-books-only switch and Biblo's
+  own filters.
+- **Borrow and reserve** on your real library card. Reservations show when
+  they're ready.
+- **Read a free sample** of any e-book, straight in KOReader.
+- **Protected loans** can be read in the Kindle desktop preview's EPUB view
+  or KOReader's text viewer. The feature is experimental and disabled by
+  default. See [protected reading setup](lib/README.md#protected-reading).
+- **Your account**: loans with the quota left, renewals, want-to-read,
+  messages from the library, contact details and reminders.
+- **Shared e-readers**: several people can sign in on one device. Lists show
+  whose loan is whose, and borrowing asks whose card to use.
+- **Danish and English**, following the device's language.
 
-## Status
+Sign in with your library card and PIN, as in the Biblo app. All 101 Biblo
+libraries are supported.
 
-- **Browsing is real**: libraries, the front page, categories, search, titles
-  and "more by the author" lists come live from Biblo, signed out.
-- **Sign-in is real.** Card number and PIN go through login.bib.dk's library
-  form, as in the Biblo app, and the account is your real one: loans,
-  reservations, want-to-read and loan quotas, live.
-- **Borrowing is real; returning doesn't exist.** Creating a loan needs no
-  keys (only opening the book does), so Borrow and borrowing a ready
-  reservation are the real thing, tested on a real account. Biblo has no early return at all: e-book loans end
-  by themselves (the API refuses returns from the Biblo app type), so live
-  mode shows no Return. Demo patrons (`BIBLO_MOCK=account`) can also return.
-- **Shared devices**: several people can sign in on one e-reader. Lists show
-  everyone's loans with whose they are, borrowing asks whose card, and
-  switching person needs no PIN. One person signed in looks as before.
-- **What Biblo's own app has, for e-books:** free samples (a plain EPUB, which
-  KOReader opens and reads; the Kindle app converts it when a converter is
-  installed), reservations split into ready and in queue, the loan quota with
-  "How loans work", an e-books-only search filter plus Biblo's other filters
-  and recent searches, messages from the library, editions with full details,
-  renewing loans, unpaid fees, and settings (contact details and reminders,
-  change PIN, change library, help). The physical-library parts of DDF's apps
-  (pickup branches, events, opening hours) are left out.
-- **Protected reading is experimental and disabled by default.** The Kindle
-  desktop preview renders loans in a paginated EPUB view. The KOReader plugin
-  displays extracted text. Decrypted resources and keys stay in memory. An
-  online session ends after 15 minutes or at loan expiry, whichever is earlier.
-  The Kindle app remains a desktop preview.
-- Enable live use only after approval for this integration. An approved
-  setup uses `BIBLO_WDB_APPROVED=1` and the provider's client key
-  (`BIBLO_WDB_API_KEY` or `wdb-api-key` in the private state directory).
-  The loan must already have a provider checkout. The Kindle desktop preview
-  has opened a live loan and reopened its encrypted offline copy. Physical
-  device validation is still pending.
-- The download cache uses authenticated encryption for the entire archive.
-  It keeps one book until its checkout or loan ends, for at most 24 hours.
-  Expired files are removed the next time the app checks the cache, and
-  signing out clears it. Set `BIBLO_LOAN_CACHE_DIR` to an empty value to
-  disable caching or to a directory excluded from device backups.
-- **Offline reading needs separate provider approval.** With
-  `BIBLO_WDB_OFFLINE_APPROVED=1`, choose **Save offline** in the reader.
-  Each account keeps one encrypted offline book and gets a random software key
-  on its first save. No passphrase is required.
-  **Offline book** reopens it without network access until the last confirmed
-  loan or checkout expiry. Once locked, **Check with Biblo** reopens a
-  confirmed renewal or removes a confirmed inactive loan. Failed checks leave
-  the download in place. Signing out deletes that account's book and key.
-- Keys default to `loan-keys` under app state. Set `BIBLO_LOAN_KEY_DIR`
-  to a writable internal directory outside the USB-visible volume and backups
-  where one has been verified. The software key can be copied with sufficient
-  filesystem access; this does not provide hardware-backed protection. The
-  recorded clock floor cannot stop rollback of a full backup or modified
-  device. Keep offline use disabled until the provider accepts this design.
-- **Devices**: the Kobo plugin builds (`nix build .#kobo`). The Kindle app runs
-  as a desktop preview; its device build is still to do.
+## Get it
 
-## Build
+| Device | Use | Status |
+|---|---|---|
+| **Kobo** with KOReader | [KOReader plugin](koreader/README.md) | Works |
+| **Kindle** with KOReader (jailbroken) | [KOReader plugin](koreader/README.md) | Builds and passes emulated tests; not yet tried on a device |
+| **Kindle**, native app (jailbroken) | [Biblo for Kindle](kindle/README.md) | Runs as a desktop preview; device build to do |
+| **Desktop** KOReader | [KOReader plugin](koreader/README.md) | Works |
+| **AI assistants** (Claude and other MCP clients) | [biblo-mcp](mcp/README.md) | Works |
+
+The plugin includes a compiled library, so take the build for your device.
+From the repository root:
 
 ```sh
-nix develop                       # compilers, libcpr, LuaJIT headers, GTK 2, Xvfb
-nix build .#koplugin              # the plugin for desktop KOReader
-nix build .#kobo                  # the plugin for a Kobo
-kindle/tools/preview.sh           # the Kindle app at Paperwhite size under Xvfb
-koreader/tools/screenshots.sh     # regenerate the KOReader screenshots
+# Kobo
+nix build .#kobo
+scp -r result/biblo.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
+
+# Kindle with KOReader (mounted over USB): kindlehf for firmware 5.16.3
+# and later, kindlepw2 for older firmware
+nix build .#kindlehf
+cp -rL result/biblo.koplugin /mnt/kindle/koreader/plugins/
+```
+
+Restart KOReader and open **Biblo** from the main menu's search tab. See the
+[plugin's README](koreader/README.md) for details.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="koreader/docs/screenshots/search-suggestions.png" width="260" alt="Search suggestions"></td>
+    <td><img src="koreader/docs/screenshots/filters.png" width="260" alt="Search filters"></td>
+    <td><img src="koreader/docs/screenshots/categories.png" width="260" alt="Categories"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Suggestions as you type</sub></td>
+    <td align="center"><sub>Biblo's filters</sub></td>
+    <td align="center"><sub>Categories</sub></td>
+  </tr>
+  <tr>
+    <td><img src="koreader/docs/screenshots/household.png" width="260" alt="Whose card"></td>
+    <td><img src="koreader/docs/screenshots/reservations.png" width="260" alt="Reservations"></td>
+    <td><img src="koreader/docs/screenshots/account.png" width="260" alt="Account"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Borrowing on a shared device</sub></td>
+    <td align="center"><sub>Reservations</sub></td>
+    <td align="center"><sub>The account</sub></td>
+  </tr>
+</table>
+
+The native Kindle app has the same screens, drawn in the Kindle's own style:
+
+<table>
+  <tr>
+    <td><img src="kindle/docs/screenshots/home.png" width="260" alt="Kindle: home"></td>
+    <td><img src="kindle/docs/screenshots/title.png" width="260" alt="Kindle: a title"></td>
+    <td><img src="kindle/docs/screenshots/loans.png" width="260" alt="Kindle: loans"></td>
+  </tr>
+</table>
+
+<sub>KOReader's desktop emulator at Kobo Libra size, and the Kindle app at
+Paperwhite size. The catalogue is real Biblo data; the patrons are demo
+accounts.</sub>
+
+## For developers
+
+| Folder | What it is |
+|---|---|
+| [`lib/`](lib/README.md) | **libbiblo**, a C++ client for Biblo's API, also usable from Lua. |
+| [`koreader/`](koreader/README.md) | **biblo.koplugin**, the KOReader plugin. |
+| [`kindle/`](kindle/README.md) | **Biblo for Kindle**, a native GTK 2 app for jailbroken Kindles. |
+| [`mcp/`](mcp/README.md) | **biblo-mcp**, an MCP server for AI assistants. |
+| [`docs/api.md`](docs/api.md) | The API reference. |
+
+```sh
+nix develop                     # compilers, libraries, GTK 2, Xvfb
+nix build .#koplugin            # the plugin for desktop KOReader
+kindle/tools/preview.sh         # the Kindle app at Paperwhite size
+koreader/tools/screenshots.sh   # regenerate the screenshots
 ```
 
 Everything runs offline with `BIBLO_MOCK=all`, against catalogue responses
 recorded in `lib/mock/`.
 
+## Thanks
+
+The Kindle KOReader build is tblum's, from
+[ereolenWrapper#28](https://github.com/xdHampus/ereolenWrapper/pull/28).
+This project carries on from the earlier eReolen projects, whose history it
+keeps.
+
+## License
+
+[MIT](LICENSE). The license covers this project's code and docs. It does not
+cover the catalogue data recorded in `lib/mock/` (descriptions and cover links
+belong to their publishers and DBC), the book covers in the screenshots, or
+the Biblo app identifiers in `lib/src/appid.h`.
+
+This is an independent project, not made by or affiliated with Det Digitale
+Folkebibliotek or Biblo.

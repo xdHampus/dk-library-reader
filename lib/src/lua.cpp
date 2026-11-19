@@ -7,16 +7,22 @@
 //   biblo.configure{ base_url=..., ca_bundle=..., mock="account"|"all"|"", mock_dir=..., state_dir=... }
 //   local r = biblo.call("search", { query = "orwell", offset = 0, limit = 20 })
 //   -- r.ok, r.status, r.error, r.data
+//   biblo.call("sample", { id = id }, function(done, total) ... end)
+//   -- optional progress function for downloads: bytes done, total (-1 while
+//   -- unknown); return false to cancel. It must not call biblo itself.
 //   biblo.operations() -> { "account", "agencies", ... }
 //
-// The lua_* symbols come from the host interpreter (KOReader's LuaJIT), so
-// this is compiled against Lua 5.1 headers and never links liblua itself.
+// On an e-reader the lua_* symbols come from the host interpreter
+// (KOReader's LuaJIT): build with -DBIBLO_LUA_LINK=OFF so the module uses
+// Lua 5.1 headers only. The default (ON) also links liblua, for hosts that
+// expect it.
 extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
 }
 
 #include <memory>
+#include <string>
 #include <mutex>
 
 #include "biblo/biblo.h"
@@ -151,32 +157,116 @@ void pushResult(lua_State* L, const biblo::Result& r) {
     lua_setfield(L, -2, "data");
 }
 
+// lua_error/luaL_error longjmp (or unwind, depending on the LuaJIT build)
+// through the C frames, so they must never be called while a C++ object
+// with a destructor is alive in the same frame. The *Impl functions do the
+// C++ work and leave an error message on the Lua stack; the l_* wrappers,
+// which own no C++ objects, raise it.
+
+// Optional string field of the configure table; false on a wrong type.
+bool stringField(const json& cfg, const char* key, std::string& out, std::string& err) {
+    auto it = cfg.find(key);
+    if (it == cfg.end() || it->is_null()) return true;
+    if (!it->is_string()) {
+        err = std::string("biblo.configure: ") + key + " must be a string";
+        return false;
+    }
+    out = it->get<std::string>();
+    return true;
+}
+
+bool configureImpl(lua_State* L) {
+    std::string err;
+    try {
+        json cfg = toJson(L, 1);
+        biblo::Config c;
+        if (!cfg.is_object()) cfg = json::object();
+        bool ok = stringField(cfg, "base_url", c.baseUrl, err) && stringField(cfg, "ca_bundle", c.caBundle, err) &&
+                  stringField(cfg, "mock", c.mock, err) && stringField(cfg, "mock_dir", c.mockDir, err) &&
+                  stringField(cfg, "state_dir", c.stateDir, err) && stringField(cfg, "loan_cache_dir", c.loanCacheDir, err) &&
+                  stringField(cfg, "user_agent", c.userAgent, err) &&
+                  stringField(cfg, "agency", c.agencyId, err);
+        if (ok) {
+            auto fresh = std::make_unique<biblo::Client>(c);
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_client = std::move(fresh);
+            return true;
+        }
+    } catch (const std::exception& e) {
+        err = std::string("biblo.configure: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
+}
+
 int l_configure(lua_State* L) {
     luaL_checktype(L, 1, LUA_TTABLE);
-    json cfg = toJson(L, 1);
-    biblo::Config c;
-    c.baseUrl = cfg.value("base_url", c.baseUrl);
-    c.caBundle = cfg.value("ca_bundle", c.caBundle);
-    c.mock = cfg.value("mock", c.mock);
-    c.mockDir = cfg.value("mock_dir", c.mockDir);
-    c.stateDir = cfg.value("state_dir", c.stateDir);
-    c.loanCacheDir = cfg.value("loan_cache_dir", c.loanCacheDir);
-    c.userAgent = cfg.value("user_agent", c.userAgent);
-    c.agencyId = cfg.value("agency", c.agencyId);
-    std::lock_guard<std::mutex> lock(g_mutex);
-    g_client = std::make_unique<biblo::Client>(c);
+    if (!configureImpl(L)) return lua_error(L);
     return 0;
+}
+
+// Set while biblo.call runs, so a progress function calling back in fails
+// cleanly instead of deadlocking on g_mutex.
+thread_local bool t_inCall = false;
+
+bool callImpl(lua_State* L, const char* name) {
+    std::string err;
+    if (t_inCall) {
+        lua_pushliteral(L, "biblo.call: not allowed inside a progress function");
+        return false;
+    }
+    try {
+        json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
+        const bool hasProgress = lua_isfunction(L, 3);
+        std::string progressError;
+        biblo::Result r;
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            t_inCall = true;
+            if (hasProgress) {
+                // progress(done, total): total is -1 while unknown; returning
+                // false cancels. Runs on this thread, inside biblo.call.
+                client().setProgress([L, &progressError](int64_t done, int64_t total) {
+                    lua_pushvalue(L, 3);
+                    lua_pushnumber(L, static_cast<lua_Number>(done));
+                    lua_pushnumber(L, static_cast<lua_Number>(total));
+                    if (lua_pcall(L, 2, 1, 0) != 0) {
+                        progressError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "error in progress function";
+                        lua_pop(L, 1);
+                        return false;
+                    }
+                    bool go = !(lua_isboolean(L, -1) && !lua_toboolean(L, -1));
+                    lua_pop(L, 1);
+                    return go;
+                });
+            }
+            try {
+                r = client().call(name, args);
+            } catch (...) {
+                client().setProgress({});
+                t_inCall = false;
+                throw;
+            }
+            client().setProgress({});
+            t_inCall = false;
+        }
+        if (!progressError.empty()) {
+            err = "biblo.call: progress function: " + progressError;
+            lua_pushlstring(L, err.data(), err.size());
+            return false;
+        }
+        pushResult(L, r);
+        return true;
+    } catch (const std::exception& e) {
+        err = std::string("biblo.call: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
 }
 
 int l_call(lua_State* L) {
     const char* name = luaL_checkstring(L, 1);
-    json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
-    biblo::Result r;
-    {
-        std::lock_guard<std::mutex> lock(g_mutex);
-        r = client().call(name, args);
-    }
-    pushResult(L, r);
+    if (!callImpl(L, name)) return lua_error(L);
     return 1;
 }
 

@@ -12,6 +12,11 @@
 #include <cstdint>
 #include <initializer_list>
 #include <string>
+#include <vector>
+
+// Marks English text that is translated later, through a variable, so the
+// key check (test/test_i18n_keys.cpp) still sees it.
+#define N_(text) text
 
 namespace i18n {
 
@@ -20,6 +25,7 @@ bool danish();
 std::string choice();                    // "auto", "da" or "en": what Settings shows
 void setChoice(const std::string& c);    // saves it; takes effect at once
 bool forcedByEnv();                      // BIBLO_LANG is set, so Settings can't change it
+std::vector<std::string> tableKeys();    // the English keys with a Danish entry
 
 }  // namespace i18n
 

@@ -8,7 +8,8 @@ Two caches:
 
   * the encoded bytes, on disk, keyed by URL. A cover is 20-60 KB and never
     changes, so re-fetching one over Wi-Fi to draw a grid the user has already
-    seen is pure latency. The directory is capped and pruned oldest-first.
+    seen is pure latency. pruneCache keeps it to CACHE_MAX_FILES, oldest
+    out first; it runs when Biblo closes.
   * decoded thumbnails, in memory, keyed by URL and target size. Decoding is
     fast but not free, and a grid redraws on every page turn.
 ]]
@@ -24,9 +25,13 @@ local socketutil = require("socketutil")
 local logger = require("logger")
 local util = require("util")
 
+local Util = require("bibloutil")
+
 local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
 local CACHE_MAX_FILES = 400
 local THUMB_LRU_MAX = 24
+-- Seconds. A cover is small; a connection this slow will not draw a grid anyway.
+local QUICK_BLOCK_TIMEOUT, QUICK_TOTAL_TIMEOUT = 8, 15
 
 local BibloCovers = {
     -- "<url>@<w>x<h>" -> BlitBuffer, most recently used last in `thumb_order`.
@@ -40,13 +45,7 @@ function BibloCovers:isCached(url)
 end
 
 function BibloCovers:cachePath(url)
-    -- djb2 over the URL. Collisions would only mean a wrong cover, and the
-    -- length guard makes them vanishingly unlikely in a 400-file directory.
-    local hash = 5381
-    for i = 1, #url do
-        hash = (hash * 33 + url:byte(i)) % 0x7FFFFFFF
-    end
-    return string.format("%s/%08x-%d", CACHE_DIR, hash, #url)
+    return Util.cachePath(CACHE_DIR, url)
 end
 
 local function ensureCacheDir()
@@ -75,8 +74,11 @@ function BibloCovers:pruneCache()
     logger.dbg("Biblo: pruned", #entries - CACHE_MAX_FILES, "cached covers")
 end
 
---- Encoded image bytes for `url`, from disk when possible.
-function BibloCovers:bytes(url)
+--- Encoded image bytes for `url`, from disk when possible. Returns the data,
+-- or nil, a message and true when the connection failed (rather than the
+-- server answering with an error). `quick`: short timeouts, for thumbnails
+-- fetched while the user waits on the UI.
+function BibloCovers:bytes(url, quick)
     local path = self:cachePath(url)
     local file = io.open(path, "rb")
     if file then
@@ -86,7 +88,11 @@ function BibloCovers:bytes(url)
     end
 
     local sink = {}
-    socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT)
+    if quick then
+        socketutil:set_timeout(QUICK_BLOCK_TIMEOUT, QUICK_TOTAL_TIMEOUT)
+    else
+        socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT)
+    end
     local code, headers = socket.skip(1, http.request{
         url = url,
         method = "GET",
@@ -94,6 +100,8 @@ function BibloCovers:bytes(url)
     })
     socketutil:reset_timeout()
 
+    -- LuaSocket reports a failed connection as a message in place of the code.
+    if type(code) ~= "number" then return nil, tostring(code), true end
     if code ~= 200 then
         return nil, "HTTP " .. tostring(code)
     end
@@ -135,9 +143,10 @@ local function fitTo(bb, w, h, fit)
     end
     -- A shelf wants every cover the same height, so small ones grow there.
     if scale == 1 or (scale > 1 and fit ~= "height") then return bb end
+    -- true: the full-size decode is not needed once scaled.
     return RenderImage:scaleBlitBuffer(bb,
         math.max(1, math.floor(bb:getWidth() * scale)),
-        math.max(1, math.floor(bb:getHeight() * scale)))
+        math.max(1, math.floor(bb:getHeight() * scale)), true)
 end
 
 --- GET `url` and decode it at full size, capped to the screen.
@@ -183,9 +192,8 @@ function BibloCovers:thumbnail(url, w, h)
         logger.dbg("Biblo: cover fetch failed", url, err)
         return nil
     end
-    -- Decode straight to roughly the target: MuPDF and turbojpeg both take the
-    -- box, and a smaller decode is a faster decode. fitTo then corrects the
-    -- aspect ratio, since the decoders stretch to the box they are given.
+    -- Decoded at full size, then scaled: the decoders would stretch the image
+    -- to whatever box they are given, and covers differ in shape.
     local bb = RenderImage:renderImageData(data, #data, false)
     if not bb then return nil end
     bb = fitTo(bb, w, h, "height")
