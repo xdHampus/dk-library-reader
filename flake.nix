@@ -47,8 +47,23 @@
         # The plain C++ build without Lua, as the Kindle app links it.
         libbiblo-nolua = pkgs.callPackage ./lib/package.nix { lua = null; };
       };
+
+      # The KOReader plugin's checks, under plain LuaJIT: unit tests, the draw
+      # smoke test against the packaged plugin (real libbiblo, offline mock
+      # data) and the Danish strings.
+      koreaderChecks = {
+        koreader-tests = pkgs.runCommand "biblo-koreader-tests" {
+          nativeBuildInputs = [ pkgs.luajit ];
+        } ''
+          cp -r ${./koreader/test} test
+          cp -r ${./koreader/tools} tools
+          BIBLO_REQUIRE_LIB=1 luajit test/run.lua ${koplugin}/biblo.koplugin
+          luajit tools/check-i18n.lua ${koplugin}/biblo.koplugin
+          touch $out
+        '';
+      };
     in {
-      checks.${system} = libChecks;
+      checks.${system} = libChecks // koreaderChecks;
 
       packages.${system} = {
         default = koplugin;

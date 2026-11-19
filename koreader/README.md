@@ -155,6 +155,43 @@ library needs no binding work. `bibloapi.lua` is the only file that touches it.
 The plugin also carries `mock/`, the recorded catalogue snapshot and the sample
 patron, which test mode and the screenshots run on.
 
+| File | What it does |
+|---|---|
+| `main.lua` | The KOReader plugin: menu entry, dispatcher action, opening Biblo. |
+| `bibloapp.lua` | Navigation: the view stack, tabs, loading, paging. |
+| `bibloactions.lua` | What the user does: borrow, reserve, renew, sign in, the dialogs. |
+| `bibloviews/` | The screens, by tab: `home`, `search`, `title`, `loans`, `account`. |
+| `biblokit.lua` | The UI kit: the canvas, rows, sheets and the full-screen widget. |
+| `biblocovers.lua` | Cover images: download, disk cache, thumbnails. |
+| `bibloapi.lua` | The one door to libbiblo. |
+| `bibloutil.lua` | Pure helpers (dates, money, filters, paging), unit-tested. |
+| `bibloi18n.lua` | The Danish, and the choice of language. |
+| `biblodemo.lua` | `BIBLO_DEMO` screens for the screenshots; offline mock mode only. |
+
+Every module name starts with `biblo`: KOReader appends plugin directories to
+the end of `package.path`, so a plain `app` or `views/home` could load another
+plugin's file.
+
+## Tests
+
+```sh
+nix build .#checks.x86_64-linux.koreader-tests
+```
+
+runs, under plain LuaJIT with KOReader stubbed out (`test/stubs.lua`):
+
+- `test/test_util.lua`: the helpers in `bibloutil.lua` and the date formats,
+  in Danish and English, across daylight saving time.
+- `test/test_draw.lua`: a smoke test. Every view loads from the real libbiblo
+  in offline mock mode and draws through the real canvas, signed out, signed
+  in and with two people on the device, without an error.
+- `tools/check-i18n.lua`: every translated string has Danish, with no key
+  twice; Danish nothing uses is listed. Tables that `_` reaches indirectly are
+  marked `-- i18n`.
+
+Without Nix: `luajit test/run.lua [PLUGIN_DIR]`, with `BIBLO_LIB_DIR` pointing
+at a directory holding `libbiblo_lua.so` for the draw test.
+
 ## Screenshots
 
 ```sh
@@ -166,7 +203,12 @@ Each `name=demo` pair is one emulator run with `BIBLO_DEMO=demo`, which opens a
 screen at startup: `frontpage`, `always`, `categories`, `category:<n>`,
 `search:<query>`, `type:<text>` (the search box with suggestions),
 `pick:<text>` (and a tap on the first one), `title:<workId>`, `title2:<workId>` (its second page), `mytitle:<workId>` (signed in),
-`loans`, `reservations`, `favorites`, `account` or `signin`.
+`loans`, `reservations`, `favorites`, `account` or `signin`; `shared:<demo>`
+signs in a second sample patron first. The full list is in `biblodemo.lua`.
+The demo runs only with `BIBLO_MOCK=all`, since it signs in with made-up card
+numbers. The script exits 1 when a KOReader log shows the plugin failing to
+load, a view failing to load or draw, or a Lua error, so a screenshot run is
+also a smoke test of the real thing.
 
 ## Known gaps
 

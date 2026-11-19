@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation {
     dir="$out/biblo.koplugin"
     mkdir -p "$dir/lib"
     cp *.lua "$dir/"
-    cp -r icons "$dir/icons"
+    cp -r bibloviews icons "$dir/"
     cp ${libbiblo}/lib/libbiblo_lua.so "$dir/lib/"
     cp -r ${libbiblo}/share/biblo/mock "$dir/mock"
     runHook postInstall
