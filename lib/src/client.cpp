@@ -100,7 +100,11 @@ ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stat
         Operation inner = ops.at(name);
         bool sortByDue = std::string(name) == "loans";
         ops[name] = [this, inner, sortByDue](const json& a) {
-            Result r = forAccounts(a, [&]() { return inner(a); });
+            // My Loans shows loans, reservations and the account together.
+            Result r = forAccounts(a, [&]() {
+                warm(patronPaths());
+                return inner(a);
+            });
             if (r.ok && sortByDue)
                 std::sort(r.data.begin(), r.data.end(), [](const json& x, const json& y) {
                     return x["dueDate"].get<int64_t>() < y["dueDate"].get<int64_t>();

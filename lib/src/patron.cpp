@@ -46,6 +46,7 @@ Result unauthorized() { return Result::fail("unauthorized", "Sign in first"); }
 void ClientImpl::registerPatronOps() {
     define("account", [this](const json&) {
         if (!signedIn()) return Result::fail("unauthorized", "Sign in to see your account");
+        warm(patronPaths(), {"v1/agencies/" + agencyId(), agencyPath("configuration")});
         json acc, quotas, loans = json::array(), resv = json::array();
         Result r = backend->account(acc, quotas);
         if (!r.ok) return r;

@@ -83,6 +83,11 @@ TEST_CASE_FIXTURE(Live, "everyone's loans: one failing account does not hide the
     srv.on("POST v1/auth/login", fake::tokens("A2", "R2"));
     signIn();
     REQUIRE(c.call("accounts", json::object()).data.size() == 2);
+    // Failures are not remembered, so this first, then the partial case.
+    srv.on("GET v1/agencies/746100/account/loans", [](const HttpRequest&) { return fake::status(500); });
+    auto none = c.call("loans", json::object());
+    CHECK_FALSE(none.ok);
+    CHECK(none.code == "server");
     json loan{{"id", "L"}, {"dueDate", "2026-12-01T00:00:00Z"}, {"record", {{"title", "T"}}}};
     srv.on("GET v1/agencies/746100/account/loans", [loan](const HttpRequest& r) {
         return fake::bearer(r) == "Bearer A1" ? fake::ok(json{{"data", {loan}}}) : fake::status(500);
@@ -93,10 +98,6 @@ TEST_CASE_FIXTURE(Live, "everyone's loans: one failing account does not hide the
     CHECK(r.data.size() == 1);
     CHECK(r.data[0]["account"]["name"] == "One");
     CHECK(r.error.find("Two") != std::string::npos);
-    srv.on("GET v1/agencies/746100/account/loans", [](const HttpRequest&) { return fake::status(500); });
-    r = c.call("loans", json::object());
-    CHECK_FALSE(r.ok);
-    CHECK(r.code == "server");
 }
 
 TEST_CASE_FIXTURE(Live, "HTTP errors and garbage become codes") {
@@ -238,4 +239,22 @@ TEST_CASE_FIXTURE(Live, "content pages are kept on disk; other answers are not")
     CHECK(cached.data["shelves"][0]["items"].size() == 1);
     CHECK(down.log.empty());
     CHECK(again.call("search", {{"query", "x"}}).code == "network");
+}
+
+TEST_CASE_FIXTURE(Live, "signed-in answers: asked for once per screen, forgotten after a change") {
+    signIn();
+    srv.on("GET v1/agencies/746100/account/loans", json{{"data", json::array()}});
+    srv.on("GET v1/agencies/746100/account/reservations", json{{"data", json::array()}});
+    REQUIRE(c.call("loans", json::object()).ok);
+    REQUIRE(c.call("reservations", json::object()).ok);
+    REQUIRE(c.call("account", json::object()).ok);
+    // My Loans' three calls: each signed-in path went out once, together.
+    CHECK(srv.count("GET v1/agencies/746100/account/loans") == 1);
+    CHECK(srv.count("GET v1/agencies/746100/account/reservations") == 1);
+    CHECK(srv.count("GET v1/agencies/746100/account") == 1);
+    // A change makes them stale.
+    srv.on("POST v1/agencies/746100/account/loans/renew", json{{"data", json::array()}});
+    c.call("renew", {{"loanId", "L1"}});
+    REQUIRE(c.call("loans", json::object()).ok);
+    CHECK(srv.count("GET v1/agencies/746100/account/loans") == 2);
 }

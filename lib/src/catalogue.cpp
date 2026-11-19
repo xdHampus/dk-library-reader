@@ -261,6 +261,10 @@ void ClientImpl::registerCatalogueOps() {
         std::string id = strArg(a, "id");
         if (id.empty()) return Result::fail("rejected", "No title given");
         json raw, status;
+        warm(signedIn() ? std::vector<std::string>{"v1/user/favorites", agencyPath("account/loans"),
+                                                    agencyPath("account/reservations")}
+                        : std::vector<std::string>{},
+             {agencyPath("works/" + id), agencyPath("works/" + id + "/material-type-status")});
         Result r = get(agencyPath("works/" + id), {}, raw);
         if (!r.ok) return r;
         get(agencyPath("works/" + id + "/material-type-status"), {}, status);  // optional
@@ -276,6 +280,7 @@ void ClientImpl::registerCatalogueOps() {
             w["favorite"] = true;
         for (const auto& accEntry : visibleAccounts()) {
             asAccount(str(accEntry, "id"), [&]() {
+                warm({agencyPath("account/loans"), agencyPath("account/reservations")});  // the others on the device
                 json list;
                 if (patronList("loans", list).ok)
                     for (const auto& l : list)

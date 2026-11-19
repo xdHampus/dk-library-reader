@@ -98,6 +98,10 @@ struct ClientImpl {
     std::set<std::string> removed;  // accounts signed out here, not yet saved
     struct Cached { int64_t at; std::string body; };
     std::map<std::string, Cached> cache;
+    // Signed-in GETs, "<account id> <key>": a screen and the next one ask
+    // for the same loans and reservations. Short, and cleared by any change.
+    std::map<std::string, Cached> authCache;
+    static constexpr int64_t kAuthFresh = 60;
     static constexpr size_t kCacheMax = 200;
     std::map<std::string, Operation> ops;
     Transport transport;            // the network; tests substitute a fake
@@ -169,6 +173,8 @@ struct ClientImpl {
                bool needsAuth = false);
     Result getUrl(const std::string& url, json& out);
     void prefetchUrls(const std::vector<std::string>& urls);
+    void warm(const std::vector<std::string>& patron, const std::vector<std::string>& catalogue = {});
+    std::vector<std::string> patronPaths() const;  // everything `account` reads
     // Content pages on disk (transport.cpp): shown at once, refreshed behind.
     std::string diskCopyPath(const HttpRequest& req, const std::string& key) const;
     bool diskCopy(const HttpRequest& req, const std::string& key, std::string& body);

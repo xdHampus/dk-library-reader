@@ -129,6 +129,9 @@ What an e-reader waits on is round trips, not bytes, so:
   a copy more than ten minutes old is fetched again in the background for next
   time. Biblo's server can take seconds over a shelf nobody has asked for in a
   while.
+- Signed-in answers are remembered for a minute per account and forgotten on
+  any change (borrow, renew, ...). The screens that need several (My Loans,
+  the account, a title) ask for all of them side by side first.
 - `prefetch` downloads cover images in the background, several at a time, for
   front ends whose UI thread cannot wait on the network (KOReader).
 

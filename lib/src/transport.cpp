@@ -142,6 +142,7 @@ HttpResponse ClientImpl::transmit(const HttpRequest& req) {
 
 // The v1/auth/* client: HTTP Basic with the app's OAuth client.
 HttpResponse ClientImpl::sendAuth(HttpRequest& req) {
+    authCache.clear();  // signing in or out: nothing recent is anyone's any more
     appHeaders(req);
     req.basicAuth = {kClientId, kClientSecret};
     return transmit(req);
@@ -159,8 +160,20 @@ Result ClientImpl::api(HttpRequest req, json* raw, bool needsAuth) {
             return Result::fail("offline", "Not in the offline sample data: " + req.method + " " + req.path, 404);
         return toResult(r, raw);
     }
+    // A change (borrow, renew, ...) may make any recent answer wrong.
+    if (req.method != "GET") authCache.clear();
+    std::string authKey;
     if (needsAuth) {
         if (!signedIn()) return Result::fail("unauthorized", "Sign in to see this");
+        if (req.method == "GET") {
+            authKey = str(session, "id") + " " + Mock::fileName(req);
+            auto it = authCache.find(authKey);
+            if (it != authCache.end() && now() - it->second.at < kAuthFresh) {
+                r.status = 200;
+                r.body = it->second.body;
+                return toResult(r, raw);
+            }
+        }
         Result fresh = refreshIfNeeded();
         if (!fresh.ok) return fresh;
         req.headers["Authorization"] = "Bearer " + str(session, "accessToken");
@@ -187,6 +200,7 @@ Result ClientImpl::api(HttpRequest req, json* raw, bool needsAuth) {
         r = transmit(req);
     }
     Result res = toResult(r, raw);
+    if (!authKey.empty() && res.ok && r.status == 200) authCache[authKey] = {now(), r.body};
     if (anonymousGet && res.ok && r.status == 200) {  // never cache an unreadable answer
         remember(key, r.body);
         if (std::string path = diskCopyPath(req, key); !path.empty()) writeDiskCopy(path, now(), r.body);
@@ -215,34 +229,76 @@ void ClientImpl::remember(const std::string& key, const std::string& body) {
 // Fetches the anonymous GETs among `urls` side by side into the cache, so
 // the getUrl calls that follow answer from memory. A page's shelves are a
 // dozen requests; one after another they took seconds.
-void ClientImpl::prefetchUrls(const std::vector<std::string>& urls) {
+void ClientImpl::prefetchUrls(const std::vector<std::string>& urls) { warm({}, urls); }
+
+// What a signed-in screen is about to ask for, side by side: `patron` paths
+// as the active account, into authCache; anonymous `catalogue` paths into the
+// cache, as prefetchUrls. The calls that follow answer from memory; whatever
+// failed here they simply send again.
+void ClientImpl::warm(const std::vector<std::string>& patron, const std::vector<std::string>& catalogue) {
     if (mockAll()) return;
-    std::vector<HttpRequest> reqs;
-    std::vector<std::string> keys;
-    for (const auto& url : urls) {
-        HttpRequest req;
-        splitUrl(url, req.path, req.query);
-        if (isAccountPath(req.path)) continue;
-        appHeaders(req);
-        std::string key = Mock::fileName(req);
-        auto it = cache.find(key);
-        if (it != cache.end() && now() - it->second.at < kFresh) continue;
+    bool live = !mockAccount() && signedIn() && refreshIfNeeded().ok;
+    std::string who = str(session, "id"), token = str(session, "accessToken");
+    struct Job { HttpRequest req; std::string key; bool patron; HttpResponse resp; };
+    std::vector<Job> jobs;
+    auto queued = [&](const std::string& key) {
+        for (const auto& j : jobs) if (j.key == key) return true;
+        return false;
+    };
+    for (const auto& path : live ? patron : std::vector<std::string>{}) {
+        Job j;
+        j.req.path = path;
+        appHeaders(j.req);
+        j.req.headers["Authorization"] = "Bearer " + token;
+        j.key = who + " " + Mock::fileName(j.req);
+        j.patron = true;
+        auto it = authCache.find(j.key);
+        if ((it != authCache.end() && now() - it->second.at < kAuthFresh) || queued(j.key)) continue;
+        jobs.push_back(std::move(j));
+    }
+    for (const auto& path : catalogue) {
+        Job j;
+        splitUrl(path, j.req.path, j.req.query);
+        appHeaders(j.req);
+        j.key = Mock::fileName(j.req);
+        j.patron = false;
+        auto it = cache.find(j.key);
         std::string onDisk;
-        if (diskCopy(req, key, onDisk)) continue;  // shown from disk; refreshed in the background if old
-        if (std::find(keys.begin(), keys.end(), key) != keys.end()) continue;
-        reqs.push_back(std::move(req));
-        keys.push_back(std::move(key));
+        if ((it != cache.end() && now() - it->second.at < kFresh) || queued(j.key) || diskCopy(j.req, j.key, onDisk))
+            continue;
+        jobs.push_back(std::move(j));
     }
-    std::vector<HttpResponse> got(reqs.size());
     std::vector<std::function<void()>> tasks;
-    for (size_t i = 0; i < reqs.size(); ++i) tasks.push_back([&, i] { got[i] = transmit(reqs[i]); });
+    for (auto& j : jobs) tasks.push_back([this, &j] { j.resp = transmit(j.req); });
     parallel(tasks);
-    for (size_t i = 0; i < reqs.size(); ++i) {
-        if (got[i].status != 200 || !toResult(got[i], nullptr).ok) continue;  // getUrl retries it
-        remember(keys[i], got[i].body);
-        if (std::string path = diskCopyPath(reqs[i], keys[i]); !path.empty()) writeDiskCopy(path, now(), got[i].body);
-        if (cfg.record) mock.record(reqs[i], got[i]);
+    // A token the server no longer takes: refresh once, then those again.
+    tasks.clear();
+    bool refused = false;
+    for (const auto& j : jobs) refused |= j.patron && j.resp.status == 401;
+    if (refused && !str(session, "refreshToken").empty() && refresh().ok) {
+        for (auto& j : jobs) {
+            if (!j.patron || j.resp.status != 401) continue;
+            j.req.headers["Authorization"] = "Bearer " + str(session, "accessToken");
+            tasks.push_back([this, &j] { j.resp = transmit(j.req); });
+        }
+        parallel(tasks);
     }
+    for (auto& j : jobs) {
+        if (j.resp.status != 200 || !toResult(j.resp, nullptr).ok) continue;
+        if (j.patron) {
+            authCache[j.key] = {now(), j.resp.body};
+            continue;
+        }
+        remember(j.key, j.resp.body);
+        if (std::string path = diskCopyPath(j.req, j.key); !path.empty()) writeDiskCopy(path, now(), j.resp.body);
+        if (cfg.record) mock.record(j.req, j.resp);
+    }
+}
+
+std::vector<std::string> ClientImpl::patronPaths() const {
+    return {agencyPath("account"),          agencyPath("account/quotas"), agencyPath("account/loans"),
+            agencyPath("account/reservations"), agencyPath("account/fees"),   "v1/user/favorites",
+            "v1/user/messages"};
 }
 
 Result ClientImpl::get(const std::string& path, std::vector<std::pair<std::string, std::string>> query, json& out,
