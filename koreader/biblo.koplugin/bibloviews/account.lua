@@ -4,6 +4,7 @@ The Account tab: the sign-in page or the account, and what hangs off it
 ]]
 
 local NetworkMgr = require("ui/network/manager")
+local UIManager = require("ui/uimanager")
 local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
@@ -21,6 +22,7 @@ V.account = {
         v.mock = BibloApi:mockMode() ~= ""
         if not v.signedIn then
             v.library = BibloApi:agencyName() or BibloApi:agency()
+            v.downloads = #(BibloApi:call("downloads") or {})
             return
         end
         local a, err = BibloApi:call("account")
@@ -44,13 +46,24 @@ V.account = {
             c:strokeRound(x, y, w, px(100), px(14), px(3), 0)
             c:text(x + px(30), y + px(26), v.library or _("Choose your library"), 34, false, 0, w - px(120), 1)
             c:icon("next", x + w - px(70), y + px(25), px(50))
-            c:hit(x, y, w, px(100), function() app:show("libraries") end)
+            c:hit(x, y, w, px(100), function() app:show("libraries", { ask = true }) end)
             y = y + px(150)
             c:button(x, y, w, px(110), _("Sign in"), true, function() app:signInDialog() end)
             y = y + px(150)
             local note = v.mock and _("Demo mode: any card number and PIN opens a sample account. Nothing is sent to the library.")
                 or _("Your card number and PIN go only to your library's login. The PIN is never stored.")
             c:text(x, y, note, 26, false, 0.4, w, 3)
+            -- Signed out, Settings is out of reach; saved files stay listed here.
+            if (v.downloads or 0) > 0 then
+                local ly = Kit.contentBottom() + px(Kit.PAGER) - px(100)
+                c:rule(x, ly, w, 0.85)
+                c:text(x, ly + px(30), _("Downloads"), 32, true, 0, w - px(200), 1)
+                local n = tostring(v.downloads)
+                local nw = c:textWidth(n, 30, false)
+                c:text(x + w - px(60) - nw, ly + px(32), n, 30, false, 0.35)
+                c:icon("next", x + w - px(44), ly + px(30), px(42))
+                c:hit(0, ly, Kit.W, px(100), function() app:show("downloads") end)
+            end
             return
         end
         app:header(c, _("Account"))
@@ -108,29 +121,85 @@ V.account = {
 
 V.libraries = {
     load = function(app, v)
-        app.fetchInto(v, "items", "agencies")
+        if not app.fetchInto(v, "items", "agencies") then return end
         v.current = BibloApi:agency()
+        -- Opened to choose one: straight to the search box.
+        if v.ask then
+            v.ask = nil
+            UIManager:scheduleIn(0.1, function() if app.view == v then app:askLibrary(v) end end)
+        end
     end,
     draw = function(app, c, v)
         app:header(c, _("Choose your library"))
         if app:pending(c, v) then return end
-        local top, rowH = Kit.contentTop(), px(110)
+        local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
+        -- The search box: a field that opens the picker.
+        local y = Kit.contentTop() + px(30)
+        local query = v.query and Util.fold(v.query) ~= "" and v.query or nil
+        c:strokeRound(x, y, bw, px(90), px(45), px(3), query and 0 or 0.6)
+        c:icon("search", x + px(30), y + px(24), px(42))
+        c:text(x + px(96), y + px(22), query or _("Search for a library"), 32, false, query and 0 or 0.45,
+            bw - px(96) - (query and px(110) or px(30)), 1)
+        c:hit(x, y, bw - (query and px(110) or 0), px(90), function() app:askLibrary(v) end)
+        if query then
+            c:icon("close", x + bw - px(82), y + px(21), px(48))
+            c:hit(x + bw - px(110), y, px(110), px(90), function() v.query, v.page = nil, 1 app:refresh() end)
+        end
+        local top, rowH = y + px(90) + px(20), px(110)
+        local items = query and Util.filterAgencies(v.items, query) or v.items
+        if #items == 0 then
+            app:clampPage(v, 1)
+            return c:centerMessage(T(_("No library matches “%1”"), query))
+        end
+        local per = math.max(1, math.floor((Kit.contentBottom() - top) / rowH))
+        y = top
+        local from, to = app:slice(v, #items, per)
+        for i = from, to do
+            local l = items[i]
+            local sel = l.id == v.current
+            local city = l.city or ""
+            local cw = math.min(math.floor(bw * 0.35), c:textWidth(city, 28, false))
+            c:text(x, y + px(32), l.name, 34, sel, 0, bw - cw - px(40) - (sel and px(70) or 0), 1)
+            if sel then c:icon("check", x + bw - cw - px(90), y + px(30), px(48), true) end
+            c:text(x + bw - cw, y + px(38), city, 28, false, 0.45, cw, 1)
+            c:hit(0, y, Kit.W, rowH, function() app:chooseLibrary(l) end)
+            y = y + rowH
+            c:rule(x, y - px(2), bw, 0.88)
+        end
+        app:pager(c, v)
+    end,
+}
+
+--- Files saved on this device (samples today; every kind shows alike), each
+--- with a remove button, so files of titles you can't find again can go.
+V.downloads = {
+    load = function(app, v)
+        app.fetchInto(v, "items", "downloads")
+    end,
+    draw = function(app, c, v)
+        app:header(c, _("Downloads"))
+        if app:pending(c, v) then return end
+        if #v.items == 0 then return c:centerMessage(_("Nothing downloaded")) end
+        local x, bw = px(Kit.MARGIN), Kit.W - 2 * px(Kit.MARGIN)
+        local top, rowH, bsz = Kit.contentTop() + px(10), px(150), px(84)
         local per = math.max(1, math.floor((Kit.contentBottom() - top) / rowH))
         local y = top
         local from, to = app:slice(v, #v.items, per)
         for i = from, to do
-            local l = v.items[i]
-            local sel = l.id == v.current
-            c:text(px(Kit.MARGIN), y + px(30), l.name, 34, sel, 0, Kit.W - 2 * px(Kit.MARGIN) - px(80), 1)
-            if sel then c:icon("check", Kit.W - px(Kit.MARGIN) - px(50), y + px(30), px(48), true) end
-            c:hit(0, y, Kit.W, rowH, function()
-                local ok, e = BibloApi:setAgency(l.id)
-                if not ok then return Kit.notice(e) end
-                app:markStale()
-                app:back()
-            end)
+            local d = v.items[i]
+            local tw = bw - bsz - px(30)
+            local bits = {}
+            if d.creator and d.creator ~= "" then table.insert(bits, d.creator) end
+            local kind = app.downloadKindLabel(d.kind)
+            if kind then table.insert(bits, kind) end
+            table.insert(bits, Util.formatSize(d.size))
+            c:text(x, y + px(26), d.title or "", 34, true, 0, tw, 1)
+            c:text(x, y + px(80), table.concat(bits, " · "), 28, false, 0.4, tw, 1)
+            if d.id then c:hit(0, y, x + tw, rowH, function() app:openTitle(d) end) end
+            c:iconButton(x + bw - bsz, y + math.floor((rowH - bsz) / 2), bsz, "trash",
+                function() app:removeDownload(d, d.title) end)
             y = y + rowH
-            c:rule(px(Kit.MARGIN), y - px(2), Kit.W - 2 * px(Kit.MARGIN), 0.88)
+            c:rule(x, y - px(2), bw, 0.85)
         end
         app:pager(c, v)
     end,
@@ -267,6 +336,7 @@ V.settings = {
         table.insert(rows, { kind = "header", label = _("This device") })
         table.insert(rows, { label = _("Change library"), value = a.agencyName, fn = function() app:changeLibrary() end })
         table.insert(rows, { label = _("Language"), value = languageLabel(), fn = function() app:chooseLanguage() end })
+        table.insert(rows, { label = _("Downloads"), fn = function() app:show("downloads") end })
         table.insert(rows, { label = _("Help and support"), fn = function() app:show("help") end })
         table.insert(rows, { kind = "header", label = _("About") })
         table.insert(rows, { label = "Biblo for KOReader", value = "libbiblo " .. BibloApi.version() })

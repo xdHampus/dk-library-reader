@@ -63,9 +63,12 @@ function BibloApi:configure()
 end
 
 --- Run `name`. Returns data, or nil plus a human-readable message and a code.
-function BibloApi:call(name, args)
+-- `progress(done, total)`, for downloads, runs inside the call on this thread
+-- (total is -1 while unknown; returning false cancels). It must not call back
+-- into libbiblo.
+function BibloApi:call(name, args, progress)
     self:configure()
-    local r = biblo.call(name, args or {})
+    local r = biblo.call(name, args or {}, progress)
     if r.ok then
         -- An operation without a payload still has to read as success.
         if r.data == nil then return {} end

@@ -26,6 +26,7 @@ if not pcall(require, "libbiblo_lua") then
 end
 
 local BibloApi, App, app
+local Util = require("bibloutil")
 
 --- Runs what is scheduled, paints the screen and returns what it painted as
 --- one string. Fails on anything logged as an error or a view error.
@@ -94,11 +95,22 @@ test("draw: search", function()
     draw("suggest")
 end)
 
+local function hasNot(text, part, what)
+    ok(not text:find(part, 1, true), string.format("%s: %q drawn", what, part))
+end
+
 test("draw: a title, its editions and related lists", function()
     app:show("title", { id = KAMMERAT })
-    has(draw("title"), "Kammerat Napoleon", "title")
+    local text = draw("title")
+    has(text, "Kammerat Napoleon", "title")
+    has(text, "Read a sample", "title")
+    has(text, "More about this book", "title")
+    hasNot(text, "Page 1 of", "title has no pager")
+    eq(app.view.pages, 1, "title pages")
     app:turnPage(1)
-    has(draw("title page 2"), "Original title", "title page 2")
+    eq(app.view.name, "title_more", "a page turn opens More about")
+    text = draw("more about")
+    for _i, part in ipairs{ "Publisher", "Original title", "Editions (" } do has(text, part, "more about") end
     local w = app.view.work
     app:show("editions", { work = w })
     draw("editions")
@@ -113,11 +125,90 @@ test("draw: a title, its editions and related lists", function()
     has(draw("borrow, signed out"), "Sign in first", "needSignIn")
 end)
 
+test("draw: a sample download, its progress and removing it", function()
+    app.panel = nil
+    app:show("title", { id = KAMMERAT })
+    draw("title")
+    -- Progress repaints from inside the blocking call: record what they draw.
+    local frames, force = {}, UIManager.forceRePaint
+    UIManager.forceRePaint = function()
+        Stubs.painted = {}
+        app.screen:paintTo(Stubs.bb, 0, 0)
+        table.insert(frames, table.concat(Stubs.painted, "\n"))
+    end
+    app.screen.shown = true
+    Stubs.errors, Stubs.opened = {}, nil
+    app:readSample(app.view.work)
+    UIManager.forceRePaint = force
+    app.screen.shown = nil
+    ok(#Stubs.errors == 0, "progress: " .. table.concat(Stubs.errors, "; "))
+    ok(#frames >= 8, "progress repaints: " .. #frames)
+    has(frames[1], "Downloading", "first frame")
+    ok(table.concat(frames):match("Downloading [1-9]%d%%"), "progress drawn as a percentage")
+    ok(Stubs.opened and Stubs.opened:match("%.epub$"), "the sample opened")
+    eq(app:downloadState("sample", KAMMERAT).status, "done", "state")
+
+    app:open()
+    app:show("title", { id = KAMMERAT })
+    draw("title, downloaded")
+    local st = app:downloadState("sample", KAMMERAT)
+    eq(st.status, "done", "state after reload")
+    local rect = app.download_rects[Util.downloadKey("sample", KAMMERAT)]
+    local trash
+    for _i, h in ipairs(app.screen.hits) do
+        if h.x > rect.x and h.x < rect.x + rect.w and h.w == h.h then trash = h end
+    end
+    ok(trash, "remove button beside the sample")
+    trash.fn()
+    has(draw("remove?"), "from this device?", "remove panel")
+
+    app:goTab("account")
+    app:show("downloads")
+    local text = draw("downloads")
+    has(text, "Kammerat Napoleon", "downloads")
+    has(text, "Sample", "downloads")
+    eq(#app.view.items, 1, "one download")
+    app:removeDownload(app.view.items[1], "Kammerat Napoleon")
+    UIManager:flush()
+    app.panel.buttons[1].fn()
+    has(draw("downloads, removed"), "Nothing downloaded", "downloads, removed")
+    eq(app:downloadState("sample", KAMMERAT).status, "idle", "state after removing")
+    app:show("title", { id = KAMMERAT })
+    draw("title, removed")
+    eq(app:downloadState("sample", KAMMERAT).status, "idle", "state on the title page")
+end)
+
 test("draw: account and loans, signed out", function()
     app:goTab("account")
     has(draw("sign-in page"), "Sign in with your library card", "sign-in page")
     app:show("libraries")
     draw("libraries")
+    app:back()
+    app:show("libraries", { ask = true })
+    draw("libraries, asking")
+    local v = app.view
+    local dialog = app.library_dialog
+    ok(dialog and not dialog.closed, "the picker opens")
+    dialog.input = "ode"
+    app.library_ask()
+    Stubs.painted = {}
+    app.library_box:paintTo(Stubs.bb, 0, 0)
+    local text = table.concat(Stubs.painted, "\n")
+    has(text, "Odense", "picker, ode")
+    hasNot(text, "Aalborg", "picker, ode")
+    dialog.input = "od"
+    dialog.buttons[1][2].callback()
+    eq(v.query, "od", "Show filters the list")
+    text = draw("libraries, filtered")
+    has(text, "Odense", "filtered")
+    hasNot(text, "Aalborg", "filtered")
+    hasNot(text, "Page 1 of", "filtered fits a page")
+    app:askLibrary(v)
+    app.library_dialog.input = "københavn"
+    app.library_dialog.buttons[1][2].callback()
+    eq(BibloApi:agency(), "710100", "the only match is chosen")
+    eq(app.view.name, "account", "back on the account page")
+    BibloApi:setAgency("746100")
     app:goTab("loans")
     has(draw("loans, signed out"), "Sign in on the Account tab", "loans, signed out")
 end)
@@ -146,7 +237,13 @@ test("draw: signed in", function()
     app:goTab("loans")
     has(draw("reservations"), "Reservations (", "reservations")
     app:show("title", { id = KAMMERAT })
-    draw("title, signed in")
+    has(draw("title, signed in"), "Read a sample", "not on loan: the sample")
+    app:show("title", { id = NINETEEN })
+    local text = draw("title, on loan")
+    has(text, "On loan", "on loan")
+    hasNot(text, "Read a sample", "on loan: no sample")
+    app:showMore(app.view)
+    hasNot(draw("more about, on loan"), "Read a sample", "on loan: no sample link")
 end)
 
 test("draw: two people on one device", function()

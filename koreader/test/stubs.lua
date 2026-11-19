@@ -145,6 +145,7 @@ local modules = {
     ["ui/renderimage"] = {},
     ["dispatcher"] = { registerAction = function() end },
     ["apps/filemanager/filemanager"] = { showFiles = function() end },
+    ["apps/reader/readerui"] = { showReader = function(_self, path) Stubs.opened = path end },
     ["ui/widget/container/inputcontainer"] = class(),
     ["ui/widget/container/widgetcontainer"] = class(),
     ["ui/widget/textwidget"] = Widget:extend{},

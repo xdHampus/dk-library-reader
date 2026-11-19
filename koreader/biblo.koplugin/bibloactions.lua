@@ -5,8 +5,8 @@ searching and for the account's settings. Each one that writes to the
 library goes through NetworkMgr:runWhenOnline, so it can bring Wi-Fi up.
 ]]
 
+local Geom = require("ui/geometry")
 local ImageViewer = require("ui/widget/imageviewer")
-local InfoMessage = require("ui/widget/infomessage")
 local InputDialog = require("ui/widget/inputdialog")
 local MultiInputDialog = require("ui/widget/multiinputdialog")
 local NetworkMgr = require("ui/network/manager")
@@ -218,19 +218,119 @@ function Actions:toggleFavorite(work)
     end)
 end
 
---- The free sample is a plain EPUB: download it and open it in the reader.
-function Actions:readSample(work)
-    NetworkMgr:runWhenOnline(function()
-        local wait = InfoMessage:new{ text = _("Downloading the sample…") }
-        UIManager:show(wait)
-        UIManager:forceRePaint()
-        local sample, err = BibloApi:call("sample", { id = work.id })
-        UIManager:close(wait)
-        if not sample then return Kit.notice(T(_("Could not get a sample of “%1”:\n%2"), work.title, err)) end
-        self:close()
-        local ReaderUI = require("apps/reader/readerui")
-        ReaderUI:showReader(sample.path)
+---------------------------------------------------------------------- downloads
+
+-- The kinds of download: the libbiblo operation that fetches one for a work.
+-- Other download kinds plug in here; the state, the progress on the button
+-- and the downloads list treat every kind alike.
+local DOWNLOAD_OPS = { sample = "sample" }
+local DOWNLOAD_KINDS = { -- i18n
+    sample = "Sample",
+}
+
+--- "Sample", or nil for a kind without a name.
+function Actions.downloadKindLabel(kind)
+    return DOWNLOAD_KINDS[kind] and _(DOWNLOAD_KINDS[kind]) or nil
+end
+
+--- The state of `kind` of work `id` (see Util.DOWNLOAD_IDLE and on).
+function Actions:downloadState(kind, id)
+    return self.downloads and self.downloads[Util.downloadKey(kind, id)] or Util.DOWNLOAD_IDLE
+end
+
+function Actions:setDownloadState(kind, id, st)
+    self.downloads = self.downloads or {}
+    self.downloads[Util.downloadKey(kind, id)] = st
+end
+
+--- What this device holds of work `id`, from libbiblo: the states of its
+--- downloads become "done", or idle again for files that have gone.
+function Actions:loadDownloads(id)
+    for key, st in pairs(self.downloads or {}) do
+        if st.id == id and st.status == "done" then self.downloads[key] = nil end
+    end
+    local list = BibloApi:call("downloads", { id = id }) or {}
+    for _i, d in ipairs(list) do
+        self:setDownloadState(d.kind, d.id, { status = "done", kind = d.kind, id = d.id, path = d.path, size = d.size })
+    end
+    return list
+end
+
+--- Where a download's progress is drawn, in screen pixels; views set it as
+--- they draw the element, so progress refreshes only that.
+function Actions:setDownloadRect(kind, id, x, y, w, h)
+    self.download_rects = self.download_rects or {}
+    self.download_rects[Util.downloadKey(kind, id)] = { x = x, y = y, w = w, h = h }
+end
+
+--- Paints the screen now and refreshes the element showing download `key`.
+-- A download blocks the UI loop, so this repaints by hand from inside it:
+-- e-ink "fast" updates while it runs, a clean "ui" one at the end.
+function Actions:showDownload(key, final)
+    if not self.screen.shown then return end
+    local r = self.download_rects and self.download_rects[key]
+    local region = r and Geom:new{ x = r.x, y = r.y, w = r.w, h = r.h } or nil
+    UIManager:setDirty(self.screen, function() return final and "ui" or "fast", region end)
+    UIManager:forceRePaint()
+end
+
+--- Downloads `kind` of `work`, its progress drawn on the element that shows
+--- it, then calls on_done(state). Blocks until the file is saved.
+function Actions:download(kind, work, on_done)
+    local key = Util.downloadKey(kind, work.id)
+    local st = { status = "downloading", kind = kind, id = work.id, done = 0, total = -1 }
+    self:setDownloadState(kind, work.id, st)
+    Util.downloadStep(st, 0, -1)
+    self:showDownload(key)
+    local result, err = BibloApi:call(DOWNLOAD_OPS[kind], { id = work.id }, function(done, total)
+        -- No calls into libbiblo from here, so views draw from what they loaded.
+        if Util.downloadStep(st, done, total) then self:showDownload(key) end
+        return true
     end)
+    if result then
+        st = { status = "done", kind = kind, id = work.id, path = result.path }
+    else
+        st = { status = "error", kind = kind, id = work.id, error = err }
+    end
+    self:setDownloadState(kind, work.id, st)
+    self:showDownload(key, true)
+    if not result then Kit.notice(T(_("Could not download “%1”:\n%2"), work.title, err)) end
+    if on_done then on_done(st) end
+end
+
+--- Opens a downloaded file in KOReader's reader, leaving Biblo.
+function Actions:openDownload(path)
+    self:close()
+    local ReaderUI = require("apps/reader/readerui")
+    ReaderUI:showReader(path)
+end
+
+--- The free sample is a plain EPUB: download it (unless it is here already)
+--- and open it in the reader.
+function Actions:readSample(work)
+    local st = self:downloadState("sample", work.id)
+    if st.status == "downloading" then return end
+    if st.status == "done" and st.path then return self:openDownload(st.path) end
+    NetworkMgr:runWhenOnline(function()
+        self:download("sample", work, function(res)
+            if res.status == "done" then self:openDownload(res.path) end
+        end)
+    end)
+end
+
+--- Asks, then deletes a file listed by `downloads` ({ kind, id, path }).
+function Actions:removeDownload(d, title)
+    self:openPanel{
+        title = T(_("Remove “%1” from this device?"), title or d.title or ""),
+        body = _("You can download it again at any time."),
+        buttons = { { label = _("Remove"), fn = function()
+            local ok, e = BibloApi:call("delete_download", { path = d.path })
+            if not ok then return Kit.notice(e) end
+            self:setDownloadState(d.kind, d.id, nil)
+            Kit.notice(_("Removed."), 1)
+            self:reload()
+        end }, { label = _("Cancel") } },
+    }
 end
 
 --- The cover full screen, fetched at full size.
@@ -247,36 +347,36 @@ end
 
 ---------------------------------------------------------------------- search
 
-local SUGGEST_ROWS, SUGGEST_ROW = 6, 84
+local LIVE_ROWS, LIVE_ROW = 6, 84
 local KINDS = { -- i18n
     author = "Author", subject = "Subject", title = "Title",
 }
 
---- The search box, with suggestions under the text as you type (the Biblo
---- app's autocomplete): they are asked for once typing pauses, and tapping
---- one runs that search (an author search for an author, and so on).
-function Actions:askSearch(prefill)
+--[[ A text box with a live list under it, like the Biblo app's autocomplete.
+Once typing pauses for `delay` seconds, `find(text)` returns the rows; each is
+drawn by `row(c, item, y, w, h)`, and a tap on one closes the dialog and calls
+`pick(item)`. The Enter button (`submit_label`) calls `submit(text)`.
+`empty(c, w, text)`, when given, draws the list with nothing in it.
+Returns the dialog, the list widget and the function that refreshes it. ]]
+function Actions:liveInput(o)
     local dialog, box
     local items, asked_for = {}, nil
     local width = math.floor(Kit.W * 0.9)
     box = Kit.Painted:new{
-        width = width - 2 * px(20), height = px(SUGGEST_ROWS * SUGGEST_ROW),
+        width = width - 2 * px(20), height = px(LIVE_ROWS * LIVE_ROW),
         draw = function(c, w, _h)
-            local y = 0
-            for i = 1, math.min(#items, SUGGEST_ROWS) do
-                local s = items[i]
-                local kind = KINDS[s.kind] and _(KINDS[s.kind]) or ""
-                local kw = c:textWidth(kind, 24, false)
-                c:icon("search", px(10), y + px(24), px(36))
-                c:text(px(64), y + px(22), s.label or s.title or "", 30, false, 0, w - px(90) - kw, 1)
-                c:text(w - px(10) - kw, y + px(28), kind, 24, false, 0.45)
-                c:hit(0, y, w, px(SUGGEST_ROW), function()
+            local y, rh = 0, px(LIVE_ROW)
+            for i = 1, math.min(#items, LIVE_ROWS) do
+                local item = items[i]
+                o.row(c, item, y, w, rh)
+                c:hit(0, y, w, rh, function()
                     UIManager:close(dialog)
-                    self:search(s.query, s.type)
+                    o.pick(item)
                 end)
-                y = y + px(SUGGEST_ROW)
+                y = y + rh
                 c:rule(px(10), y - 1, w - px(20), 0.88)
             end
+            if #items == 0 and o.empty then o.empty(c, w, asked_for or "") end
         end,
     }
     local function ask()
@@ -284,27 +384,24 @@ function Actions:askSearch(prefill)
         local text = dialog:getInputText()
         if text == asked_for then return end
         asked_for = text
-        if #text < 2 then items = {} box:repaint() return end
-        local list, err = BibloApi:call("suggest", { query = text })
-        logger.dbg("Biblo: suggest", text, type(list) == "table" and #list or err)
-        items = type(list) == "table" and list or {}
+        items = o.find(text) or {}
         box:repaint()
     end
     dialog = InputDialog:new{
-        title = _("Search Biblo"),
-        input = prefill or "",
-        input_hint = _("Title, author or subject"),
+        title = o.title,
+        input = o.prefill or "",
+        input_hint = o.hint,
         width = width,
         edited_callback = function()
             UIManager:unschedule(ask)
-            UIManager:scheduleIn(0.5, ask)
+            UIManager:scheduleIn(o.delay or 0.5, ask)
         end,
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = _("Search"), is_enter_default = true, callback = function()
-                local q = dialog:getInputText()
+            { text = o.submit_label, is_enter_default = true, callback = function()
+                local text = dialog:getInputText()
                 UIManager:close(dialog)
-                self:search(q)
+                o.submit(text)
             end },
         } },
     }
@@ -313,9 +410,84 @@ function Actions:askSearch(prefill)
     dialog:addWidget(box)
     UIManager:show(dialog)
     dialog:onShowKeyboard()
-    self.search_ask = ask  -- for the screenshot demo
-    self.search_dialog = dialog
-    self.search_box = box
+    if o.prefill and o.prefill ~= "" then UIManager:scheduleIn(0.1, ask) end
+    return dialog, box, ask
+end
+
+--- The search box, with suggestions under the text as you type: they are
+--- asked for once typing pauses, and tapping one runs that search (an
+--- author search for an author, and so on).
+function Actions:askSearch(prefill)
+    local dialog, box, ask = self:liveInput{
+        title = _("Search Biblo"),
+        hint = _("Title, author or subject"),
+        prefill = prefill,
+        submit_label = _("Search"),
+        find = function(text)
+            if #text < 2 then return {} end
+            local list, err = BibloApi:call("suggest", { query = text })
+            logger.dbg("Biblo: suggest", text, type(list) == "table" and #list or err)
+            return type(list) == "table" and list or {}
+        end,
+        row = function(c, s, y, w)
+            local kind = KINDS[s.kind] and _(KINDS[s.kind]) or ""
+            local kw = c:textWidth(kind, 24, false)
+            c:icon("search", px(10), y + px(24), px(36))
+            c:text(px(64), y + px(22), s.label or s.title or "", 30, false, 0, w - px(90) - kw, 1)
+            c:text(w - px(10) - kw, y + px(28), kind, 24, false, 0.45)
+        end,
+        pick = function(s) self:search(s.query, s.type) end,
+        submit = function(text) self:search(text) end,
+    }
+    -- For the screenshot demo.
+    self.search_ask, self.search_dialog, self.search_box = ask, dialog, box
+end
+
+---------------------------------------------------------------------- libraries
+
+--- Makes `agency` ({ id, name }) the library and goes back from the list.
+function Actions:chooseLibrary(agency)
+    local ok, e = BibloApi:setAgency(agency.id)
+    if not ok then return Kit.notice(e) end
+    BibloApi:rememberAgencyName(agency.id, agency.name)
+    self:markStale()
+    if self.view.name == "libraries" then self:back() else self:reload() end
+end
+
+--- The library picker: a box that narrows the list of `agencies` (the
+--- libraries view's v.items) by name or town as you type. Enter shows the
+--- matches as the list, or takes the library when only one matches.
+function Actions:askLibrary(v)
+    local current = BibloApi:agency()
+    local dialog, box, ask = self:liveInput{
+        title = _("Search for a library"),
+        hint = _("Library or town"),
+        prefill = v.query,
+        delay = 0.3,
+        submit_label = _("Show"),
+        find = function(text) return Util.fold(text) ~= "" and Util.filterAgencies(v.items, text) or {} end,
+        row = function(c, l, y, w)
+            local sel = l.id == current
+            local city = l.city or ""
+            local cw = math.min(math.floor(w * 0.35), c:textWidth(city, 24, false))
+            c:text(px(10), y + px(22), l.name, 30, sel, 0, w - cw - px(50) - (sel and px(50) or 0), 1)
+            if sel then c:icon("check", w - cw - px(80), y + px(22), px(40), true) end
+            c:text(w - px(10) - cw, y + px(28), city, 24, false, 0.45, cw, 1)
+        end,
+        empty = function(c, w, text)
+            if Util.fold(text) == "" then return end
+            c:text(px(10), px(30), T(_("No library matches “%1”"), text), 28, false, 0.45, w - px(20), 2)
+        end,
+        pick = function(l) self:chooseLibrary(l) end,
+        submit = function(text)
+            local found = Util.filterAgencies(v.items, text)
+            if #found == 1 then return self:chooseLibrary(found[1]) end
+            v.query, v.page = text, 1
+            self:refresh()
+        end,
+    }
+    -- For the screenshot demo and the tests.
+    self.library_ask, self.library_dialog, self.library_box = ask, dialog, box
 end
 
 ---------------------------------------------------------------------- people
@@ -485,7 +657,7 @@ function Actions:changeLibrary()
         buttons = { { label = _("Change library"), fn = function()
             for _i, acc in ipairs(BibloApi:accounts()) do BibloApi:call("logout", { account = acc.id }) end
             self:goTab("account")
-            self:show("libraries")
+            self:show("libraries", { ask = true })
         end }, { label = _("Cancel") } },
     }
 end

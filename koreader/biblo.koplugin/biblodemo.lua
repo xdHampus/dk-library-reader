@@ -8,15 +8,20 @@ Specs (`what` or `what:arg`):
   frontpage | always | categories | category:<n> | search:<query> |
   type:<text> (the search box with suggestions) | pick:<text> (and a tap on
   the first one) | searchstart | filters:<query> | title:<workId> |
-  title2:<workId> (its second page) | mytitle:<workId> | borrow:<workId> |
-  editions:<workId> | sample:<workId> | loans | reservations | favorites |
-  account | signedout | signin | messages | message | settings | fees |
-  rules | libraries | people | shared:<spec> (two people signed in)
+  title2:<workId> (its "More about this book") | mytitle:<workId> |
+  borrow:<workId> | editions:<workId> | sample:<workId> |
+  downloading:<workId> (the sample's download, frozen past 60 %) |
+  downloaded:<workId> (the title with its sample saved) | downloads |
+  loans | reservations | favorites | account | signedout | signin |
+  messages | message | settings | fees | rules | libraries |
+  libpick:<text> (the library picker, <text> typed) | people |
+  shared:<spec> (two people signed in)
 ]]
 
 local UIManager = require("ui/uimanager")
 
 local BibloApi = require("bibloapi")
+local BibloCovers = require("biblocovers")
 local Kit = require("biblokit")
 local px = Kit.px
 
@@ -88,6 +93,48 @@ function Demo.run(app, spec)
     elseif what == "sample" then
         local w = work(arg)
         if w then app:readSample(w) end
+    elseif what == "downloading" then
+        app:show("title", { id = arg })
+        local w, tries = work(arg), 0
+        local function start()
+            if not w then return end
+            -- After the cover has come (it queues behind the front page's).
+            local view = app.view.work
+            local cover = view and view.cover
+            tries = tries + 1
+            if cover and not BibloCovers:isCached(cover) and tries < 120 then
+                return UIManager:scheduleIn(1, start)
+            end
+            -- Hold the download once it passes 60 %, for the screenshot.
+            local call = BibloApi.call
+            BibloApi.call = function(api, op, args, progress)
+                if not progress then return call(api, op, args) end
+                return call(api, op, args, function(done, total)
+                    local go = progress(done, total)
+                    if total > 0 and done / total >= 0.6 then os.execute("sleep 60") end
+                    return go
+                end)
+            end
+            UIManager:scheduleIn(1, function() app:readSample(w) end)
+        end
+        UIManager:scheduleIn(1.5, start)
+    elseif what == "downloaded" then
+        BibloApi:call("sample", { id = arg })
+        app:show("title", { id = arg })
+    elseif what == "downloads" then
+        for _i, id in ipairs{ "work-of:870970-basis:01572571", "work-of:870970-basis:07813414" } do
+            BibloApi:call("sample", { id = id })
+        end
+        app:goTab("account")
+        app:show("downloads")
+    elseif what == "libpick" then
+        app:goTab("account")
+        app:show("libraries", { ask = true })
+        UIManager:scheduleIn(1, function()
+            if not app.library_dialog then return end
+            app.library_dialog:setInputText(arg)
+            UIManager:scheduleIn(0.5, app.library_ask)
+        end)
     elseif what == "loans" then app.loans_reservations = false app:goTab("loans")
     elseif what == "reservations" then app.loans_reservations = true app:goTab("loans")
     elseif what == "favorites" then app:goTab("account") app:show("favorites")
