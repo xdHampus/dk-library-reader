@@ -31,7 +31,10 @@ shot search-suggestions en search=orwell,type=orw
 shot filters en search=orwell,filters
 shot shelf en shelf=1
 shot title en signin,search=orwell,title=result2
-shot title-details en signin,search=orwell,title=result2,page=2
+shot title-details en signin,search=orwell,title=result2,more
+shot sample-downloading en signin,search=orwell,title=result2,sample=60
+shot title-sample en signin,search=orwell,title=result2,sample
+shot downloads en signin,search=orwell,title=result2,sample,search=orwell,title=result1,sample,downloads
 shot editions en signin,search=orwell,title=result2,editions
 shot loans en shared,loans
 shot how-loans-work en signin,loans,howloans
@@ -42,6 +45,7 @@ shot account en shared,account
 shot messages en signin,messages
 shot settings en signin,settings
 shot sign-in en login
+shot library-search en login,libraries=ode
 shot da/home da home
 shot da/loans da shared,loans
 shot da/title da signin,search=orwell,title=result2
