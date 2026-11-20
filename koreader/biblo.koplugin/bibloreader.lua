@@ -1,7 +1,6 @@
 -- Protected books use KOReader's bundled MuPDF and image viewer. The
 -- renderer gets an in-memory EPUB so it can resolve the book's styles,
 -- images and fonts without putting the opened book in the file manager.
-local BibloApi = require("bibloapi")
 local Device = require("device")
 local DrawContext = require("ffi/drawcontext")
 local ImageViewer = require("ui/widget/imageviewer")
@@ -12,34 +11,22 @@ local _ = require("bibloi18n")
 
 local Reader = {}
 
-function Reader.open(book)
-    local bytes, doc, viewer, check
+function Reader.open(book, lease, bytes)
+    local doc, viewer
     local finished = false
 
     local function finish()
         if finished then return end
         finished = true
-        if check then UIManager:unschedule(check) end
         if doc then doc:close() end
         doc, bytes = nil, nil
-        BibloApi:call("close_loan_reader", { reader = book.reader })
-    end
-
-    local function active()
-        if finished then return false end
-        local ok, err = BibloApi:call("loan_reader_status", { reader = book.reader })
-        if ok then return true end
-        if viewer then viewer:onClose() else finish() end
-        Kit.notice(err)
-        return false
+        lease:close()
     end
 
     local screen = Device.screen
     local width, height = screen:getWidth(), screen:getHeight()
     local page_count
     local opened = pcall(function()
-        bytes = BibloApi:loanEpub(book.reader)
-        if not bytes then return end
         -- The MuPDF stream borrows this buffer, so keep it until doc:close().
         doc = MuPDF.openDocumentFromText(bytes, "application/epub+zip")
         doc:setColorRendering(screen:isColorEnabled())
@@ -55,7 +42,10 @@ function Reader.open(book)
     end
 
     local function drawPage(number)
-        if not active() then return end
+        if not lease:valid() then
+            if lease.expire then lease.expire() end
+            return
+        end
         local page
         local ok, rendered = pcall(function()
             page = doc:openPage(number)
@@ -104,11 +94,11 @@ function Reader.open(book)
     function viewer:onSaveImageView()
         return true
     end
-    check = function()
-        if active() then UIManager:scheduleIn(1, check) end
-    end
     UIManager:show(viewer)
-    UIManager:scheduleIn(1, check)
+    lease:watch(function(err)
+        viewer:onClose()
+        Kit.notice(err)
+    end)
 end
 
 return Reader

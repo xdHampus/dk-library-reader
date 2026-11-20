@@ -158,7 +158,7 @@ function Demo.run(app, spec)
         end
         local preference = app.loanReader
         app.loanReader = function() return "native" end
-        app:showLoanBook({ reader = "mock-native-epub" })
+        app:showLoanBook({ reader = "mock-native-epub", ["until"] = os.time() + 60 })
         app.loanReader = preference
         local reader = require("apps/reader/readerui")
         local original = assert(reader.instance, "Native EPUB fixture did not open")

@@ -1,6 +1,5 @@
 -- Open a loan in KOReader's own EPUB reader without passing it to the
 -- library file manager, book history, or persistent document caches.
-local BibloApi = require("bibloapi")
 local LoanFile = require("bibloloanfile")
 local BookList = require("ui/widget/booklist")
 local CreDocument = require("document/credocument")
@@ -20,16 +19,13 @@ local _ = require("bibloi18n")
 
 local Native = {}
 
-function Native.open(book)
+function Native.open(lease, bytes)
     if ReaderUI.instance then return false end
-    local args = { reader = book.reader }
-    local bytes = BibloApi:loanEpub(book.reader)
-    if not bytes then return false end
     local file = LoanFile.open(bytes)
     bytes = nil
     if not file then return false end
 
-    local undo, check, document, widget = {}, nil, nil, nil
+    local undo, document, widget = {}, nil, nil
     local finished, opened, reloading = false, false, false
     local sessionSettings
     local function patch(module, name, wrap)
@@ -47,10 +43,9 @@ function Native.open(book)
     local function finish()
         if finished then return end
         finished = true
-        if check then UIManager:unschedule(check) end
         for i = #undo, 1, -1 do pcall(undo[i]) end
         file.close()
-        if opened then BibloApi:call("close_loan_reader", args) end
+        if opened then lease:close() end
     end
 
     local function discardPartialReader()
@@ -184,25 +179,18 @@ function Native.open(book)
         return false
     end
 
-    check = function()
-        if finished then return end
-        local active, err = BibloApi:call("loan_reader_status", args)
-        if active then
-            UIManager:scheduleIn(1, check)
-        else
-            -- Menus and dictionary dialogs can still show the loan's text.
-            local overlays = {}
-            for i = #UIManager._window_stack, 1, -1 do
-                local current = UIManager._window_stack[i].widget
-                if current == widget then break end
-                overlays[#overlays + 1] = current
-            end
-            for _, overlay in ipairs(overlays) do UIManager:close(overlay) end
-            widget:onClose()
-            Kit.notice(err)
+    lease:watch(function(err)
+        -- Menus and dictionary dialogs can still show the loan's text.
+        local overlays = {}
+        for i = #UIManager._window_stack, 1, -1 do
+            local current = UIManager._window_stack[i].widget
+            if current == widget then break end
+            overlays[#overlays + 1] = current
         end
-    end
-    UIManager:scheduleIn(1, check)
+        for _, overlay in ipairs(overlays) do UIManager:close(overlay) end
+        widget:onClose()
+        Kit.notice(err)
+    end)
     return true
 end
 

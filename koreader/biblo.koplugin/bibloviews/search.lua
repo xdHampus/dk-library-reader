@@ -6,6 +6,7 @@ for a search that found nothing, and the filters.
 local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
+local Async = require("bibloasync")
 local BibloApi = require("bibloapi")
 local Kit = require("biblokit")
 local Util = require("bibloutil")
@@ -29,15 +30,25 @@ V.search = {
     -- Turning past the last loaded page fetches the next 20.
     turn = function(app, v, d)
         if d > 0 and v.results and v.page == v.pages and #v.results < (v.total or 0) then
-            local page, err = BibloApi:call("search",
-                { query = v.query, type = v.type, offset = #v.results, limit = PAGE_SIZE, filters = app:activeFilters() })
-            if not page then
-                Kit.notice(err)
-                return true
-            end
-            for _i, w in ipairs(page.items or {}) do table.insert(v.results, w) end
-            if #(page.items or {}) > 0 then v.page = v.page + 1 end
-            app:refresh("partial")
+            if v.fetching then return true end
+            v.fetching = true
+            local results, start_page, gen = v.results, v.page, v.load_gen
+            Async.run(function()
+                local page, err = BibloApi:call("search",
+                    { query = v.query, type = v.type, offset = #results, limit = PAGE_SIZE, filters = app:activeFilters() })
+                v.fetching = nil
+                if v.load_gen ~= gen then return end
+                local current = app.screen.shown and app.view == v and v.page == start_page
+                if not page then
+                    if current then Kit.notice(err) end
+                    return
+                end
+                for _i, w in ipairs(page.items or {}) do table.insert(results, w) end
+                if current then
+                    if #(page.items or {}) > 0 then v.page = v.page + 1 end
+                    app:refresh("partial")
+                end
+            end)
             return true
         end
         return false

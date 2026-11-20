@@ -50,17 +50,24 @@ function Async.inside()
     return co ~= nil and Async.ours[co] == true
 end
 
+--- Pauses a tracked coroutine until the next poll.
+function Async.wait()
+    local co = coroutine.running()
+    UIManager:scheduleIn(Async.POLL, function() step(co) end)
+    return coroutine.yield()
+end
+
 --- Waits, without blocking the UI, for libbiblo job `id`; returns its
 --- result. `progress(done, total)` runs on each change, as with biblo.call;
 --- returning false cancels the job. Only inside Async.run.
 function Async.await(biblo, id, progress)
     local co = coroutine.running()
-    local last
+    local last_done, last_total
     local function tick()
         local r, done, total = biblo.poll(id)
         if r then return step(co, r) end
-        if progress and done ~= last then
-            last = done
+        if progress and (done ~= last_done or total ~= last_total) then
+            last_done, last_total = done, total
             local ok, go = pcall(progress, done, total)
             if not ok then logger.err("Biblo: progress:", go) end
             if ok and go == false then biblo.cancel(id) end

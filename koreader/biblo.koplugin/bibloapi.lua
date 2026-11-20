@@ -68,18 +68,10 @@ end
 -- `progress(done, total)`, for downloads: total is -1 while unknown;
 -- returning false cancels. It must not call back into libbiblo. Inside
 -- Async.run the call yields until the answer is in, so the UI stays live.
--- The protected-reading operations keep the blocking call: that path is
--- maintained separately and has not been tried off the UI thread.
-local BLOCKING = {
-    read_loan = true, download_loan = true, delete_offline_loan = true, offline_loan_available = true,
-    save_offline_loan = true, open_offline_loan = true, loan_reader_status = true,
-    loan_reader_section = true, close_loan_reader = true,
-}
-
 function BibloApi:call(name, args, progress)
     self:configure()
     local r
-    if Async.inside() and not BLOCKING[name] and biblo.start then
+    if Async.inside() and biblo.start then
         -- Waits without holding the UI thread: see bibloasync.lua.
         r = Async.await(biblo, biblo.start(name, args or {}), progress)
     else

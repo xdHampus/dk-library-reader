@@ -238,11 +238,15 @@ local function coverReady(url, w, h)
     return BibloCovers:ready(url, w, h)
 end
 
-local function poll(screen)
+local poll
+poll = Async.wrap(function(screen)
+    if not screen.shown then return end
     if #wanted == 0 then polling = false return end
+    local batch = wanted
     local files = {}
     for _i, url in ipairs(wanted) do table.insert(files, { url = url, path = BibloCovers:cachePath(url) }) end
     local r = BibloApi:call("prefetch", { files = files })
+    if wanted ~= batch then return end -- the app closed while this poll was pending
     if not r then wanted, polling = {}, false return end
     local settled = {}
     for _i, url in ipairs(r.done or {}) do settled[url] = true end
@@ -265,7 +269,7 @@ local function poll(screen)
         polling = false
         logger.dbg("Biblo: covers in", time.to_s(time.since(poll_started)), "s")
     end
-end
+end)
 
 local function want(url, screen)
     if os.time() < retry_after or not NetworkMgr:isConnected() then return end
@@ -347,7 +351,7 @@ function Kit.coverSize(url, w, h)
     return thumb and thumb:getWidth() or nil
 end
 
-function Kit.forgetWantedCovers() wanted = {} end
+function Kit.forgetWantedCovers() wanted, polling = {}, false end
 
 ---------------------------------------------------------------------- chrome
 

@@ -48,12 +48,16 @@ end
 print("covers prefetched:", landed .. "/" .. #files)
 os.execute("rm -rf '" .. covers .. "'")
 -- biblo.start/poll: a job on the binding's own thread, as KOReader uses it.
-local job, polled = biblo.start("agencies"), nil
-for _ = 1, 300 do
-    polled = biblo.poll(job)
-    if polled then break end
-    os.execute("sleep 0.1")
+local function background(op, args)
+    local job = biblo.start(op, args)
+    for _ = 1, 300 do
+        local result = biblo.poll(job)
+        if result then return result end
+        os.execute("sleep 0.1")
+    end
+    error(op .. ": background job timed out")
 end
+local polled = background("agencies")
 print("background job:", polled and polled.ok, polled and #polled.data)
 local fetched = front.ok and #front.data.shelves > 0 and landed == #files and landed > 0 and polled and polled.ok
 
@@ -63,5 +67,13 @@ biblo.configure{ mock = "all", mock_dir = mock_dir, state_dir = state, agency = 
 local login = biblo.call("login", { card = "0101231234", pin = "1234" })
 local loans = biblo.call("loans")
 print("mock login/loans:", login.ok, loans.ok, loans.ok and #loans.data or loans.error)
+-- The mock patron cannot request real protected content. Confirm the
+-- worker reaches those handlers and returns their normal mock responses.
+local download = background("download_loan", { loanId = "smoke" })
+local status = background("loan_reader_status", { reader = "smoke" })
+local closed = background("close_loan_reader", { reader = "smoke" })
+print("protected loan jobs:", download.code, status.code, closed.ok)
+assert(not download.ok and download.code == "reader_setup", "unexpected mock download result")
+assert(not status.ok and status.code == "reader_expired" and closed.ok, "unexpected loan session result")
 os.execute("rm -rf '" .. state .. "'")
 if not (agencies.ok and search.ok and fetched and login.ok and loans.ok) then os.exit(1) end

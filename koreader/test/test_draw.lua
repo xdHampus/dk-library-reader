@@ -121,6 +121,107 @@ test("draw: a load runs off the UI thread", function()
     has(draw("results, loaded in the background"), "results", "results")
 end)
 
+test("draw: a protected download progresses across views", function()
+    local Async = require("bibloasync")
+    local biblo = require("libbiblo_lua")
+    local network = require("ui/network/manager")
+    local start, poll = biblo.start, biblo.poll
+    local online, repaint = network.runWhenOnline, UIManager.forceRePaint
+    local shown = #Stubs.shown
+    UIManager:flush()
+    local passed, err = pcall(function()
+        Async.enabled = true
+        network.runWhenOnline = function(_, cb) UIManager:nextTick(cb) end
+        local started, polls, repaints = 0, 0, 0
+        biblo.start = function(op, args)
+            eq(op, "download_loan")
+            eq(args.loanId, "fixture")
+            started = started + 1
+            return 1
+        end
+        biblo.poll = function(id)
+            eq(id, 1)
+            polls = polls + 1
+            if polls == 1 then return nil, 25, 100 end
+            if polls == 2 then return nil, 50, 100 end
+            return { ok = true, data = { saved = true } }
+        end
+        UIManager.forceRePaint = function() repaints = repaints + 1 end
+
+        local reader = App.new()
+        reader.screen.shown = true
+        local loan = { loanId = "fixture", title = "Fixture", format = "ebook", dueDate = os.time() + 120 }
+        local title_loan = { loanId = "fixture", format = "ebook" }
+        local loans = { name = "loans", page = 1, loans = { loan } }
+        local title = { name = "title", page = 1, work = { loan = title_loan } }
+        reader.view = loans
+
+        local button = reader:loanAction(loan)
+        eq(button[1], "Download")
+        reader:setDownloadRect(button.kind, button.id, 0, 0, 100, 50)
+        button[2]()
+        UIManager:flush(2) -- Wi-Fi callback and first worker poll
+        eq(started, 1)
+        eq(reader:loanAction(loan)[1], "Downloading 25%")
+        eq(repaints, 2)
+
+        reader.stack = { loans }
+        reader.view = title
+        UIManager:flush(1)
+        eq(reader:loanAction(title_loan)[1], "Downloading 50%")
+        eq(repaints, 2, "no repaint at the old coordinates")
+        UIManager:flush()
+        eq(reader:loanAction(title_loan)[1], "Read")
+        eq(reader:loanAction(loan)[1], "Read")
+        eq(#Stubs.shown, shown, "no completion popup")
+        ok(#Stubs.errors == 0, table.concat(Stubs.errors, "; "))
+    end)
+    Async.enabled = false
+    biblo.start, biblo.poll = start, poll
+    network.runWhenOnline, UIManager.forceRePaint = online, repaint
+    if not passed then error(err) end
+end)
+
+test("draw: navigating away discards a pending loan reader", function()
+    local Async = require("bibloasync")
+    local biblo = require("libbiblo_lua")
+    local start, poll, loan_epub = biblo.start, biblo.poll, biblo.loan_epub
+    local shown = #Stubs.shown
+    local passed, err = pcall(function()
+        Async.enabled = true
+        local opened, closed = false, false
+        biblo.start = function(op, args)
+            if op == "open_offline_loan" then
+                opened = true
+                return 1
+            end
+            eq(op, "close_loan_reader")
+            eq(args.reader, "fixture-lease")
+            closed = true
+            return 2
+        end
+        biblo.poll = function(id)
+            if id == 2 then return { ok = true } end
+            return { ok = true, data = { reader = "fixture-lease", ["until"] = os.time() + 60 } }
+        end
+        biblo.loan_epub = function() error("the EPUB was requested after leaving My Loans") end
+
+        local reader = App.new()
+        reader.screen.shown = true
+        reader.view = { name = "loans", page = 1 }
+        Async.run(function() reader:readLoan({ loanId = "fixture", saved = true }) end)
+        ok(opened, "opening the offline loan yielded")
+        reader.view = { name = "account", page = 1 }
+        UIManager:flush()
+        ok(closed, "the unused token was closed")
+        eq(#Stubs.shown, shown, "no reader or popup opened")
+        ok(#Stubs.errors == 0, table.concat(Stubs.errors, "; "))
+    end)
+    Async.enabled = false
+    biblo.start, biblo.poll, biblo.loan_epub = start, poll, loan_epub
+    if not passed then error(err) end
+end)
+
 local function hasNot(text, part, what)
     ok(not text:find(part, 1, true), string.format("%s: %q drawn", what, part))
 end

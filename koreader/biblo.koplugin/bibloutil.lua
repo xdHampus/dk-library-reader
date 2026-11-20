@@ -169,6 +169,7 @@ local ERRORS = { -- i18n
     available = "It's available now. Borrow it instead.",
     no_library = "Choose your library first.",
     login_failed = "Signing in failed. Try again in a moment.",
+    reader_expired = "This reading session has ended",
     forbidden = "Your library doesn't allow this.",
     server = "The library's service has a problem. Try again later.",
 }

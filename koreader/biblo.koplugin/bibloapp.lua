@@ -158,6 +158,7 @@ function App:openPanel(p)
 end
 
 function App:draw(c)
+    self.download_rects = {}
     local v = self.view
     V[v.name].draw(self, c, v)
     if not V[v.name].noTabs then
