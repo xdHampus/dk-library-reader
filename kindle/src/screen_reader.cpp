@@ -39,7 +39,15 @@ void showProtectedLoan(const std::string& title, const biblo::json& book) {
         {"lang", i18n::danish() ? "da" : "en"}, {"back", tr("Back")},
         {"contents", tr("Contents")}, {"settings", tr("Reading settings")},
         {"previous", tr("Previous page")}, {"next", tr("Next page")}, {"dismiss", tr("Close")},
-        {"font", tr("Text size")}, {"smaller", tr("Smaller text")}, {"larger", tr("Larger text")},
+        {"font", tr("Font")}, {"textSize", tr("Text size")},
+        {"smaller", tr("Smaller text")}, {"larger", tr("Larger text")},
+        {"margins", tr("Margins")}, {"lineSpacing", tr("Line spacing")},
+        {"alignment", tr("Text alignment")}, {"apply", tr("Apply")},
+        {"publisher", tr("Publisher default")}, {"serif", tr("Serif")}, {"sans", tr("Sans serif")},
+        {"narrow", tr("Narrow")}, {"normal", tr("Normal")}, {"wide", tr("Wide")},
+        {"compact", tr("Compact")}, {"relaxed", tr("Relaxed")},
+        {"start", tr("Align to start")}, {"justify", tr("Justified")},
+        {"settingsError", tr("Could not save reading settings.")},
         {"page", tr("Page %1 of %2")}, {"loading", tr("Opening the e-book…")},
         {"error", tr("Could not open the e-book.")}
     };

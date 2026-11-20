@@ -38,14 +38,24 @@
       </button>
     </div>
     <div id="chapter-list"></div>
-    <div id="options" hidden>
-      <div class="font-row">
-        <span id="font-label"></span>
-        <button id="smaller" class="icon-button">−</button>
+    <form id="options" hidden>
+      <label for="font" id="font-label"></label>
+      <select id="font" name="font"></select>
+      <label for="font-size" id="text-size-label"></label>
+      <div class="size-control">
+        <button id="smaller" type="button" class="icon-button">−</button>
         <output id="font-size"></output>
-        <button id="larger" class="icon-button">+</button>
+        <button id="larger" type="button" class="icon-button">+</button>
       </div>
-    </div>
+      <label for="margins" id="margins-label"></label>
+      <select id="margins" name="margins"></select>
+      <label for="lineSpacing" id="lineSpacing-label"></label>
+      <select id="lineSpacing" name="lineSpacing"></select>
+      <label for="alignment" id="alignment-label"></label>
+      <select id="alignment" name="alignment"></select>
+      <p id="settings-error" role="status" hidden></p>
+      <button id="apply" type="submit"></button>
+    </form>
   </dialog>
 </body>
 </html>

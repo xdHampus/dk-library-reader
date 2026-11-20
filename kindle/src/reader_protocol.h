@@ -2,10 +2,13 @@
 
 #include <cerrno>
 #include <cstdint>
+#include <cstddef>
 #include <sys/socket.h>
 
 namespace reader_protocol {
 
+constexpr std::size_t maxSettings = 512;
+constexpr char settingsCommand[] = "/preferences ";
 constexpr uint32_t maxBody = 12 * 1024 * 1024;
 
 struct Response {

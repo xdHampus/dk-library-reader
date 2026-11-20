@@ -14,6 +14,7 @@
 #include "core.h"
 #include "downloads.h"
 #include "i18n.h"
+#include "reader_settings.h"
 #include "text.h"
 
 using biblo::json;
@@ -442,4 +443,31 @@ TEST_CASE("samples: download with progress, list, cancel, remove with the copies
     CHECK(downloadOnDisk(core, "sample", b.id, docs).phase == DownloadState::Idle);
     // Removing again is fine: it is gone either way.
     CHECK(removeDownload(core, list[0], docs, err));
+}
+
+TEST_CASE("reading defaults are device-wide and store only typography") {
+    const auto dataDir = g_tmp + "/reader-settings";
+    const auto defaults = ReaderSettings{}.toJson();
+    CHECK(ReaderSettings::load(dataDir).toJson() == defaults);
+    const json selected{{"font", "sans"}, {"textSize", 130}, {"margins", "wide"},
+                        {"lineSpacing", "compact"}, {"alignment", "justify"}};
+    const auto preferences = ReaderSettings::fromJson(selected);
+    REQUIRE(preferences);
+    REQUIRE(preferences->save(dataDir));
+    CHECK(ReaderSettings::load(dataDir).toJson() == selected);
+
+    auto invalid = selected;
+    invalid["position"] = "epubcfi(/6/2)";
+    CHECK_FALSE(ReaderSettings::fromJson(invalid));
+    invalid = selected;
+    invalid["font"] = "http://example.invalid";
+    CHECK_FALSE(ReaderSettings::fromJson(invalid));
+    invalid = selected;
+    invalid["textSize"] = 181;
+    CHECK_FALSE(ReaderSettings::fromJson(invalid));
+    invalid.erase("alignment");
+    CHECK_FALSE(ReaderSettings::fromJson(invalid));
+
+    REQUIRE(g_file_set_contents((dataDir + "/reading-settings.json").c_str(), "{", -1, nullptr));
+    CHECK(ReaderSettings::load(dataDir).toJson() == defaults);
 }

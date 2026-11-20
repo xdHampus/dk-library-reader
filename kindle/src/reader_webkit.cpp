@@ -5,6 +5,7 @@
 #include <cstring>
 #include <filesystem>
 #include <string>
+#include <string_view>
 #include <sys/prctl.h>
 #include <sys/resource.h>
 #include <unistd.h>
@@ -47,7 +48,7 @@ void serve(WebKitURISchemeRequest* request, gpointer data) {
     const std::string prefix = std::string(origin) + "/";
     const std::string path = uri.rfind(prefix, 0) == 0 ? uri.substr(prefix.size() - 1) : "";
     const auto* method = webkit_uri_scheme_request_get_http_method(request);
-    const bool action = path == "/save" || path == "/ready";
+    const bool action = path == "/preferences" || path == "/ready";
     if (!method || std::strcmp(method, action ? "POST" : "GET") != 0) {
         reply(request, 405, "text/plain", bookPolicy, g_memory_input_stream_new(), 0);
         return;
@@ -66,9 +67,23 @@ void serve(WebKitURISchemeRequest* request, gpointer data) {
                   g_memory_input_stream_new_from_data(contents, size, g_free), size);
             return;
         }
-    } else if (path == "/session" || path == "/save" || path == "/ready" || path.rfind("/book/", 0) == 0) {
+    } else if (path == "/session" || action || path.rfind("/book/", 0) == 0) {
+        std::string command = path.substr(0, path.find_first_of("?#"));
+        if (path == "/preferences") {
+            auto* body = webkit_uri_scheme_request_get_http_body(request);
+            char payload[reader_protocol::maxSettings + 1];
+            gsize size = 0;
+            const bool valid = body && g_input_stream_read_all(body, payload, sizeof payload, &size, nullptr, nullptr)
+                && size > 0 && size <= reader_protocol::maxSettings;
+            if (body) g_object_unref(body);
+            if (!valid || std::string_view(payload, size).find_first_of("\r\n") != std::string_view::npos) {
+                reply(request, 400, type, bookPolicy, g_memory_input_stream_new(), 0);
+                return;
+            }
+            command = reader_protocol::settingsCommand + std::string(payload, size);
+        }
+        command += '\n';
         reader_protocol::Response response{};
-        const std::string command = path.substr(0, path.find_first_of("?#")) + "\n";
         if (command.size() < 4096 && command.find('\n') == command.size() - 1 &&
             reader_protocol::writeAll(STDOUT_FILENO, command.data(), command.size()) &&
             reader_protocol::readAll(STDIN_FILENO, &response, sizeof response) &&

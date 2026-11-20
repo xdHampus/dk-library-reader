@@ -70,8 +70,10 @@ Also in `docs/screenshots/da/`: the title page and the account.
 - **Protected reading is experimental.** Use **Download** on a live e-book
   loan, then **Read** to open the encrypted offline copy. The trash button
   removes that loan's saved copy. The paginated EPUB view has a table of
-  contents and adjustable text size. It runs EPUB.js in an
-  ephemeral WebKitGTK process and receives book resources over a private socket.
+  contents and a **Reading settings** menu for font, text size, margins, line
+  spacing and text alignment. The app uses the saved settings for every loan.
+  The reader runs EPUB.js in an ephemeral WebKitGTK process and receives book
+  resources over a private socket.
   See [protected reading setup](../lib/README.md#protected-reading).
 - **Runs on the desktop only so far.** The device build is still to do: an
   ARM cross build with KOReader's `kindlehf` toolchain (firmware 5.16.3 and
@@ -96,7 +98,7 @@ Environment:
 |---|---|---|
 | `BIBLO_MOCK` | live (`all` in preview.sh) | `all`: fully offline. `account`: live catalogue, demo patrons. Empty or `live`: everything real. |
 | `BIBLO_AGENCY` | (none) | Library id, e.g. `746100` for Odense. Otherwise chosen on the sign-in screen. |
-| `BIBLO_DATA` | `~/.local/share/biblo-kindle` | Session, demo-patron state and cover cache. |
+| `BIBLO_DATA` | `~/.local/share/biblo-kindle` | Session, demo-patron state, cover cache and reading settings. |
 | `BIBLO_MOCK_DIR` | found next to the binary | The recorded data in `lib/mock`. |
 | `BIBLO_LANG` | (Settings, then the Kindle's locale) | `da` or `en`. |
 | `BIBLO_CONVERT` | (none) | EPUB → AZW3 converter for samples, called as `<conv> --no-push --out-dir DIR file.epub`. Without it samples stay EPUB. |

@@ -7,7 +7,22 @@ const buttons = ["back", "contents", "settings", "previous", "next", "dismiss", 
 let book;
 let rendition;
 let labels;
-let fontSize = 100;
+let preferences;
+let draftSize;
+let saving = false;
+
+const choices = {
+    font: ["publisher", "serif", "sans"],
+    margins: ["narrow", "normal", "wide"],
+    lineSpacing: ["compact", "normal", "relaxed"],
+    alignment: ["publisher", "start", "justify"]
+};
+const marginWidths = {
+    narrow: "clamp(.65rem, 3vw, 1.75rem)",
+    normal: "clamp(1.2rem, 6vw, 3.25rem)",
+    wide: "clamp(1.75rem, 10vw, 5rem)"
+};
+const lineHeights = { compact: "1.25", normal: "1.5", relaxed: "1.8" };
 let moving = false;
 let currentHref = "";
 
@@ -48,6 +63,12 @@ function showPanel(contents) {
     el("panel-title").textContent = contents ? labels.contents : labels.settings;
     el("chapter-list").hidden = !contents;
     el("options").hidden = contents;
+    if (!contents) {
+        for (const id of Object.keys(choices)) el(id).value = preferences[id];
+        draftSize = preferences.textSize;
+        changeSize(0);
+        el("settings-error").hidden = true;
+    }
     panel.showModal();
 }
 
@@ -77,12 +98,81 @@ function onKey(event) {
     event.preventDefault();
 }
 
-function changeFont(delta) {
-    fontSize = Math.max(75, Math.min(180, fontSize + delta));
-    rendition.themes.fontSize(`${fontSize}%`);
-    el("font-size").value = `${fontSize}%`;
-    el("smaller").disabled = fontSize <= 75;
-    el("larger").disabled = fontSize >= 180;
+function changeSize(delta) {
+    draftSize = Math.max(75, Math.min(180, draftSize + delta));
+    el("font-size").value = `${draftSize}%`;
+    el("smaller").disabled = draftSize <= 75;
+    el("larger").disabled = draftSize >= 180;
+}
+
+function configureSettings() {
+    for (const [id, values] of Object.entries(choices)) {
+        el(`${id}-label`).textContent = labels[id];
+        for (const value of values) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = labels[value];
+            el(id).append(option);
+        }
+    }
+    el("text-size-label").textContent = labels.textSize;
+    el("apply").textContent = labels.apply;
+    el("options").onsubmit = saveSettings;
+    el("smaller").onclick = () => changeSize(-10);
+    el("larger").onclick = () => changeSize(10);
+}
+
+function applyMargins() {
+    el("reader").style.setProperty("--reader-margin", marginWidths[preferences.margins]);
+}
+
+function applyTypography(contents) {
+    if (book.packaging.metadata.layout === "pre-paginated") return;
+    const prose = { "line-height": `${lineHeights[preferences.lineSpacing]} !important` };
+    if (preferences.font !== "publisher")
+        prose["font-family"] = `${preferences.font === "serif" ? "serif" : "sans-serif"} !important`;
+    if (preferences.alignment !== "publisher") prose["text-align"] = `${preferences.alignment} !important`;
+    contents.addStylesheetRules({
+        html: { "font-size": `${preferences.textSize}% !important` },
+        "body, p, li, blockquote, dd": prose
+    }, "biblo-defaults");
+}
+
+async function saveSettings(event) {
+    event.preventDefault();
+    if (saving || moving) return;
+    saving = true;
+    el("apply").disabled = true;
+    el("settings-error").hidden = true;
+    const updated = { textSize: draftSize };
+    for (const id of Object.keys(choices)) updated[id] = el(id).value;
+    try {
+        const response = await fetch("/preferences", {
+            method: "POST", body: JSON.stringify(updated), cache: "no-store"
+        });
+        if (!response.ok) throw new Error();
+        const marginsChanged = updated.margins !== preferences.margins;
+        const location = rendition.currentLocation();
+        const cfi = location?.start?.cfi;
+        preferences = updated;
+        panel.close();
+        await move(async () => {
+            applyMargins();
+            if (marginsChanged) {
+                // EPUB.js recalculates the page before restoring the anchor.
+                rendition.resize(undefined, undefined, cfi);
+            } else {
+                rendition.clear();
+                await rendition.display(cfi || currentHref || undefined);
+            }
+        });
+    } catch {
+        el("settings-error").textContent = labels.settingsError;
+        el("settings-error").hidden = false;
+    } finally {
+        saving = false;
+        el("apply").disabled = false;
+    }
 }
 
 function closeReader() {
@@ -97,18 +187,17 @@ el("dismiss").onclick = () => panel.close();
     if (!response.ok) throw new Error();
     const session = await response.json();
     labels = session.labels;
+    preferences = session.preferences;
     document.documentElement.lang = labels.lang;
     el("message").textContent = labels.loading;
     el("title").textContent = session.title;
     for (const id of buttons) setLabel(id);
-    el("font-label").textContent = labels.font;
-    el("font-size").value = "100%";
+    configureSettings();
+    applyMargins();
     el("contents").onclick = () => showPanel(true);
     el("settings").onclick = () => showPanel(false);
     el("previous").onclick = () => turn(-1);
     el("next").onclick = () => turn(1);
-    el("smaller").onclick = () => changeFont(-10);
-    el("larger").onclick = () => changeFont(10);
     document.addEventListener("keydown", event => {
         if (event.key === "Escape" && !panel.open) closeReader();
         else if (rendition) onKey(event);
@@ -119,6 +208,7 @@ el("dismiss").onclick = () => panel.close();
         width: "100%", height: "100%", spread: "none", flow: "paginated", allowScriptedContent: false
     });
     rendition.themes.default({ body: { "background-color": "#fff" } });
+    rendition.hooks.content.register(applyTypography);
     rendition.on("keydown", onKey);
     rendition.on("click", (event, contents) => {
         if (event.defaultPrevented || event.target.closest?.("a, button, input") ||

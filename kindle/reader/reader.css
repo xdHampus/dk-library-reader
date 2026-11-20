@@ -52,7 +52,7 @@ h1 {
 #reader {
     min-width: 0;
     min-height: 0;
-    margin: .65rem clamp(1.2rem, 6vw, 3.25rem);
+    margin: .65rem var(--reader-margin, clamp(1.2rem, 6vw, 3.25rem));
     overflow: hidden;
 }
 
@@ -136,6 +136,24 @@ dialog::backdrop { background: rgb(0 0 0 / 20%); }
 }
 
 #chapter-list button[aria-current="location"] { font-weight: 750; }
-.font-row { display: flex; gap: .45rem; align-items: center; margin: .25rem 0 .65rem; }
-#font-label { margin-inline-end: auto; }
+#options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: .65rem;
+}
+
+#options select, #apply {
+    min-height: 2.75rem;
+    font: inherit;
+    color: inherit;
+    padding: .35rem .55rem;
+    background: white;
+    border: 1px solid #999;
+    border-radius: .3rem;
+}
+
+.size-control { display: flex; align-items: center; justify-content: space-between; }
 #font-size { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+#apply { grid-column: 2; font-weight: 650; }
+#settings-error { grid-column: 1 / -1; margin: 0; font-size: .88rem; }

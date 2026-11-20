@@ -1,5 +1,6 @@
 #include "reader_view.h"
 #include "reader_protocol.h"
+#include "reader_settings.h"
 
 #include <csignal>
 #include <filesystem>
@@ -13,7 +14,7 @@ namespace fs = std::filesystem;
 struct ReaderSession {
     Core& core;
     const biblo::json args;
-    const biblo::json info;
+    biblo::json info;
     GMainLoop* loop;
     GPid pid;
     int fd;
@@ -47,6 +48,17 @@ gboolean serveReader(GIOChannel* channel, GIOCondition condition, gpointer data)
         kill(session.pid, SIGTERM);
     } else if (request == "/session") {
         respond(session.fd, 200, "application/json", session.info.dump());
+    } else if (request.rfind(reader_protocol::settingsCommand, 0) == 0) {
+        const auto body = request.substr(sizeof reader_protocol::settingsCommand - 1);
+        const auto settings = body.size() <= reader_protocol::maxSettings
+            ? ReaderSettings::fromJson(biblo::json::parse(body, nullptr, false))
+            : std::nullopt;
+        if (!settings) respond(session.fd, 400, "text/plain", "");
+        else if (!settings->save(session.core.dataDir())) respond(session.fd, 500, "text/plain", "");
+        else {
+            session.info["preferences"] = settings->toJson();
+            respond(session.fd, 200, "application/json", "{}");
+        }
     } else if (request == "/ready") {
         session.result = ReaderExit::Closed;
         respond(session.fd, 200, "application/json", "{}");
@@ -121,7 +133,8 @@ ReaderExit runReaderView(GtkWindow* parent, Core& core, const std::string& title
 
     GMainLoop* loop = g_main_loop_new(nullptr, FALSE);
     ReaderSession session{core, {{"reader", book.value("reader", "")}},
-        {{"title", title}, {"labels", labels}, {"package", url}},
+        {{"title", title}, {"labels", labels}, {"package", url},
+         {"preferences", ReaderSettings::load(core.dataDir()).toJson()}},
         loop, pid, sockets[0]};
     auto* channel = g_io_channel_unix_new(sockets[0]);
     g_io_channel_set_encoding(channel, nullptr, nullptr);
