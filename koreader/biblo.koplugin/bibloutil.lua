@@ -458,4 +458,27 @@ function Util.isFixedLayout(opf)
     return false
 end
 
+--- True when the EPUB at `path` says it is fixed layout.
+function Util.epubIsFixedLayout(path)
+    if not path:lower():match("%.epub$") then return false end
+    local ok, Archiver = pcall(require, "ffi/archiver")
+    if not ok then return false end
+    local reader = Archiver.Reader:new()
+    if not reader:open(path) then return false end
+    -- The reader learns entry names as it walks the archive; walk it once.
+    for _entry in reader:iterate() do end
+    local opf_path = Util.opfPath(reader:extractToMemory("META-INF/container.xml"))
+    local opf = opf_path and reader:extractToMemory(opf_path)
+    reader:close()
+    return Util.isFixedLayout(opf)
+end
+
+--- Disable absolute image positioning in crengine, which does not support it.
+-- Callers decide whether these settings belong to the book or just this session.
+function Util.applyFixedLayoutSettings(settings)
+    settings:saveSetting("copt_embedded_css", 0)
+    settings:saveSetting("book_style_tweak", '*[type~="pagebreak"] { display: none !important; }')
+    settings:saveSetting("book_style_tweak_enabled", true)
+end
+
 return Util

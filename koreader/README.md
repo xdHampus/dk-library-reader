@@ -75,6 +75,8 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   If native mode cannot open the loan, the plugin uses its bundled MuPDF reader.
   You can also choose **Embedded reader** in Settings. Native mode opens from
   RAM and keeps loan annotations and reading position for that session only.
+  Fixed-layout e-books such as comics use a compatibility layout on older
+  KOReader engines so the artwork can be read in page order.
 - **Some live writes untested.** Borrowing, want-to-read, the reminder
   settings and changing the PIN have been tried on a real account. Renewing,
   reserving a title that is out and deleting messages have only been

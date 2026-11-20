@@ -18,6 +18,7 @@
 #include <ctime>
 #include <list>
 #include <memory>
+#include <set>
 
 namespace biblo::detail {
 namespace {
@@ -200,6 +201,98 @@ Owned<xmlDoc, xmlFreeDoc> parseXml(const std::string& bytes) {
     if (doc && (doc->extSubset || (doc->intSubset &&
         (doc->intSubset->ExternalID || doc->intSubset->SystemID || doc->intSubset->children)))) doc.reset();
     return doc;
+}
+
+// Older MuPDF has no fixed-layout viewport. Make the spine readable in
+// document order by dropping positioning styles and page-number overlays.
+bool dumpXml(xmlDoc* doc, std::string& data) {
+    xmlChar* xml = nullptr;
+    int size = 0;
+    xmlDocDumpMemory(doc, &xml, &size);
+    const bool valid = xml && size > 0;
+    if (valid) data.assign(reinterpret_cast<const char*>(xml), size);
+    xmlFree(xml);
+    return valid;
+}
+
+void removeNode(xmlNode* node) {
+    xmlUnlinkNode(node);
+    xmlFreeNode(node);
+}
+
+bool hasWord(const xmlChar* value, const char* word) {
+    if (!value) return false;
+    const std::string text(reinterpret_cast<const char*>(value));
+    const auto size = std::strlen(word);
+    const char* whitespace = " \t\r\n";
+    for (auto start = text.find_first_not_of(whitespace); start != std::string::npos;) {
+        const auto end = text.find_first_of(whitespace, start);
+        if (std::min(end, text.size()) - start == size && text.compare(start, size, word) == 0)
+            return true;
+        start = end == std::string::npos ? end : text.find_first_not_of(whitespace, end);
+    }
+    return false;
+}
+
+bool stripFixedLayoutMetadata(xmlDoc* doc) {
+    const auto root = xmlDocGetRootElement(doc);
+    auto* metadata = child(root, "metadata");
+    bool fixed = false;
+    for (auto* node = metadata ? metadata->children : nullptr; node;) {
+        auto* next = node->next;
+        if (named(node, "meta")) {
+            const bool isLegacy = attribute(node, "name") == "fixed-layout" && attribute(node, "content") == "true";
+            xmlChar* value = attribute(node, "property") == "rendition:layout" ? xmlNodeGetContent(node) : nullptr;
+            const bool isFixed = isLegacy || hasWord(value, "pre-paginated");
+            xmlFree(value);
+            if (isFixed) {
+                fixed = true;
+                removeNode(node);
+            }
+        }
+        node = next;
+    }
+    return fixed;
+}
+
+void removePositioning(xmlNode* root) {
+    for (auto* node = root->children; node;) {
+        auto* next = node->next;
+        if (node->type == XML_ELEMENT_NODE && !named(node, "svg")) {
+            auto* type = xmlGetNsProp(node, BAD_CAST "type", BAD_CAST "http://www.idpf.org/2007/ops");
+            const bool pagebreak = hasWord(type, "pagebreak");
+            xmlFree(type);
+            if (pagebreak || named(node, "style") ||
+                (named(node, "link") && attribute(node, "rel") == "stylesheet")) {
+                removeNode(node);
+            } else {
+                xmlUnsetProp(node, BAD_CAST "style");
+                removePositioning(node);
+            }
+        }
+        node = next;
+    }
+}
+
+void flowPage(std::string& bytes) {
+    auto xml = parseXml(bytes);
+    auto* root = xml ? xmlDocGetRootElement(xml.get()) : nullptr;
+    auto* body = child(root, "body");
+    if (!body) return;
+    auto* head = child(root, "head");
+    if (!head) {
+        head = xmlNewNode(root->ns, BAD_CAST "head");
+        if (!head) return;
+        xmlAddPrevSibling(body, head);
+    }
+    removePositioning(root);
+    // Reset the wrappers as well as the image. A full-page image in a
+    // default figure margin otherwise leaves extra blank pages in MuPDF.
+    constexpr char pageStyle[] =
+        "html, body, div, figure { margin: 0; padding: 0; border: 0; } "
+        "img { display: block; max-width: 100%; max-height: 100%; }";
+    if (xmlNewChild(head, head->ns, BAD_CAST "style", BAD_CAST pageStyle))
+        dumpXml(xml.get(), bytes);
 }
 
 std::string archivePath(const std::string& base, const std::string& href) {
@@ -513,7 +606,7 @@ bool LoanReader::resource(const std::string& path, std::string& bytes, std::stri
     return index >= 0 && impl_->read(index, bytes, maxResource);
 }
 
-bool LoanReader::renderEpub(std::string& bytes) {
+bool LoanReader::renderEpub(std::string& bytes, bool flowFixedLayout) {
     constexpr size_t maxClearBytes = 64u * 1024 * 1024;
     struct Entry {
         std::string bytes;
@@ -538,13 +631,31 @@ bool LoanReader::renderEpub(std::string& bytes) {
         return false;
     };
 
-    size_t clearSize = 0;
-    for (const auto& entry : impl_->entries) {
-        auto& data = content.emplace_back().bytes;
-        if (!impl_->read(entry.first, data, maxResource) || data.size() > maxClearBytes - clearSize ||
-            !replace(entry.first, data)) return false;
-        clearSize += data.size();
+    std::set<zip_int64_t> flowSpine;
+    if (flowFixedLayout) {
+        auto& package = content.emplace_back().bytes;
+        const auto index = zip_name_locate(copy.get(), impl_->package.c_str(), 0);
+        if (index < 0 || !readEntry(impl_->book.get(), index, package, 1024 * 1024)) return false;
+        auto xml = parseXml(package);
+        if (xml && stripFixedLayoutMetadata(xml.get())) {
+            if (!dumpXml(xml.get(), package) || !replace(index, package)) return false;
+            flowSpine.insert(impl_->spine.begin(), impl_->spine.end());
+        }
     }
+
+    size_t clearSize = 0;
+    const auto renderEntry = [&](zip_int64_t index, bool flow) {
+        auto& data = content.emplace_back().bytes;
+        if (!impl_->read(index, data, maxResource)) return false;
+        if (flow) flowPage(data);
+        if (data.size() > maxClearBytes - clearSize || !replace(index, data)) return false;
+        clearSize += data.size();
+        return true;
+    };
+    for (const auto& entry : impl_->entries)
+        if (!renderEntry(entry.first, flowSpine.erase(entry.first) != 0)) return false;
+    for (const auto index : flowSpine)
+        if (!renderEntry(index, true)) return false;
 
     // Preserve standard font obfuscation entries, which the EPUB renderer
     // handles using the package metadata.

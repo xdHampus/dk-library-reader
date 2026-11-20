@@ -14,6 +14,7 @@ local ReaderUI = require("apps/reader/readerui")
 local ReadCollection = require("readcollection")
 local ReadHistory = require("readhistory")
 local UIManager = require("ui/uimanager")
+local Util = require("bibloutil")
 local logger = require("logger")
 local _ = require("bibloi18n")
 
@@ -82,6 +83,7 @@ function Native.open(lease, bytes)
                     sessionSettings = original(self, path)
                     sessionSettings:makeFalse("partial_rerendering")
                     sessionSettings.flush = function() end
+                    if Util.epubIsFixedLayout(path) then Util.applyFixedLayoutSettings(sessionSettings) end
                 end
                 return sessionSettings
             end

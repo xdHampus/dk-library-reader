@@ -69,16 +69,27 @@ std::string encrypted(bool explicitIv) {
     return explicitIv ? result : iv + result;
 }
 
-void fixture(const std::string& path, bool explicitIv, bool font, bool unsupported = false) {
+void fixture(const std::string& path, bool explicitIv, bool font, bool unsupported = false, bool fixed = false) {
     auto* archive = zip_open(path.c_str(), ZIP_CREATE | ZIP_EXCL, nullptr);
     check(archive != nullptr, "create fixture EPUB");
     // Some provider EPUBs put another entry ahead of the mimetype.
     if (!font) add(archive, "mimetype", mime);
     add(archive, "META-INF/container.xml", R"(<container><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>)");
     if (font) add(archive, "mimetype", mime);
-    add(archive, "OPS/book.opf", R"(<package><manifest>
-        <item id="chapter" href="My%20Chapter.xhtml" media-type="application/xhtml+xml"/>
-        </manifest><spine><itemref idref="chapter"/></spine></package>)");
+    std::string opf = "<package>";
+    if (fixed) opf += R"(<metadata><meta property="rendition:layout">pre-paginated</meta></metadata>)";
+    opf += R"(<manifest><item id="chapter" href="My%20Chapter.xhtml" media-type="application/xhtml+xml"/>)";
+    if (fixed) {
+        opf += R"(<item id="page" href="page.xhtml" media-type="application/xhtml+xml"/>)";
+        add(archive, "OPS/page.xhtml", R"(<html xmlns="http://www.w3.org/1999/xhtml"
+            xmlns:epub="http://www.idpf.org/2007/ops">
+            <head><link rel="stylesheet" href="fixed.css"/><style>img { position: absolute; }</style></head>
+            <body><img src="art.jpg" style="position:absolute"/><span epub:type="pagebreak">12</span></body>
+            </html>)");
+    }
+    opf += R"(</manifest><spine><itemref idref="chapter"/>)";
+    if (fixed) opf += R"(<itemref idref="page"/>)";
+    add(archive, "OPS/book.opf", opf + "</spine></package>");
     add(archive, chapterFile, encrypted(explicitIv));
     std::string manifest = R"(<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container"
         xmlns:e="http://www.w3.org/2001/04/xmlenc#" xmlns:c="http://www.idpf.org/2016/encryption#compression">
@@ -296,6 +307,51 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
 }
 
 }  // namespace
+
+TEST_CASE("embedded rendering flows fixed-layout spine without changing other renderers") {
+    fake::TempDir temp;
+    const auto epub = temp.path + "/fixed.epub";
+    fixture(epub, true, false, false, true);
+    auto reader = biblo::detail::LoanReader::open(readFixture(epub), key, iv);
+    REQUIRE(reader);
+
+    const auto checkRender = [&](bool flow) {
+        std::string rendered;
+        REQUIRE(reader->renderEpub(rendered, flow));
+        auto* source = zip_source_buffer_create(rendered.data(), rendered.size(), 0, nullptr);
+        REQUIRE(source);
+        auto* zip = zip_open_from_source(source, ZIP_RDONLY, nullptr);
+        if (!zip) zip_source_free(source);
+        REQUIRE(zip);
+        const auto entry = [&](const char* name) {
+            char buf[2048]{};
+            auto* file = zip_fopen(zip, name, 0);
+            REQUIRE(file);
+            const auto size = zip_fread(file, buf, sizeof buf);
+            zip_fclose(file);
+            REQUIRE(size > 0);
+            return std::string(buf, size);
+        };
+        const auto opf = entry("OPS/book.opf");
+        const auto page = entry("OPS/page.xhtml");
+        if (flow) {
+            CHECK(opf.find("pre-paginated") == std::string::npos);
+            CHECK(page.find("absolute") == std::string::npos);
+            CHECK(page.find("fixed.css") == std::string::npos);
+            CHECK(page.find("pagebreak") == std::string::npos);
+            CHECK(page.find("art.jpg") != std::string::npos);
+            CHECK(entry(chapterFile).find("Loan fixture") != std::string::npos);
+        } else {
+            CHECK(opf.find("pre-paginated") != std::string::npos);
+            CHECK(page.find("absolute") != std::string::npos);
+            CHECK(page.find("pagebreak") != std::string::npos);
+            CHECK(entry(chapterFile) == chapter);
+        }
+        zip_discard(zip);
+    };
+    checkRender(false);
+    checkRender(true);
+}
 
 TEST_CASE("protected EPUB resources, offline cache, and account isolation") {
     fake::TempDir temp;

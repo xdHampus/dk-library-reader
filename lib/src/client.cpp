@@ -148,11 +148,15 @@ std::vector<std::string> Client::operations() const {
 }
 
 bool Client::loanEpub(const std::string& reader, std::string& bytes) {
+    return loanEpub(reader, bytes, false);
+}
+
+bool Client::loanEpub(const std::string& reader, std::string& bytes, bool flowFixedLayout) {
 #ifdef BIBLO_LOAN_READER
     try {
         const json args = {{"reader", reader}};
         impl_->syncSession();
-        if (impl_->readerActive(args) && impl_->reader->renderEpub(bytes) &&
+        if (impl_->readerActive(args) && impl_->reader->renderEpub(bytes, flowFixedLayout) &&
             impl_->readerActive(args)) return true;
     } catch (const std::exception&) {
         // Malformed content or a failed allocation must not escape the reader.
@@ -160,6 +164,7 @@ bool Client::loanEpub(const std::string& reader, std::string& bytes) {
     if (!bytes.empty()) OPENSSL_cleanse(bytes.data(), bytes.size());
 #else
     (void)reader;
+    (void)flowFixedLayout;
 #endif
     bytes.clear();
     return false;

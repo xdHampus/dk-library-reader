@@ -477,6 +477,7 @@ int l_cancel(lua_State* L) {
 
 int l_loan_epub(lua_State* L) {
     const char* reader = luaL_checkstring(L, 1);
+    const bool flowFixedLayout = lua_toboolean(L, 2) != 0;
     if (t_inCall) return luaL_error(L, "biblo.loan_epub: not allowed inside a progress function");
     std::string bytes;
     bool busy, loaded = false;
@@ -484,7 +485,7 @@ int l_loan_epub(lua_State* L) {
         // Keep the direct EPUB transfer from waiting behind a network job.
         std::unique_lock<std::mutex> lock(g_mutex, std::try_to_lock);
         busy = !lock.owns_lock();
-        if (!busy) loaded = client().loanEpub(reader, bytes);
+        if (!busy) loaded = client().loanEpub(reader, bytes, flowFixedLayout);
     }
     if (!loaded) {
         lua_pushnil(L);

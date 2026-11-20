@@ -23,7 +23,7 @@ public:
     Result section(size_t index);
     const std::string& packagePath() const;
     bool resource(const std::string& path, std::string& bytes, std::string& mediaType);
-    bool renderEpub(std::string& bytes);
+    bool renderEpub(std::string& bytes, bool flowFixedLayout = false);
     bool saveOffline(const std::string& dir, const std::string& accountKey, const json& metadata) const;
     static std::unique_ptr<LoanReader> resumeOffline(OfflineLoan& loan);
 

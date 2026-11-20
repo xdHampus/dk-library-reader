@@ -155,6 +155,8 @@ public:
     // Rebuilds an active loan's EPUB for an in-process renderer. The caller
     // must keep these bytes in memory and release them when the reader closes.
     bool loanEpub(const std::string& reader, std::string& bytes);
+    // flowFixedLayout adapts fixed-layout books for older in-process renderers.
+    bool loanEpub(const std::string& reader, std::string& bytes, bool flowFixedLayout);
 
     // Typed conveniences for C++ callers; each is call() underneath.
     Result agencies() { return call("agencies", json::object()); }

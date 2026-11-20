@@ -99,9 +99,9 @@ function BibloApi:call(name, args, progress)
 end
 
 -- The full EPUB is only passed in memory to the active renderer.
-function BibloApi:loanEpub(reader)
+function BibloApi:loanEpub(reader, flowFixedLayout)
     self:configure()
-    return biblo.loan_epub(reader)
+    return biblo.loan_epub(reader, flowFixedLayout)
 end
 
 function BibloApi:session()
