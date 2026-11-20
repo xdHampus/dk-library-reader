@@ -78,3 +78,5 @@ PageSpan paginate(const std::vector<double>& height, const std::vector<double>& 
 double sheet(cairo_t* cr, double h, std::function<void()> dismiss);
 // The panel in A.panel as a sheet: title, text, buttons (first filled).
 void drawPanel(cairo_t* cr);
+// `text` as a QR code in a size x size square at (x, y).
+void qrCode(cairo_t* cr, const std::string& text, double x, double y, double size);

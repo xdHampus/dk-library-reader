@@ -148,6 +148,17 @@ void doFavorite() {
 
 void openEditions() { open(Screen::Editions); }
 
+// An eReolen Global title: where to borrow and read it, and its link as a
+// QR code for the phone (a Kindle has no Libby app).
+void showOnline(const Book& b) {
+    showPanel(tr("Read it in Libby"),
+              trf("“%1” is an eReolen Global e-book. It's borrowed and read in the Libby app, not in Biblo. "
+                  "Scan the code with your phone to open it there.", {b.title}),
+              {{tr("Close"), nullptr}});
+    A.panel.qr = b.onlineUrl;
+    redraw();
+}
+
 void drawTitle(cairo_t* cr) {
     header(cr, "", true, false);
     const Book& b = A.title;
@@ -223,6 +234,9 @@ void drawTitle(cairo_t* cr) {
             : b.expectedDate > 0 ? trf("Expected around %1", {formatDate(b.expectedDate)}) : std::string();
     } else if (b.external) {
         state = tr("Not offered in your municipality");
+    } else if (!b.onlineUrl.empty()) {
+        state = tr("Read it in Libby");
+        sub = tr("An eReolen Global e-book");
     } else if (!hasEbook) {
         state = tr("Not available as an ebook");
     } else if (b.availability == "available") {
@@ -256,6 +270,9 @@ void drawTitle(cairo_t* cr) {
         if (b.renewable) acts.push_back({A.busy ? tr("Renewing…") : tr("Renew"), [copy]() { doRenew({copy}); }, !A.busy});
     } else if (reserved && b.status == "ready") {
         acts.push_back({A.busy ? tr("Borrowing…") : tr("Borrow"), [copy]() { doConvert(copy); }, !A.busy});
+    } else if (!reserved && !b.onlineUrl.empty()) {
+        // eReolen Global: lent and read in OverDrive's Libby app, not Biblo.
+        acts.push_back({tr("Open in Libby"), [copy]() { showOnline(copy); }, true});
     } else if (!reserved && hasEbook && !b.external) {
         if (b.availability == "reservable") acts.push_back({A.busy ? tr("Reserving…") : tr("Reserve"), doReserve, !A.busy});
         else if (b.availability == "available") acts.push_back({A.busy ? tr("Borrowing…") : tr("Borrow"), doBorrow, !A.busy});
@@ -263,7 +280,7 @@ void drawTitle(cairo_t* cr) {
     // The sample, except for a title on loan to the person using the Kindle.
     bool mine = onLoan && (b.ownerId.empty() || std::any_of(A.people.begin(), A.people.end(), [&](const Person& p) {
                                return p.active && p.id == b.ownerId; }));
-    bool sample = hasEbook && !mine;
+    bool sample = hasEbook && !mine && b.onlineUrl.empty();  // Biblo has no sample of a Libby title
     // One row: the main action filled, the second (or the sample) beside it,
     // side by side to leave room for the blurb.
     size_t n = std::min<size_t>(2, acts.size() + (sample ? 1 : 0));

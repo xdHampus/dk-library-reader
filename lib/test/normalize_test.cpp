@@ -148,3 +148,29 @@ TEST_CASE("loan and reservation states") {
     CHECK(agency({{"id", "1"}, {"name", "N"}, {"address", {{"city", "Odense"}}}})["city"] == "Odense");
     CHECK_FALSE(agency({{"id", "1"}, {"address", "x"}}).contains("city"));
 }
+
+TEST_CASE("workFull: an eReolen Global e-book is online only") {
+    // As "The apothecary diaries. Volume 15" comes from the API (trimmed).
+    json w = json::parse(R"({"workId": "w", "titles": {"full": ["Volume 15"]},
+        "variations": [{"recordId": "150061-ebog:ODN0012025980", "materialType": {"category": "EBOOKS"},
+            "source": ["eReolen Global"],
+            "webAccess": {"hasAccess": true, "externalAccess": {"origin": "link.overdrive.com",
+                "url": "http://link.overdrive.com/?websiteID=100515&titleID=12025980"}}}]})");
+    json web = json::parse(R"([{"materialType": {"category": "EBOOKS"}, "available": true,
+        "reservable": false, "source": "web"}])");
+    json out = workFull(w, web);
+    REQUIRE(out.contains("online"));
+    CHECK(out["online"]["url"] == "http://link.overdrive.com/?websiteID=100515&titleID=12025980");
+    CHECK(out["online"]["source"] == "eReolen Global");
+    CHECK(out["records"][0]["source"] == "eReolen Global");
+    CHECK(out["availability"][0]["online"] == true);
+
+    // Biblo's own e-book ("digital"), even with a web link on the record: not online only.
+    json digital = json::parse(R"([{"materialType": {"category": "EBOOKS"}, "available": true,
+        "reservable": true, "source": "digital"}])");
+    CHECK_FALSE(workFull(w, digital).contains("online"));
+    // Web only, but no link to send the patron to: nothing to offer.
+    json noLink = w;
+    noLink["variations"][0].erase("webAccess");
+    CHECK_FALSE(workFull(noLink, web).contains("online"));
+}

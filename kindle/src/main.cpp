@@ -62,6 +62,7 @@ void showPanel(const std::string& title, const std::string& body,
     A.panel.open = true;
     A.panel.title = title;
     A.panel.body = body;
+    A.panel.qr.clear();
     A.panel.actions = std::move(actions);
     redraw();
 }

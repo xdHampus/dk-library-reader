@@ -4,15 +4,15 @@ CXX ?= g++
 APP_VERSION = 0.3.0
 PKGS = gtk+-2.0 libcurl
 LIBDIR = ../build/lib
-CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations -I../lib/include -DAPP_VERSION='"$(APP_VERSION)"'
+CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations -I../lib/include -Ithird_party -DAPP_VERSION='"$(APP_VERSION)"'
 LIBBIBLO = -L$(LIBDIR) -lbiblo -Wl,-rpath,$(abspath $(LIBDIR))
 
 APP_SRC = src/main.cpp src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp src/draw.cpp src/icons.cpp \
           src/covers.cpp src/rows.cpp src/screen_home.cpp src/screen_search.cpp src/screen_loans.cpp \
           src/screen_title.cpp src/screen_downloads.cpp src/screen_account.cpp src/screen_login.cpp src/preview.cpp \
-          src/reader_settings.cpp src/reader_view.cpp src/screen_reader.cpp
+          src/reader_settings.cpp src/reader_view.cpp src/screen_reader.cpp third_party/qrcodegen/qrcodegen.cpp
 CORE_SRC = src/async.cpp src/core.cpp src/downloads.cpp src/i18n.cpp src/text.cpp src/reader_settings.cpp
-HEADERS = $(wildcard src/*.h)
+HEADERS = $(wildcard src/*.h) third_party/qrcodegen/qrcodegen.hpp
 
 # doctest from the flake's nixpkgs unless given (the Nix check passes it).
 DOCTEST_INCLUDE ?= $(shell nix build --no-link --print-out-paths --inputs-from .. nixpkgs#doctest 2>/dev/null)/include

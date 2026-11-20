@@ -117,7 +117,8 @@ searches), `ebooks=on|off`, `filters`, `shelf=<n>`,
 the n-th ready reservation), `account`, `messages`, `message=<n>`, `settings`,
 `editcontact=email|phone`, `changepin`, `help`, `changelibrary`, `login`,
 `libraries[=<text>]` (with that typed in its search field), `signin`, `shared` (two demo people, the first active), `borrow`,
-`reserve`, `favorite`, `related=<n>`, `lang=da|en|auto`, `wait`.
+`reserve`, `favorite`, `libby` (the "Open in Libby" sheet of an eReolen Global title), `related=<n>`,
+`lang=da|en|auto`, `wait`.
 
 `tools/screenshots.sh DIR` retakes every picture in this README into `DIR`
 (each in a fresh offline session, halved and in greyscale as committed);

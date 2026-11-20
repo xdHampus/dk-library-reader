@@ -123,6 +123,10 @@ Book toBook(const json& w) {
     }
     out.renewable = b(w, "renewable");
     out.external = b(w, "external");
+    if (w.contains("online") && w["online"].is_object()) {
+        out.onlineUrl = s(w["online"], "url");
+        out.onlineSource = s(w["online"], "source");
+    }
     out.shelfmark = s(w, "shelfmark");
     out.audience = s(w, "audience");
     out.language = s(w, "language");

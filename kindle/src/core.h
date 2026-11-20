@@ -36,6 +36,9 @@ struct Book {
     std::vector<std::string> subjects;
     std::vector<Related> related;
     bool blue = false;       // always loanable: outside the loan quota
+    // An eReolen Global title: its e-book is lent and read in OverDrive's
+    // Libby app, not Biblo; this is its link there. Empty for Biblo's own.
+    std::string onlineUrl, onlineSource;
     // Title page state.
     std::string availability;  // "available", "reservable", "unavailable", "" (unknown)
     bool favorite = false;

@@ -103,6 +103,7 @@ struct App {
     struct Panel {
         bool open = false;
         std::string title, body;
+        std::string qr;  // drawn as a QR code under the text, when set
         std::vector<std::pair<std::string, std::function<void()>>> actions;  // first = primary
     } panel;
 

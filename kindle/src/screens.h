@@ -54,6 +54,7 @@ void openEditions();
 // The related lists the title page offers: author, series, recommendations.
 std::vector<Related> shownRelated(const Book& b);
 void doBorrow();
+void showOnline(const Book& b);  // an eReolen Global title: Libby and its QR code
 void doReserve();
 void doFavorite();
 

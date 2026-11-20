@@ -4,6 +4,8 @@
 #include <cmath>
 #include <sstream>
 
+#include <qrcodegen/qrcodegen.hpp>
+
 #include "app.h"
 #include "i18n.h"
 
@@ -311,6 +313,28 @@ double sheet(cairo_t* cr, double h, std::function<void()> dismiss) {
     return y + px(56);
 }
 
+// `text` as a QR code in a size x size square, with its quiet zone: black
+// modules on white, each a whole number of pixels so the code stays sharp.
+void qrCode(cairo_t* cr, const std::string& text, double x, double y, double size) {
+    using qrcodegen::QrCode;
+    QrCode qr = QrCode::encodeText(text.c_str(), QrCode::Ecc::MEDIUM);
+    int n = qr.getSize(), quiet = 4;
+    double module = std::floor(size / (n + 2 * quiet));
+    if (module < 1) return;
+    double side = module * (n + 2 * quiet);
+    x = std::round(x + (size - side) / 2);
+    y = std::round(y + (size - side) / 2);
+    cairo_set_source_rgb(cr, 1, 1, 1);
+    cairo_rectangle(cr, x, y, side, side);
+    cairo_fill(cr);
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    for (int row = 0; row < n; ++row)
+        for (int col = 0; col < n; ++col)
+            if (qr.getModule(col, row))
+                cairo_rectangle(cr, x + (col + quiet) * module, y + (row + quiet) * module, module, module);
+    cairo_fill(cr);
+}
+
 // An explanation or a confirmation, as a sheet: title, text, buttons (first filled).
 void drawPanel(cairo_t* cr) {
     double w = A.W - 2 * px(MARGIN), x = px(MARGIN);
@@ -318,7 +342,8 @@ void drawPanel(cairo_t* cr) {
     int bw, bh;
     pango_layout_get_pixel_size(l, &bw, &bh);
     g_object_unref(l);
-    double h = px(56 + 100) + bh + px(40) + A.panel.actions.size() * px(120) + px(30);
+    double qrSize = A.panel.qr.empty() ? 0 : std::min(w, px(520));
+    double h = px(56 + 100) + bh + px(40) + (qrSize > 0 ? qrSize + px(40) : 0) + A.panel.actions.size() * px(120) + px(30);
     // Tapping beside it is the last choice (Cancel, or OK when there is one).
     std::function<void()> last;
     if (!A.panel.actions.empty()) {
@@ -328,6 +353,10 @@ void drawPanel(cairo_t* cr) {
     double y = sheet(cr, h, last);
     y += text(cr, x, y, A.panel.title, 36, true, 0, w, 2, true) + px(28);
     y += text(cr, x, y, A.panel.body, TEXT_M, false, 0.15, w, 30) + px(40);
+    if (qrSize > 0) {
+        qrCode(cr, A.panel.qr, x + (w - qrSize) / 2, y, qrSize);
+        y += qrSize + px(40);
+    }
     for (size_t i = 0; i < A.panel.actions.size(); ++i) {
         auto fn = A.panel.actions[i].second;
         button(cr, x, y, w, px(100), A.panel.actions[i].first, i == 0,

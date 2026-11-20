@@ -84,6 +84,7 @@ static void runStep(const std::string& st) {
         go(Screen::Title);
     }
     else if (k == "borrow") doBorrow();
+    else if (k == "libby") showOnline(A.title);
     else if (k == "reserve") doReserve();
     else if (k == "favorite") doFavorite();
     else if (k == "lang") { i18n::setChoice(v.empty() ? "auto" : v); redraw(); }
