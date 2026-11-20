@@ -283,3 +283,15 @@ test("formatSize", function()
     lang("da")
     eq(Util.formatSize(1234567), "1,2 MB")
 end)
+
+test("fixed-layout EPUBs are recognised from their package document", function()
+    eq(Util.opfPath([[<container><rootfiles><rootfile full-path="EPUB/9788727024790.opf" media-type="application/oebps-package+xml"/></rootfiles></container>]]),
+        "EPUB/9788727024790.opf")
+    eq(Util.opfPath("<container/>"), nil)
+    -- The manga sample that rendered blank in crengine.
+    ok(Util.isFixedLayout([[<metadata><meta property="rendition:layout">pre-paginated</meta></metadata>]]), "EPUB 3")
+    ok(Util.isFixedLayout([[<meta name="fixed-layout" content="true"/>]]), "Kindle/iBooks")
+    ok(not Util.isFixedLayout([[<meta property="rendition:layout">reflowable</meta>]]), "reflowable")
+    ok(not Util.isFixedLayout([[<meta name="fixed-layout" content="false"/>]]), "explicitly not")
+    ok(not Util.isFixedLayout(nil), "nothing")
+end)

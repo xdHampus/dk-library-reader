@@ -298,11 +298,50 @@ function Actions:download(kind, work, on_done, args)
     if not result and current() then Kit.notice(T(_("Could not download “%1”:\n%2"), work.title, err)) end
 end
 
+-- Fixed-layout EPUBs (comics, manga, picture books) place every page's
+-- image with absolute positioning, which crengine, KOReader's EPUB engine,
+-- does not have: the pages come out blank. KOReader's MuPDF (1.27) predates
+-- fixed-layout support too. What works is crengine without the book's own
+-- stylesheet, which lets each page's image flow onto a screen of its own,
+-- with the page-number markers laid over the art hidden.
+local FIXED_LAYOUT_CSS = '*[type~="pagebreak"] { display: none !important; }'
+
+--- True when the EPUB at `path` says it is fixed layout.
+local function fixedLayout(path)
+    if not path:lower():match("%.epub$") then return false end
+    local ok, Archiver = pcall(require, "ffi/archiver")
+    if not ok then return false end
+    local reader = Archiver.Reader:new()
+    if not reader:open(path) then return false end
+    -- The reader learns entry names as it walks the archive; walk it once.
+    for _entry in reader:iterate() do end
+    local opf_path = Util.opfPath(reader:extractToMemory("META-INF/container.xml"))
+    local opf = opf_path and reader:extractToMemory(opf_path)
+    reader:close()
+    return Util.isFixedLayout(opf)
+end
+
+--- The settings above, as the book's own, the first time it opens; what the
+--- reader changes after that is theirs.
+local function prepareFixedLayout(path)
+    local DocSettings = require("docsettings")
+    local settings = DocSettings:open(path)
+    if settings:has("copt_embedded_css") or settings:has("book_style_tweak") then return end
+    settings:saveSetting("copt_embedded_css", 0)
+    settings:saveSetting("book_style_tweak", FIXED_LAYOUT_CSS)
+    settings:saveSetting("book_style_tweak_enabled", true)
+    settings:flush()
+end
+
 --- Opens a downloaded file in KOReader's reader, leaving Biblo.
 function Actions:openDownload(path)
     self:close()
-    local ReaderUI = require("apps/reader/readerui")
-    ReaderUI:showReader(path)
+    if fixedLayout(path) then
+        logger.dbg("Biblo: fixed-layout EPUB, without its own styles:", path)
+        local ok, err = pcall(prepareFixedLayout, path)
+        if not ok then logger.warn("Biblo: fixed-layout settings:", err) end
+    end
+    require("apps/reader/readerui"):showReader(path)
 end
 
 --- The free sample is a plain EPUB: download it (unless it is here already)

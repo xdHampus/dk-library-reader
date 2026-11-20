@@ -439,4 +439,23 @@ function Util.cachePath(dir, url)
     return string.format("%s/%08x-%d", dir, hash, #url)
 end
 
+--- The package document's path inside an EPUB, from META-INF/container.xml.
+function Util.opfPath(container)
+    return container and container:match('<rootfile[^>]-full%-path%s*=%s*["\']([^"\']+)["\']') or nil
+end
+
+--- True when an EPUB's package document says its pages are fixed layout:
+--- comics, manga and picture books, pages of absolutely positioned images.
+--- EPUB 3's rendition:layout, or the older Kindle/iBooks "fixed-layout".
+function Util.isFixedLayout(opf)
+    if not opf then return false end
+    if opf:match('property%s*=%s*["\']rendition:layout["\']%s*>%s*pre%-paginated%s*<') then return true end
+    for tag in opf:gmatch("<meta[^>]*>") do
+        if tag:match('name%s*=%s*["\']fixed%-layout["\']') and tag:match('content%s*=%s*["\']true["\']') then
+            return true
+        end
+    end
+    return false
+end
+
 return Util
