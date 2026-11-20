@@ -700,7 +700,7 @@ end
 ---------------------------------------------------------------------- settings
 
 function Actions:loanReader()
-    return G_reader_settings:readSetting("biblo_loan_reader", "embedded")
+    return G_reader_settings:readSetting("biblo_loan_reader") == "embedded" and "embedded" or "native"
 end
 
 function Actions:chooseLoanReader()
@@ -713,8 +713,8 @@ function Actions:chooseLoanReader()
     self:openPanel{
         title = _("Loan reader"),
         options = {
-            { label = _("Embedded reader"), check = choice ~= "native", fn = function() pick("embedded") end },
             { label = _("Native KOReader"), check = choice == "native", fn = function() pick("native") end },
+            { label = _("Embedded reader"), check = choice == "embedded", fn = function() pick("embedded") end },
         },
         buttons = { { label = _("Cancel") } },
     }

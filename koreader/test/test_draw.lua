@@ -202,6 +202,44 @@ test("draw: a protected download progresses across views", function()
     if not passed then error(err) end
 end)
 
+test("draw: native loan reader default, explicit preference and fallback", function()
+    local embedded, native = package.loaded.bibloreader, package.loaded.biblokoreader
+    local setting = Stubs.settings.biblo_loan_reader
+    local loanEpub = BibloApi.loanEpub
+    local shown = #Stubs.shown
+    local passed, err = pcall(function()
+        local native_calls, embedded_calls = 0, 0
+        package.loaded.biblokoreader = { open = function()
+            native_calls = native_calls + 1
+            if native_calls == 1 then return false end -- ReaderUI busy
+            error("native renderer unavailable")
+        end }
+        package.loaded.bibloreader = { open = function()
+            embedded_calls = embedded_calls + 1
+        end }
+        BibloApi.loanEpub = function() return "fixture" end
+        local reader = App.new()
+        reader.screen.shown = true
+        local book = { reader = "fixture-lease", ["until"] = os.time() + 60 }
+        Stubs.settings.biblo_loan_reader = nil
+        eq(reader:loanReader(), "native")
+        reader:showLoanBook(book)
+        reader:showLoanBook(book)
+        eq(native_calls, 2)
+        eq(embedded_calls, 2)
+        eq(#Stubs.shown, shown + 2, "fallback notices")
+        Stubs.settings.biblo_loan_reader = "embedded"
+        eq(reader:loanReader(), "embedded")
+        reader:showLoanBook(book)
+        eq(native_calls, 2)
+        eq(embedded_calls, 3)
+    end)
+    package.loaded.bibloreader, package.loaded.biblokoreader = embedded, native
+    Stubs.settings.biblo_loan_reader = setting
+    BibloApi.loanEpub = loanEpub
+    if not passed then error(err) end
+end)
+
 test("draw: navigating away discards a pending loan reader", function()
     local Async = require("bibloasync")
     local biblo = require("libbiblo_lua")
