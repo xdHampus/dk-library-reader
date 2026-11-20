@@ -20,6 +20,7 @@ local time = require("ui/time")
 local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
+local Async = require("bibloasync")
 local BibloApi = require("bibloapi")
 local BibloCovers = require("biblocovers")
 local Kit = require("biblokit")
@@ -79,11 +80,17 @@ function App:load(v)
     v.page = v.page or 1
     if not spec.load then return self:refresh() end
     v.loading, v.error = true, nil
+    -- A view can be loaded again before the last load is in (a Home section
+    -- tapped twice): only the newest one ends the loading.
+    v.load_gen = (v.load_gen or 0) + 1
+    local gen = v.load_gen
     self:refresh()
-    -- The load blocks; a moment's delay lets "Loading…" reach the screen first.
-    UIManager:scheduleIn(0.05, function()
+    -- Taps and repaints go on while it loads (bibloasync.lua); the delay lets
+    -- "Loading…" reach the screen first.
+    UIManager:scheduleIn(0.05, Async.wrap(function()
         local t0 = time.now()
         local ok, err = pcall(spec.load, self, v)
+        if v.load_gen ~= gen then return end
         if not ok then
             logger.err("Biblo: loading", v.name, "failed:", err)
             v.error = tostring(err)
@@ -91,7 +98,7 @@ function App:load(v)
         logger.dbg("Biblo: loaded", v.name, "in", time.to_s(time.since(t0)), "s")
         v.loading = false
         if v == self.view then self:refresh() end
-    end)
+    end))
 end
 
 --- Opens a view on top of the current one.

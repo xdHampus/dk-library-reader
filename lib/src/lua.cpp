@@ -12,6 +12,14 @@
 //   -- unknown); return false to cancel. It must not call biblo itself.
 //   biblo.operations() -> { "account", "agencies", ... }
 //
+// Without blocking the caller (KOReader's single UI thread):
+//   local id = biblo.start("search", { query = "orwell" })
+//   biblo.poll(id) -> nil, done, total while it runs (bytes, for downloads;
+//                     total -1 while unknown), then the result as from call
+//   biblo.cancel(id)  -- a download stops; the result says "cancelled"
+// Jobs run one at a time, in order, on one background thread; a call made
+// meanwhile waits for the running job.
+//
 // On an e-reader the lua_* symbols come from the host interpreter
 // (KOReader's LuaJIT): build with -DBIBLO_LUA_LINK=OFF so the module uses
 // Lua 5.1 headers only. The default (ON) also links liblua, for hosts that
@@ -22,9 +30,14 @@ extern "C" {
 }
 
 #include <algorithm>
+#include <atomic>
+#include <condition_variable>
+#include <deque>
+#include <map>
 #include <memory>
 #include <string>
 #include <mutex>
+#include <thread>
 
 #include "biblo/biblo.h"
 
@@ -32,12 +45,91 @@ using biblo::json;
 
 namespace {
 
-std::unique_ptr<biblo::Client> g_client;
-std::mutex g_mutex;
+// Never deleted at exit: the job thread may still be inside it.
+biblo::Client* g_client = nullptr;
+std::mutex& g_mutex = *new std::mutex;  // leaked too: the job thread may hold it at exit
 
 biblo::Client& client() {
-    if (!g_client) g_client = std::make_unique<biblo::Client>(biblo::Config{});
+    if (!g_client) g_client = new biblo::Client(biblo::Config{});
     return *g_client;
+}
+
+// ---- background jobs (biblo.start / poll / cancel)
+
+struct Job {
+    std::string name;
+    json args;
+    std::atomic<int64_t> done{0}, total{-1};
+    std::atomic<bool> cancel{false}, finished{false};
+    biblo::Result result;
+};
+
+// Leaked, like the client: destroying a condition variable at exit while the
+// job thread waits on it hangs the process.
+struct Jobs {
+    std::mutex mutex;
+    std::condition_variable cv;
+    std::deque<std::shared_ptr<Job>> queue;
+    std::map<int, std::shared_ptr<Job>> started;  // not yet collected by poll
+    int next = 1;
+};
+Jobs& jobs() {
+    static Jobs* j = new Jobs;
+    return *j;
+}
+
+void runJobs() {
+    for (;;) {
+        std::shared_ptr<Job> job;
+        {
+            Jobs& js = jobs();
+            std::unique_lock<std::mutex> lock(js.mutex);
+            js.cv.wait(lock, [&js] { return !js.queue.empty(); });
+            job = js.queue.front();
+            js.queue.pop_front();
+        }
+        biblo::Result r;
+        if (job->cancel) {
+            r = biblo::Result::fail("cancelled", "Stopped");
+        } else {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            client().setProgress([job](int64_t done, int64_t total) {
+                job->done = done;
+                job->total = total;
+                return !job->cancel.load();
+            });
+            try {
+                r = client().call(job->name, job->args);
+            } catch (const std::exception& e) {
+                r = biblo::Result::fail("internal", e.what());
+            }
+            client().setProgress({});
+        }
+        job->result = std::move(r);
+        job->finished = true;
+    }
+}
+
+int startJob(const std::string& name, json args) {
+    static std::once_flag started;
+    std::call_once(started, [] { std::thread(runJobs).detach(); });
+    auto job = std::make_shared<Job>();
+    job->name = name;
+    job->args = std::move(args);
+    Jobs& js = jobs();
+    std::lock_guard<std::mutex> lock(js.mutex);
+    int id = js.next++;
+    js.started[id] = job;
+    js.queue.push_back(job);
+    js.cv.notify_one();
+    return id;
+}
+
+std::shared_ptr<Job> findJob(int id) {
+    Jobs& js = jobs();
+    std::lock_guard<std::mutex> lock(js.mutex);
+    auto it = js.started.find(id);
+    return it == js.started.end() ? nullptr : it->second;
 }
 
 void pushJson(lua_State* L, const json& j);
@@ -188,9 +280,10 @@ bool configureImpl(lua_State* L) {
                   stringField(cfg, "user_agent", c.userAgent, err) &&
                   stringField(cfg, "agency", c.agencyId, err);
         if (ok) {
-            auto fresh = std::make_unique<biblo::Client>(c);
+            auto* fresh = new biblo::Client(c);
             std::lock_guard<std::mutex> lock(g_mutex);
-            g_client = std::move(fresh);
+            delete g_client;
+            g_client = fresh;
             return true;
         }
     } catch (const std::exception& e) {
@@ -271,6 +364,69 @@ int l_call(lua_State* L) {
     return 1;
 }
 
+bool startImpl(lua_State* L, const char* name, int& id) {
+    std::string err;
+    try {
+        json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
+        id = startJob(name, std::move(args));
+        return true;
+    } catch (const std::exception& e) {
+        err = std::string("biblo.start: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
+}
+
+int l_start(lua_State* L) {
+    const char* name = luaL_checkstring(L, 1);
+    int id = 0;
+    if (!startImpl(L, name, id)) return lua_error(L);
+    lua_pushinteger(L, id);
+    return 1;
+}
+
+// nil, done, total while running; the result (once) when finished.
+bool pollImpl(lua_State* L, int id, int& results) {
+    std::string err;
+    try {
+        auto job = findJob(id);
+        if (!job) {
+            err = "biblo.poll: no such job";
+        } else if (!job->finished) {
+            lua_pushnil(L);
+            lua_pushnumber(L, static_cast<lua_Number>(job->done.load()));
+            lua_pushnumber(L, static_cast<lua_Number>(job->total.load()));
+            results = 3;
+            return true;
+        } else {
+            {
+                std::lock_guard<std::mutex> lock(jobs().mutex);
+                jobs().started.erase(id);
+            }
+            pushResult(L, job->result);
+            results = 1;
+            return true;
+        }
+    } catch (const std::exception& e) {
+        err = std::string("biblo.poll: ") + e.what();
+    }
+    lua_pushlstring(L, err.data(), err.size());
+    return false;
+}
+
+int l_poll(lua_State* L) {
+    int id = static_cast<int>(luaL_checkinteger(L, 1));
+    int results = 0;
+    if (!pollImpl(L, id, results)) return lua_error(L);
+    return results;
+}
+
+int l_cancel(lua_State* L) {
+    int id = static_cast<int>(luaL_checkinteger(L, 1));
+    if (auto job = findJob(id)) job->cancel = true;
+    return 0;
+}
+
 int l_loan_epub(lua_State* L) {
     const char* reader = luaL_checkstring(L, 1);
     if (t_inCall) return luaL_error(L, "biblo.loan_epub: not allowed inside a progress function");
@@ -307,6 +463,9 @@ int l_version(lua_State* L) {
 const luaL_Reg kFunctions[] = {
     {"configure", l_configure},
     {"call", l_call},
+    {"start", l_start},
+    {"poll", l_poll},
+    {"cancel", l_cancel},
     {"operations", l_operations},
     {"loan_epub", l_loan_epub},
     {"version", l_version},

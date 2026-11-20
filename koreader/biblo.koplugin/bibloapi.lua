@@ -19,6 +19,7 @@ The setting is `biblo_mock`; the BIBLO_MOCK environment variable overrides it.
 local DataStorage = require("datastorage")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
+local Async = require("bibloasync")
 local Util = require("bibloutil")
 
 local biblo = require("libbiblo_lua")
@@ -64,12 +65,26 @@ function BibloApi:configure()
 end
 
 --- Run `name`. Returns data, or nil plus a human-readable message and a code.
--- `progress(done, total)`, for downloads, runs inside the call on this thread
--- (total is -1 while unknown; returning false cancels). It must not call back
--- into libbiblo.
+-- `progress(done, total)`, for downloads: total is -1 while unknown;
+-- returning false cancels. It must not call back into libbiblo. Inside
+-- Async.run the call yields until the answer is in, so the UI stays live.
+-- The protected-reading operations keep the blocking call: that path is
+-- maintained separately and has not been tried off the UI thread.
+local BLOCKING = {
+    read_loan = true, download_loan = true, delete_offline_loan = true, offline_loan_available = true,
+    save_offline_loan = true, open_offline_loan = true, loan_reader_status = true,
+    loan_reader_section = true, close_loan_reader = true,
+}
+
 function BibloApi:call(name, args, progress)
     self:configure()
-    local r = biblo.call(name, args or {}, progress)
+    local r
+    if Async.inside() and not BLOCKING[name] and biblo.start then
+        -- Waits without holding the UI thread: see bibloasync.lua.
+        r = Async.await(biblo, biblo.start(name, args or {}), progress)
+    else
+        r = biblo.call(name, args or {}, progress)
+    end
     if r.ok then
         -- An operation without a payload still has to read as success.
         if r.data == nil then return {} end

@@ -47,7 +47,15 @@ for _ = 1, 100 do
 end
 print("covers prefetched:", landed .. "/" .. #files)
 os.execute("rm -rf '" .. covers .. "'")
-local fetched = front.ok and #front.data.shelves > 0 and landed == #files and landed > 0
+-- biblo.start/poll: a job on the binding's own thread, as KOReader uses it.
+local job, polled = biblo.start("agencies"), nil
+for _ = 1, 300 do
+    polled = biblo.poll(job)
+    if polled then break end
+    os.execute("sleep 0.1")
+end
+print("background job:", polled and polled.ok, polled and #polled.data)
+local fetched = front.ok and #front.data.shelves > 0 and landed == #files and landed > 0 and polled and polled.ok
 
 local mock_dir = os.getenv("BIBLO_MOCK_DIR")
 if not mock_dir then if not fetched then os.exit(1) end return end

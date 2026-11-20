@@ -16,6 +16,7 @@ local logger = require("logger")
 local _ = require("bibloi18n")
 local T = require("ffi/util").template
 
+local Async = require("bibloasync")
 local BibloApi = require("bibloapi")
 local BibloCovers = require("biblocovers")
 local I18n = require("bibloi18n")
@@ -261,7 +262,8 @@ function Actions:showDownload(key, final)
 end
 
 --- Downloads `kind` of `work`, its progress drawn on the element that shows
---- it, then calls on_done(state). Blocks until the file is saved.
+--- it, then calls on_done(state). Returns once the file is saved; inside
+--- Async.run the screen keeps working meanwhile.
 function Actions:download(kind, work, on_done, args)
     local key = Util.downloadKey(kind, work.id)
     local st = { status = "downloading", kind = kind, id = work.id, done = 0, total = -1 }
@@ -452,14 +454,19 @@ function Actions:liveInput(o)
             if #items == 0 and o.empty then o.empty(c, w, asked_for or "") end
         end,
     }
-    local function ask()
+    -- Typing goes on while suggestions load; an answer for text that has
+    -- changed since is dropped.
+    local ask_async = Async.wrap(function()
         if not UIManager:isWidgetShown(dialog) then return end
         local text = dialog:getInputText()
         if text == asked_for then return end
         asked_for = text
-        items = o.find(text) or {}
+        local found = o.find(text) or {}
+        if asked_for ~= text or not UIManager:isWidgetShown(dialog) then return end
+        items = found
         box:repaint()
-    end
+    end)
+    local function ask() ask_async() end
     dialog = InputDialog:new{
         title = o.title,
         input = o.prefill or "",
@@ -471,11 +478,11 @@ function Actions:liveInput(o)
         end,
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = o.submit_label, is_enter_default = true, callback = function()
+            { text = o.submit_label, is_enter_default = true, callback = Async.wrap(function()
                 local text = dialog:getInputText()
                 UIManager:close(dialog)
                 o.submit(text)
-            end },
+            end) },
         } },
     }
     -- Its repaints go through the dialog, the widget UIManager knows about.
@@ -578,7 +585,7 @@ function Actions:signInDialog()
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = _("Sign in"), is_enter_default = true, callback = function()
+            { text = _("Sign in"), is_enter_default = true, callback = Async.wrap(function()
                 local fields = dialog:getFields()
                 UIManager:close(dialog)
                 NetworkMgr:runWhenOnline(function()
@@ -587,7 +594,7 @@ function Actions:signInDialog()
                     Kit.notice(_("Signed in."), 2)
                     self:goTab("account")
                 end)
-            end },
+            end) },
         } },
     }
     UIManager:show(dialog)
@@ -681,14 +688,14 @@ function Actions:askContact(kind, current)
         input_type = is_email and "string" or "number",
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = _("Save"), is_enter_default = true, callback = function()
+            { text = _("Save"), is_enter_default = true, callback = Async.wrap(function()
                 local val = dialog:getInputText()
                 UIManager:close(dialog)
                 if is_email and not val:match("^[^@%s]+@[^@%s]+%.[^@%s]+$") then
                     return Kit.notice(_("Enter a valid email address."))
                 end
                 self:saveContact(is_email and { email = val, emailNotify = true } or { phone = val, phoneNotify = true })
-            end },
+            end) },
         } },
     }
     UIManager:show(dialog)
@@ -723,7 +730,7 @@ function Actions:changePin(account)
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
-            { text = _("Save"), is_enter_default = true, callback = function()
+            { text = _("Save"), is_enter_default = true, callback = Async.wrap(function()
                 local f = dialog:getFields()
                 local old, new, again = f[1], f[2], f[3]
                 if old == "" then return Kit.notice(_("Enter your current PIN.")) end
@@ -737,7 +744,7 @@ function Actions:changePin(account)
                     if not ok then return Kit.notice(e) end
                     Kit.notice(_("Your PIN is saved."), 2)
                 end)
-            end },
+            end) },
         } },
     }
     UIManager:show(dialog)

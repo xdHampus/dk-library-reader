@@ -84,6 +84,28 @@ check(biblo.call("delete_download", { path = downloads.data[1].path }).ok, "dele
 local nested = pcall(biblo.call, "sample", { id = id }, function() biblo.call("agencies") end)
 check(not nested, "biblo.call inside a progress function is an error")
 check(biblo.call("agencies").ok, "biblo works again after that")
+
+-- biblo.start/poll/cancel: the same results, without blocking the caller.
+local function waitJob(job)
+    for _ = 1, 3000 do
+        local r = biblo.poll(job)
+        if r then return r end
+        os.execute("sleep 0.01")
+    end
+end
+local job = biblo.start("search", { query = "orwell", offset = 0, limit = 20 })
+check(type(job) == "number", "start returns an id")
+local found = waitJob(job)
+check(found and found.ok and #found.data.items > 0, "a started search finishes as call would")
+check(not pcall(biblo.poll, job), "a collected job is gone")
+local a, b = biblo.start("agencies"), biblo.start("no_such_op")
+local ra, rb = waitJob(a), waitJob(b)
+check(ra and ra.ok and rb and not rb.ok and rb.code == "unknown_operation", "jobs keep their own results")
+local dl = biblo.start("sample", { id = id })
+biblo.cancel(dl)
+local stopped = waitJob(dl)
+check(stopped and stopped.code == "cancelled", "cancel stops a download: " .. tostring(stopped and stopped.code))
+check(biblo.call("agencies").ok, "call still works alongside jobs")
 os.execute("rm -rf '" .. state .. "'")
 
 if failures > 0 then

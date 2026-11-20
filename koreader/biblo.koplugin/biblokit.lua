@@ -30,6 +30,7 @@ local logger = require("logger")
 local time = require("ui/time")
 local Screen = Device.screen
 
+local Async = require("bibloasync")
 local BibloApi = require("bibloapi")
 local BibloCovers = require("biblocovers")
 local Util = require("bibloutil")
@@ -648,12 +649,28 @@ function BibloScreen:onCloseWidget()
     UIManager:setDirty(nil, "ui")
 end
 
+-- What a tap does runs as a coroutine (bibloasync.lua), so a borrow or a
+-- download does not freeze the screen. A second tap on the same spot while
+-- the first is still at work is ignored: one borrow, not two.
+local busy = {}  -- "x,y,w,h" of a hit whose action is still running
+
+local function runHit(h)
+    local key = string.format("%d,%d,%d,%d", h.x, h.y, h.w, h.h)
+    if busy[key] then return end
+    busy[key] = true
+    Async.run(function()
+        local ok, err = pcall(h.fn)
+        busy[key] = nil
+        if not ok then logger.err("Biblo: tap failed:", err) end
+    end)
+end
+
 function BibloScreen:onTap(_, ges)
     local p = ges.pos
     for i = #self.hits, 1, -1 do
         local h = self.hits[i]
         if p.x >= h.x and p.x < h.x + h.w and p.y >= h.y and p.y < h.y + h.h then
-            h.fn()
+            runHit(h)
             return true
         end
     end
@@ -707,7 +724,7 @@ function Painted:onTap(_, ges)
     for i = #self.hits, 1, -1 do
         local h = self.hits[i]
         if px_ >= h.x and px_ < h.x + h.w and py_ >= h.y and py_ < h.y + h.h then
-            h.fn()
+            Async.run(h.fn)
             return true
         end
     end

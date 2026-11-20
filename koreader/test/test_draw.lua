@@ -48,6 +48,9 @@ local KAMMERAT = "work-of:870970-basis:01572571"
 local NINETEEN = "work-of:870970-basis:07813414"
 
 test("draw: setup", function()
+    -- Loads and taps inline, so draw() sees their results at once; the
+    -- background path has its own test below.
+    require("bibloasync").enabled = false
     Stubs.settings.biblo_language = "en"
     BibloApi = require("bibloapi")
     BibloApi.mock_dir = exists(T.plugin .. "/mock/account.json") and (T.plugin .. "/mock") or T.repo_mock
@@ -93,6 +96,29 @@ test("draw: search", function()
     draw("filters page 2")
     app:show("suggest", { query = "orwell" })
     draw("suggest")
+end)
+
+test("draw: a load runs off the UI thread", function()
+    local Async = require("bibloasync")
+    local ffi = require("ffi")
+    pcall(ffi.cdef, "int usleep(unsigned int usec);")
+    Async.enabled = true
+    app:search("orwell")
+    -- The load has started its libbiblo job and handed the thread back: the
+    -- view is still loading, and a tap is handled meanwhile.
+    UIManager:flush(2)
+    ok(app.view.loading, "still loading after the job started")
+    local tapped = false
+    app.screen.hits = { { x = 0, y = 0, w = 10, h = 10, fn = function() tapped = true end } }
+    app.screen:onTap(nil, { pos = { x = 5, y = 5 } })
+    ok(tapped, "a tap while loading")
+    for _ = 1, 1000 do
+        if not app.view.loading then break end
+        UIManager:flush(1)
+        ffi.C.usleep(2000)
+    end
+    Async.enabled = false
+    has(draw("results, loaded in the background"), "results", "results")
 end)
 
 local function hasNot(text, part, what)
