@@ -24,6 +24,7 @@ local RELATED = {
 --- the right, and an optional note under it.
 local function statusLine(w, shared)
     if w.external and not w.loan then return _("Not offered in your municipality"), nil end
+    if w.online and not w.loan then return _("Read it in Libby"), _("An eReolen Global e-book") end
     if w.loan then
         local owner = shared and Util.ownerName(w.loan)
         return owner and T(_("On loan to %1"), owner) or _("On loan"),
@@ -68,7 +69,7 @@ end
 --- download's state; nil when the title has no e-book, or when the active
 --- person has it on loan (the loan's own buttons are enough then).
 local function sampleAction(app, v, w)
-    if not Util.hasEbook(w) then return nil end
+    if not Util.hasEbook(w) or w.online then return nil end
     if w.loan and (not w.loan.account or w.loan.account.id == v.activeId) then return nil end
     local st = app:downloadState("sample", w.id)
     local label = _("Read a sample")
@@ -178,6 +179,9 @@ V.title = {
         elseif w.reservation then
             primary = { _("Cancel reservation"), function() app:cancelReservation(w.title, w.reservation) end }
             second = sample
+        elseif w.online then
+            -- eReolen Global: lent and read in OverDrive's Libby app, not Biblo.
+            primary = { _("Open in Libby"), function() app:showOnline(w) end }
         elseif ebook and ebook.reservable and not ebook.available and not w.blue and not w.external then
             primary, second = { _("Reserve"), function() app:reserve(w) end }, sample
         else

@@ -24,11 +24,14 @@
 //                  records: [ { recordId, format, title, blue, isbn?, year?, edition?,
 //                               extent?, cover?, originalTitle?, publisher?, pages?,
 //                               language?, contributors?: [string], audience?,
-//                               notes?: [string], shelfmark? } ],
+//                               notes?: [string], shelfmark?, source?, onlineUrl? } ],
 //                  related: [ { type, title, url } ],
-//                  availability: [ { format, available, reservable, blue } ],
-//                  external?: true, favorite?: true, loan?: Loan, reservation?: Reservation }
+//                  availability: [ { format, available, reservable, blue, online } ],
+//                  external?: true, online?: { url, source }, favorite?: true,
+//                  loan?: Loan, reservation?: Reservation }
 //                `blue`: always available, outside the loan quota.
+//                `online`: the e-book is offered only on the web (eReolen Global,
+//                read in OverDrive's Libby): Biblo neither lends it nor has a sample.
 //   SearchPage   { total, offset, items: [Work] }
 //   Page         { title, subtitle, shelves: [Shelf] }
 //   Shelf        { id, title, items: [Work] }

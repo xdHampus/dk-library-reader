@@ -325,9 +325,15 @@ void ClientImpl::registerCatalogueOps() {
         r = get(agencyPath("records/" + recordId + "/sample"), {{"format", ext}}, raw);
         // Offline data has few sample links; the offline file stands in for any.
         bool offline = !r.ok && mockAll() && r.code == "offline";
+        // The server's 404 means there is no sample, not that the title is gone.
+        if (!r.ok && r.code == "not_found") {
+            if (!str(obj(obj(rec, "webAccess"), "externalAccess"), "url").empty())
+                return Result::fail("online_only", "This e-book is borrowed and read in the Libby app (eReolen Global), not in Biblo");
+            return Result::fail("no_sample", "This title has no sample");
+        }
         if (!r.ok && !offline) return r;
         std::string url = offline ? "offline:" + recordId : str(obj(raw, "data"), "sampleUrl");
-        if (url.empty()) return Result::fail("not_found", "This title has no sample");
+        if (url.empty()) return Result::fail("no_sample", "This title has no sample");
         std::string dir = sampleDir();
         if (dir.empty()) return Result::fail("internal", "No private directory to save the sample in");
         std::string name = safeFileName(str(rec, "isbn"));

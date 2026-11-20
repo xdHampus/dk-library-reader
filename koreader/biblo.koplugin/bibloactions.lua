@@ -73,6 +73,27 @@ function Actions:chooseAccount(title, callback)
     self:openPanel{ title = title, options = options, buttons = { { label = _("Cancel") } } }
 end
 
+--- An eReolen Global title: where to borrow and read it, and its link as a
+--- QR code for the phone (an e-reader has no Libby app).
+function Actions:showOnline(work)
+    local url = work.online and work.online.url
+    local buttons = {}
+    if url then
+        table.insert(buttons, { label = _("Show code"), fn = function()
+            local QRMessage = require("ui/widget/qrmessage")
+            local screen = require("device").screen
+            local size = math.floor(math.min(screen:getWidth(), screen:getHeight()) * 0.7)
+            UIManager:show(QRMessage:new{ text = url, width = size, height = size })
+        end })
+    end
+    table.insert(buttons, { label = _("Close") })
+    self:openPanel{
+        title = _("Read it in Libby"),
+        body = T(_("“%1” is an eReolen Global e-book. It's borrowed and read in the Libby app, not in Biblo. Scan the code with your phone to open it there."), work.title),
+        buttons = buttons,
+    }
+end
+
 function Actions:showLoanRules(account_id)
     local info = BibloApi:signedIn() and self:accountInfo(account_id) or nil
     local ebooks, audio, days, blue_max = 4, 4, 30, 30

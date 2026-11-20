@@ -238,6 +238,15 @@ Er alle eksemplarer udlånt, kan du reservere bogen. Når det er din tur, er den
     ["You already have this on loan."] = "Du har allerede lånt denne.",
     ["You have already reserved this."] = "Du har allerede reserveret denne.",
     ["The library couldn't find it."] = "Biblioteket kunne ikke finde den.",
+    ["This title has no sample."] = "Der er ingen prøve på denne titel.",
+    ["This e-book is borrowed and read in the Libby app (eReolen Global), not in Biblo."] =
+        "Denne e-bog lånes og læses i Libby-appen (eReolen Global), ikke i Biblo.",
+    ["Read it in Libby"] = "Læs den i Libby",
+    ["An eReolen Global e-book"] = "En e-bog fra eReolen Global",
+    ["Open in Libby"] = "Åbn i Libby",
+    ["Show code"] = "Vis kode",
+    ["“%1” is an eReolen Global e-book. It's borrowed and read in the Libby app, not in Biblo. Scan the code with your phone to open it there."] =
+        "“%1” er en e-bog fra eReolen Global. Den lånes og læses i Libby-appen, ikke i Biblo. Scan koden med din telefon for at åbne den dér.",
     ["That isn't in the offline sample data."] = "Det findes ikke i de gemte prøvedata.",
     ["The library didn't accept that. Check what you entered."] = "Biblioteket godtog det ikke. Tjek det, du har skrevet.",
     ["This loan can't be renewed."] = "Dette materiale kan ikke fornys",

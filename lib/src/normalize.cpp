@@ -266,6 +266,11 @@ json workFull(const json& w, const json& statusList) {
         json notes = strings(r, "notes");
         if (!notes.empty()) rec["notes"] = notes;
         setIf(rec, "shelfmark", shelfmark(field(r, "shelfmark")));
+        // Where the edition comes from ("eReolen", "eReolen Global") and,
+        // for one read elsewhere (eReolen Global is OverDrive's Libby), its link.
+        json sources = strings(r, "source");
+        if (!sources.empty()) rec["source"] = join(sources, ", ");
+        setIf(rec, "onlineUrl", str(obj(obj(r, "webAccess"), "externalAccess"), "url"));
         records.push_back(rec);
     }
     out["records"] = records;
@@ -300,11 +305,23 @@ json workFull(const json& w, const json& statusList) {
             avail.push_back({{"format", formatOf(obj(s, "materialType"))},
                              {"available", flag(s, "available")},
                              {"reservable", flag(s, "reservable")},
-                             {"blue", flag(s, "blueTitle")}});
+                             {"blue", flag(s, "blueTitle")},
+                             {"online", str(s, "source") == "web"}});
         }
     out["availability"] = avail;
     for (const auto& a : avail)
         if (a["format"] == "ebook" && a["blue"].get<bool>()) out["blue"] = true;
+    // An e-book offered only on the web (eReolen Global): Biblo neither lends
+    // it nor has a sample; the official app sends the patron to its link.
+    bool digitalEbook = false, webEbook = false;
+    for (const auto& a : avail)
+        if (a["format"] == "ebook") (a["online"].get<bool>() ? webEbook : digitalEbook) = true;
+    if (webEbook && !digitalEbook)
+        for (const auto& rec : records)
+            if (rec["format"] == "ebook" && rec.contains("onlineUrl")) {
+                out["online"] = {{"url", rec["onlineUrl"]}, {"source", rec.value("source", "")}};
+                break;
+            }
     return out;
 }
 

@@ -73,7 +73,8 @@ const std::vector<OperationInfo>& operationInfo() {
          "per-user cache directory without one, and list it in `downloads`. Reports progress through "
          "Client::setProgress. With mock = \"all\", a small offline EPUB stands in.",
          "id: string; format?: \"ebook\" | \"audiobook\" = \"ebook\"",
-         "{ path, url, format, title, creator }", {"no_library", "not_found", "offline", "cancelled"}},
+         "{ path, url, format, title, creator }",
+         {"no_library", "not_found", "no_sample", "online_only", "offline", "cancelled"}},
         {"downloads", "catalogue",
          "Files saved on this device, newest first. `kind` is \"sample\"; callers should show other kinds "
          "the same way and not assume the list holds samples only. Entries whose file has gone are left out.",
@@ -185,6 +186,8 @@ const std::vector<ErrorCodeInfo>& errorCodes() {
         {"quota", "No loans (or always-available loans) left on the card."},
         {"not_renewable", "renew: a loan cannot be renewed (nothing was renewed)."},
         {"unsupported", "Not possible with Biblo (an early return)."},
+        {"no_sample", "sample: the title has no sample."},
+        {"online_only", "The e-book is offered only on the web (eReolen Global, read in Libby): see Work.online."},
         {"partial", "Not an error: ok is true, but some accounts' items are missing; `error` says whose and why."},
         {"cancelled", "A download was stopped by the progress callback (Client::setProgress)."},
         {"reader_setup", "Protected reading or offline storage is unavailable or has not been configured."},

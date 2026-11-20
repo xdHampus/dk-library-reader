@@ -33,11 +33,14 @@ A trailing ? marks a field that may be absent. Dates are unix seconds
                  records: [ { recordId, format, title, blue, isbn?, year?, edition?,
                               extent?, cover?, originalTitle?, publisher?, pages?,
                               language?, contributors?: [string], audience?,
-                              notes?: [string], shelfmark? } ],
+                              notes?: [string], shelfmark?, source?, onlineUrl? } ],
                  related: [ { type, title, url } ],
-                 availability: [ { format, available, reservable, blue } ],
-                 external?: true, favorite?: true, loan?: Loan, reservation?: Reservation }
+                 availability: [ { format, available, reservable, blue, online } ],
+                 external?: true, online?: { url, source }, favorite?: true,
+                 loan?: Loan, reservation?: Reservation }
                `blue`: always available, outside the loan quota.
+               `online`: the e-book is offered only on the web (eReolen Global,
+               read in OverDrive's Libby): Biblo neither lends it nor has a sample.
   SearchPage   { total, offset, items: [Work] }
   Page         { title, subtitle, shelves: [Shelf] }
   Shelf        { id, title, items: [Work] }
@@ -81,6 +84,8 @@ A trailing ? marks a field that may be absent. Dates are unix seconds
 | `quota` | No loans (or always-available loans) left on the card. |
 | `not_renewable` | renew: a loan cannot be renewed (nothing was renewed). |
 | `unsupported` | Not possible with Biblo (an early return). |
+| `no_sample` | sample: the title has no sample. |
+| `online_only` | The e-book is offered only on the web (eReolen Global, read in Libby): see Work.online. |
 | `partial` | Not an error: ok is true, but some accounts' items are missing; `error` says whose and why. |
 | `cancelled` | A download was stopped by the progress callback (Client::setProgress). |
 | `reader_setup` | Protected reading or offline storage is unavailable or has not been configured. |
@@ -272,7 +277,7 @@ Download a title's free sample (EPUB, or MP3 with format audiobook) into <stateD
 
 - Arguments: `{ id: string; format?: "ebook" | "audiobook" = "ebook" }`
 - Result: `{ path, url, format, title, creator }`
-- Errors: `no_library`, `not_found`, `offline`, `cancelled`
+- Errors: `no_library`, `not_found`, `no_sample`, `online_only`, `offline`, `cancelled`
 
 #### `downloads`
 
