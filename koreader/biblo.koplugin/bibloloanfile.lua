@@ -5,6 +5,14 @@ local ffiutil = require("ffi/util")
 local lfs = require("libs/libkoreader-lfs")
 require("ffi/posix_h")
 
+-- KOReader 2026.03 on Kobo does not declare the temporary-file helpers
+-- or these Linux fcntl flags in its shared POSIX binding.
+ffi.cdef[[
+char *mkdtemp(char *template);
+int mkstemps(char *template, int suffixlen);
+]]
+local F_SETFD, FD_CLOEXEC = 2, 1
+
 local C = ffi.C
 local LoanFile = {}
 
@@ -46,7 +54,7 @@ function LoanFile.open(bytes)
         ffiutil.purgeDir(dir)
     end
     if fd < 0 or not os.remove(ffi.string(temp)) or
-        C.fcntl(fd, C.F_SETFD, ffi.new("int", C.FD_CLOEXEC)) ~= 0 or
+        C.fcntl(fd, F_SETFD, ffi.new("int", FD_CLOEXEC)) ~= 0 or
         not lfs.link("/proc/self/fd/" .. tonumber(fd), file, true) then
         close()
         return
