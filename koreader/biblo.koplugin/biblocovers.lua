@@ -35,7 +35,9 @@ local util = require("util")
 
 local Util = require("bibloutil")
 
-local CACHE_DIR = DataStorage:getDataDir() .. "/cache/biblo-covers"
+-- getFullDataDir, not getDataDir: on a Kobo or Kindle the latter is ".", and
+-- libbiblo's background downloads ("prefetch") take absolute paths only.
+local CACHE_DIR = DataStorage:getFullDataDir() .. "/cache/biblo-covers"
 local CACHE_MAX_FILES = 800  -- covers and their thumbnails
 local THUMB_LRU_MAX = 24
 -- Seconds. A cover is small; a connection this slow will not draw a grid anyway.

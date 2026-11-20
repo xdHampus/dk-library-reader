@@ -49,7 +49,12 @@ Result prefetchFiles(const HttpOptions& http, const json& files) {
     int pending = 0;
     for (const auto& f : files.is_array() ? files : json::array()) {
         std::string url = str(f, "url"), path = str(f, "path");
-        if (url.rfind("https://", 0) != 0 || path.empty() || path[0] != '/') continue;
+        // Reported, not skipped: a caller polling until nothing is pending
+        // would otherwise wait for it for ever.
+        if (url.rfind("https://", 0) != 0 || path.empty() || path[0] != '/') {
+            failed.push_back(url);
+            continue;
+        }
         if (exists(path)) {
             done.push_back(url);
             continue;

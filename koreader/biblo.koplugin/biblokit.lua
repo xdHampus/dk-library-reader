@@ -256,6 +256,11 @@ poll = Async.wrap(function(screen)
     end
     local left = {}
     for _i, url in ipairs(wanted) do if not settled[url] then table.insert(left, url) end end
+    -- Nothing in flight: whatever is neither here nor failed never will be.
+    if (r.pending or 0) == 0 then
+        for _i, url in ipairs(left) do failed_at[url] = os.time() end
+        left = {}
+    end
     wanted = left
     if r.offline then
         logger.dbg("Biblo: covers paused, offline")

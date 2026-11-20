@@ -85,6 +85,14 @@ local nested = pcall(biblo.call, "sample", { id = id }, function() biblo.call("a
 check(not nested, "biblo.call inside a progress function is an error")
 check(biblo.call("agencies").ok, "biblo works again after that")
 
+-- prefetch refuses what it cannot fetch, and says so: a relative path (as
+-- KOReader's data directory is on a Kobo) or a URL that is not https.
+local pf = biblo.call("prefetch", { files = {
+    { url = "https://example.invalid/a.jpg", path = "./cache/a.jpg" },
+    { url = "http://example.invalid/b.jpg", path = "/tmp/b.jpg" },
+} })
+check(pf.ok and #pf.data.failed == 2 and pf.data.pending == 0, "prefetch reports unusable entries as failed")
+
 -- biblo.start/poll/cancel: the same results, without blocking the caller.
 local function waitJob(job)
     for _ = 1, 3000 do
@@ -106,6 +114,13 @@ biblo.cancel(dl)
 local stopped = waitJob(dl)
 check(stopped and stopped.code == "cancelled", "cancel stops a download: " .. tostring(stopped and stopped.code))
 check(biblo.call("agencies").ok, "call still works alongside jobs")
+-- The transfer lane: its own client, so a job there runs beside the main lane.
+local t = biblo.start("sample", { id = id }, "transfer")
+local m = biblo.start("agencies")
+local rt, rm = waitJob(t), waitJob(m)
+check(rt and rt.ok and rt.data.path, "a download on the transfer lane")
+check(rm and rm.ok, "the main lane meanwhile")
+check(not pcall(biblo.start, "agencies", {}, "sideways"), "an unknown lane is an error")
 os.execute("rm -rf '" .. state .. "'")
 
 if failures > 0 then

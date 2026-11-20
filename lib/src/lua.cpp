@@ -17,8 +17,11 @@
 //   biblo.poll(id) -> nil, done, total while it runs (bytes, for downloads;
 //                     total -1 while unknown), then the result as from call
 //   biblo.cancel(id)  -- a download stops; the result says "cancelled"
-// Jobs run one at a time, in order, on one background thread; a call made
-// meanwhile waits for the running job.
+//   biblo.start(name, args, "transfer")  -- on the transfer lane, see below
+// Jobs run one at a time, in order, per lane. The main lane shares the client
+// with biblo.call, so a call made meanwhile waits for its running job. The
+// transfer lane has a client of its own on the same configuration and state
+// directory, for long downloads: pages keep loading while one runs.
 //
 // On an e-reader the lua_* symbols come from the host interpreter
 // (KOReader's LuaJIT): build with -DBIBLO_LUA_LINK=OFF so the module uses
@@ -49,9 +52,20 @@ namespace {
 biblo::Client* g_client = nullptr;
 std::mutex& g_mutex = *new std::mutex;  // leaked too: the job thread may hold it at exit
 
+biblo::Config& g_config = *new biblo::Config;  // the last configure, for the transfer client
+
 biblo::Client& client() {
-    if (!g_client) g_client = new biblo::Client(biblo::Config{});
+    if (!g_client) g_client = new biblo::Client(g_config);
     return *g_client;
+}
+
+// The transfer lane's client, created on first use. Leaked like the other.
+biblo::Client* g_transferClient = nullptr;
+std::mutex& g_transferMutex = *new std::mutex;
+
+biblo::Client& transferClient() {
+    if (!g_transferClient) g_transferClient = new biblo::Client(g_config);
+    return *g_transferClient;
 }
 
 // ---- background jobs (biblo.start / poll / cancel)
@@ -66,10 +80,12 @@ struct Job {
 
 // Leaked, like the client: destroying a condition variable at exit while the
 // job thread waits on it hangs the process.
+enum Lane { kMain = 0, kTransfer = 1, kLanes = 2 };
+
 struct Jobs {
     std::mutex mutex;
-    std::condition_variable cv;
-    std::deque<std::shared_ptr<Job>> queue;
+    std::condition_variable cv[kLanes];
+    std::deque<std::shared_ptr<Job>> queue[kLanes];
     std::map<int, std::shared_ptr<Job>> started;  // not yet collected by poll
     int next = 1;
 };
@@ -78,41 +94,42 @@ Jobs& jobs() {
     return *j;
 }
 
-void runJobs() {
+void runJobs(Lane lane) {
     for (;;) {
         std::shared_ptr<Job> job;
         {
             Jobs& js = jobs();
             std::unique_lock<std::mutex> lock(js.mutex);
-            js.cv.wait(lock, [&js] { return !js.queue.empty(); });
-            job = js.queue.front();
-            js.queue.pop_front();
+            js.cv[lane].wait(lock, [&js, lane] { return !js.queue[lane].empty(); });
+            job = js.queue[lane].front();
+            js.queue[lane].pop_front();
         }
         biblo::Result r;
         if (job->cancel) {
             r = biblo::Result::fail("cancelled", "Stopped");
         } else {
-            std::lock_guard<std::mutex> lock(g_mutex);
-            client().setProgress([job](int64_t done, int64_t total) {
+            std::lock_guard<std::mutex> lock(lane == kMain ? g_mutex : g_transferMutex);
+            biblo::Client& c = lane == kMain ? client() : transferClient();
+            c.setProgress([job](int64_t done, int64_t total) {
                 job->done = done;
                 job->total = total;
                 return !job->cancel.load();
             });
             try {
-                r = client().call(job->name, job->args);
+                r = c.call(job->name, job->args);
             } catch (const std::exception& e) {
                 r = biblo::Result::fail("internal", e.what());
             }
-            client().setProgress({});
+            c.setProgress({});
         }
         job->result = std::move(r);
         job->finished = true;
     }
 }
 
-int startJob(const std::string& name, json args) {
-    static std::once_flag started;
-    std::call_once(started, [] { std::thread(runJobs).detach(); });
+int startJob(const std::string& name, json args, Lane lane) {
+    static std::once_flag started[kLanes];
+    std::call_once(started[lane], [lane] { std::thread(runJobs, lane).detach(); });
     auto job = std::make_shared<Job>();
     job->name = name;
     job->args = std::move(args);
@@ -120,8 +137,8 @@ int startJob(const std::string& name, json args) {
     std::lock_guard<std::mutex> lock(js.mutex);
     int id = js.next++;
     js.started[id] = job;
-    js.queue.push_back(job);
-    js.cv.notify_one();
+    js.queue[lane].push_back(job);
+    js.cv[lane].notify_one();
     return id;
 }
 
@@ -281,9 +298,13 @@ bool configureImpl(lua_State* L) {
                   stringField(cfg, "agency", c.agencyId, err);
         if (ok) {
             auto* fresh = new biblo::Client(c);
-            std::lock_guard<std::mutex> lock(g_mutex);
+            // Both lanes idle: the transfer client is made again on its next job.
+            std::scoped_lock lock(g_mutex, g_transferMutex);
             delete g_client;
             g_client = fresh;
+            g_config = c;
+            delete g_transferClient;
+            g_transferClient = nullptr;
             return true;
         }
     } catch (const std::exception& e) {
@@ -368,7 +389,13 @@ bool startImpl(lua_State* L, const char* name, int& id) {
     std::string err;
     try {
         json args = lua_isnoneornil(L, 2) ? json::object() : toJson(L, 2);
-        id = startJob(name, std::move(args));
+        const char* lane = lua_isstring(L, 3) ? lua_tostring(L, 3) : "main";
+        if (std::string(lane) != "main" && std::string(lane) != "transfer") {
+            err = std::string("biblo.start: unknown lane ") + lane;
+            lua_pushlstring(L, err.data(), err.size());
+            return false;
+        }
+        id = startJob(name, std::move(args), std::string(lane) == "transfer" ? kTransfer : kMain);
         return true;
     } catch (const std::exception& e) {
         err = std::string("biblo.start: ") + e.what();

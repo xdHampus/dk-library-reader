@@ -68,12 +68,16 @@ end
 -- `progress(done, total)`, for downloads: total is -1 while unknown;
 -- returning false cancels. It must not call back into libbiblo. Inside
 -- Async.run the call yields until the answer is in, so the UI stays live.
+-- Long downloads go to libbiblo's transfer lane, which has a client of its
+-- own: pages keep loading while one runs instead of queueing behind it.
+local TRANSFER = { sample = true }
+
 function BibloApi:call(name, args, progress)
     self:configure()
     local r
     if Async.inside() and biblo.start then
         -- Waits without holding the UI thread: see bibloasync.lua.
-        r = Async.await(biblo, biblo.start(name, args or {}), progress)
+        r = Async.await(biblo, biblo.start(name, args or {}, TRANSFER[name] and "transfer" or nil), progress)
     else
         r = biblo.call(name, args or {}, progress)
     end
