@@ -25,4 +25,20 @@ std::string offlineLoanDirectory(const std::string& accountDir, const std::strin
 std::vector<std::string> offlineLoanDirectories(const std::string& accountDir);
 bool migrateOfflineCache(const std::string& from, const std::string& to);
 
+// Holds an encrypted download on the same filesystem until it can be
+// atomically published as a saved loan.
+class OfflineCacheStage {
+public:
+    explicit OfflineCacheStage(const std::string& root);
+    ~OfflineCacheStage();
+    OfflineCacheStage(const OfflineCacheStage&) = delete;
+    OfflineCacheStage& operator=(const OfflineCacheStage&) = delete;
+
+    const std::string& directory() const { return dir_; }
+    bool publish(const std::string& to) const;
+
+private:
+    std::string dir_;
+};
+
 }  // namespace biblo::detail

@@ -48,8 +48,8 @@ end
 print("covers prefetched:", landed .. "/" .. #files)
 os.execute("rm -rf '" .. covers .. "'")
 -- biblo.start/poll: a job on the binding's own thread, as KOReader uses it.
-local function background(op, args)
-    local job = biblo.start(op, args)
+local function background(op, args, lane)
+    local job = biblo.start(op, args, lane)
     for _ = 1, 300 do
         local result = biblo.poll(job)
         if result then return result end
@@ -69,7 +69,7 @@ local loans = biblo.call("loans")
 print("mock login/loans:", login.ok, loans.ok, loans.ok and #loans.data or loans.error)
 -- The mock patron cannot request real protected content. Confirm the
 -- worker reaches those handlers and returns their normal mock responses.
-local download = background("download_loan", { loanId = "smoke" })
+local download = background("download_loan", { loanId = "smoke" }, "transfer")
 local status = background("loan_reader_status", { reader = "smoke" })
 local closed = background("close_loan_reader", { reader = "smoke" })
 print("protected loan jobs:", download.code, status.code, closed.ok)

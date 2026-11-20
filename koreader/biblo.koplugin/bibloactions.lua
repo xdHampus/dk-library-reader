@@ -331,7 +331,9 @@ end
 -- A title page and My Loans can each hold a copy of the same loan.
 function Actions:setLoanSaved(loan, id, saved)
     loan.saved = saved
-    self:setDownloadState("loan", id, nil)
+    -- A page load may still deliver a snapshot taken before the transfer
+    -- committed. Keep its completed state until the saved copy is removed.
+    if not saved then self:setDownloadState("loan", id, nil) end
     local function update(item)
         if item and item.loanId and loanKey(item) == id then item.saved = saved end
     end

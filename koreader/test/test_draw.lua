@@ -133,17 +133,28 @@ test("draw: a protected download progresses across views", function()
         Async.enabled = true
         network.runWhenOnline = function(_, cb) UIManager:nextTick(cb) end
         local started, polls, repaints = 0, 0, 0
-        biblo.start = function(op, args)
-            eq(op, "download_loan")
+        local finished = false
+        local main_results = {
+            session = { signedIn = true },
+            account = { agencyId = "746100", agencyName = "Odense" },
+            accounts = {},
+        }
+        biblo.start = function(op, args, lane)
+            if op ~= "download_loan" then
+                eq(lane, nil, op .. " runs on the main lane")
+                ok(main_results[op], op)
+                return op
+            end
+            eq(lane, "transfer", "a protected download goes to the transfer lane")
             eq(args.loanId, "fixture")
             started = started + 1
             return 1
         end
         biblo.poll = function(id)
-            eq(id, 1)
+            if id ~= 1 then return { ok = true, data = main_results[id] } end
             polls = polls + 1
             if polls == 1 then return nil, 25, 100 end
-            if polls == 2 then return nil, 50, 100 end
+            if not finished then return nil, 50, 100 end
             return { ok = true, data = { saved = true } }
         end
         UIManager.forceRePaint = function() repaints = repaints + 1 end
@@ -165,14 +176,23 @@ test("draw: a protected download progresses across views", function()
         eq(reader:loanAction(loan)[1], "Downloading 25%")
         eq(repaints, 2)
 
+        reader:goTab("account")
+        UIManager:flush(16)
+        ok(not reader.view.loading and reader.view.account, "Account loaded while the download was pending")
+        eq(reader:downloadState("loan", button.id).status, "downloading")
+
         reader.stack = { loans }
         reader.view = title
-        UIManager:flush(1)
         eq(reader:loanAction(title_loan)[1], "Downloading 50%")
         eq(repaints, 2, "no repaint at the old coordinates")
+        finished = true
         UIManager:flush()
         eq(reader:loanAction(title_loan)[1], "Read")
         eq(reader:loanAction(loan)[1], "Read")
+        local stale_loan = { loanId = "fixture", format = "ebook", dueDate = loan.dueDate }
+        eq(reader:loanAction(stale_loan)[1], "Read", "a late snapshot cannot hide the completed download")
+        reader:setLoanSaved(loan, button.id, false)
+        eq(reader:loanAction(stale_loan)[1], "Download", "removing the saved copy clears its completion")
         eq(#Stubs.shown, shown, "no completion popup")
         ok(#Stubs.errors == 0, table.concat(Stubs.errors, "; "))
     end)

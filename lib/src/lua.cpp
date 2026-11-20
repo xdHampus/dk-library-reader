@@ -22,6 +22,8 @@
 // with biblo.call, so a call made meanwhile waits for its running job. The
 // transfer lane has a client of its own on the same configuration and state
 // directory, for long downloads: pages keep loading while one runs.
+// Protected downloads use the main client to authorize and publish. The
+// provider transfer and encrypted file write run independently.
 //
 // On an e-reader the lua_* symbols come from the host interpreter
 // (KOReader's LuaJIT): build with -DBIBLO_LUA_LINK=OFF so the module uses
@@ -40,9 +42,11 @@ extern "C" {
 #include <memory>
 #include <string>
 #include <mutex>
+#include <optional>
 #include <thread>
 
 #include "biblo/biblo.h"
+#include "client_access.h"
 
 using biblo::json;
 
@@ -52,6 +56,7 @@ namespace {
 biblo::Client* g_client = nullptr;
 std::mutex& g_mutex = *new std::mutex;  // leaked too: the job thread may hold it at exit
 
+unsigned g_configVersion = 0;  // under g_mutex
 biblo::Config& g_config = *new biblo::Config;  // the last configure, for the transfer client
 
 biblo::Client& client() {
@@ -105,22 +110,37 @@ void runJobs(Lane lane) {
             js.queue[lane].pop_front();
         }
         biblo::Result r;
-        if (job->cancel) {
-            r = biblo::Result::fail("cancelled", "Stopped");
-        } else {
-            std::lock_guard<std::mutex> lock(lane == kMain ? g_mutex : g_transferMutex);
-            biblo::Client& c = lane == kMain ? client() : transferClient();
-            c.setProgress([job](int64_t done, int64_t total) {
-                job->done = done;
-                job->total = total;
-                return !job->cancel.load();
-            });
-            try {
-                r = c.call(job->name, job->args);
-            } catch (const std::exception& e) {
-                r = biblo::Result::fail("internal", e.what());
+        const biblo::Client::Progress progress = [job](int64_t done, int64_t total) {
+            job->done = done;
+            job->total = total;
+            return !job->cancel.load();
+        };
+        try {
+            if (job->cancel) {
+                r = biblo::Result::fail("cancelled", "Stopped");
+            } else if (lane == kTransfer && job->name == "download_loan") {
+                auto version = std::optional<unsigned>{};
+                r = biblo::detail::ClientAccess::downloadLoan([&](const auto& phase) {
+                    std::lock_guard<std::mutex> lock(g_mutex);
+                    if (job->cancel || (version && *version != g_configVersion))
+                        return biblo::Result::fail("cancelled", "Stopped");
+                    version = g_configVersion;
+                    return phase(client());
+                }, job->args, progress);
+            } else {
+                std::lock_guard<std::mutex> lock(lane == kMain ? g_mutex : g_transferMutex);
+                biblo::Client& c = lane == kMain ? client() : transferClient();
+                c.setProgress(progress);
+                try {
+                    r = c.call(job->name, job->args);
+                } catch (...) {
+                    c.setProgress({});
+                    throw;
+                }
+                c.setProgress({});
             }
-            c.setProgress({});
+        } catch (const std::exception& e) {
+            r = biblo::Result::fail("internal", e.what());
         }
         job->result = std::move(r);
         job->finished = true;
@@ -303,6 +323,7 @@ bool configureImpl(lua_State* L) {
             delete g_client;
             g_client = fresh;
             g_config = c;
+            ++g_configVersion;
             delete g_transferClient;
             g_transferClient = nullptr;
             return true;

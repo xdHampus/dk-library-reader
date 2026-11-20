@@ -234,6 +234,28 @@ bool migrateOfflineCache(const std::string& from, const std::string& to) {
     return rename(source.c_str(), cachePath(to, true).c_str()) == 0;
 }
 
+OfflineCacheStage::OfflineCacheStage(const std::string& root) {
+    if (root.empty()) return;
+    std::error_code error;
+    std::filesystem::create_directories(root, error);
+    if (error) return;
+    auto path = root + "/.offline-stage-XXXXXX";
+    if (mkdtemp(path.data())) dir_ = std::move(path);
+}
+
+OfflineCacheStage::~OfflineCacheStage() {
+    if (dir_.empty()) return;
+    clearOfflineCache(dir_);
+    rmdir(dir_.c_str());
+}
+
+bool OfflineCacheStage::publish(const std::string& to) const {
+    if (dir_.empty() || to.empty()) return false;
+    std::error_code error;
+    std::filesystem::create_directories(to, error);
+    return !error && rename(cachePath(dir_, true).c_str(), cachePath(to, true).c_str()) == 0;
+}
+
 void pruneLoanCache(const std::string& stateDir, std::int64_t now) {
     if (stateDir.empty()) return;
     const auto path = cachePath(stateDir);

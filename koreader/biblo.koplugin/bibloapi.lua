@@ -43,17 +43,25 @@ function BibloApi:mockMode()
     return mode
 end
 
+-- Resolve relative settings and overrides on the UI thread, where KOReader
+-- supplied them. A worker must keep using the same files if cwd changes.
+local function absolute(path)
+    if path == "" or path:sub(1, 1) == "/" then return path end
+    return lfs.currentdir() .. "/" .. path
+end
+
 function BibloApi:configure()
     if self.configured then return end
-    local state_dir = DataStorage:getSettingsDir() .. "/biblo"
-    -- getFullDataDir, not getDataDir: on a Kobo the latter is "." and libcurl
-    -- would resolve it against whatever the cwd is when a request runs.
-    local ca = DataStorage:getFullDataDir() .. "/data/ca-bundle.crt"
+    local data_dir = absolute(DataStorage:getFullDataDir())
+    local settings_dir = DataStorage:getSettingsDir()
+    if settings_dir:sub(1, 2) == "./" then settings_dir = data_dir .. settings_dir:sub(2) end
+    local state_dir = absolute(settings_dir .. "/biblo")
+    local ca = data_dir .. "/data/ca-bundle.crt"
     if lfs.attributes(ca, "mode") ~= "file" then ca = nil end
-    local mock_dir = self.mock_dir or (Util.pluginDir() .. "/mock")
+    local mock_dir = absolute(self.mock_dir or (Util.pluginDir() .. "/mock"))
     biblo.configure{
         state_dir = state_dir,
-        loan_cache_dir = os.getenv("BIBLO_LOAN_CACHE_DIR") or (DataStorage:getDataDir() .. "/cache/biblo"),
+        loan_cache_dir = absolute(os.getenv("BIBLO_LOAN_CACHE_DIR") or (data_dir .. "/cache/biblo")),
         ca_bundle = ca,
         mock = self:mockMode(),
         mock_dir = mock_dir,
@@ -70,7 +78,7 @@ end
 -- Async.run the call yields until the answer is in, so the UI stays live.
 -- Long downloads go to libbiblo's transfer lane, which has a client of its
 -- own: pages keep loading while one runs instead of queueing behind it.
-local TRANSFER = { sample = true }
+local TRANSFER = { sample = true, download_loan = true }
 
 function BibloApi:call(name, args, progress)
     self:configure()

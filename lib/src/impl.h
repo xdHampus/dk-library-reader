@@ -125,7 +125,8 @@ struct ClientImpl {
     void markSavedLoans(json& loans);
     std::string offlineKeyDirectory(const std::string& account) const;
     Result beginReader(std::unique_ptr<LoanReader> opened, json grant, int64_t started, bool online);
-    Result openLiveLoan(const json& args, OfflineLoan* retained = nullptr, const std::string* offlineKey = nullptr, bool saveOnly = false);
+    Result authorizeLoan(const json& args, bool fresh, json& selected, std::string& readerKey, std::string& token);
+    Result openLiveLoan(const json& args, OfflineLoan* retained = nullptr, const std::string* offlineKey = nullptr);
 #endif
     Result patronLoans();
     void registerReaderOps();

@@ -180,7 +180,23 @@ void verifyOffline(const std::string& dir, const std::string& input) {
     renewed["checkedAt"] = 3100;
     renewed["until"] = 4000;
     renewed["lastOpenedAt"] = 3200;
-    check(reader->saveOffline(dir, secret, renewed), "replace grant after renewal");
+    std::string stagedDir;
+    {
+        OfflineCacheStage stage(dir);
+        stagedDir = stage.directory();
+        REQUIRE(reader->saveOffline(stagedDir, secret, renewed));
+        auto old = loadOfflineLoan(dir, secret);
+        REQUIRE(old);
+        CHECK(old->metadata == grant);
+        REQUIRE(stage.publish(dir));
+    }
+    CHECK_FALSE(std::filesystem::exists(stagedDir));
+    {
+        OfflineCacheStage abandoned(dir);
+        REQUIRE(reader->saveOffline(abandoned.directory(), secret, grant));
+        stagedDir = abandoned.directory();
+    }
+    CHECK_FALSE(std::filesystem::exists(stagedDir));
     offline = loadOfflineLoan(dir, secret);
     check(offline && !offlineLoanUsable(offline->metadata, 3199) && offlineLoanUsable(offline->metadata, 3200),
         "reject a clock older than the persisted floor");
