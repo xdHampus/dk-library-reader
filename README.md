@@ -37,8 +37,9 @@ underneath both.
   they're ready.
 - **Read a free sample** of any e-book, straight in KOReader.
 - **Protected loans** (experimental): download an e-book loan and read it in
-  KOReader or the Kindle app. Reading needs a reader-service key that you
-  supply yourself; the release downloads don't include one. See
+  KOReader or the Kindle app. KOReader release ZIPs containing `plugins/`
+  and `settings/` include the reader-service key. The native Kindle preview and local
+  builds use a separately configured key. See
   [protected reading setup](lib/README.md#protected-reading).
 - **Your account**: loans with the quota left, renewals, want-to-read,
   messages from the library, contact details and reminders.
@@ -68,8 +69,11 @@ the [latest release](https://github.com/xdHampus/dk-library-reader/releases/late
 | Kindle, firmware 5.16.3 and later | `dk-library-reader-koreader-kindlehf-<version>.zip` |
 | Kindle, older firmware | `dk-library-reader-koreader-kindlepw2-<version>.zip` |
 
-Unzip it and copy the `biblo.koplugin` folder into KOReader's `plugins` folder:
-`.adds/koreader/plugins/` on a Kobo, `koreader/plugins/` on a Kindle.
+For ZIPs containing `plugins/` and `settings/`, extract both into KOReader's
+installation directory (`.adds/koreader/` on Kobo, `koreader/` on Kindle).
+The `settings/` folder supplies the reader-service key for protected loans.
+For the v0.4.0 ZIP, copy the top-level `biblo.koplugin` into KOReader's
+`plugins/` folder and follow the protected-reading setup linked above.
 
 Or build it yourself, from the repository root:
 
@@ -157,8 +161,15 @@ git tag v0.4.0 && git push origin v0.4.0
 ```
 
 The [release workflow](.github/workflows/release.yml) checks the tag against
-`lib/VERSION`, builds the three plugin zips and publishes them with checksums
-and the changelog section as notes. Only the maintainer can create `v*` tags.
+`lib/VERSION`, builds the three plugin ZIPs, then bundles the reader-service
+key and publishes the ZIPs with checksums and changelog notes. Only the
+maintainer can create `v*` tags.
+
+In GitHub **Settings → Environments**, configure the `release` environment to
+allow only tags matching `v*.*.*` and require a reviewer. Store the provider
+key as the environment secret `BIBLO_WDB_API_KEY`. The publish job uses it to
+create `settings/biblo/wdb-api-key` inside the public ZIPs, where anyone who
+downloads a ZIP can extract it.
 
 ## Thanks
 

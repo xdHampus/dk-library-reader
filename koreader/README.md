@@ -62,9 +62,8 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
 - **Experimental:** protected reading for live e-book loans. It needs a
-  reader-service key that you supply yourself; the release downloads don't
-  include one, and without it **Download** reports that the reader connection
-  isn't configured. Choose **Download**
+  reader-service key, included in KOReader release ZIPs with the installer
+  layout described below. Choose **Download**
   in My Loans or on the title page, then **Read** to open the encrypted copy
   in KOReader's EPUB reader with your usual fonts and layout. Use the trash
   button to remove a copy.
@@ -132,8 +131,14 @@ or `"all"` (everything from the bundled snapshot, fully offline). The
 
 ## Install
 
-The plugin ships a compiled Lua C module, so take the build for the machine that
-will run it. From the repository root:
+The plugin ships a compiled Lua C module. Choose the [release ZIP](https://github.com/xdHampus/dk-library-reader/releases/latest)
+for your device. Extract its `plugins/` and `settings/` folders into the
+KOReader installation directory (`.adds/koreader/` on Kobo, `koreader/` on
+Kindle). The bundled key lets you download protected loans after signing in.
+The v0.4.0 ZIP contains just `biblo.koplugin`, which goes in `plugins/`;
+follow the protected-reading setup above to configure a key for v0.4.0.
+
+To build the plugin locally, use these commands from the repository root:
 
 **Kobo**
 
@@ -163,8 +168,7 @@ nix build .#koplugin
 cp -rL result/biblo.koplugin ~/.config/koreader/plugins/
 ```
 
-For a private install with protected reading already configured, build a ZIP
-with the plugin and provider key together.
+To bundle your own provider key with a local build, use the private ZIP tool.
 
 ```sh
 koreader/tools/private-bundle.sh kobo /path/to/provider-key /private/path/biblo-kobo.zip

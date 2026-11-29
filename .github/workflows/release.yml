@@ -2,8 +2,9 @@
 # plugin for Kobo and both Kindle families as zips, their SHA-256 sums, and
 # the matching CHANGELOG.md section as the notes. Only the last job can write
 # to the repository, and only to create the release; the builds run with a
-# read-only token. Tags matching v* can only be created by the repo admin
-# (a tag ruleset), so this runs only for releases the maintainer cuts.
+# read-only token and have no provider key. The publish job adds the key
+# from the release environment after the Nix builds. The tag ruleset limits
+# v* tags to the maintainer.
 name: Release
 
 on:
@@ -73,14 +74,14 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
           TARGET: ${{ matrix.target }}
         run: |
-          mkdir dist
-          cp -rL result/biblo.koplugin dist/
-          chmod -R u+w dist
-          # Never ship a reader-service key: those are for private installs only.
-          if find dist -iname '*key*' | grep -q .; then
-            echo "::error::a key file is in the plugin"; exit 1
+          mkdir -p dist/plugins
+          cp -rL result/biblo.koplugin dist/plugins/
+          # Builds are key-free. Only the publish job adds the settings file.
+          if [ -n "$(find dist -iname '*key*' -print -quit)" ]; then
+            echo "::error::unexpected key file in the plugin build"
+            exit 1
           fi
-          (cd dist && zip -qr "../dk-library-reader-koreader-${TARGET}-${VERSION}.zip" biblo.koplugin)
+          (cd dist && zip -qr "../dk-library-reader-koreader-${TARGET}-${VERSION}.zip" plugins)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: plugin-${{ matrix.target }}
@@ -90,6 +91,7 @@ jobs:
     name: Publish the release
     needs: [verify, build]
     runs-on: ubuntu-24.04
+    environment: release
     permissions:
       contents: write
     steps:
@@ -97,6 +99,28 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Bundle the reader-service key
+        env:
+          BIBLO_WDB_API_KEY: ${{ secrets.BIBLO_WDB_API_KEY }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          if [[ -z "${BIBLO_WDB_API_KEY//[[:space:]]/}" ]]; then
+            echo "::error::Set BIBLO_WDB_API_KEY in the release environment"
+            exit 1
+          fi
+          umask 077
+          key_dir=$(mktemp -d "${RUNNER_TEMP}/reader-key.XXXXXX")
+          trap 'rm -rf -- "$key_dir"' EXIT
+          entry=settings/biblo/wdb-api-key
+          mkdir -p "$key_dir/settings/biblo"
+          printf '%s\n' "$BIBLO_WDB_API_KEY" > "$key_dir/$entry"
+          unset BIBLO_WDB_API_KEY
+          for target in kobo kindlehf kindlepw2; do
+            archive="$PWD/artifacts/dk-library-reader-koreader-${target}-${VERSION}.zip"
+            test -f "$archive"
+            (cd "$key_dir" && zip -q "$archive" "$entry")
+            unzip -tq "$archive" >/dev/null
+          done
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

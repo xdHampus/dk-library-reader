@@ -67,8 +67,9 @@ Also in `docs/screenshots/da/`: the title page and the account.
   unpaid-fee notices, messages from the library, editions and catalogue
   details, and settings: email and phone with reminders, change PIN, change
   library, help.
-- **Protected reading is experimental.** It needs a reader-service key that
-  you supply yourself. Use **Download** on a live e-book
+- **Protected reading is experimental.** The downloadable Kindle KOReader ZIP
+  configures the KOReader plugin. The native Kindle preview uses its own
+  reader-service key setting. Use **Download** on a live e-book
   loan, then **Read** to open the encrypted offline copy. The trash button
   removes that loan's saved copy. The paginated EPUB view has a table of
   contents and a **Reading settings** menu for font, text size, margins, line

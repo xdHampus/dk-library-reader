@@ -37,9 +37,9 @@ C++-bibliotek, de begge bygger på.
   klar til lån.
 - **Prøv** en gratis smagsprøve på enhver e-bog, direkte i KOReader.
 - **Beskyttede e-bogslån** (eksperimentelt): hent et e-bogslån, og læs det i
-  KOReader eller Kindle-appen. Det kræver en nøgle til læsetjenesten, som du
-  selv skal levere; udgivelserne indeholder ingen. Se
-  [opsætning](lib/README.md#protected-reading).
+  KOReader eller Kindle-appen. KOReader-udgivelser med det nye ZIP-format
+  indeholder nøglen til læsetjenesten. Den selvstændige Kindle-forhåndsvisning
+  og lokale builds kræver særskilt [opsætning](lib/README.md#protected-reading).
 - **Din konto**: lån med den resterende lånekvote, fornyelse, huskeliste,
   beskeder fra biblioteket, kontaktoplysninger og påmindelser.
 - **Delte e-bogslæsere**: flere personer kan logge ind på samme enhed. Listerne
@@ -69,8 +69,11 @@ til din enhed, fra den [nyeste udgivelse](https://github.com/xdHampus/dk-library
 | Kindle, firmware 5.16.3 og nyere | `dk-library-reader-koreader-kindlehf-<version>.zip` |
 | Kindle, ældre firmware | `dk-library-reader-koreader-kindlepw2-<version>.zip` |
 
-Pak den ud, og kopiér mappen `biblo.koplugin` ind i KOReaders `plugins`-mappe:
-`.adds/koreader/plugins/` på en Kobo, `koreader/plugins/` på en Kindle.
+Hvis ZIP-filen indeholder `plugins/` og `settings/`, skal du pakke begge
+mapper ud i KOReaders installationsmappe (`.adds/koreader/` på Kobo,
+`koreader/` på Kindle). Nøglen til læsetjenesten ligger i `settings/`.
+Med v0.4.0 skal du kopiere `biblo.koplugin` til KOReaders `plugins/`-mappe
+og følge vejledningen til beskyttet læsning ovenfor.
 
 Eller byg den selv fra roden af repositoriet:
 

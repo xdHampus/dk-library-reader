@@ -84,10 +84,17 @@ refuses duplicates and consumes a matching reservation.
 
 ## Protected reading
 
-Supply the provider API key privately via `BIBLO_WDB_API_KEY` or the
-`wdb-api-key` file in the app's state directory. Open an active e-book loan
-from My Loans. An online reading session expires after 15 minutes or at the
-confirmed loan expiry, whichever comes first.
+libbiblo reads the provider API key from `BIBLO_WDB_API_KEY`, falling back
+to `wdb-api-key` in the app's state directory if the variable is unset
+or empty. KOReader release ZIPs with the installer layout place that file in
+`settings/biblo/` when extracted into KOReader. For v0.4.0, local builds and
+the native Kindle preview, configure one of those two sources yourself.
+
+Live loan downloads and online rechecks require the provider key. If it is
+missing, the reader reports “The Biblo reader connection isn't configured.”
+An existing download can open offline until it needs an online recheck.
+An online reading session expires after 15 minutes or at the confirmed loan
+expiry, whichever comes first.
 
 Use **Download** on an active loan to keep an encrypted offline copy, then
 **Read** to open it or the trash button to remove it. Copies are stored by
