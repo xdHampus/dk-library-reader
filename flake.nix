@@ -61,6 +61,16 @@
           luajit tools/check-i18n.lua ${koplugin}/biblo.koplugin
           touch $out
         '';
+        # luacheck over the plugin and its tests (koreader/.luacheckrc).
+        koreader-lint = pkgs.runCommand "biblo-koreader-lint" {
+          nativeBuildInputs = [ pkgs.luaPackages.luacheck ];
+        } ''
+          cp -r ${./koreader/biblo.koplugin} biblo.koplugin
+          cp -r ${./koreader/test} test
+          cp ${./koreader/.luacheckrc} .luacheckrc
+          luacheck biblo.koplugin test
+          touch $out
+        '';
       };
 
       # The Kindle app's checks: unit tests, the i18n key check and a smoke

@@ -145,7 +145,7 @@ end
 
 local function sectionHeight(c, sec)
     if sec.toggle then return px(120) end
-    local _boxes, bottom = layoutChips(c, sec.chips, 0)
+    local _, bottom = layoutChips(c, sec.chips, 0)
     return px(70) + bottom + px(34)
 end
 

@@ -204,7 +204,7 @@ plugin's file.
 ## Tests
 
 ```sh
-nix build .#checks.x86_64-linux.koreader-tests
+nix build .#checks.x86_64-linux.koreader-tests   # and .#checks.x86_64-linux.koreader-lint (luacheck)
 ```
 
 runs, under plain LuaJIT with KOReader stubbed out (`test/stubs.lua`):

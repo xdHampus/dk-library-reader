@@ -49,7 +49,7 @@ ReaderSettings ReaderSettings::load(const std::string& dataDir) {
     char input[reader_protocol::maxSettings + 1];
     file.read(input, sizeof input);
     const auto size = file.gcount();
-    if (file.bad() || size > reader_protocol::maxSettings) return {};
+    if (file.bad() || size > static_cast<std::streamsize>(reader_protocol::maxSettings)) return {};
     return fromJson(biblo::json::parse(input, input + size, nullptr, false)).value_or(ReaderSettings{});
 }
 

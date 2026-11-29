@@ -22,7 +22,7 @@ local function loanReaderRow(app)
 end
 
 V.account = {
-    load = function(app, v)
+    load = function(_app, v)
         v.signedIn = BibloApi:signedIn()
         v.mock = BibloApi:mockMode() ~= ""
         if not v.signedIn then
@@ -357,7 +357,7 @@ V.settings = {
 }
 
 V.help = {
-    load = function(app, v) v.help = BibloApi:call("help") or {} end,
+    load = function(_app, v) v.help = BibloApi:call("help") or {} end,
     draw = function(app, c, v)
         app:header(c, _("Help and support"))
         if app:pending(c, v) then return end

@@ -23,7 +23,7 @@ local Native = {}
 function Native.open(lease, bytes)
     if ReaderUI.instance then return false end
     local file = LoanFile.open(bytes)
-    bytes = nil
+    bytes = nil  -- luacheck: ignore 311 (drops the last reference to the book, for the GC)
     if not file then return false end
 
     local undo, document, widget = {}, nil, nil
