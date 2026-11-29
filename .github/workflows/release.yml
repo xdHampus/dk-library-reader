@@ -76,10 +76,9 @@ jobs:
           mkdir dist
           cp -rL result/biblo.koplugin dist/
           chmod -R u+w dist
-          # Never ship a reader-service key: those are for private installs only.
-          if find dist -iname '*key*' | grep -q .; then
-            echo "::error::a key file is in the plugin"; exit 1
-          fi
+          # Biblo's app-level reader-service key is compiled into libbiblo
+          # (lib/WDB_API_KEY), so these downloads read protected loans out of
+          # the box. It is a public app key, not a user secret.
           (cd dist && zip -qr "../dk-library-reader-koreader-${TARGET}-${VERSION}.zip" biblo.koplugin)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

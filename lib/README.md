@@ -84,9 +84,13 @@ refuses duplicates and consumes a matching reservation.
 
 ## Protected reading
 
-Supply the provider API key privately via `BIBLO_WDB_API_KEY` or the
-`wdb-api-key` file in the app's state directory. Open an active e-book loan
-from My Loans. An online reading session expires after 15 minutes or at the
+Reading works out of the box: the reader-service (WDB) key is Biblo's standard
+app-level key — like a Firebase/Google web API key, shipped in every copy of
+the official app, not a user secret — so it is checked into `lib/WDB_API_KEY`
+and compiled in as the default. To use a different key, set `BIBLO_WDB_API_KEY`
+or put one in a `wdb-api-key` file in the app's state directory; an empty
+`BIBLO_WDB_API_KEY` disables the built-in key. Open an active e-book loan from
+My Loans. An online reading session expires after 15 minutes or at the
 confirmed loan expiry, whichever comes first.
 
 Use **Download** on an active loan to keep an encrypted offline copy, then

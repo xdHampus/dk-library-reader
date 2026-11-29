@@ -37,9 +37,9 @@ underneath both.
   they're ready.
 - **Read a free sample** of any e-book, straight in KOReader.
 - **Protected loans** (experimental): download an e-book loan and read it in
-  KOReader or the Kindle app. Reading needs a reader-service key that you
-  supply yourself; the release downloads don't include one. See
-  [protected reading setup](lib/README.md#protected-reading).
+  KOReader or the Kindle app. Reading works out of the box; Biblo's
+  app-level reader-service key is bundled. See
+  [protected reading](lib/README.md#protected-reading).
 - **Your account**: loans with the quota left, renewals, want-to-read,
   messages from the library, contact details and reminders.
 - **Shared e-readers**: several people can sign in on one device. Lists show

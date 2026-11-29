@@ -243,7 +243,9 @@ void verifyClientOffline(const std::string& dir, const std::string& input) {
     cfg.stateDir = dir;
     cfg.loanCacheDir = dir;
     setenv("BIBLO_LOAN_KEY_DIR", keyRoot.c_str(), 1);
-    unsetenv("BIBLO_WDB_API_KEY");
+    // An empty value disables the app key compiled in from lib/WDB_API_KEY, so
+    // this still exercises the "reader connection isn't configured" gate.
+    setenv("BIBLO_WDB_API_KEY", "", 1);
     fake::Server server;
     server.on("GET v1/agencies/746100/account/loans", [](const auto&) { return fake::unreachable(); });
     biblo::Client client(cfg);

@@ -7,7 +7,7 @@ stdenv.mkDerivation {
   # The server's sources and the library's, nothing else.
   src = lib.fileset.toSource {
     root = ./..;
-    fileset = lib.fileset.unions [ ./CMakeLists.txt ./src ./test ../lib/CMakeLists.txt ../lib/VERSION ../lib/src ../lib/include ../lib/mock ];
+    fileset = lib.fileset.unions [ ./CMakeLists.txt ./src ./test ../lib/CMakeLists.txt ../lib/VERSION ../lib/WDB_API_KEY ../lib/src ../lib/include ../lib/mock ];
   };
   sourceRoot = "source/mcp";
 

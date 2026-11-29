@@ -37,8 +37,8 @@ C++-bibliotek, de begge bygger på.
   klar til lån.
 - **Prøv** en gratis smagsprøve på enhver e-bog, direkte i KOReader.
 - **Beskyttede e-bogslån** (eksperimentelt): hent et e-bogslån, og læs det i
-  KOReader eller Kindle-appen. Det kræver en nøgle til læsetjenesten, som du
-  selv skal levere; udgivelserne indeholder ingen. Se
+  KOReader eller Kindle-appen. Læsning virker ud af boksen; Biblos nøgle til
+  læsetjenesten på app-niveau er indbygget. Se
   [opsætning](lib/README.md#protected-reading).
 - **Din konto**: lån med den resterende lånekvote, fornyelse, huskeliste,
   beskeder fra biblioteket, kontaktoplysninger og påmindelser.

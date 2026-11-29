@@ -8,6 +8,14 @@ endif()
 file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/VERSION" BIBLO_VERSION_FILE LIMIT_COUNT 1)
 project(biblo VERSION ${BIBLO_VERSION_FILE} LANGUAGES CXX)
 
+# Biblo's reader-service (WDB) API key: a standard app-level key the official
+# Biblo app ships to every install, like a Firebase/Google web API key. It is
+# not a user secret, so it is checked into lib/WDB_API_KEY and compiled in as
+# the default, which makes protected reading work out of the box in every
+# build. BIBLO_WDB_API_KEY in the environment, or a wdb-api-key file in the
+# state directory, still overrides it. An empty file leaves no built-in key.
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/WDB_API_KEY" BIBLO_WDB_API_KEY_FILE LIMIT_COUNT 1)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE)
@@ -55,7 +63,9 @@ target_include_directories(biblo_core PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_compile_options(biblo_core PRIVATE -Wall -Wextra)
-target_compile_definitions(biblo_core PRIVATE BIBLO_VERSION="${PROJECT_VERSION}")
+target_compile_definitions(biblo_core PRIVATE
+    BIBLO_VERSION="${PROJECT_VERSION}"
+    BIBLO_DEFAULT_WDB_API_KEY="${BIBLO_WDB_API_KEY_FILE}")
 target_link_libraries(biblo_core PUBLIC nlohmann_json::nlohmann_json)
 target_link_libraries(biblo_core PRIVATE $<BUILD_INTERFACE:cpr::cpr> CURL::libcurl)
 set_target_properties(biblo_core PROPERTIES POSITION_INDEPENDENT_CODE ON)

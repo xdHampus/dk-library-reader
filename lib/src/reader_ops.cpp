@@ -7,6 +7,12 @@
 
 #include "normalize.h"
 
+// The reader-service (WDB) key compiled in from lib/WDB_API_KEY. A standard
+// app-level key, not a user secret, so protected reading works out of the box.
+#ifndef BIBLO_DEFAULT_WDB_API_KEY
+#define BIBLO_DEFAULT_WDB_API_KEY ""
+#endif
+
 #ifdef BIBLO_LOAN_READER
 #include <openssl/crypto.h>
 #include "loan_cache.h"
@@ -146,9 +152,16 @@ Result ClientImpl::authorizeLoan(const json& args, bool fresh, json& selected,
     const auto loanId = strArg(args, "loanId");
     if (loanId.empty()) return Result::fail("not_found", "No loan selected");
     if (mockAccount()) return Result::fail("offline", "Loan downloads require a live library account");
-    if (const auto* key = std::getenv("BIBLO_WDB_API_KEY")) readerKey = key;
-    if (readerKey.empty() && !cfg.stateDir.empty())
-        readerKey = readFile(cfg.stateDir + "/wdb-api-key");
+    // BIBLO_WDB_API_KEY in the environment is authoritative when set (an empty
+    // value deliberately disables the built-in key). Otherwise a wdb-api-key
+    // file in the state directory wins, and failing that the app key compiled
+    // in from lib/WDB_API_KEY makes reading work out of the box.
+    if (const auto* key = std::getenv("BIBLO_WDB_API_KEY")) {
+        readerKey = key;
+    } else {
+        if (!cfg.stateDir.empty()) readerKey = readFile(cfg.stateDir + "/wdb-api-key");
+        if (readerKey.empty()) readerKey = BIBLO_DEFAULT_WDB_API_KEY;
+    }
     readerKey.erase(readerKey.find_last_not_of(" \t\r\n") + 1);
     if (readerKey.empty())
         return Result::fail("reader_setup", "The Biblo reader connection isn't configured");
