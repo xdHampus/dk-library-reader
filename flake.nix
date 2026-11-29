@@ -61,6 +61,16 @@
           luajit tools/check-i18n.lua ${koplugin}/biblo.koplugin
           touch $out
         '';
+        # The few places that can't read lib/VERSION must still match it.
+        version-consistency = pkgs.runCommand "biblo-version-consistency" {
+          nativeBuildInputs = [ pkgs.jq ];
+        } ''
+          want=$(cat ${./lib/VERSION})
+          got=$(jq -r .version ${./mcp/mcpb/manifest.json})
+          [ "$got" = "$want" ] || { echo "mcp/mcpb/manifest.json has $got, lib/VERSION $want"; exit 1; }
+          grep -q "^## \[$want\]\|^## \[Unreleased\]" ${./CHANGELOG.md} || { echo "CHANGELOG.md has no section for $want"; exit 1; }
+          touch $out
+        '';
         # luacheck over the plugin and its tests (koreader/.luacheckrc).
         koreader-lint = pkgs.runCommand "biblo-koreader-lint" {
           nativeBuildInputs = [ pkgs.luaPackages.luacheck ];

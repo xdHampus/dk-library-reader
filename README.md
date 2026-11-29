@@ -58,8 +58,19 @@ libraries are supported.
 | **Desktop** KOReader | [KOReader plugin](koreader/README.md) | Works |
 | **AI assistants** (Claude and other MCP clients) | [biblo-mcp](mcp/README.md) | Works |
 
-The plugin includes a compiled library, so take the build for your device.
-From the repository root:
+The plugin includes a compiled library, so take the one for your device from
+the [latest release](https://github.com/xdHampus/dk-library-reader/releases/latest):
+
+| Device | Download |
+|---|---|
+| Kobo | `dk-library-reader-koreader-kobo-<version>.zip` |
+| Kindle, firmware 5.16.3 and later | `dk-library-reader-koreader-kindlehf-<version>.zip` |
+| Kindle, older firmware | `dk-library-reader-koreader-kindlepw2-<version>.zip` |
+
+Unzip it and copy the `biblo.koplugin` folder into KOReader's `plugins` folder:
+`.adds/koreader/plugins/` on a Kobo, `koreader/plugins/` on a Kindle.
+
+Or build it yourself, from the repository root:
 
 ```sh
 # Kobo
@@ -133,6 +144,20 @@ koreader/tools/screenshots.sh   # regenerate the screenshots
 
 Everything runs offline with `BIBLO_MOCK=all`, against catalogue responses
 recorded in `lib/mock/`.
+
+### Releasing
+
+The version is in `lib/VERSION` ([SemVer](https://semver.org/)); everything
+else reads it. To release, set the version there, rename the changelog's
+`[Unreleased]` section to it, commit, and push the tag:
+
+```sh
+git tag v0.4.0 && git push origin v0.4.0
+```
+
+The [release workflow](.github/workflows/release.yml) checks the tag against
+`lib/VERSION`, builds the three plugin zips and publishes them with checksums
+and the changelog section as notes. Only the maintainer can create `v*` tags.
 
 ## Thanks
 

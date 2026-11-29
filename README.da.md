@@ -57,8 +57,19 @@ biblioteker i Biblo understøttes.
 | KOReader på **computeren** | [KOReader-plugin](koreader/README.md) | Virker |
 | **AI-assistenter** (Claude og andre MCP-klienter) | [biblo-mcp](mcp/README.md) | Virker |
 
-Pluginet indeholder et kompileret bibliotek, så brug byggeriet til din enhed.
-Fra roden af repositoriet:
+Pluginet indeholder et kompileret bibliotek, så hent den udgave, der passer
+til din enhed, fra den [nyeste udgivelse](https://github.com/xdHampus/dk-library-reader/releases/latest):
+
+| Enhed | Fil |
+|---|---|
+| Kobo | `dk-library-reader-koreader-kobo-<version>.zip` |
+| Kindle, firmware 5.16.3 og nyere | `dk-library-reader-koreader-kindlehf-<version>.zip` |
+| Kindle, ældre firmware | `dk-library-reader-koreader-kindlepw2-<version>.zip` |
+
+Pak den ud, og kopiér mappen `biblo.koplugin` ind i KOReaders `plugins`-mappe:
+`.adds/koreader/plugins/` på en Kobo, `koreader/plugins/` på en Kindle.
+
+Eller byg den selv fra roden af repositoriet:
 
 ```sh
 # Kobo

@@ -1,0 +1,112 @@
+# Publishes a release when a version tag (v1.2.3) is pushed: the KOReader
+# plugin for Kobo and both Kindle families as zips, their SHA-256 sums, and
+# the matching CHANGELOG.md section as the notes. Only the last job can write
+# to the repository, and only to create the release; the builds run with a
+# read-only token. Tags matching v* can only be created by the repo admin
+# (a tag ruleset), so this runs only for releases the maintainer cuts.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Check version and changelog
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        name: The tag must match lib/VERSION
+        run: |
+          version=$(cat lib/VERSION)
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match lib/VERSION (${version})"
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version=$(cat lib/VERSION)
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no section '## [${version}]'"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+
+  build:
+    name: KOReader plugin (${{ matrix.target }})
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        target: [kobo, kindlehf, kindlepw2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086  # v31.11.5
+      - name: Build
+        run: nix build ".#${{ matrix.target }}" --print-build-logs
+      - name: Zip
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          mkdir dist
+          cp -rL result/biblo.koplugin dist/
+          chmod -R u+w dist
+          # Never ship a reader-service key: those are for private installs only.
+          if find dist -iname '*key*' | grep -q .; then
+            echo "::error::a key file is in the plugin"; exit 1
+          fi
+          (cd dist && zip -qr "../dk-library-reader-koreader-${TARGET}-${VERSION}.zip" biblo.koplugin)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: plugin-${{ matrix.target }}
+          path: dk-library-reader-koreader-*.zip
+
+  publish:
+    name: Publish the release
+    needs: [verify, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          cd artifacts
+          sha256sum dk-library-reader-koreader-*.zip > SHA256SUMS
+          gh release create "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "dk-library-reader ${VERSION}" \
+            --notes-file notes.md \
+            --verify-tag \
+            dk-library-reader-koreader-*.zip SHA256SUMS

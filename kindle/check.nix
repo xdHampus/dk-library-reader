@@ -5,7 +5,7 @@
 
 stdenv.mkDerivation {
   pname = "biblo-kindle-tests";
-  version = "0.3.0";
+  version = lib.fileContents ../lib/VERSION;
   src = lib.fileset.toSource {
     root = ./..;
     fileset = lib.fileset.unions [ ../lib ../kindle ];

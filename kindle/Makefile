@@ -1,7 +1,7 @@
 # Desktop preview build and tests. Run inside `nix develop` from the repo root.
 # Builds libbiblo first (into ../build/lib) and links against it.
 CXX ?= g++
-APP_VERSION = 0.3.0
+APP_VERSION := $(shell cat ../lib/VERSION)
 PKGS = gtk+-2.0 libcurl
 LIBDIR = ../build/lib
 CXXFLAGS += -std=c++17 -O2 -Wall -Wno-deprecated-declarations -I../lib/include -Ithird_party -DAPP_VERSION='"$(APP_VERSION)"'
