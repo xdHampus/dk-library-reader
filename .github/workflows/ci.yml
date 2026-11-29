@@ -1,0 +1,32 @@
+# Runs every test suite (`nix flake check`): libbiblo with and without the
+# Lua module, the KOReader plugin tests, the Kindle app tests and the MCP
+# server. Kept deliberately small and locked down: a read-only token, no
+# secrets, actions pinned to full commit SHAs, and no pull_request_target, so
+# code from a pull request never runs with write access.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: nix flake check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086  # v31.11.5
+      - name: Run all checks
+        run: nix flake check --print-build-logs
