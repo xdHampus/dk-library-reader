@@ -1,4 +1,6 @@
 #include "mock.h"
+#include "impl.h"
+#include "normalize.h"
 
 #include <fcntl.h>
 #include <sys/file.h>
@@ -171,6 +173,33 @@ std::string Mock::statePath() const {
     return stateDir_ + (accountId_.empty() ? "/mock-account.json" : "/mock-account-" + accountId_ + ".json");
 }
 
+namespace {
+
+// The demo patrons' fixtures record their dates as of `recordedAt`. Seeding
+// moves every date by whole days since then, so a loan that was due in five
+// days still is: screenshots and demos look the same whenever they run.
+void shiftDates(json& j, int64_t by) {
+    static const char* const kDates[] = {"loanDate", "dueDate", "reservationDate", "availableUntil",
+                                         "readyUntil", "expectedDate", "created"};
+    if (j.is_array()) {
+        for (auto& v : j) shiftDates(v, by);
+        return;
+    }
+    if (!j.is_object()) return;
+    for (auto& [key, v] : j.items()) {
+        bool date = false;
+        for (const char* k : kDates) date |= key == k;
+        if (date && v.is_string()) {
+            int64_t t = parseTime(v.get<std::string>());
+            if (t > 0) v = isoTime(t + by);
+        } else {
+            shiftDates(v, by);
+        }
+    }
+}
+
+}  // namespace
+
 json& Mock::account() {
     if (!loaded_) {
         loaded_ = true;
@@ -183,9 +212,15 @@ json& Mock::account() {
         }
         std::string s;
         if (!stateDir_.empty()) s = readFile(statePath());
-        if (s.empty() && !mockDir_.empty() && !seed_.empty()) s = readFile(mockDir_ + "/" + seed_);
+        bool seeded = false;
+        if (s.empty() && !mockDir_.empty() && !seed_.empty()) {
+            s = readFile(mockDir_ + "/" + seed_);
+            seeded = true;
+        }
         account_ = json::parse(s.empty() ? "{}" : s, nullptr, false);
         if (account_.is_discarded() || !account_.is_object()) account_ = json::object();
+        int64_t recorded = parseTime(str(account_, "recordedAt"));
+        if (seeded && recorded > 0) shiftDates(account_, (now() - recorded) / 86400 * 86400);
     }
     return account_;
 }

@@ -105,7 +105,10 @@ function Demo.run(app, spec)
             if cover and not BibloCovers:isCached(cover) and tries < 120 then
                 return UIManager:scheduleIn(1, start)
             end
-            -- Hold the download once it passes 60 %, for the screenshot.
+            -- Hold the download once it passes 60 %, for the screenshot. The
+            -- progress callback has to run inside the download, so this one
+            -- runs inline rather than on libbiblo's background thread.
+            require("bibloasync").enabled = false
             local call = BibloApi.call
             BibloApi.call = function(api, op, args, progress)
                 if not progress then return call(api, op, args) end
