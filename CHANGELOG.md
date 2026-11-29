@@ -18,7 +18,8 @@ The first release of the Biblo version, after eReolen stopped lending on
   want-to-read list, and read free samples. Several people can share one
   device. Danish and English.
 - Protected e-book loans: download a loan, read it in KOReader, and delete the
-  download again. Experimental.
+  download again. Experimental, and it needs a reader-service key that you
+  supply yourself; the release downloads don't include one.
 - eReolen Global titles, which are lent through OverDrive's Libby, link to
   Libby with a QR code for the phone instead of offering Borrow.
 - Comics and other fixed-layout books open readably.

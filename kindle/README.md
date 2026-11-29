@@ -51,7 +51,7 @@ Also in `docs/screenshots/da/`: the title page and the account.
   library form, as in the Biblo app; the PIN is not stored, only the
   session. Loans, reservations, want-to-read and quotas are your real ones.
 - **Borrowing is real.** Borrow (and borrowing a ready reservation) creates a
-  real loan on your card; read it in the Biblo app for now. There is no
+  real loan on your card. There is no
   Return: Biblo has no early return for e-books or audiobooks (not even in its
   own app), so a loan simply ends on its due date.
 - **Several people can share the Kindle.** Each signs in with their own card.
@@ -67,7 +67,8 @@ Also in `docs/screenshots/da/`: the title page and the account.
   unpaid-fee notices, messages from the library, editions and catalogue
   details, and settings: email and phone with reminders, change PIN, change
   library, help.
-- **Protected reading is experimental.** Use **Download** on a live e-book
+- **Protected reading is experimental.** It needs a reader-service key that
+  you supply yourself. Use **Download** on a live e-book
   loan, then **Read** to open the encrypted offline copy. The trash button
   removes that loan's saved copy. The paginated EPUB view has a table of
   contents and a **Reading settings** menu for font, text size, margins, line

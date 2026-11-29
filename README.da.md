@@ -36,7 +36,10 @@ C++-bibliotek, de begge bygger på.
 - **Lån og reservér** på dit rigtige lånerkort. Reservationer viser, når de er
   klar til lån.
 - **Prøv** en gratis smagsprøve på enhver e-bog, direkte i KOReader.
-- **Beskyttede e-bogslån** kan læses i Kindle-appen og KOReader, når den eksperimentelle funktion er aktiveret. Se [opsætning](lib/README.md#protected-reading).
+- **Beskyttede e-bogslån** (eksperimentelt): hent et e-bogslån, og læs det i
+  KOReader eller Kindle-appen. Det kræver en nøgle til læsetjenesten, som du
+  selv skal levere; udgivelserne indeholder ingen. Se
+  [opsætning](lib/README.md#protected-reading).
 - **Din konto**: lån med den resterende lånekvote, fornyelse, huskeliste,
   beskeder fra biblioteket, kontaktoplysninger og påmindelser.
 - **Delte e-bogslæsere**: flere personer kan logge ind på samme enhed. Listerne

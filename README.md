@@ -36,9 +36,10 @@ underneath both.
 - **Borrow and reserve** on your real library card. Reservations show when
   they're ready.
 - **Read a free sample** of any e-book, straight in KOReader.
-- **Protected loans** can be read in the Kindle desktop preview's EPUB view
-  or KOReader's text viewer. The feature is experimental and disabled by
-  default. See [protected reading setup](lib/README.md#protected-reading).
+- **Protected loans** (experimental): download an e-book loan and read it in
+  KOReader or the Kindle app. Reading needs a reader-service key that you
+  supply yourself; the release downloads don't include one. See
+  [protected reading setup](lib/README.md#protected-reading).
 - **Your account**: loans with the quota left, renewals, want-to-read,
   messages from the library, contact details and reminders.
 - **Shared e-readers**: several people can sign in on one device. Lists show

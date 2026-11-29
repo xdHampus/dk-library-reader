@@ -61,7 +61,10 @@ port to Biblo's API (`api.detdigitalefolkebibliotek.dk`).
   real loan (creating a loan needs no keys; only opening the book does).
   There is no Return in live mode: Biblo has no early return for e-books and
   audiobooks, not even in its own app. A loan ends by itself.
-- **Experimental:** protected reading for live e-book loans. Choose **Download**
+- **Experimental:** protected reading for live e-book loans. It needs a
+  reader-service key that you supply yourself; the release downloads don't
+  include one, and without it **Download** reports that the reader connection
+  isn't configured. Choose **Download**
   in My Loans or on the title page, then **Read** to open the encrypted copy
   in KOReader's EPUB reader with your usual fonts and layout. Use the trash
   button to remove a copy.
