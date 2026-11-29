@@ -389,7 +389,7 @@ void drawHelp(cairo_t* cr) {
     double x = px(MARGIN), w = A.W - 2 * px(MARGIN), y = contentTop() + px(50);
     // libbiblo's help text is English; the known sentences have Danish versions.
     [[maybe_unused]] static const char* const libbibloHelp[] = {
-        N_("Problems or questions about Biblo? Det Digitale Folkebibliotek's support answers them.")};
+        N_("Problems or questions about Biblo? Biblo's support answers them.")};
     std::string title = tr(help.value("title", N_("Help with Biblo")).c_str());
     y += text(cr, x, y, title, 44, true, 0, w, 2) + px(24);
     y += text(cr, x, y, tr(help.value("text", "").c_str()), 32, false, 0.15, w, 6) + px(40);
@@ -401,8 +401,8 @@ void drawHelp(cairo_t* cr) {
     };
     block(tr("Contact support (open on a phone or computer)"), help.value("url", ""));
     block(tr("Service status"), help.value("status", ""));
-    text(cr, x, y + px(20), tr("This Kindle app isn't made by Det Digitale Folkebibliotek; for problems with the app itself, "
-                               "the support desk may not be able to help."), TEXT_XS, false, 0.45, w, 3);
+    text(cr, x, y + px(20), tr("This Kindle app isn't made by Biblo; for problems with the app itself, "
+                               "Biblo's support may not be able to help."), TEXT_XS, false, 0.45, w, 3);
 }
 
 struct AccountData {

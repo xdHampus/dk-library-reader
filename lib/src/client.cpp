@@ -74,10 +74,10 @@ ClientImpl::ClientImpl(Config c) : cfg(std::move(c)), mock(cfg.mockDir, cfg.stat
     registerPatronOps();
     registerReaderOps();
 
-    // Who to ask for help: Det Digitale Folkebibliotek's support.
+    // Who to ask for help: Biblo's own support desk.
     define("help", [](const json&) {
         return Result::success({{"title", "Help with Biblo"},
-                                {"text", "Problems or questions about Biblo? Det Digitale Folkebibliotek's support answers them."},
+                                {"text", "Problems or questions about Biblo? Biblo's support answers them."},
                                 {"url", "https://detdigitalefolkebibliotek.atlassian.net/servicedesk/customer/portal/210"},
                                 {"status", "https://www.was.digst.dk/app-mit-biblo"}});
     });

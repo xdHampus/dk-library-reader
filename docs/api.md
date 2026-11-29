@@ -343,7 +343,7 @@ How the app's front page works **[code+live]**:
 
 ### 5.7 Branches, opening hours, events (lower priority)
 
-**Live: `branches` and `openstatus` return 403 for `x-app-type: biblo`** ("available to app-type(s): mybiblo"). These belong to DDF's sibling physical-library app. The Biblo app ships the interfaces but cannot use them. The other endpoints in this group were not probed.
+**Live: `branches` and `openstatus` return 403 for `x-app-type: biblo`** ("available to app-type(s): mybiblo"). These belong to Mit Biblo, the sibling app for physical libraries. The Biblo app ships the interfaces but cannot use them. The other endpoints in this group were not probed.
 
 | Method | Path | Params | Response |
 |---|---|---|---|

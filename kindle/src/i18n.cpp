@@ -216,12 +216,12 @@ const std::unordered_map<std::string, std::string>& table() {
         {"Repeat new PIN", "Gentag pinkode"}, {"Save PIN", "Gem pinkode"},
         // Help (the first two are libbiblo's own text)
         {"Help with Biblo", "Hjælp til Biblo"},
-        {"Problems or questions about Biblo? Det Digitale Folkebibliotek's support answers them.",
-         "Problemer eller spørgsmål om Biblo? Det Digitale Folkebiblioteks support besvarer dem."},
+        {"Problems or questions about Biblo? Biblo's support answers them.",
+         "Problemer eller spørgsmål om Biblo? Biblos support besvarer dem."},
         {"Contact support (open on a phone or computer)", "Kontakt support (åbn på en telefon eller computer)"},
         {"Service status", "Driftsstatus"},
-        {"This Kindle app isn't made by Det Digitale Folkebibliotek; for problems with the app itself, the support desk may not be able to help.",
-         "Denne Kindle-app er ikke lavet af Det Digitale Folkebibliotek; ved problemer med selve appen kan supporten måske ikke hjælpe."},
+        {"This Kindle app isn't made by Biblo; for problems with the app itself, Biblo's support may not be able to help.",
+         "Denne Kindle-app er ikke lavet af Biblo; ved problemer med selve appen kan Biblos support måske ikke hjælpe."},
         // Errors (trError)
         // Reader failures share codes. trError looks these up by the exact
         // message returned by libbiblo to preserve the specific explanation.
