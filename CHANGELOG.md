@@ -5,7 +5,7 @@ All notable changes to dk-library-reader. The format follows
 [Semantic Versioning](https://semver.org/). The version lives in `lib/VERSION`;
 a release is the tag `v<version>` (see "Releasing" in the README).
 
-## [Unreleased]
+## [0.4.0] - 2026-11-29
 
 The first release of the Biblo version, after eReolen stopped lending on
 17 November 2026.
