@@ -35,6 +35,10 @@ private:
                                    const std::string&, std::unique_ptr<LoanReader>&, OfflineLoan*, const Progress&);
 };
 
+// Why the reader service refused, for an error message: the HTTP status and the
+// service's own explanation, or the transport error if it never answered.
+std::string refusalReason(const HttpResponse& reply);
+
 Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
                        const std::string& firebaseKey, const json& loan, const std::string& stateDir,
                        std::unique_ptr<LoanReader>& reader, OfflineLoan* retained, const Progress& progress);

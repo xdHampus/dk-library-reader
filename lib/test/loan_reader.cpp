@@ -385,4 +385,18 @@ TEST_CASE("protected EPUB resources, offline cache, and account isolation") {
     fixture(input, true, false, true);
     check(!biblo::detail::LoanReader::open(readFixture(input), key, iv), "reject unsupported protection");
 }
+
+TEST_CASE("a refused e-book download says why") {
+    using biblo::detail::refusalReason;
+    CHECK(refusalReason({403, R"({"error":{"message":"Not\nallowed","status":"PERMISSION_DENIED"}})", ""}) ==
+          "HTTP 403, PERMISSION_DENIED, Not allowed");
+    CHECK(refusalReason({403, "<html>Forbidden</html>", ""}) == "HTTP 403");
+    CHECK(refusalReason({403, R"({"error":"denied"})", ""}) == "HTTP 403");
+    CHECK(refusalReason({200, R"({"result":{}})", ""}) == "HTTP 200");
+    CHECK(refusalReason({0, "", "Timeout was reached"}) == "Timeout was reached");
+    CHECK(refusalReason({0, "", ""}) == "no answer");
+    // Cut between characters, never inside one.
+    const biblo::json longError{{"error", {{"message", std::string(199, 'a') + "\u00e6\u00e6"}}}};
+    CHECK(refusalReason({500, longError.dump(), ""}) == "HTTP 500, " + std::string(199, 'a') + "...");
+}
 #endif
