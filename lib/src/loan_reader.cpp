@@ -727,6 +727,29 @@ Result LoanReader::section(size_t index) {
     return Result::success({{"text", std::move(text)}});
 }
 
+std::string refusalReason(const HttpResponse& reply) {
+    if (reply.status == 0) return reply.error.empty() ? "no answer" : reply.error;
+    std::string reason = "HTTP " + std::to_string(reply.status);
+    const auto body = json::parse(reply.body, nullptr, false);
+    const auto error = body.is_object() ? body.value("error", json()) : json();
+    if (!error.is_object()) return reason;
+    // Only the two fields meant for people, on one line and cut to fit a dialog.
+    for (const char* field : {"status", "message"}) {
+        auto text = str(error, field);
+        for (auto& ch : text)
+            if (static_cast<unsigned char>(ch) < 0x20 || ch == 0x7f) ch = ' ';
+        constexpr size_t limit = 200;
+        if (text.size() > limit) {
+            size_t end = limit;
+            while (end > 0 && (static_cast<unsigned char>(text[end]) & 0xc0) == 0x80) --end;
+            text.resize(end);
+            text += "...";
+        }
+        if (!text.empty()) reason += ", " + text;
+    }
+    return reason;
+}
+
 Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
                         const std::string& firebaseKey, const json& loan, const std::string& stateDir,
                         std::unique_ptr<LoanReader>& reader, OfflineLoan* retained, const Progress& progress) {
@@ -782,7 +805,8 @@ Result downloadLoanEpub(const HttpOptions& http, const std::string& wdbToken,
     const auto link = envelope.is_object() ? envelope.value("result", json::object()) : json::object();
     const auto url = str(link, "signedLink");
     if (url.compare(0, 8, "https://") != 0)
-        return Result::fail("reader_download", "The Biblo reader didn't provide an e-book download", linkReply.status);
+        return Result::fail("reader_download", "The Biblo reader didn't provide an e-book download (" +
+                            refusalReason(linkReply) + ")", linkReply.status);
     const auto encodedIv = str(link, "iv");
     const auto iv = unbase64(encodedIv);
     auto unwrapped = unwrapKey(pair.get(), str(link, "wrappedKey"));

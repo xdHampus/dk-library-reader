@@ -5,6 +5,15 @@ All notable changes to dk-library-reader. The format follows
 [Semantic Versioning](https://semver.org/). The version lives in `lib/VERSION`;
 a release is the tag `v<version>` (see "Releasing" in the README).
 
+## [Unreleased]
+
+### Changed
+
+- When Biblo's reader service refuses an e-book download, the error now
+  includes the HTTP status and the service's own explanation, for example
+  `(HTTP 403, PERMISSION_DENIED, This endpoint is only for the official apps
+  and SDK. ...)`, instead of only "didn't provide an e-book download".
+
 ## [0.4.0] - 2026-11-29
 
 The first release of the Biblo version, after eReolen stopped lending on
